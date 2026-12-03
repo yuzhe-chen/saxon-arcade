@@ -1,6 +1,116 @@
 <!doctype html>
 <html lang="en">
-<head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect x='20' y='16' width='56' height='64' rx='6' fill='#FFF1C9'/%3E%3Crect x='28' y='30' width='34' height='5' rx='2.5' fill='#E6C27A'/%3E%3Crect x='28' y='40' width='40' height='5' rx='2.5' fill='#E6C27A'/%3E%3Crect x='28' y='50' width='28' height='5' rx='2.5' fill='#E6C27A'/%3E%3Crect x='28' y='60' width='36' height='5' rx='2.5' fill='#E6C27A'/%3E%3Crect x='12' y='13' width='72' height='12' rx='6' fill='#E5A400'/%3E%3Crect x='12' y='10' width='72' height='12' rx='6' fill='#FFC800'/%3E%3Crect x='18' y='13' width='14' height='4' rx='2' fill='#FFE680'/%3E%3Crect x='12' y='79' width='72' height='12' rx='6' fill='#E5A400'/%3E%3Crect x='12' y='76' width='72' height='12' rx='6' fill='#FFC800'/%3E%3Crect x='18' y='79' width='14' height='4' rx='2' fill='#FFE680'/%3E%3Ccircle cx='66' cy='71' r='11' fill='#A11D24'/%3E%3Ccircle cx='66' cy='68' r='11' fill='#D42A32'/%3E%3Crect x='60' y='62' width='6' height='4' rx='2' fill='#F2777C'/%3E%3C/svg%3E"><script>/* runs outside script.google.com: google.script.run goes to the web app as plain web requests (no Google sign-in) */
+<head><script>/* The backend ladder: other roads to the Apps Script web app, for networks that block script.google.com.
+ *
+ * The page calls the web app directly first. When that fails (a network error, or a filter's block page instead of
+ * JSON), the same request goes through these rungs in order, starting with the last one that worked; after one such
+ * failure the page uses the ladder first for 12 hours. The relays are the planner's (saxon-planner/planner/relay and
+ * formrelay): they forward only to their own list of web apps, Profe ("p") and Interpres ("i") among them, make both of
+ * the web app's requests (the call and the ?result=<id> collect) and return the finished reply.
+ *
+ *   1. Google Translate's proxy (translate.goog) in front of the Vercel and Netlify relays: GET only, so the request
+ *      rides in the address (base64url, up to about 12 KB) and the answer comes back on a Firebase RTDB channel.
+ *   2. The Forms relay: the request goes in as a Google Form answer, the answer comes back on the channel.
+ *   3. The relays' own addresses, as plain POSTs.
+ *
+ * A channel is /r/<32 random hex>, made by this page for one call; replies are written in chunks of up to 3,900
+ * characters (p0, p1, ...). Written without a double slash in any string, as the rest of the Apps Script tooling is.
+ */
+(function () {
+  var F = window.fetch.bind(window);
+  var S = 'https:' + '/' + '/';
+  var FDB = S + 'saxonplanner-default-rtdb.firebaseio.com';
+  var TG = ['reedbank--eta-vercel-app', 'kelpbed-netlify-app'];
+  var FORM = { u: S + 'docs.google.com/forms/d/e/1FAIpQLScnxyKZFnSGrgAjRUihgrTkSAfCHVEMdd5PoK6Wz_CFeSPm_g/formResponse', e: '1951068254' };
+  var HTTP = [S + 'reedbank-eta.vercel.app', S + 'kelpbed.netlify.app', S + 'tidepool.ambicant.workers.dev'];
+  var RUNGS = TG.map(function (h) { return '@tg:' + h; }).concat(['@form']).concat(HTTP);
+  var KEY = 'lt-ladder';
+  var sticky = false, pref = 0;
+  try {
+    var saved = (localStorage.getItem(KEY) || '').split('|');
+    sticky = Date.now() - (+saved[0] || 0) < 432e5;
+    pref = Math.max(0, Math.min(+saved[1] || 0, RUNGS.length - 1));
+  } catch (e) { /* storage blocked: no memory between pages */ }
+
+  function reply(o) {
+    if (!o || typeof o.status !== 'number') throw new Error('no reply');
+    return o;
+  }
+
+  function channel(submit, ms) {
+    return new Promise(function (resolve, reject) {
+      var b = new Uint8Array(16); crypto.getRandomValues(b);
+      var c = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      var parts = {}, done = false, es = null;
+      var timer = setTimeout(function () { end(reject, new Error('channel timeout')); }, ms);
+      function end(f, v) { if (done) return; done = true; clearTimeout(timer); try { es.close(); } catch (e) { /* closed */ } f(v); }
+      function take(path, d) {
+        if (!d) return;
+        if (path === '/') { for (var q in d) parts[q] = d[q]; } else parts[path.slice(1)] = d;
+        var n = 0, have = 0;
+        for (var k in parts) if (parts[k] && typeof parts[k].d === 'string') { have += 1; n = parts[k].n; }
+        if (!n || have < n) return;
+        var text = '';
+        for (var i = 0; i < n; i += 1) { if (!parts['p' + i]) return; text += parts['p' + i].d; }
+        try { end(resolve, reply(JSON.parse(text))); } catch (e) { end(reject, e); }
+      }
+      function on(event) { try { var m = JSON.parse(event.data); if (m) take(m.path, m.data); } catch (e) { /* keep-alive */ } }
+      try { es = new EventSource(FDB + '/r/' + c + '.json'); } catch (e) { end(reject, e); return; }
+      es.addEventListener('put', on);
+      es.addEventListener('patch', on);
+      Promise.resolve(submit(c)).catch(function (e) { end(reject, e); });
+    });
+  }
+
+  function viaTranslate(kind, body, host) {
+    var b64 = '';
+    try { b64 = btoa(unescape(encodeURIComponent(body))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return Promise.reject(e); }
+    if (b64.length > 12000) return Promise.reject(new Error('too big for translate'));
+    return channel(function (c) {
+      return F(S + host + '.translate.goog/q?c=' + c + '&t=' + kind + '&b=' + b64 + '&_x_tr_sl=auto&_x_tr_tl=en', { mode: 'no-cors', credentials: 'omit' });
+    }, 20000);
+  }
+
+  function viaForm(kind, body) {
+    return channel(function (c) {
+      return F(FORM.u, { method: 'POST', mode: 'no-cors', body: new URLSearchParams([['entry.' + FORM.e, JSON.stringify({ c: c, k: kind, b: body })]]) });
+    }, 60000);
+  }
+
+  function viaRelay(kind, body, base) {
+    return F(base + '/' + kind, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+      .then(function (r) { return r.json(); }).then(reply);
+  }
+
+  function ladder(kind, body) {
+    var order = RUNGS.slice(pref).concat(RUNGS.slice(0, pref)), i = 0;
+    function next(err) {
+      if (i >= order.length) return Promise.reject(err || new Error('The server could not be reached.'));
+      var rung = order[i++];
+      var attempt = rung === '@form' ? viaForm(kind, body)
+        : rung.slice(0, 4) === '@tg:' ? viaTranslate(kind, body, rung.slice(4))
+          : viaRelay(kind, body, rung);
+      return attempt.then(function (o) {
+        pref = RUNGS.indexOf(rung); sticky = true;
+        try { localStorage.setItem(KEY, Date.now() + '|' + pref); } catch (e) { /* storage blocked */ }
+        return o;
+      }, next);
+    }
+    return next();
+  }
+
+  /* direct(): the page's own call to the web app, resolving to the reply object ({ status, headers, body | base64 }) */
+  window.__learningLadder = {
+    send: function (kind, body, direct) {
+      if (sticky) return ladder(kind, body).catch(function () { return direct(); });
+      return direct().catch(function (e) {
+        if (e && e.name === 'AbortError') throw e;
+        return ladder(kind, body);
+      });
+    },
+  };
+})();
+</script><script>/* runs outside script.google.com: google.script.run goes to the web app as plain web requests (no Google sign-in) */
 (function () {
   if (window.google && window.google.script) return;
   var API = "https://script.google.com/macros/s/AKfycbyfS0EeA5rlHcOyaDjO88BjaxAes0Zwvsh92wXzPKYgDciVoRuDa2eQXZ_eiJNECofn/exec";
@@ -20,17 +130,22 @@
   var calls = {
     api: function (request) {
       request = request || {};
-      return fetch(API, {
-        method: 'POST', credentials: 'omit',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ method: request.method, url: request.url, headers: request.headers, body: request.body }),
-      }).then(function (r) {
-        if (!r.ok) throw new Error('The server could not be reached (' + r.status + ').');
-        return r.json();
-      }).then(function (o) {
-        if (!o || !o.id) throw new Error((o && o.error) || 'The server did not accept the request.');
-        return collect(o.id, Date.now() + 60000);
-      });
+      var body = JSON.stringify({ method: request.method, url: request.url, headers: request.headers, body: request.body });
+      var direct = function () {
+        return fetch(API, {
+          method: 'POST', credentials: 'omit',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: body,
+        }).then(function (r) {
+          if (!r.ok) throw new Error('The server could not be reached (' + r.status + ').');
+          return r.json();
+        }).then(function (o) {
+          if (!o || !o.id) throw new Error((o && o.error) || 'The server did not accept the request.');
+          return collect(o.id, Date.now() + 60000);
+        });
+      };
+      /* where a network blocks the web app, pages/ladder.js tries its other roads */
+      return window.__learningLadder ? window.__learningLadder.send('i', body, direct) : direct();
     },
     apiResult: function (id) { return result(id); },
   };
@@ -903,11 +1018,27 @@ table.conj--prose tbody th { border-right: 0; }
   <footer class="footer">
     <div class="shell footer__inner">
       <span class="footer__brand">interpres</span>
-      <a class="footer__link" href="https://github.com/yuzhe-chen/interpres" target="_blank" rel="noopener">GitHub</a>
-      <p class="footer__legal">© Yuzhe (Julian) Chen 2026</p>
+      <p class="footer__legal">By YC</p>
     </div>
   </footer>
 
+  <script data-site="interpres">
+// Visit counter: two anonymous +1 counters per site per UTC day (sessions, unique browsers). No cookies, no ids, nothing else sent.
+(function () {
+  var S = document.currentScript && document.currentScript.getAttribute('data-site');
+  try {
+    if (!S || navigator.doNotTrack === '1' || navigator.webdriver || /^(localhost|127\.0\.0\.1|)$/.test(location.hostname) || window.top !== window.self) return;
+    var D = new Date().toISOString().slice(0, 10), B = 'https://departed-rooms-6e8e1e-default-rtdb.firebaseio.com/visits/' + S + '/' + D + '/';
+    var hit = function (k) { try { fetch(B + k + '.json?x-http-method-override=PUT', { method: 'POST', body: '{".sv":{"increment":1}}', keepalive: true, referrerPolicy: 'no-referrer', credentials: 'omit', headers: { 'Content-Type': 'text/plain' } }).catch(function () {}); } catch (e) {} };
+    setTimeout(function () {
+      try {
+        if (!sessionStorage.getItem('visit.' + S)) { sessionStorage.setItem('visit.' + S, D); hit('v'); }
+        if (localStorage.getItem('visit.' + S + '.u') !== D) { localStorage.setItem('visit.' + S + '.u', D); hit('u'); }
+      } catch (e) {}
+    }, 2000);
+  } catch (e) {}
+})();
+  </script>
   <script>window.__INTERPRES__ = "__STANDALONE_BOOT__";</script>
   <script>
 
@@ -1644,7 +1775,6 @@ const LATIN = {
     home: latine('Interpres', 'Interpres'),
     skip: latine('Ad contenta', 'Skip to content'),
     footer: latine('significationes ex', 'definitions from'),
-    copyright: latine('© Yuzhe (Julian) Chen 2026', '© Yuzhe (Julian) Chen 2026'),
     footerDict: latine('Whitaker’s Words', 'Whitaker’s Words'),
     footerHref: latine('https://mk270.github.io/whitakers-words/', 'https://mk270.github.io/whitakers-words/'),
     footerCredit: latine(' (in publico)', ' (public domain)'),
@@ -1835,7 +1965,7 @@ const LATIN = {
     looking: latine('Lexicon consulens…', 'Looking it up…'),
     noResults: latine('Nihil inventum', 'No results'),
     didYouMean: latine('Fortasse?', 'Did you mean?'),
-    seeOnRae: latine('videre plenum lemma ↗', 'view the full entry ↗'),
+    seeOnRae: latine('videre plenum lemma ↗', 'view the full entry'),
     synonyms: latine('Synonyma', 'Synonyms'),
     antonyms: latine('Contraria', 'Antonyms'),
     locutions: latine('Locutiones', 'Phrases'),
@@ -3040,7 +3170,7 @@ function wordTable(words, showStage, lookUp) {
         onclick: () => lookUp(word.latin.split(',')[0]),
       }, word.latin)),
     el('td', {}, word.english),
-    showStage ? el('td', {}, `${word.book ? `${word.book.label} · ` : ''}${word.stage}`) : null)));
+    showStage ? el('td', {}, `${word.book ? `${word.book.label}, ` : ''}${word.stage}`) : null)));
 
   return el('div', { class: 'tablewrap' },
     el('table', { class: 'conj conj--words' }, el('thead', {}, head), body));
@@ -3077,7 +3207,7 @@ function renderEntry(data, search) {
   if (data.credit) {
     wrap.appendChild(el('p', { class: 'usage__credit' },
       el('a', { href: data.credit.url, target: '_blank', rel: 'noopener' }, data.credit.name),
-      ` · ${data.credit.licence}`));
+      `, ${data.credit.licence}`));
   }
 
   
@@ -3085,7 +3215,7 @@ function renderEntry(data, search) {
 
   
   if (data.gloss?.senses?.length) {
-    wrap.appendChild(el('p', { class: 'entry__gloss' }, data.gloss.senses.join(' · ')));
+    wrap.appendChild(el('p', { class: 'entry__gloss' }, data.gloss.senses.join('; ')));
   }
 
   
@@ -3098,7 +3228,7 @@ function renderEntry(data, search) {
         sentence.en ? el('p', {}, sentence.en) : null)),
       el('p', { class: 'usage__credit' },
         el('a', { href: data.usage.credit.url, target: '_blank', rel: 'noopener' }, data.usage.credit.name),
-        ` · ${data.usage.credit.licence}`)));
+        `, ${data.usage.credit.licence}`)));
   }
 
   let senseIndex = 0;
