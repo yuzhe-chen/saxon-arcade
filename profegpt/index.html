@@ -1,6 +1,116 @@
 <!doctype html>
 <html lang="es">
-<head><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMiAzMikgc2NhbGUoMC4yMTA5MzgpIj48Y2xpcFBhdGggaWQ9ImxvMSI+PHBhdGggZD0iTTEyOCAwQTEyOCAxMjggMCAxIDAgLTEyOCAwQTEyOCAxMjggMCAxIDAgMTI4IDBaIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjbG8xKSI+PHJlY3QgeD0iLTEzMCIgeT0iLTEzMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiM5MkU0RkYiLz48cmVjdCB4PSItOTMuNCIgeT0iLTEzNC45IiB3aWR0aD0iODEuMyIgaGVpZ2h0PSI3OS42IiByeD0iMzkuOCIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzQuOSIgeT0iLTg2LjUiIHdpZHRoPSI3OS42IiBoZWlnaHQ9Ijg2LjUiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iMzIuOSIgeT0iLTg2LjUiIHdpZHRoPSI2MC41IiBoZWlnaHQ9IjUwLjIiIHJ4PSIyNS4xIiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iNTcuMSIgeT0iLTEyNi4zIiB3aWR0aD0iODQuOCIgaGVpZ2h0PSI2OS4yIiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii02LjkiIHk9Ii0yNy43IiB3aWR0aD0iMTE5LjQiIGhlaWdodD0iODEuMyIgcng9IjQwLjYiIGZpbGw9IiM3OEM4MDAiLz48cmVjdCB4PSIzNi4zIiB5PSIxNS42IiB3aWR0aD0iNjkuMiIgaGVpZ2h0PSI3NC40IiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzguNCIgeT0iMTcuMyIgd2lkdGg9IjkzLjQiIGhlaWdodD0iODMiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iLTMxLjEiIHk9Ii0xMDYuNCIgd2lkdGg9IjUzLjYiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSItMTE1LjkiIHk9Ii04My45IiB3aWR0aD0iNzAuOSIgaGVpZ2h0PSIzMy43IiByeD0iMTYuOSIgZmlsbD0iI0NDRUZGRiIvPjxyZWN0IHg9Ii03NyIgeT0iLTYxLjQiIHdpZHRoPSI1NC41IiBoZWlnaHQ9IjMzLjciIHJ4PSIxNi45IiBmaWxsPSIjQ0NFRkZGIi8+PHJlY3QgeD0iNzkuNiIgeT0iMjguNSIgd2lkdGg9IjU1LjQiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSIxMy44IiB5PSI3NC40IiB3aWR0aD0iNzYuMSIgaGVpZ2h0PSIzMi45IiByeD0iMTYuNCIgZmlsbD0iI0NDRUZGRiIvPjwvZz48L2c+PC9zdmc+Cg=="><link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMiAzMikgc2NhbGUoMC4yMTA5MzgpIj48Y2xpcFBhdGggaWQ9ImxvMSI+PHBhdGggZD0iTTEyOCAwQTEyOCAxMjggMCAxIDAgLTEyOCAwQTEyOCAxMjggMCAxIDAgMTI4IDBaIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjbG8xKSI+PHJlY3QgeD0iLTEzMCIgeT0iLTEzMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiM5MkU0RkYiLz48cmVjdCB4PSItOTMuNCIgeT0iLTEzNC45IiB3aWR0aD0iODEuMyIgaGVpZ2h0PSI3OS42IiByeD0iMzkuOCIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzQuOSIgeT0iLTg2LjUiIHdpZHRoPSI3OS42IiBoZWlnaHQ9Ijg2LjUiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iMzIuOSIgeT0iLTg2LjUiIHdpZHRoPSI2MC41IiBoZWlnaHQ9IjUwLjIiIHJ4PSIyNS4xIiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iNTcuMSIgeT0iLTEyNi4zIiB3aWR0aD0iODQuOCIgaGVpZ2h0PSI2OS4yIiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii02LjkiIHk9Ii0yNy43IiB3aWR0aD0iMTE5LjQiIGhlaWdodD0iODEuMyIgcng9IjQwLjYiIGZpbGw9IiM3OEM4MDAiLz48cmVjdCB4PSIzNi4zIiB5PSIxNS42IiB3aWR0aD0iNjkuMiIgaGVpZ2h0PSI3NC40IiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzguNCIgeT0iMTcuMyIgd2lkdGg9IjkzLjQiIGhlaWdodD0iODMiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iLTMxLjEiIHk9Ii0xMDYuNCIgd2lkdGg9IjUzLjYiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSItMTE1LjkiIHk9Ii04My45IiB3aWR0aD0iNzAuOSIgaGVpZ2h0PSIzMy43IiByeD0iMTYuOSIgZmlsbD0iI0NDRUZGRiIvPjxyZWN0IHg9Ii03NyIgeT0iLTYxLjQiIHdpZHRoPSI1NC41IiBoZWlnaHQ9IjMzLjciIHJ4PSIxNi45IiBmaWxsPSIjQ0NFRkZGIi8+PHJlY3QgeD0iNzkuNiIgeT0iMjguNSIgd2lkdGg9IjU1LjQiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSIxMy44IiB5PSI3NC40IiB3aWR0aD0iNzYuMSIgaGVpZ2h0PSIzMi45IiByeD0iMTYuNCIgZmlsbD0iI0NDRUZGRiIvPjwvZz48L2c+PC9zdmc+Cg=="><script>/* runs outside script.google.com: google.script.run goes to the web app as plain web requests (no Google sign-in) */
+<head><script>/* The backend ladder: other roads to the Apps Script web app, for networks that block script.google.com.
+ *
+ * The page calls the web app directly first. When that fails (a network error, or a filter's block page instead of
+ * JSON), the same request goes through these rungs in order, starting with the last one that worked; after one such
+ * failure the page uses the ladder first for 12 hours. The relays are the planner's (saxon-planner/planner/relay and
+ * formrelay): they forward only to their own list of web apps, Profe ("p") and Interpres ("i") among them, make both of
+ * the web app's requests (the call and the ?result=<id> collect) and return the finished reply.
+ *
+ *   1. Google Translate's proxy (translate.goog) in front of the Vercel and Netlify relays: GET only, so the request
+ *      rides in the address (base64url, up to about 12 KB) and the answer comes back on a Firebase RTDB channel.
+ *   2. The Forms relay: the request goes in as a Google Form answer, the answer comes back on the channel.
+ *   3. The relays' own addresses, as plain POSTs.
+ *
+ * A channel is /r/<32 random hex>, made by this page for one call; replies are written in chunks of up to 3,900
+ * characters (p0, p1, ...). Written without a double slash in any string, as the rest of the Apps Script tooling is.
+ */
+(function () {
+  var F = window.fetch.bind(window);
+  var S = 'https:' + '/' + '/';
+  var FDB = S + 'saxonplanner-default-rtdb.firebaseio.com';
+  var TG = ['reedbank--eta-vercel-app', 'kelpbed-netlify-app'];
+  var FORM = { u: S + 'docs.google.com/forms/d/e/1FAIpQLScnxyKZFnSGrgAjRUihgrTkSAfCHVEMdd5PoK6Wz_CFeSPm_g/formResponse', e: '1951068254' };
+  var HTTP = [S + 'reedbank-eta.vercel.app', S + 'kelpbed.netlify.app', S + 'tidepool.ambicant.workers.dev'];
+  var RUNGS = TG.map(function (h) { return '@tg:' + h; }).concat(['@form']).concat(HTTP);
+  var KEY = 'lt-ladder';
+  var sticky = false, pref = 0;
+  try {
+    var saved = (localStorage.getItem(KEY) || '').split('|');
+    sticky = Date.now() - (+saved[0] || 0) < 432e5;
+    pref = Math.max(0, Math.min(+saved[1] || 0, RUNGS.length - 1));
+  } catch (e) { /* storage blocked: no memory between pages */ }
+
+  function reply(o) {
+    if (!o || typeof o.status !== 'number') throw new Error('no reply');
+    return o;
+  }
+
+  function channel(submit, ms) {
+    return new Promise(function (resolve, reject) {
+      var b = new Uint8Array(16); crypto.getRandomValues(b);
+      var c = Array.prototype.map.call(b, function (x) { return ('0' + x.toString(16)).slice(-2); }).join('');
+      var parts = {}, done = false, es = null;
+      var timer = setTimeout(function () { end(reject, new Error('channel timeout')); }, ms);
+      function end(f, v) { if (done) return; done = true; clearTimeout(timer); try { es.close(); } catch (e) { /* closed */ } f(v); }
+      function take(path, d) {
+        if (!d) return;
+        if (path === '/') { for (var q in d) parts[q] = d[q]; } else parts[path.slice(1)] = d;
+        var n = 0, have = 0;
+        for (var k in parts) if (parts[k] && typeof parts[k].d === 'string') { have += 1; n = parts[k].n; }
+        if (!n || have < n) return;
+        var text = '';
+        for (var i = 0; i < n; i += 1) { if (!parts['p' + i]) return; text += parts['p' + i].d; }
+        try { end(resolve, reply(JSON.parse(text))); } catch (e) { end(reject, e); }
+      }
+      function on(event) { try { var m = JSON.parse(event.data); if (m) take(m.path, m.data); } catch (e) { /* keep-alive */ } }
+      try { es = new EventSource(FDB + '/r/' + c + '.json'); } catch (e) { end(reject, e); return; }
+      es.addEventListener('put', on);
+      es.addEventListener('patch', on);
+      Promise.resolve(submit(c)).catch(function (e) { end(reject, e); });
+    });
+  }
+
+  function viaTranslate(kind, body, host) {
+    var b64 = '';
+    try { b64 = btoa(unescape(encodeURIComponent(body))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return Promise.reject(e); }
+    if (b64.length > 12000) return Promise.reject(new Error('too big for translate'));
+    return channel(function (c) {
+      return F(S + host + '.translate.goog/q?c=' + c + '&t=' + kind + '&b=' + b64 + '&_x_tr_sl=auto&_x_tr_tl=en', { mode: 'no-cors', credentials: 'omit' });
+    }, 20000);
+  }
+
+  function viaForm(kind, body) {
+    return channel(function (c) {
+      return F(FORM.u, { method: 'POST', mode: 'no-cors', body: new URLSearchParams([['entry.' + FORM.e, JSON.stringify({ c: c, k: kind, b: body })]]) });
+    }, 60000);
+  }
+
+  function viaRelay(kind, body, base) {
+    return F(base + '/' + kind, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body })
+      .then(function (r) { return r.json(); }).then(reply);
+  }
+
+  function ladder(kind, body) {
+    var order = RUNGS.slice(pref).concat(RUNGS.slice(0, pref)), i = 0;
+    function next(err) {
+      if (i >= order.length) return Promise.reject(err || new Error('The server could not be reached.'));
+      var rung = order[i++];
+      var attempt = rung === '@form' ? viaForm(kind, body)
+        : rung.slice(0, 4) === '@tg:' ? viaTranslate(kind, body, rung.slice(4))
+          : viaRelay(kind, body, rung);
+      return attempt.then(function (o) {
+        pref = RUNGS.indexOf(rung); sticky = true;
+        try { localStorage.setItem(KEY, Date.now() + '|' + pref); } catch (e) { /* storage blocked */ }
+        return o;
+      }, next);
+    }
+    return next();
+  }
+
+  /* direct(): the page's own call to the web app, resolving to the reply object ({ status, headers, body | base64 }) */
+  window.__learningLadder = {
+    send: function (kind, body, direct) {
+      if (sticky) return ladder(kind, body).catch(function () { return direct(); });
+      return direct().catch(function (e) {
+        if (e && e.name === 'AbortError') throw e;
+        return ladder(kind, body);
+      });
+    },
+  };
+})();
+</script><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMiAzMikgc2NhbGUoMC4yMTA5MzgpIj48Y2xpcFBhdGggaWQ9ImxvMSI+PHBhdGggZD0iTTEyOCAwQTEyOCAxMjggMCAxIDAgLTEyOCAwQTEyOCAxMjggMCAxIDAgMTI4IDBaIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjbG8xKSI+PHJlY3QgeD0iLTEzMCIgeT0iLTEzMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiM5MkU0RkYiLz48cmVjdCB4PSItOTMuNCIgeT0iLTEzNC45IiB3aWR0aD0iODEuMyIgaGVpZ2h0PSI3OS42IiByeD0iMzkuOCIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzQuOSIgeT0iLTg2LjUiIHdpZHRoPSI3OS42IiBoZWlnaHQ9Ijg2LjUiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iMzIuOSIgeT0iLTg2LjUiIHdpZHRoPSI2MC41IiBoZWlnaHQ9IjUwLjIiIHJ4PSIyNS4xIiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iNTcuMSIgeT0iLTEyNi4zIiB3aWR0aD0iODQuOCIgaGVpZ2h0PSI2OS4yIiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii02LjkiIHk9Ii0yNy43IiB3aWR0aD0iMTE5LjQiIGhlaWdodD0iODEuMyIgcng9IjQwLjYiIGZpbGw9IiM3OEM4MDAiLz48cmVjdCB4PSIzNi4zIiB5PSIxNS42IiB3aWR0aD0iNjkuMiIgaGVpZ2h0PSI3NC40IiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzguNCIgeT0iMTcuMyIgd2lkdGg9IjkzLjQiIGhlaWdodD0iODMiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iLTMxLjEiIHk9Ii0xMDYuNCIgd2lkdGg9IjUzLjYiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSItMTE1LjkiIHk9Ii04My45IiB3aWR0aD0iNzAuOSIgaGVpZ2h0PSIzMy43IiByeD0iMTYuOSIgZmlsbD0iI0NDRUZGRiIvPjxyZWN0IHg9Ii03NyIgeT0iLTYxLjQiIHdpZHRoPSI1NC41IiBoZWlnaHQ9IjMzLjciIHJ4PSIxNi45IiBmaWxsPSIjQ0NFRkZGIi8+PHJlY3QgeD0iNzkuNiIgeT0iMjguNSIgd2lkdGg9IjU1LjQiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSIxMy44IiB5PSI3NC40IiB3aWR0aD0iNzYuMSIgaGVpZ2h0PSIzMi45IiByeD0iMTYuNCIgZmlsbD0iI0NDRUZGRiIvPjwvZz48L2c+PC9zdmc+Cg=="><link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMiAzMikgc2NhbGUoMC4yMTA5MzgpIj48Y2xpcFBhdGggaWQ9ImxvMSI+PHBhdGggZD0iTTEyOCAwQTEyOCAxMjggMCAxIDAgLTEyOCAwQTEyOCAxMjggMCAxIDAgMTI4IDBaIi8+PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjbG8xKSI+PHJlY3QgeD0iLTEzMCIgeT0iLTEzMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiM5MkU0RkYiLz48cmVjdCB4PSItOTMuNCIgeT0iLTEzNC45IiB3aWR0aD0iODEuMyIgaGVpZ2h0PSI3OS42IiByeD0iMzkuOCIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzQuOSIgeT0iLTg2LjUiIHdpZHRoPSI3OS42IiBoZWlnaHQ9Ijg2LjUiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iMzIuOSIgeT0iLTg2LjUiIHdpZHRoPSI2MC41IiBoZWlnaHQ9IjUwLjIiIHJ4PSIyNS4xIiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iNTcuMSIgeT0iLTEyNi4zIiB3aWR0aD0iODQuOCIgaGVpZ2h0PSI2OS4yIiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii02LjkiIHk9Ii0yNy43IiB3aWR0aD0iMTE5LjQiIGhlaWdodD0iODEuMyIgcng9IjQwLjYiIGZpbGw9IiM3OEM4MDAiLz48cmVjdCB4PSIzNi4zIiB5PSIxNS42IiB3aWR0aD0iNjkuMiIgaGVpZ2h0PSI3NC40IiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzguNCIgeT0iMTcuMyIgd2lkdGg9IjkzLjQiIGhlaWdodD0iODMiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8+PHJlY3QgeD0iLTMxLjEiIHk9Ii0xMDYuNCIgd2lkdGg9IjUzLjYiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSItMTE1LjkiIHk9Ii04My45IiB3aWR0aD0iNzAuOSIgaGVpZ2h0PSIzMy43IiByeD0iMTYuOSIgZmlsbD0iI0NDRUZGRiIvPjxyZWN0IHg9Ii03NyIgeT0iLTYxLjQiIHdpZHRoPSI1NC41IiBoZWlnaHQ9IjMzLjciIHJ4PSIxNi45IiBmaWxsPSIjQ0NFRkZGIi8+PHJlY3QgeD0iNzkuNiIgeT0iMjguNSIgd2lkdGg9IjU1LjQiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSIxMy44IiB5PSI3NC40IiB3aWR0aD0iNzYuMSIgaGVpZ2h0PSIzMi45IiByeD0iMTYuNCIgZmlsbD0iI0NDRUZGRiIvPjwvZz48L2c+PC9zdmc+Cg=="><script>/* runs outside script.google.com: google.script.run goes to the web app as plain web requests (no Google sign-in) */
 (function () {
   if (window.google && window.google.script) return;
   var API = "https://script.google.com/macros/s/AKfycbzQJSe8rHdR9ZDTmpEfFtOtUaHbirB9jQd0rP8GuOYqA-5MNLCDGZYBfOPirBDVybsObQ/exec";
@@ -20,17 +130,22 @@
   var calls = {
     api: function (request) {
       request = request || {};
-      return fetch(API, {
-        method: 'POST', credentials: 'omit',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ method: request.method, url: request.url, headers: request.headers, body: request.body }),
-      }).then(function (r) {
-        if (!r.ok) throw new Error('The server could not be reached (' + r.status + ').');
-        return r.json();
-      }).then(function (o) {
-        if (!o || !o.id) throw new Error((o && o.error) || 'The server did not accept the request.');
-        return collect(o.id, Date.now() + 60000);
-      });
+      var body = JSON.stringify({ method: request.method, url: request.url, headers: request.headers, body: request.body });
+      var direct = function () {
+        return fetch(API, {
+          method: 'POST', credentials: 'omit',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: body,
+        }).then(function (r) {
+          if (!r.ok) throw new Error('The server could not be reached (' + r.status + ').');
+          return r.json();
+        }).then(function (o) {
+          if (!o || !o.id) throw new Error((o && o.error) || 'The server did not accept the request.');
+          return collect(o.id, Date.now() + 60000);
+        });
+      };
+      /* where a network blocks the web app, pages/ladder.js tries its other roads */
+      return window.__learningLadder ? window.__learningLadder.send('p', body, direct) : direct();
     },
     apiResult: function (id) { return result(id); },
   };
@@ -358,7 +473,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
   border-radius: var(--radius);
   background: var(--panel);
 }
-.wotd__label { margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-faint); }
+.wotd__label { margin: 0 0 6px; font-size: 13px; font-weight: 800; color: var(--text-faint); }
 .wotd__language { color: var(--brand); }
 .wotd__language::before { content: ' '; }
 .wotd__word { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4vw, 42px); line-height: 1.05; letter-spacing: -0.02em; color: var(--heading); overflow-wrap: anywhere; }
@@ -621,7 +736,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
  
 
 .features { padding-top: 8px; padding-bottom: 104px; }
-.features__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.features__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
  
 .features__grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
@@ -1057,7 +1172,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .tilde__play { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
 .tilde__bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: calc(var(--size) * 68px); min-height: 36px; }
 .tilde__meta { display: flex; gap: 14px; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-faint); }
-.tilde__meta span + span::before { content: '·'; margin-right: 14px; }
+.tilde__meta span + span { margin-left: 14px; }
 .tilde__tools { display: flex; gap: 8px; }
 .tilde__help { gap: 6px; }
 
@@ -1156,7 +1271,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
   background: var(--gold-wash);
 }
 .tilde__hint { max-width: calc(var(--size) * 68px); }
-.tilde__label { margin: 0 0 4px; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-faint); }
+.tilde__label { margin: 0 0 4px; font-size: 13px; font-weight: 800; color: var(--text-faint); }
 .tilde__hint .tilde__label { color: #a07200; }
 :root[data-theme="dark"] .tilde__hint .tilde__label { color: var(--gold); }
 .tilde__sentence { font-size: 18px; font-weight: 700; color: var(--text); }
@@ -1324,6 +1439,14 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
   .msg__who { width: 32px; height: 32px; font-size: 11px; }
   .settings { width: min(300px, calc(100vw - 32px)); }
 }
+
+ 
+.credits__group { margin-top: 34px; }
+.credits__list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.credits__item { color: var(--text-dim); }
+.credits__item a { color: var(--text); }
+.credits__language { color: var(--text-faint); }
+.footer__credits { color: var(--text-dim); }
 
 </style>
   <script>
@@ -1709,11 +1832,12 @@ const __import3 = __require("public/js/views/conjugator.js"); const { renderConj
 const __import4 = __require("public/js/views/dictionary.js"); const { renderDictionary } = __import4;
 const __import5 = __require("public/js/views/chat.js"); const { renderChat } = __import5;
 const __import6 = __require("public/js/views/tilde.js"); const { renderTilde } = __import6;
-const __import7 = __require("public/js/lib/dom.js"); const { clear } = __import7;
-const __import8 = __require("public/js/lib/settings.js"); const { mountSettings } = __import8;
-const __import9 = __require("public/js/lib/i18n.js"); const { t } = __import9;
-const __import10 = __require("public/js/lib/study.js"); const { DEFAULT_STUDY, page, pageOf, setStudyLang, studyFromPath } = __import10;
-const __import11 = __require("public/js/lib/site.js"); const { BASE, withBase, withoutBase } = __import11;
+const __import7 = __require("public/js/views/credits.js"); const { renderCredits } = __import7;
+const __import8 = __require("public/js/lib/dom.js"); const { clear } = __import8;
+const __import9 = __require("public/js/lib/settings.js"); const { mountSettings } = __import9;
+const __import10 = __require("public/js/lib/i18n.js"); const { t } = __import10;
+const __import11 = __require("public/js/lib/study.js"); const { DEFAULT_STUDY, page, pageOf, setStudyLang, studyFromPath } = __import11;
+const __import12 = __require("public/js/lib/site.js"); const { BASE, withBase, withoutBase } = __import12;
 
 
 
@@ -1723,6 +1847,7 @@ const ROUTES = [
   { path: '/diccionario', nav: 'diccionario', render: renderDictionary },
   { path: '/chat', nav: 'chat', render: renderChat },
   { path: '/tilde', nav: 'tilde', render: renderTilde, only: 'es' },
+  { path: '/creditos', nav: 'creditos', render: renderCredits },
 ];
 
 const HOME = { path: '/', nav: null, render: renderHome, home: true };
@@ -1742,6 +1867,7 @@ const NAV_KEYS = {
   chat: 'chat',
   tilde: 'tilde',
   idiomas: 'languages',
+  creditos: 'credits',
 };
 
 const NAV_PATHS = {
@@ -1782,10 +1908,10 @@ function paintChrome() {
     className: 'footer__legal',
     textContent: t('meta.copyright'),
   }));
-  footer.appendChild(Object.assign(document.createElement('span'), {
-    className: 'footer__legal',
-    textContent: t('meta.noAi'),
+  footer.appendChild(Object.assign(document.createElement('a'), {
+    className: 'footer__credits', href: page('/creditos'), textContent: t('nav.credits'),
   }));
+  footer.lastChild.dataset.link = '';
 }
 
 let teardown = null;
@@ -1843,7 +1969,7 @@ async function navigate() {
     main.dataset.page = route.home ? 'home' : route.nav;
     document.title = route.home || route.path === '/'
       ? t('meta.home')
-      : `Profe · ${t(`nav.${NAV_KEYS[route.nav]}`)}`;
+      : `Profe: ${t(`nav.${NAV_KEYS[route.nav]}`)}`;
     teardown = (await route.render(main)) || null;
     currentKey = key;
     if (!hash) window.scrollTo({ top: 0 });
@@ -2619,23 +2745,19 @@ const SPANISH = {
     tilde: two('Tilde', 'Tilde'),
     languages: two('Idiomas', 'Languages'),
     langLabel: two('Idioma de la web', 'Site language'),
+    credits: two('Créditos', 'Credits'),
   },
 
   meta: {
     home: two('Profe', 'Profe'),
     skip: two('Saltar al contenido', 'Skip to content'),
-    footer: two('definiciones del', 'definitions from the'),
-    copyright: two('© Yuzhe (Julian) Chen 2026', '© Yuzhe (Julian) Chen 2026'),
-    noAi: two('Este sitio no usa ningún chatbot ni modelo de lenguaje de IA. Traducciones de DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: two('Diccionario de la lengua española', 'Diccionario de la lengua española'),
-    footerHref: two('https://dle.rae.es', 'https://dle.rae.es'),
-    footerCredit: two(' (RAE)', ' (RAE)'),
+    copyright: two('Por YC', 'By YC'),
   },
 
   hero: {
     sub: two(
-      'Traduce del español al inglés y del inglés al español. Conjuga cualquier verbo. Consulta la RAE y pregúntale al tutor.',
-      'Translate from Spanish to English and English to Spanish. Conjugate any verb. Look words up in the RAE and ask the tutor.',
+      'Traduce del español al inglés y del inglés al español. Conjuga cualquier verbo. Busca palabras en el diccionario y pregúntale al tutor.',
+      'Translate from Spanish to English and English to Spanish. Conjugate any verb. Look words up in the dictionary and ask the tutor.',
     ),
     ctaTranslate: two('Prueba el traductor', 'Try the translator'),
     ctaChat: two('Habla con Profe', 'Talk to Profe'),
@@ -2677,8 +2799,8 @@ const SPANISH = {
     eyebrow: two('Diccionario', 'Dictionary'),
     title: two('Busca una palabra', 'Look up a word'),
     lead: two(
-      'Definiciones de la RAE con sinónimos y ejemplos.',
-      'Definitions from the RAE, with synonyms and examples.',
+      'Definiciones con sinónimos y ejemplos.',
+      'Definitions with synonyms and examples.',
     ),
     button: two('Busca', 'Search'),
     tryWith: two('Prueba con', 'Try'),
@@ -2694,8 +2816,8 @@ const SPANISH = {
     ),
     dictionary: two('Diccionario', 'Dictionary'),
     dictionaryBody: two(
-      'El diccionario de la RAE, con sinónimos y ejemplos.',
-      'The RAE dictionary, with synonyms and examples.',
+      'Un diccionario con sinónimos y ejemplos.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: two('Chat', 'Chat'),
     chatBody: two(
@@ -2738,17 +2860,15 @@ const SPANISH = {
     likeVerb: two('se conjuga como {verb}', 'conjugated like {verb}'),
     pronominal: two('pronominal · me / te / se', 'pronominal · me / te / se'),
     voseo: two('voseo {form}', 'voseo {form}'),
-    fromRae: two('formas de la RAE', 'forms from the RAE'),
-    generated: two('formas generadas', 'generated forms'),
     auxiliary: two('auxiliar {aux}', 'auxiliary {aux}'),
   },
 
   dictionary: {
     eyebrow: two('Diccionario', 'Dictionary'),
-    title: two('Qué dice la RAE', 'What the RAE says'),
+    title: two('Qué dice el diccionario', 'What the dictionary says'),
     lead: two(
-      'Cada acepción de la RAE, con sinónimos y un ejemplo.',
-      'Every sense from the RAE, with synonyms and an example.',
+      'Cada acepción, con sinónimos y un ejemplo.',
+      'Every sense, with synonyms and an example.',
     ),
     search: two('Busca una palabra', 'Search a word'),
     button: two('Busca', 'Search'),
@@ -2761,16 +2881,10 @@ const SPANISH = {
     noResults: two('Sin resultados', 'No results'),
     didYouMean: two('¿Quisiste decir?', 'Did you mean?'),
     corrected: two('Buscando «{to}». «{from}» no lleva tilde.', 'Showing “{to}”. “{from}” is missing its accent.'),
-    seeOnRae: two('ver en dle.rae.es ↗', 'view on dle.rae.es ↗'),
     synonyms: two('Sinónimos', 'Synonyms'),
     antonyms: two('Antónimos', 'Antonyms'),
     locutions: two('Locuciones y expresiones', 'Phrases and expressions'),
     inUse: two('En uso', 'In use'),
-    seeEntry: two('ver la entrada ↗', 'view the entry ↗'),
-    notRae: two(
-      'El diccionario de la RAE no está disponible ahora mismo, así que estas definiciones no vienen de la RAE.',
-      'The RAE dictionary is unavailable right now, so these definitions are not from the RAE.',
-    ),
     speak: two('Escucha la palabra', 'Hear the word'),
     speakFailed: two('No se pudo pronunciar.', 'Could not pronounce that.'),
     speakSpent: two('Se acabaron las pronunciaciones de este mes.', 'This month’s pronunciations are used up.'),
@@ -2782,8 +2896,8 @@ const SPANISH = {
   chat: {
     title: two('Pregúntale a Profe', 'Ask Profe'),
     lead: two(
-      'Conjugaciones, definiciones de la RAE, traducciones y explicaciones de gramática.',
-      'Conjugations, RAE definitions, translations and grammar explanations.',
+      'Conjugaciones, definiciones, traducciones y explicaciones de gramática.',
+      'Conjugations, definitions, translations and grammar explanations.',
     ),
     placeholder: two('Pregunta lo que quieras…', 'Ask whatever you like…'),
     messageLabel: two('Mensaje', 'Message'),
@@ -2840,7 +2954,6 @@ const SPANISH = {
     hint: two('Pista', 'Hint'),
     hintLabel: two('Muestra una frase con la palabra', 'Show a sentence with the word'),
     hintTitle: two('Una frase con la palabra', 'A sentence with the word'),
-    from: two('Frase de Tatoeba', 'Sentence from Tatoeba'),
     won: two('¡Increíble!|¡Magnífico!|¡Olé!|¡Muy bien!|¡Bien!|¡Por los pelos!', 'Incredible!|Magnificent!|Olé!|Very good!|Good!|Phew!'),
     lost: two('¡Mecachis en todo!', 'Oh, drat!'),
     was: two('La palabra era', 'The word was'),
@@ -2880,7 +2993,6 @@ const SPANISH = {
     howShare: two(
       'Al compartir, 🟩 es letra en su sitio, 🟪 letra con otra tilde, 🟨 letra en otro sitio y ⬜ letra que no está.',
       'In a shared result, 🟩 is a letter in place, 🟪 a letter with the wrong accent, 🟨 a letter elsewhere, and ⬜ a letter that is not there.'),
-    credits: two('Palabras: {words}, CC BY-SA 4.0. Frases: {sentences}, CC BY 2.0 FR.', 'Words: {words}, CC BY-SA 4.0. Sentences: {sentences}, CC BY 2.0 FR.'),
     state: {
       correct: two('en su sitio', 'in place'),
       accent: two('otra tilde', 'wrong accent'),
@@ -2920,6 +3032,17 @@ const SPANISH = {
     },
   },
 
+  credits: {
+    title: two('Créditos', 'Credits'),
+    lead: two('Profe se apoya en el trabajo de estos diccionarios, colecciones de frases y servicios. Gracias a todos ellos.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: two('Diccionarios', 'Dictionaries'),
+    sentences: two('Frases de ejemplo', 'Example sentences'),
+    words: two('Lista de palabras de Tilde', 'Word list for Tilde'),
+    translations: two('Traducciones', 'Translations'),
+    pronunciation: two('Pronunciación', 'Pronunciation'),
+    noAi: two('Este sitio no usa ningún chatbot ni modelo de lenguaje de IA.', 'No AI chatbot or language model runs on this site.'),
+  },
+
   settings: {
     label: two('Ajustes', 'Settings'),
     appearance: two('Apariencia', 'Appearance'),
@@ -2937,17 +3060,13 @@ const FRENCH = {
     chat: deux('Chat', 'Chat'),
     languages: deux('Langues', 'Languages'),
     langLabel: deux('Langue du site', 'Site language'),
+    credits: deux('Crédits', 'Credits'),
   },
 
   meta: {
     home: deux('Profe', 'Profe'),
     skip: deux('Aller au contenu', 'Skip to content'),
-    footer: deux('définitions du', 'definitions from the'),
-    copyright: deux('© Yuzhe (Julian) Chen 2026', '© Yuzhe (Julian) Chen 2026'),
-    noAi: deux('Ce site n’utilise aucun chatbot ni modèle de langage d’IA. Traductions par DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: deux('Wiktionnaire', 'Wiktionnaire'),
-    footerHref: deux('https://fr.wiktionary.org', 'https://fr.wiktionary.org'),
-    footerCredit: deux(' (CC BY-SA)', ' (CC BY-SA)'),
+    copyright: deux('Par YC', 'By YC'),
   },
 
   hero: {
@@ -2995,8 +3114,8 @@ const FRENCH = {
     eyebrow: deux('Dictionnaire', 'Dictionary'),
     title: deux('Cherchez un mot', 'Look up a word'),
     lead: deux(
-      'Définitions du Wiktionnaire, avec synonymes et exemples.',
-      'Definitions from the Wiktionnaire, with synonyms and examples.',
+      'Définitions avec synonymes et exemples.',
+      'Definitions with synonyms and examples.',
     ),
     button: deux('Cherchez', 'Search'),
     tryWith: deux('Essayez', 'Try'),
@@ -3012,8 +3131,8 @@ const FRENCH = {
     ),
     dictionary: deux('Dictionnaire', 'Dictionary'),
     dictionaryBody: deux(
-      'Le Wiktionnaire, avec synonymes et exemples.',
-      'The Wiktionnaire, with synonyms and examples.',
+      'Un dictionnaire avec synonymes et exemples.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: deux('Chat', 'Chat'),
     chatBody: deux(
@@ -3052,8 +3171,6 @@ const FRENCH = {
     likeVerb: deux('se conjugue comme {verb}', 'conjugated like {verb}'),
     pronominal: deux('pronominal · me / te / se', 'pronominal · me / te / se'),
     voseo: deux('{form}', '{form}'),
-    fromRae: deux('formes du dictionnaire', 'forms from the dictionary'),
-    generated: deux('formes générées', 'generated forms'),
     auxiliary: deux('auxiliaire {aux}', 'auxiliary {aux}'),
   },
 
@@ -3061,8 +3178,8 @@ const FRENCH = {
     eyebrow: deux('Dictionnaire', 'Dictionary'),
     title: deux('Ce que dit le dictionnaire', 'What the dictionary says'),
     lead: deux(
-      'Chaque sens du Wiktionnaire, avec synonymes et exemple.',
-      'Every sense from the Wiktionnaire, with synonyms and an example.',
+      'Chaque sens, avec synonymes et exemple.',
+      'Every sense, with synonyms and an example.',
     ),
     search: deux('Cherchez un mot', 'Search a word'),
     button: deux('Cherchez', 'Search'),
@@ -3075,16 +3192,10 @@ const FRENCH = {
     noResults: deux('Aucun résultat', 'No results'),
     didYouMean: deux('Vouliez-vous dire ?', 'Did you mean?'),
     corrected: deux('Résultat pour « {to} ». Il manque l’accent à « {from} ».', 'Showing “{to}”. “{from}” is missing its accent.'),
-    seeOnRae: deux('voir sur fr.wiktionary.org ↗', 'view on fr.wiktionary.org ↗'),
     synonyms: deux('Synonymes', 'Synonyms'),
     antonyms: deux('Antonymes', 'Antonyms'),
     locutions: deux('Locutions et expressions', 'Phrases and expressions'),
     inUse: deux('En usage', 'In use'),
-    seeEntry: deux('voir l’entrée ↗', 'view the entry ↗'),
-    notRae: deux(
-      'Le dictionnaire n’est pas joignable pour le moment.',
-      'The dictionary is unavailable right now.',
-    ),
     
     
     speak: deux('Écoutez le mot', 'Hear the word'),
@@ -3134,6 +3245,17 @@ const FRENCH = {
     hide: deux('Masquer l’histoire', 'Hide the story'),
   },
 
+  credits: {
+    title: deux('Crédits', 'Credits'),
+    lead: deux('Profe s’appuie sur le travail de ces dictionnaires, recueils de phrases et services. Merci à tous.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: deux('Dictionnaires', 'Dictionaries'),
+    sentences: deux('Phrases d’exemple', 'Example sentences'),
+    words: deux('Liste de mots de Tilde', 'Word list for Tilde'),
+    translations: deux('Traductions', 'Translations'),
+    pronunciation: deux('Prononciation', 'Pronunciation'),
+    noAi: deux('Ce site n’utilise aucun chatbot ni modèle de langage d’IA.', 'No AI chatbot or language model runs on this site.'),
+  },
+
   settings: {
     label: deux('Réglages', 'Settings'),
     appearance: deux('Apparence', 'Appearance'),
@@ -3151,17 +3273,13 @@ const ITALIAN = {
     chat: due('Chat', 'Chat'),
     languages: due('Lingue', 'Languages'),
     langLabel: due('Lingua del sito', 'Site language'),
+    credits: due('Crediti', 'Credits'),
   },
 
   meta: {
     home: due('Profe', 'Profe'),
     skip: due('Vai al contenuto', 'Skip to content'),
-    footer: due('definizioni dal', 'definitions from the'),
-    copyright: due('© Yuzhe (Julian) Chen 2026', '© Yuzhe (Julian) Chen 2026'),
-    noAi: due('Questo sito non usa chatbot né modelli linguistici di IA. Traduzioni di DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: due('Wikizionario', 'Wikizionario'),
-    footerHref: due('https://it.wiktionary.org', 'https://it.wiktionary.org'),
-    footerCredit: due(' (CC BY-SA)', ' (CC BY-SA)'),
+    copyright: due('Di YC', 'By YC'),
   },
 
   hero: {
@@ -3209,8 +3327,8 @@ const ITALIAN = {
     eyebrow: due('Dizionario', 'Dictionary'),
     title: due('Cerca una parola', 'Look up a word'),
     lead: due(
-      'Definizioni dal Wikizionario, con sinonimi ed esempi.',
-      'Definitions from the Wikizionario, with synonyms and examples.',
+      'Definizioni con sinonimi ed esempi.',
+      'Definitions with synonyms and examples.',
     ),
     button: due('Cerca', 'Search'),
     tryWith: due('Prova con', 'Try'),
@@ -3226,8 +3344,8 @@ const ITALIAN = {
     ),
     dictionary: due('Dizionario', 'Dictionary'),
     dictionaryBody: due(
-      'Il Wikizionario, con sinonimi ed esempi.',
-      'The Wikizionario, with synonyms and examples.',
+      'Un dizionario con sinonimi ed esempi.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: due('Chat', 'Chat'),
     chatBody: due(
@@ -3266,8 +3384,6 @@ const ITALIAN = {
     likeVerb: due('si coniuga come {verb}', 'conjugated like {verb}'),
     pronominal: due('pronominale · mi / ti / si', 'pronominal · mi / ti / si'),
     voseo: due('{form}', '{form}'),
-    fromRae: due('forme del dizionario', 'forms from the dictionary'),
-    generated: due('forme generate', 'generated forms'),
     auxiliary: due('ausiliare {aux}', 'auxiliary {aux}'),
   },
 
@@ -3275,8 +3391,8 @@ const ITALIAN = {
     eyebrow: due('Dizionario', 'Dictionary'),
     title: due('Che cosa dice il dizionario', 'What the dictionary says'),
     lead: due(
-      'Ogni significato del Wikizionario, con sinonimi ed esempio.',
-      'Every sense from the Wikizionario, with synonyms and an example.',
+      'Ogni significato, con sinonimi ed esempio.',
+      'Every sense, with synonyms and an example.',
     ),
     search: due('Cerca una parola', 'Search a word'),
     button: due('Cerca', 'Search'),
@@ -3289,16 +3405,10 @@ const ITALIAN = {
     noResults: due('Nessun risultato', 'No results'),
     didYouMean: due('Forse cercavi?', 'Did you mean?'),
     corrected: due('Risultati per «{to}». A «{from}» manca l’accento.', 'Showing “{to}”. “{from}” is missing its accent.'),
-    seeOnRae: due('vedi su it.wiktionary.org ↗', 'view on it.wiktionary.org ↗'),
     synonyms: due('Sinonimi', 'Synonyms'),
     antonyms: due('Contrari', 'Antonyms'),
     locutions: due('Locuzioni ed espressioni', 'Phrases and expressions'),
     inUse: due('Nell’uso', 'In use'),
-    seeEntry: due('vedi la voce ↗', 'view the entry ↗'),
-    notRae: due(
-      'Il dizionario non è raggiungibile in questo momento.',
-      'The dictionary is unavailable right now.',
-    ),
     
     
     speak: due('Ascolta la parola', 'Hear the word'),
@@ -3348,6 +3458,17 @@ const ITALIAN = {
     hide: due('Nascondi la storia', 'Hide the story'),
   },
 
+  credits: {
+    title: due('Crediti', 'Credits'),
+    lead: due('Profe si basa sul lavoro di questi dizionari, raccolte di frasi e servizi. Grazie a tutti.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: due('Dizionari', 'Dictionaries'),
+    sentences: due('Frasi di esempio', 'Example sentences'),
+    words: due('Elenco di parole di Tilde', 'Word list for Tilde'),
+    translations: due('Traduzioni', 'Translations'),
+    pronunciation: due('Pronuncia', 'Pronunciation'),
+    noAi: due('Questo sito non usa chatbot né modelli linguistici di IA.', 'No AI chatbot or language model runs on this site.'),
+  },
+
   settings: {
     label: due('Impostazioni', 'Settings'),
     appearance: due('Aspetto', 'Appearance'),
@@ -3367,17 +3488,13 @@ const PORTUGUESE = {
     chat: dois('Chat', 'Chat'),
     languages: dois('Línguas', 'Languages'),
     langLabel: dois('Língua do site', 'Site language'),
+    credits: dois('Créditos', 'Credits'),
   },
 
   meta: {
     home: dois('Profe', 'Profe'),
     skip: dois('Saltar para o conteúdo', 'Skip to content'),
-    footer: dois('definições do', 'definitions from the'),
-    copyright: dois('© Yuzhe (Julian) Chen 2026', '© Yuzhe (Julian) Chen 2026'),
-    noAi: dois('Este site não usa chatbots nem modelos de linguagem de IA. Traduções do DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: dois('Wikcionário', 'Wikcionário'),
-    footerHref: dois('https://pt.wiktionary.org', 'https://pt.wiktionary.org'),
-    footerCredit: dois(' (CC BY-SA)', ' (CC BY-SA)'),
+    copyright: dois('Por YC', 'By YC'),
   },
 
   hero: {
@@ -3425,8 +3542,8 @@ const PORTUGUESE = {
     eyebrow: dois('Dicionário', 'Dictionary'),
     title: dois('Procura uma palavra', 'Look up a word'),
     lead: dois(
-      'Definições do Wikcionário, com sinónimos e exemplos.',
-      'Definitions from the Wikcionário, with synonyms and examples.',
+      'Definições com sinónimos e exemplos.',
+      'Definitions with synonyms and examples.',
     ),
     button: dois('Procurar', 'Search'),
     tryWith: dois('Experimenta', 'Try'),
@@ -3442,8 +3559,8 @@ const PORTUGUESE = {
     ),
     dictionary: dois('Dicionário', 'Dictionary'),
     dictionaryBody: dois(
-      'O Wikcionário, com sinónimos e exemplos.',
-      'The Wikcionário, with synonyms and examples.',
+      'Um dicionário com sinónimos e exemplos.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: dois('Chat', 'Chat'),
     chatBody: dois(
@@ -3483,8 +3600,6 @@ const PORTUGUESE = {
     likeVerb: dois('conjuga-se como {verb}', 'conjugated like {verb}'),
     pronominal: dois('pronominal: me, te, se', 'pronominal: me, te, se'),
     voseo: dois('{form}', '{form}'),
-    fromRae: dois('formas do dicionário', 'forms from the dictionary'),
-    generated: dois('formas geradas', 'generated forms'),
     auxiliary: dois('auxiliar {aux}', 'auxiliary {aux}'),
   },
 
@@ -3492,8 +3607,8 @@ const PORTUGUESE = {
     eyebrow: dois('Dicionário', 'Dictionary'),
     title: dois('O que diz o dicionário', 'What the dictionary says'),
     lead: dois(
-      'Todos os sentidos do Wikcionário, com sinónimos e um exemplo.',
-      'Every sense from the Wikcionário, with synonyms and an example.',
+      'Todos os sentidos, com sinónimos e um exemplo.',
+      'Every sense, with synonyms and an example.',
     ),
     search: dois('Procurar uma palavra', 'Search a word'),
     button: dois('Procurar', 'Search'),
@@ -3506,16 +3621,10 @@ const PORTUGUESE = {
     noResults: dois('Sem resultados', 'No results'),
     didYouMean: dois('Querias dizer?', 'Did you mean?'),
     corrected: dois('Resultados para «{to}». A «{from}» falta o acento.', 'Showing “{to}”. “{from}” is missing its accent.'),
-    seeOnRae: dois('ver em pt.wiktionary.org ↗', 'view on pt.wiktionary.org ↗'),
     synonyms: dois('Sinónimos', 'Synonyms'),
     antonyms: dois('Antónimos', 'Antonyms'),
     locutions: dois('Locuções e expressões', 'Phrases and expressions'),
     inUse: dois('Em contexto', 'In use'),
-    seeEntry: dois('ver a entrada ↗', 'view the entry ↗'),
-    notRae: dois(
-      'O dicionário não está disponível neste momento.',
-      'The dictionary is unavailable right now.',
-    ),
     speak: dois('Ouvir a palavra', 'Hear the word'),
     speakFailed: dois('Não foi possível pronunciá-la.', 'Could not pronounce that.'),
     speakSpent: dois('As pronúncias deste mês esgotaram-se.', 'This month’s pronunciations are used up.'),
@@ -3563,6 +3672,17 @@ const PORTUGUESE = {
     hide: dois('Esconder a história', 'Hide the story'),
   },
 
+  credits: {
+    title: dois('Créditos', 'Credits'),
+    lead: dois('O Profe assenta no trabalho destes dicionários, coleções de frases e serviços. Obrigado a todos.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: dois('Dicionários', 'Dictionaries'),
+    sentences: dois('Frases de exemplo', 'Example sentences'),
+    words: dois('Lista de palavras do Tilde', 'Word list for Tilde'),
+    translations: dois('Traduções', 'Translations'),
+    pronunciation: dois('Pronúncia', 'Pronunciation'),
+    noAi: dois('Este site não usa chatbots nem modelos de linguagem de IA.', 'No AI chatbot or language model runs on this site.'),
+  },
+
   settings: {
     label: dois('Definições', 'Settings'),
     appearance: dois('Aspeto', 'Appearance'),
@@ -3582,17 +3702,13 @@ const GERMAN = {
     chat: zwei('Chat', 'Chat'),
     languages: zwei('Sprachen', 'Languages'),
     langLabel: zwei('Sprache der Seite', 'Site language'),
+    credits: zwei('Quellen', 'Credits'),
   },
 
   meta: {
     home: zwei('Profe', 'Profe'),
     skip: zwei('Zum Inhalt springen', 'Skip to content'),
-    footer: zwei('Definitionen aus dem', 'definitions from the'),
-    copyright: zwei('© Yuzhe (Julian) Chen 2026', '© Yuzhe (Julian) Chen 2026'),
-    noAi: zwei('Diese Seite nutzt keinen KI-Chatbot und kein Sprachmodell. Übersetzungen von DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: zwei('Wiktionary', 'German Wiktionary'),
-    footerHref: zwei('https://de.wiktionary.org', 'https://de.wiktionary.org'),
-    footerCredit: zwei(' (CC BY-SA)', ' (CC BY-SA)'),
+    copyright: zwei('Von YC', 'By YC'),
   },
 
   hero: {
@@ -3640,8 +3756,8 @@ const GERMAN = {
     eyebrow: zwei('Wörterbuch', 'Dictionary'),
     title: zwei('Schlag ein Wort nach', 'Look up a word'),
     lead: zwei(
-      'Definitionen aus dem Wiktionary, mit Synonymen und Beispielen.',
-      'Definitions from the German Wiktionary, with synonyms and examples.',
+      'Definitionen mit Synonymen und Beispielen.',
+      'Definitions with synonyms and examples.',
     ),
     button: zwei('Suchen', 'Search'),
     tryWith: zwei('Probier mal', 'Try'),
@@ -3657,8 +3773,8 @@ const GERMAN = {
     ),
     dictionary: zwei('Wörterbuch', 'Dictionary'),
     dictionaryBody: zwei(
-      'Das Wiktionary, mit Synonymen und Beispielen.',
-      'The German Wiktionary, with synonyms and examples.',
+      'Ein Wörterbuch mit Synonymen und Beispielen.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: zwei('Chat', 'Chat'),
     chatBody: zwei(
@@ -3697,8 +3813,6 @@ const GERMAN = {
     likeVerb: zwei('konjugiert wie {verb}', 'conjugated like {verb}'),
     pronominal: zwei('reflexiv: mich, dich, sich', 'reflexive: mich, dich, sich'),
     voseo: zwei('{form}', '{form}'),
-    fromRae: zwei('Formen aus dem Wörterbuch', 'forms from the dictionary'),
-    generated: zwei('erzeugte Formen', 'generated forms'),
     auxiliary: zwei('Hilfsverb {aux}', 'auxiliary {aux}'),
     separable: zwei('trennbar: {prefix}', 'separable: {prefix}'),
   },
@@ -3707,8 +3821,8 @@ const GERMAN = {
     eyebrow: zwei('Wörterbuch', 'Dictionary'),
     title: zwei('Was das Wörterbuch sagt', 'What the dictionary says'),
     lead: zwei(
-      'Jede Bedeutung aus dem Wiktionary, mit Synonymen und einem Beispiel.',
-      'Every sense from the German Wiktionary, with synonyms and an example.',
+      'Jede Bedeutung, mit Synonymen und einem Beispiel.',
+      'Every sense, with synonyms and an example.',
     ),
     search: zwei('Such ein Wort', 'Search a word'),
     button: zwei('Suchen', 'Search'),
@@ -3721,16 +3835,10 @@ const GERMAN = {
     noResults: zwei('Keine Treffer', 'No results'),
     didYouMean: zwei('Meintest du?', 'Did you mean?'),
     corrected: zwei('Ergebnisse für „{to}“. Bei „{from}“ fehlt der Umlaut oder das ß.', 'Showing “{to}”. “{from}” is missing its umlaut or ß.'),
-    seeOnRae: zwei('auf de.wiktionary.org ansehen ↗', 'view on de.wiktionary.org ↗'),
     synonyms: zwei('Synonyme', 'Synonyms'),
     antonyms: zwei('Gegenwörter', 'Antonyms'),
     locutions: zwei('Redewendungen und Ausdrücke', 'Phrases and expressions'),
     inUse: zwei('Im Gebrauch', 'In use'),
-    seeEntry: zwei('Eintrag ansehen ↗', 'view the entry ↗'),
-    notRae: zwei(
-      'Das Wörterbuch ist im Moment nicht erreichbar.',
-      'The dictionary is unavailable right now.',
-    ),
     speak: zwei('Wort anhören', 'Hear the word'),
     speakFailed: zwei('Konnte nicht ausgesprochen werden.', 'Could not pronounce that.'),
     speakSpent: zwei('Die Aussprachen für diesen Monat sind aufgebraucht.', 'This month’s pronunciations are used up.'),
@@ -3778,6 +3886,17 @@ const GERMAN = {
     hide: zwei('Geschichte ausblenden', 'Hide the story'),
   },
 
+  credits: {
+    title: zwei('Quellen', 'Credits'),
+    lead: zwei('Profe baut auf der Arbeit dieser Wörterbücher, Satzsammlungen und Dienste auf. Vielen Dank an alle.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: zwei('Wörterbücher', 'Dictionaries'),
+    sentences: zwei('Beispielsätze', 'Example sentences'),
+    words: zwei('Wortliste für Tilde', 'Word list for Tilde'),
+    translations: zwei('Übersetzungen', 'Translations'),
+    pronunciation: zwei('Aussprache', 'Pronunciation'),
+    noAi: zwei('Diese Seite nutzt keinen KI-Chatbot und kein Sprachmodell.', 'No AI chatbot or language model runs on this site.'),
+  },
+
   settings: {
     label: zwei('Einstellungen', 'Settings'),
     appearance: zwei('Darstellung', 'Appearance'),
@@ -3797,17 +3916,13 @@ const DUTCH = {
     chat: twee('Chat', 'Chat'),
     languages: twee('Talen', 'Languages'),
     langLabel: twee('Taal van de site', 'Site language'),
+    credits: twee('Bronnen', 'Credits'),
   },
 
   meta: {
     home: twee('Profe', 'Profe'),
     skip: twee('Ga naar de inhoud', 'Skip to content'),
-    footer: twee('definities uit het', 'definitions from the'),
-    copyright: twee('© Yuzhe (Julian) Chen 2026', '© Yuzhe (Julian) Chen 2026'),
-    noAi: twee('Deze site gebruikt geen AI-chatbot of taalmodel. Vertalingen door DeepL.', 'No AI chatbot or language model runs on this site. Translations by DeepL.'),
-    footerDict: twee('WikiWoordenboek', 'WikiWoordenboek'),
-    footerHref: twee('https://nl.wiktionary.org', 'https://nl.wiktionary.org'),
-    footerCredit: twee(' (CC BY-SA)', ' (CC BY-SA)'),
+    copyright: twee('Door YC', 'By YC'),
   },
 
   hero: {
@@ -3855,8 +3970,8 @@ const DUTCH = {
     eyebrow: twee('Woordenboek', 'Dictionary'),
     title: twee('Zoek een woord op', 'Look up a word'),
     lead: twee(
-      'Definities uit het WikiWoordenboek, met synoniemen en voorbeelden.',
-      'Definitions from the WikiWoordenboek, with synonyms and examples.',
+      'Definities met synoniemen en voorbeelden.',
+      'Definitions with synonyms and examples.',
     ),
     button: twee('Zoek', 'Search'),
     tryWith: twee('Probeer', 'Try'),
@@ -3872,8 +3987,8 @@ const DUTCH = {
     ),
     dictionary: twee('Woordenboek', 'Dictionary'),
     dictionaryBody: twee(
-      'Het WikiWoordenboek, met synoniemen en voorbeelden.',
-      'The WikiWoordenboek, with synonyms and examples.',
+      'Een woordenboek met synoniemen en voorbeelden.',
+      'A dictionary with synonyms and examples.',
     ),
     chat: twee('Chat', 'Chat'),
     chatBody: twee(
@@ -3912,8 +4027,6 @@ const DUTCH = {
     likeVerb: twee('wordt vervoegd als {verb}', 'conjugated like {verb}'),
     pronominal: twee('wederkerend: me, je, zich', 'reflexive: me, je, zich'),
     voseo: twee('{form}', '{form}'),
-    fromRae: twee('vormen uit het woordenboek', 'forms from the dictionary'),
-    generated: twee('gegenereerde vormen', 'generated forms'),
     auxiliary: twee('hulpwerkwoord {aux}', 'auxiliary {aux}'),
     separable: twee('scheidbaar: {prefix}', 'separable: {prefix}'),
   },
@@ -3922,8 +4035,8 @@ const DUTCH = {
     eyebrow: twee('Woordenboek', 'Dictionary'),
     title: twee('Wat het woordenboek zegt', 'What the dictionary says'),
     lead: twee(
-      'Elke betekenis uit het WikiWoordenboek, met synoniemen en een voorbeeld.',
-      'Every sense from the WikiWoordenboek, with synonyms and an example.',
+      'Elke betekenis, met synoniemen en een voorbeeld.',
+      'Every sense, with synonyms and an example.',
     ),
     search: twee('Zoek een woord', 'Search a word'),
     button: twee('Zoek', 'Search'),
@@ -3936,16 +4049,10 @@ const DUTCH = {
     noResults: twee('Geen resultaten', 'No results'),
     didYouMean: twee('Bedoelde je?', 'Did you mean?'),
     corrected: twee('Resultaten voor «{to}». Bij «{from}» ontbreekt het accent.', 'Showing “{to}”. “{from}” is missing its accent.'),
-    seeOnRae: twee('bekijk op nl.wiktionary.org ↗', 'view on nl.wiktionary.org ↗'),
     synonyms: twee('Synoniemen', 'Synonyms'),
     antonyms: twee('Antoniemen', 'Antonyms'),
     locutions: twee('Uitdrukkingen en zegswijzen', 'Phrases and expressions'),
     inUse: twee('In gebruik', 'In use'),
-    seeEntry: twee('bekijk het lemma ↗', 'view the entry ↗'),
-    notRae: twee(
-      'Het woordenboek is op dit moment niet bereikbaar.',
-      'The dictionary is unavailable right now.',
-    ),
     speak: twee('Luister naar het woord', 'Hear the word'),
     speakFailed: twee('Uitspreken is niet gelukt.', 'Could not pronounce that.'),
     speakSpent: twee('De uitspraken van deze maand zijn op.', 'This month’s pronunciations are used up.'),
@@ -3991,6 +4098,17 @@ const DUTCH = {
     look: twee('Bekijk in het woordenboek', 'See it in the dictionary'),
     story: twee('Het verhaal', 'The story'),
     hide: twee('Verhaal verbergen', 'Hide the story'),
+  },
+
+  credits: {
+    title: twee('Bronnen', 'Credits'),
+    lead: twee('Profe bouwt op het werk van deze woordenboeken, zinnenverzamelingen en diensten. Met dank aan allemaal.', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: twee('Woordenboeken', 'Dictionaries'),
+    sentences: twee('Voorbeeldzinnen', 'Example sentences'),
+    words: twee('Woordenlijst voor Tilde', 'Word list for Tilde'),
+    translations: twee('Vertalingen', 'Translations'),
+    pronunciation: twee('Uitspraak', 'Pronunciation'),
+    noAi: twee('Deze site gebruikt geen AI-chatbot of taalmodel.', 'No AI chatbot or language model runs on this site.'),
   },
 
   settings: {
@@ -6594,7 +6712,7 @@ function merge(local, rae, PERSONS) {
 }
 
 function verbCard(result, glosses) {
-  const { moods, nonFinite, stemChangeLabels, authoritative } = engine();
+  const { moods, nonFinite, stemChangeLabels } = engine();
   const gloss = glosses.get(result.verb);
   const tags = [];
 
@@ -6613,9 +6731,6 @@ function verbCard(result, glosses) {
   
   
   if (result.auxiliary) tags.push(el('span', { class: 'chip chip--es' }, t('conjugator.auxiliary', { aux: result.auxiliary })));
-  if (authoritative || result.source === 'rae') {
-    tags.push(el('span', { class: 'chip' }, result.source === 'rae' ? t('conjugator.fromRae') : t('conjugator.generated')));
-  }
 
   const forms = result.table[moods.forms];
   return el('div', { class: 'verbcard' },
@@ -14232,12 +14347,6 @@ function renderDictionary(main) {
       el('p', {}, t('dictionary.lead'))),
     form,
     el('div', { style: { marginTop: '34px' } }, results),
-    
-    
-    el('p', { class: 'page__footnote' },
-      t('meta.footer'), ' ',
-      el('a', { href: t('meta.footerHref'), target: '_blank', rel: 'noopener' }, t('meta.footerDict')),
-      t('meta.footerCredit')),
   ));
 
   async function search(rawWord) {
@@ -14362,16 +14471,9 @@ function speakButton(word) {
 function renderEntry(data, search) {
   const wrap = el('article', { class: 'entry' });
 
-  // The Spanish side falls back to a second dictionary only when the RAE is
-  // unreachable, and says so.
-  const expected = data.definitionSource !== 'wiktionary';
-
   wrap.appendChild(el('div', { class: 'entry__head' },
     el('h2', {}, data.word),
-    speakButton(data.word),
-    expected
-      ? el('a', { class: 'chip', href: data.source.url, target: '_blank', rel: 'noopener' }, t('dictionary.seeOnRae'))
-      : el('a', { class: 'chip', href: data.source.url, target: '_blank', rel: 'noopener' }, t('dictionary.seeEntry'))));
+    speakButton(data.word)));
 
   // Say when the word looked up was not quite the word typed. Only ever the
   // same word with its accents put back — see server/accents.js — but the
@@ -14381,26 +14483,10 @@ function renderEntry(data, search) {
       t('dictionary.corrected', { from: data.corrected.from, to: data.corrected.to })));
   }
 
-  /**
-   * The licence line, and only that.
-   *
-   * The text these definitions come from is CC BY-SA, which requires the source
-   * to be named — so it is, once, small, at the foot of the entry, rather than
-   * in a chip at the top and a banner underneath it.
-   */
-  if (data.credit) {
-    wrap.appendChild(el('p', { class: 'usage__credit' },
-      el('a', { href: data.credit.url, target: '_blank', rel: 'noopener' }, data.credit.name),
-      ` · ${data.credit.licence}`));
-  }
-
-  // The Spanish side still says when it is not the RAE, because there the RAE
-  // is the authority the page promises.
-  if (!expected) wrap.appendChild(el('p', { class: 'notice' }, t('dictionary.notRae')));
 
   // A short English gloss, where the dictionary gives only its own language.
   if (data.gloss?.senses?.length) {
-    wrap.appendChild(el('p', { class: 'entry__gloss' }, data.gloss.senses.join(' · ')));
+    wrap.appendChild(el('p', { class: 'entry__gloss' }, data.gloss.senses.join('; ')));
   }
 
   // Sentences from a corpus belong to the word, not to one sense: they contain
@@ -14410,10 +14496,7 @@ function renderEntry(data, search) {
       el('h3', { class: 'mood__title' }, t('dictionary.inUse')),
       ...data.usage.sentences.map((sentence) => el('div', { class: 'usage__item' },
         el('p', {}, sentence.text),
-        sentence.en ? el('p', {}, sentence.en) : null)),
-      el('p', { class: 'usage__credit' },
-        el('a', { href: data.usage.credit.url, target: '_blank', rel: 'noopener' }, data.usage.credit.name),
-        ` · ${data.usage.credit.licence}`)));
+        sentence.en ? el('p', {}, sentence.en) : null))));
   }
 
   let senseIndex = 0;
@@ -15784,24 +15867,24 @@ const PACK = {
 
 - **Conjugar** cualquier verbo: *conjuga tener en subjuntivo*
 - **Identificar formas**: *qué es «dijeron»*
-- **Buscar palabras** en el diccionario de la RAE: *qué significa sobremesa*
+- **Buscar palabras** en el diccionario: *qué significa sobremesa*
 - **Traducir** frases: *cómo se dice "I'm tired" en español*
 - **Explicar gramática**: ser y estar, por y para, pretérito e imperfecto, el subjuntivo, gustar, saber y conocer, los pronombres de objeto, los usos de «se», las tildes, el futuro, la «a» personal, tú y usted, los adjetivos, haber y tener, muy y mucho, el condicional.`
       : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate tener in the subjunctive*
 - **Identify a form**: *what is "dijeron"*
-- **Look words up** in the RAE dictionary: *what does sobremesa mean*
+- **Look words up** in the dictionary: *what does sobremesa mean*
 - **Translate** phrases: *how do you say "I'm tired" in Spanish*
 - **Explain grammar**: ser vs estar, por vs para, preterite vs imperfect, the subjunctive, gustar, saber vs conocer, object pronouns, the uses of "se", written accents, the future, the personal "a", tú vs usted, adjectives, haber vs tener, muy vs mucho, the conditional.`;
   },
 
   outOfScope(language, exclaim) {
     return language === 'es'
-      ? `${exclaim}Eso se me escapa. Respondo a partir de los datos del sitio (el conjugador, la RAE y un puñado de explicaciones de gramática), así que no invento respuestas sobre lo que no conozco.
+      ? `${exclaim}Eso se me escapa. Respondo a partir de los datos del sitio (el conjugador, el diccionario y un puñado de explicaciones de gramática), así que no invento respuestas sobre lo que no conozco.
 
 Preguntado de otra manera, quizá sí pueda. Prueba una de estas o escribe **ayuda** para ver la lista completa:`
-      : `${exclaim}That one's outside what I cover. I answer from the site's own data (the conjugator, the RAE dictionary and a set of grammar explanations), so I'd rather say nothing than invent an answer.
+      : `${exclaim}That one's outside what I cover. I answer from the site's own data (the conjugator, the dictionary and a set of grammar explanations), so I'd rather say nothing than invent an answer.
 
 Asked another way, I might be able to. Try one of these, or type **help** for the full list:`;
   },
@@ -26573,8 +26656,7 @@ function renderTilde(main) {
       el('p', { class: 'eyebrow' }, t('tilde.title')),
       el('h1', {}, t('tilde.title')),
       el('p', {}, t('tilde.lead'))),
-    root,
-    footnote()));
+    root));
 
   let game = null;
   let midnight = null;
@@ -26797,8 +26879,7 @@ function play(root, { answers, lex }) {
     hintBox.replaceChildren(
       el('p', { class: 'tilde__label' }, t('tilde.hintTitle')),
       el('p', { class: 'tilde__sentence', lang: 'es' }, ...blanked(entry.hint.text, size)),
-      el('p', { class: 'tilde__english', lang: 'en' }, maskEnglish(entry.hint.en, entry.word)),
-      credit(entry.hint));
+      el('p', { class: 'tilde__english', lang: 'en' }, maskEnglish(entry.hint.en, entry.word)));
   }
 
   
@@ -26836,8 +26917,7 @@ function play(root, { answers, lex }) {
       ...describe(entry),
       el('div', { class: 'tilde__example' },
         el('p', { class: 'tilde__sentence', lang: 'es' }, ...filled(entry.hint.text, answer)),
-        el('p', { class: 'tilde__english', lang: 'en' }, entry.hint.en),
-        credit(entry.hint)),
+        el('p', { class: 'tilde__english', lang: 'en' }, entry.hint.en)),
       el('div', { class: 'tilde__actions' }, share, look, conjugate),
       el('p', { class: 'tilde__next' }, t('tilde.tomorrow')));
   }
@@ -26944,25 +27024,6 @@ function filled(text, word) {
   const opens = /^[¿¡«"“—\s]*$/.test(before);
   const shown = opens ? word.charAt(0).toUpperCase() + word.slice(1) : word;
   return [before, el('strong', {}, shown), after];
-}
-
- 
-function footnote() {
-  const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
-  const [before, middle, after] = t('tilde.credits').split(/\{words\}|\{sentences\}/);
-  return el('p', { class: 'page__footnote' },
-    before, link('https://github.com/hermitdave/FrequencyWords', 'FrequencyWords (OpenSubtitles)'),
-    middle, link('https://tatoeba.org', 'Tatoeba'), after);
-}
-
-function credit(hint) {
-  return el('a', {
-    class: 'tilde__credit',
-    
-    href: 'https://tatoeba.org/en/sentences/show/' + hint.id,
-    target: '_blank',
-    rel: 'noopener',
-  }, t('tilde.from'));
 }
 
 
@@ -28365,6 +28426,77 @@ const GUESSES = {
   6: "abadía\nabarca\nabasto\nabatir\nabejas\nabismo\nabolir\naborda\nabordo\nabordó\naborta\naborte\naborto\nabrace\nabracé\nabrams\nabraza\nabrazo\nabrazó\nabrigo\nabrirá\nabriré\nabruma\nabráis\nabrían\nabrías\nabuela\nabuelo\nabunda\naburra\naburre\naburro\naburrí\nabusan\nabusar\nabuses\nabusos\nabusón\nacabad\nacaban\nacabar\nacabas\nacaben\nacabes\nacatar\nacceda\naccede\naccedí\nacceso\nacción\nacecha\nacecho\naceite\nacento\nacepta\nacepte\nacepto\nacepté\naceptó\naceras\nacerca\nacerco\nacercó\nacerté\nacertó\nachmed\nacidez\naclara\naclare\naclaro\naclaró\nacoger\nacogió\nacorde\nacordé\nacordó\nacorta\nacosan\nacosar\nacosta\nacosté\nacostó\naction\nactiva\nactive\nactivo\nactivó\nactriz\nactuad\nactual\nactuar\nactúan\nactúas\nactúen\nactúes\nacudan\nacuden\nacudes\nacudir\nacudió\nacusan\nacusar\nacusas\nacusen\nacuses\nadapta\nadapte\nademás\nadicta\nadicto\naditya\nadmira\nadmire\nadmiro\nadmiré\nadmita\nadmite\nadmito\nadmití\nadolfo\nadonde\nadonis\nadopta\nadopte\nadopté\nadoptó\nadoran\nadorar\nadoras\nadorno\nadrede\nadrian\nadrien\nadrián\naduana\nadulta\nadulto\nadónde\nafable\nafecta\nafecte\nafecto\nafectó\nafeita\nafeito\nafeité\nafeitó\naferra\naferro\nafgana\nafgano\nafiche\nafilar\nafinar\nafines\nafirma\nafirme\nafirmo\nafirmé\nafirmó\naflige\nafloja\nafraid\nafrica\nafuera\nagacha\nagarra\nagarre\nagarro\nagarré\nagarró\nagenda\nagente\nagitan\nagitar\nagnese\nagonía\nagosto\nagotan\nagotar\nagrada\nagrade\nagrado\nagradó\nagrega\nagrego\nagregó\naguado\nagudos\nagujas\nagüero\nahogan\nahogar\nahogas\nahogue\nahogué\nahorcó\nahorra\nahorre\nahorro\nahorré\nahorró\naioria\naislar\najenas\najenjo\najenos\najusta\najuste\nalabar\nalarde\nalarga\nalarma\nalarme\nalbino\nalcoba\naldeas\naldous\naldrin\nalegar\nalegra\nalegre\nalegro\nalegré\nalejan\nalejar\nalejas\nalejen\nalejes\nalemán\nalenté\nalentó\nalerta\nalertó\naletas\nalexei\nalexis\nalfred\nalguna\nalguno\naliada\naliado\nalicia\naliens\nalinea\nalison\nalisté\nalistó\nalitas\nalivia\nalivio\nalmeja\nalojar\nalonso\nalonzo\naltera\naltere\nalteró\nalteza\naltman\naltura\nalumna\nalumno\nalvaro\nalzado\nalzará\namaban\namabas\namable\namadas\namadeo\namador\namados\namalia\namamos\namanda\namando\namante\namaran\namaras\namaren\namares\namarga\namargo\namarla\namarle\namarlo\namarme\namaron\namarra\namarre\namarse\namarte\namarán\namarás\namaría\namasar\namasen\namases\namaste\namazon\namedeo\namelia\namemos\namigas\namigos\namonio\namores\namorío\nampare\namparo\namplia\namplio\namplié\namplió\namplía\namplíe\namplío\namélie\nanales\nanchas\nanchos\nanclas\nandaba\nandada\nandado\nandará\nandaré\nandate\nanders\nandrea\nandrei\nandros\nandréi\nandrés\nanduve\nanduvo\nandáis\nandéis\nanemia\nangela\nangelo\nangels\nangina\nangola\nanhela\nanhelo\nanillo\nanimal\naniman\nanimar\nanimas\nanimes\nanjali\nanoche\nanotan\nanotar\nansias\nantaño\nantena\nantoja\nantoje\nantojo\nantros\nanubis\nanular\naníbal\napache\napagad\napagan\napagar\napagas\napague\napagué\napagón\naparca\naparta\naparte\naparto\napartó\napatía\napelar\napenas\napesta\napeste\napesto\napiade\napilar\naplica\naplico\naplicó\napodos\napogeo\napollo\naporta\naporte\naportó\naposta\naposté\napostó\napoyad\napoyan\napoyar\napoyas\napoyen\napoyes\napoyos\napreté\napretó\naprisa\naprobé\naprobó\napunta\napunte\napunto\napunté\napuntó\napurad\napuran\napurar\napuras\napuren\napures\napuros\naquino\narabia\naragón\naramis\narañar\narañas\narcade\narcher\narchie\narderá\narenas\naretes\nargyle\nariana\nariane\nariete\narlene\narmada\narmado\narmand\narmani\narnaud\narnold\naromas\naround\narrasa\narrasó\narriba\narribo\narroja\narroje\narrojo\narrojé\narrojó\narroyo\narruga\narturo\nasadas\nasador\nasados\nasalta\nasalto\nasaltó\nasando\nascuas\naseado\nasedio\nasesor\nasgard\nasigna\nasignó\nasique\nasista\nasiste\nasisto\nasistí\nasocia\naspira\naspiro\nastral\nastrid\nastros\nastuta\nastuto\nasumas\nasumen\nasumes\nasumir\nasumió\nasunto\nasusta\nasuste\nasusto\nasusté\nasustó\natacad\natacan\natacar\natacas\natadas\natados\natajos\natamos\natando\nataque\natarla\natarlo\natarme\nataron\natarse\natarte\natasca\natasco\natascó\nataste\natavus\natenas\natendí\natenea\natenta\natento\natenué\natenuó\natenúa\natenúe\natenúo\naterra\natisbo\nativan\natleta\natraco\natracó\natraen\natraer\natraes\natrajo\natrapa\natrape\natrapo\natrapé\natrapó\natraso\natrasó\natraía\natreva\natreve\natrevo\natreví\naubrey\naudrey\naullar\naunque\naurora\nausten\naustin\nautora\nautumn\navalon\navance\navante\navanza\navanzo\navanzó\navatar\naveces\navenue\naverió\navería\navisad\navisan\navisar\navisas\navisen\navises\navisos\navispa\navivar\naxilas\nayudad\nayudan\nayudar\nayudas\nayuden\nayudes\nazotar\nazotea\nazotes\nazteca\nazufre\nazules\nazúcar\naéreas\naéreos\nañadan\nañadas\nañaden\nañades\nañadid\nañadir\nañadió\nañadía\nañadís\nañicos\nbabear\nbabero\nbabosa\nbaboso\nbaches\nbadger\nbagdad\nbagels\nbailad\nbailan\nbailar\nbailas\nbailen\nbailes\nbailey\nbaines\nbajaba\nbajada\nbajado\nbajara\nbajare\nbajará\nbajaré\nbajase\nbajeza\nbajita\nbajito\nbajáis\nbajéis\nbalada\nbalazo\nbalboa\nbalcón\nbaldes\nbaldío\nbaliza\nbalsas\nbaltar\nbanana\nbancos\nbandas\nbandos\nbanner\nbannon\nbanzai\nbaraja\nbarata\nbarato\nbarbas\nbarber\nbarbie\nbarbra\nbarcas\nbarcos\nbarman\nbarnes\nbarney\nbarniz\nbarone\nbarras\nbarrer\nbarrie\nbarril\nbarrio\nbarton\nbasaba\nbasada\nbasado\nbastad\nbastan\nbastar\nbastas\nbasten\nbastes\nbastón\nbasura\nbatata\nbatear\nbatida\nbatido\nbatman\nbatuta\nbaxter\nbaylor\nbazuca\nbañaba\nbañada\nbañado\nbañera\nbaúles\nbeacon\nbeagle\nbeatle\nbeaver\nbeavis\nbeberá\nbeberé\nbebida\nbebido\nbebita\nbebito\nbebáis\nbebéis\nbebían\nbebías\nbeeper\nbeetle\nbefore\nbehind\nbeicon\nbelgas\nbelice\nbellas\nbellos\nbelson\nbender\nbenito\nbennie\nbenson\nbenton\nbergen\nberger\nberlín\nberman\nbernie\nbertie\nbesaba\nbesada\nbesado\nbesara\nbesare\nbesará\nbesaré\nbesase\nbesito\nbestia\nbesáis\nbeséis\nbetsey\nbhuvan\nbianca\nbiblia\nbichos\nbieber\nbienes\nbigote\nbilbao\nbiliar\nbillar\nbillie\nbillón\nbirdie\nbjarne\nblaine\nblaire\nblanca\nblanco\nblanda\nblando\nblazer\nbloque\nblusas\nbobada\nbobina\nbocado\nbocaza\nboceto\nbocina\nbocota\nbodega\nbogdan\nbogotá\nboinas\nbolena\nbolera\nboleta\nboleto\nbolita\nbollos\nbolsas\nbolsos\nbolsón\nbolton\nboludo\nbombas\nbombay\nbombea\nbombeo\nbombón\nbondad\nbonita\nbonito\nbonner\nbonnie\nboogie\nboomer\nbordar\nborden\nbordes\nboreal\nborgia\nborneo\nborrad\nborran\nborrar\nborras\nborren\nborres\nborrón\nbosnia\nbosque\nboston\nbourne\nboxear\nboxers\nbraden\nbragas\nbrahma\nbrahms\nbrandi\nbrando\nbrasas\nbrasil\nbratva\nbravos\nbrazas\nbrazos\nbrecha\nbreeze\nbremer\nbrenda\nbrenna\nbreves\nbribón\nbridge\nbrilla\nbrille\nbrillo\nbrillé\nbrilló\nbrinca\nbrinco\nbrinda\nbrinde\nbrindo\nbrindó\nbrisco\nbrocha\nbroche\nbrodie\nbrogan\nbromas\nbromea\nbromee\nbromeo\nbronca\nbronce\nbronco\nbroots\nbrotar\nbrotes\nbruces\nbrujas\nbrujos\nbrusca\nbrusco\nbrutal\nbrutos\nbrutus\nbryson\nbucear\nbuenas\nbuenos\nbueyes\nbufete\nbuford\nbuitre\nbujías\nbultos\nbuques\nburdel\nburger\nburlan\nburlar\nburlas\nburlen\nburles\nburros\nburton\nbuscad\nbuscan\nbuscar\nbuscas\nbusque\nbusqué\nbuster\nbutaca\nbutler\nbyrnes\nbájala\nbájale\nbájalo\nbájame\nbájate\nbájese\nbásica\nbásico\nbébelo\nbébete\nbésala\nbésalo\nbésame\nbíceps\nbóveda\nbúfalo\ncabaña\ncabeza\ncabida\ncabido\ncabina\ncables\ncabras\ncabrea\ncabreo\ncabreó\ncabrán\ncabrás\ncabría\ncabrón\ncabéis\ncabían\ncabías\ncachas\ncactus\ncadena\ncadera\ncadete\ncadmus\ncaemos\ncaerle\ncaerme\ncaerse\ncaerte\ncaerán\ncaerás\ncaería\ncaesar\ncagada\ncagado\ncagney\ncagues\ncahill\ncaifás\ncaigan\ncaigas\ncaimán\ncajera\ncajero\ncajita\ncalada\ncalado\ncalais\ncalaña\ncalcio\ncalder\ncalesa\ncalifa\ncaliza\ncallad\ncallan\ncallar\ncallas\ncalled\ncallen\ncalles\ncallie\ncallos\ncalman\ncalmar\ncalmas\ncalmen\ncalmes\ncalvin\ncalvos\ncalzas\ncalzón\ncamada\ncamara\ncamaro\ncambia\ncambie\ncambio\ncambié\ncambió\ncamden\ncamila\ncamilo\ncamina\ncamine\ncamino\ncaminé\ncaminó\ncamisa\ncamión\ncampos\ncampus\ncanaan\ncanadá\ncancha\ncancún\ncanela\ncanica\ncanina\ncanino\ncannes\ncannon\ncanoas\ncanoso\ncansad\ncansan\ncansar\ncansas\ncansen\ncanses\ncantad\ncantan\ncantar\ncantas\ncanten\ncantes\ncanton\ncantor\ncantos\ncanyon\ncaplan\ncapone\ncapota\ncapote\ncaptan\ncaptar\ncaptas\ncaputo\ncarajo\ncarbón\ncardio\ncarece\ncargad\ncargan\ncargar\ncargas\ncargos\ncargue\ncargué\ncaribe\ncaries\ncarina\ncarita\ncariño\ncarlin\ncarlos\ncarmel\ncarmen\ncarmín\ncarnal\ncarnes\ncarney\ncarole\ncarpas\ncarrie\ncarril\ncarros\ncarson\ncartas\ncartel\ncarter\ncartón\ncaruso\ncarver\ncasaba\ncasaca\ncasada\ncasado\ncasara\ncasare\ncasará\ncasaré\ncasase\ncasaya\ncascos\ncasera\ncasero\ncaseta\ncasete\ncasino\ncasita\ncaspar\ncasper\ncastas\ncastle\ncastor\ncastro\ncasual\ncasáis\ncaséis\ncaucho\ncausan\ncausar\ncausas\ncausen\ncauses\ncavado\ncaviar\ncayera\ncayere\ncayese\ncazaba\ncazado\ncazaré\ncaíais\ncaídas\ncaídos\ncaímos\ncaíste\ncebada\ncebras\ncecile\ncecina\ncederá\ncederé\ncedido\ncegaba\ncegada\ncegado\ncegara\ncegare\ncegará\ncegaré\ncegase\ncegáis\nceldas\nceline\ncelosa\nceloso\nceltas\ncenaba\ncenada\ncenado\ncenara\ncenare\ncenará\ncenaré\ncenase\nceniza\ncenter\ncentra\ncentre\ncentro\ncenáis\ncenéis\ncercas\ncerdos\ncereal\ncereza\ncerezo\ncerrad\ncerrar\ncervan\ncesado\ncesare\ncesira\ncestas\nceñida\nceñido\nceñirá\nceñiré\nceñían\nceñías\nchacal\nchacha\nchachi\nchampú\nchamán\nchance\nchandu\nchanel\nchaney\nchange\nchapas\nchapel\ncharca\ncharco\ncharla\ncharle\ncharlo\ncharlé\ncharló\nchasis\nchaval\nchavez\nchecar\nchecco\nchecos\ncheers\ncheese\nchelín\ncheney\ncheque\ncherie\ncheryl\ncheyne\nchiana\nchiara\nchicas\nchichi\nchicle\nchicos\nchilds\nchiles\nchilla\nchinas\nchinos\nchipre\nchisme\nchispa\nchista\nchiste\nchocan\nchocar\nchocho\nchofer\nchoice\nchollo\nchopin\nchopra\nchoque\nchoqué\nchorro\nchozas\nchucho\nchulos\nchungo\nchupan\nchupar\nchupas\nchurro\nchusma\nchávez\nchófer\nciccio\nciclos\nciclón\ncicuta\nciegan\nciegas\nciegos\nciegue\ncielos\nciento\ncierne\ncierra\ncierre\ncierro\ncierta\ncierto\nciervo\ncifras\ncincel\ncincos\ncinema\ncintas\ncircle\ncircus\ncirque\ncisnes\ncitada\ncitado\nciudad\nciñera\nciñere\nciñese\nciñáis\nclaire\nclamor\nclanes\nclaqué\nclaras\nclaros\nclases\nclaude\nclavan\nclavar\nclavas\nclavel\nclaves\nclavos\nclaxon\ncliché\nclimas\ncloaca\nclonar\nclones\nclover\nclovis\nclubes\nclímax\ncoates\ncobain\ncobaya\ncobija\ncobijo\ncobran\ncobrar\ncobras\ncoburn\ncocerá\ncoceré\ncoches\ncocida\ncocido\ncocina\ncocine\ncocino\ncociné\ncocinó\ncoctel\ncocéis\ncocían\ncocías\ncodazo\ncofres\ncogerá\ncogeré\ncogida\ncogido\ncogéis\ncogían\ncogías\ncohete\ncojera\ncojáis\ncolada\ncolado\ncolcha\ncolega\ncolegí\ncoleta\ncolgad\ncolgar\ncolgué\ncolige\ncolija\ncolijo\ncolina\ncolita\ncollar\ncollie\ncollin\ncoloca\ncoloco\ncolocó\ncolono\ncoloso\ncolson\ncolton\ncolvin\ncomerá\ncomeré\ncometa\ncomete\ncometo\ncometí\ncomics\ncomida\ncomido\ncomigo\ncomino\ncomité\ncompra\ncompre\ncompro\ncompré\ncompró\ncompás\ncomuna\ncomáis\ncoméis\ncomían\ncomías\nconcha\ncondes\ncondón\nconejo\nconfié\nconfió\nconfía\nconfíe\nconfío\nconner\nconnie\nconnor\nconoce\nconocí\nconque\nconrad\nconroy\nconsta\nconste\ncontad\ncontar\nconteo\ncontra\nconvoy\ncoogan\ncooley\ncooper\ncooter\ncopado\ncopian\ncopiar\ncopias\ncopita\ncoraje\ncoraza\ncorbin\ncorcel\ncorcho\ncorday\ncordel\ncordón\ncorman\ncorner\ncorona\ncorpus\ncorral\ncorran\ncorras\ncorrea\ncorred\ncorren\ncorreo\ncorrer\ncorres\ncorrió\ncorroe\ncorría\ncortad\ncortan\ncortar\ncortas\ncorten\ncortes\ncortez\ncortos\ncortés\ncosaco\ncosido\ncosima\ncosita\ncosmos\ncostad\ncostal\ncostar\ncostas\ncostco\ncostes\ncostos\ncostra\ncougar\ncouldn\ncourse\ncoyote\ncozáis\ncoñazo\ncragen\ncramer\ncrater\ncraven\ncreaba\ncreada\ncreado\ncreara\ncreare\ncreará\ncrearé\ncrease\ncreced\ncrecen\ncrecer\ncreces\ncreció\ncrecía\ncreerá\ncreeré\ncremas\ncrepes\ncresta\ncrezca\ncrezco\ncreáis\ncreéis\ncreían\ncreías\ncreída\ncreído\ncriaba\ncriada\ncriado\ncriara\ncriare\ncriará\ncriaré\ncriase\ncrimea\ncrimen\ncripta\ncrisis\ncrisma\ncrisol\ncristo\ncrixus\ncriáis\ncriéis\ncroata\ncrores\ncrucen\ncruces\ncrudas\ncrudos\ncruise\ncrujir\ncrusoe\ncruzad\ncruzan\ncruzar\ncruzas\ncráneo\ncráter\ncréame\ncréelo\ncréeme\ncuadra\ncuadro\ncuales\ncuando\ncuanta\ncuanto\ncuarta\ncuarto\ncuarzo\ncuatro\ncubana\ncubano\ncubeta\ncubran\ncubras\ncubren\ncubres\ncubrid\ncubrir\ncubrió\ncubría\ncubrís\ncuecen\ncueces\ncuelga\ncuelgo\ncuello\ncuenca\ncuenco\ncuenta\ncuente\ncuento\ncuerda\ncuerdo\ncuerno\ncueros\ncuerpo\ncuervo\ncuesta\ncueste\ncuesto\ncuevas\ncuezan\ncuezas\ncuidad\ncuidan\ncuidar\ncuidas\ncuiden\ncuides\nculata\nculito\ncullen\nculpan\nculpar\nculpas\nculpen\nculpes\ncultos\nculver\ncumbre\ncumpla\ncumple\ncumplo\ncumplí\ncuneta\ncuotas\ncupido\ncurada\ncurado\ncurará\ncuraré\ncurita\ncurley\ncurran\ncurrar\ncursis\ncursos\ncurtis\ncurvas\ncurzon\ncuster\ncutler\ncuáles\ncuándo\ncuánta\ncuánto\ncuñada\ncuñado\ncylons\ncyrano\ncábala\ncálida\ncálido\ncámara\ncáncer\ncárcel\ncártel\ncásate\ncáñamo\ncécile\ncélibe\ncéline\ncélula\ncésped\ncínica\ncínico\ncívica\ncívico\ncóctel\ncódigo\ncógela\ncógele\ncógelo\ncógeme\ncógete\ncójalo\ncólera\ncólico\ncómelo\ncómeme\ncómete\ncómica\ncómico\ncómics\ncómoda\ncómodo\ncóndor\ncónsul\ncórnea\ncúbito\ncúmulo\ncúpula\ndabais\ndachau\ndadles\ndadnos\ndagmar\ndahlia\ndahmer\ndalila\ndallas\ndalton\ndamian\ndamien\ndamita\ndamián\ndancer\ndanesa\ndanger\ndaniel\ndanilo\ndanton\ndantés\ndanzas\ndardos\ndarfur\ndarius\ndarles\ndarnos\ndarren\ndarrin\ndarryl\ndaréis\ndarían\ndarías\ndavies\ndavina\ndavros\ndayton\ndañada\ndañado\ndañará\ndañina\ndañino\ndeacon\ndealer\ndeanna\ndebajo\ndebate\ndeberá\ndeberé\ndebida\ndebido\ndebáis\ndebéis\ndebían\ndebías\ndecaer\ndecana\ndecano\ndeceso\ndecida\ndecide\ndecido\ndecidí\ndecile\ndecime\ndeclan\ndecoro\ndecían\ndecías\ndedica\ndedico\ndedicó\ndeduce\ndeduje\ndedujo\ndefcon\ndefina\ndefine\ndeidad\ndejaba\ndejada\ndejado\ndejara\ndejare\ndejará\ndejaré\ndejase\ndejáis\ndejéis\ndelano\ndelata\ndelate\ndelató\ndelenn\ndelfín\ndeline\ndelira\ndelito\ndeluca\ndemora\ndemore\ndemoré\ndemoró\ndenise\ndenles\ndennis\ndennos\ndental\ndenton\ndentro\ndenver\ndenzel\ndepara\ndepués\nderiva\ndesata\ndesate\ndesató\ndesdén\ndesead\ndesean\ndesear\ndeseas\ndeseen\ndesees\ndeseos\ndesliz\ndesvié\ndesvió\ndesván\ndesvía\ndesvíe\ndesvío\ndetona\ndetonó\ndetrás\ndetuve\ndetuvo\ndeudas\ndevlin\ndevora\ndevore\ndevota\ndevoto\ndexter\ndharma\ndiablo\ndianne\ndiaria\ndiario\ndibuja\ndibuje\ndibujo\ndibujé\ndibujó\ndichas\ndichos\ndictar\ndidier\ndieces\ndiente\ndieran\ndieras\ndieren\ndieres\ndieron\ndiesel\ndiesen\ndieses\ndietas\ndieter\ndiferí\ndigerí\ndignas\ndignos\ndigáis\ndijera\ndijere\ndijese\ndilema\ndillon\ndimito\ndinero\ndiosas\ndioses\ndiques\ndirige\ndirigí\ndirija\ndirijo\ndiréis\ndirían\ndirías\ndiscos\ndiseña\ndiseño\ndiseñé\ndiseñó\ndisipa\ndisney\ndistal\ndiurno\ndivide\ndivina\ndivine\ndivino\ndivisa\ndjango\ndmitri\ndoblan\ndoblar\ndoblas\ndoblen\ndobles\ndobson\ndocena\ndoctor\ndodger\ndolerá\ndoleré\ndolida\ndolido\ndollar\ndoláis\ndoléis\ndolían\ndolías\ndomina\ndomine\ndomino\ndominó\ndonado\ndonald\ndonato\ndonner\ndonnie\ndonuts\ndoodle\ndoogie\ndooley\ndorada\ndorado\ndorcas\ndoreau\ndoreen\ndorian\ndormid\ndormir\ndormía\ndormís\ndorota\ndorsal\ndorsey\ndotada\ndotado\ndouble\ndougal\ndougie\ndragan\ndragón\ndramas\ndraper\ndreams\ndrenar\ndreyer\ndriver\ndrogan\ndrogar\ndrogas\ndroide\ndrones\ndruida\ndryden\ndublin\ndublín\ndubois\nducado\nduchar\nduchas\ndudaba\ndudada\ndudado\ndudara\ndudare\ndudará\ndudaré\ndudase\ndudley\ndudosa\ndudoso\ndudáis\ndudéis\nduelan\nduelas\nduelen\ndueles\nduelos\nduende\nduerma\nduerme\nduermo\ndueños\ndulces\ndulles\ndunbar\nduncan\ndundee\ndunder\ndupree\nduques\nduraba\ndurada\ndurado\ndurand\ndurara\ndurare\ndurará\nduraré\ndurase\ndureza\ndurmió\nduráis\nduréis\ndustin\nduvall\ndámela\ndámelo\ndásela\ndáselo\ndébito\ndécada\ndécima\ndécimo\ndédalo\ndéjala\ndéjale\ndéjalo\ndéjame\ndéjate\ndéjela\ndéjele\ndéjelo\ndéjeme\ndéjese\ndémela\ndémelo\ndéselo\ndígale\ndígalo\ndígame\ndímela\ndímelo\ndíselo\neagles\neaston\nebrios\nechaba\nechada\nechado\nechara\nechare\nechará\necharé\nechase\nechols\necháis\nechéis\nedades\nedicto\nedison\neditar\neditor\nedmond\nedmund\neduard\neducar\neduqué\nedvard\nefecto\neficaz\nefigie\negipto\neileen\nejerce\nejerzo\nelaine\nelanna\nelecta\nelecto\nelegid\nelegir\nelegía\nelegís\nelenco\nelevan\nelevar\neleven\neligen\neliges\neligió\nelijan\nelijas\nelinor\nelixir\nelogio\neloise\neludir\nelvira\nemails\nembudo\nemerge\nemigró\nemilia\nemilie\nemilio\nemisor\nemiten\nemitir\nemitió\nempaca\nempacó\nempate\nempecé\nempezó\nempeña\nempeño\nempeñó\nempire\nemplea\nemplee\nempleo\nempleé\nempleó\nempuja\nempuje\nempujo\nempujé\nempujó\nenanas\nenanos\nencaja\nencaje\nencajo\nencima\nencoge\nencías\nenfada\nenfade\nenfado\nenfadé\nenfadó\nenfoca\nenfrió\nenfría\nenfríe\nengaña\nengañe\nengaño\nengañé\nengañó\nenigma\nenlace\nenojan\nenojar\nenojas\nenojes\nenorme\nenredo\nenredó\nenrico\nensaya\nensayo\nenseña\nenseñe\nenseño\nenseñé\nenseñó\nentera\nentere\nentero\nenteré\nenteró\nentrad\nentran\nentrar\nentras\nentren\nentres\nenvase\nenviad\nenviar\nenvían\nenvías\nenvíen\nenvíes\nenvíos\nenzima\nequipo\neramos\nerecto\nerguid\nerguir\nerguía\nerguís\nermita\nerraba\nerrada\nerrado\nerrara\nerrare\nerrará\nerraré\nerrase\nerráis\nerréis\neructo\nesbozo\nescala\nescaló\nescapa\nescape\nescapé\nescapó\nescasa\nescaso\nescaño\nescena\nescoba\nescoge\nescogí\nescoja\nescojo\nescote\nescudo\nescupa\nescupe\nescupo\nescupí\nescusa\nesfera\nesfumó\nesmero\nespada\nespaña\nespejo\nespera\nespere\nespero\nesperé\nesperó\nespesa\nespeso\nespiad\nespiar\nespina\nespino\nesposa\nesposo\nespray\nespuma\nespían\nespías\nespíen\nespíes\nesquié\nesquió\nesquía\nesquíe\nesquío\nesquís\nestaba\nestaca\nestada\nestado\nestafa\nestafó\nestara\nestará\nestaré\nestate\nestaño\nestela\nestepa\nestilo\nestima\nestimo\nestira\nestire\nestiró\nestola\nestrés\nestube\nestubo\nestufa\nestuve\nestuvo\nestáis\nestáte\nestéis\netanol\netapas\neterna\neterno\netíope\neugene\neunice\neunuco\neuropa\nevadir\nevalué\nevaluó\nevalúa\nevalúe\nevalúo\nevelyn\nevento\nevitad\nevitan\nevitar\nevitas\neviten\nevites\nevocar\nexacta\nexacto\nexamen\nexcede\nexcedí\nexceso\nexcita\nexcite\nexcito\nexcitó\nexcluí\nexcusa\nexcuse\nexento\nexeter\nexhala\nexhale\nexhibe\nexigen\nexiges\nexigid\nexigir\nexigió\nexigía\nexigís\nexijan\nexijas\nexilio\nexista\nexiste\nexisto\nexistí\nexpedí\nexpiar\nexpida\nexpide\nexpido\nexpira\nexpiró\nexpone\nexprés\nexpuse\nexpuso\nextrae\nextras\nfabian\nfabien\nfabián\nfaceta\nfacial\nfactor\nfaisán\nfalcon\nfaldas\nfallan\nfallar\nfallas\nfallen\nfalles\nfallon\nfallos\nfalsas\nfalsos\nfaltad\nfaltan\nfaltar\nfaltas\nfalten\nfaltes\nfamosa\nfamoso\nfaraón\nfarber\nfardos\nfarhad\nfarley\nfarmer\nfarola\nfarrel\nfatiga\nfatima\nfauces\nfausto\nfavela\nfebril\nfechas\nfedora\nfeeney\nfelice\nfelino\nfelipe\nfelton\nfender\nfenner\nfenton\nfergie\nfergus\nferias\nfermín\nferris\nfervor\nfester\nfestín\nfeudal\nfiaban\nfiabas\nfiable\nfiadas\nfiados\nfiamos\nfiando\nfianza\nfiaran\nfiaras\nfiaren\nfiares\nfiarme\nfiaron\nfiarse\nfiarte\nfiarán\nfiarás\nfiaría\nfiasco\nfiasen\nfiases\nfiaste\nfibras\nfichar\nfichas\nfideos\nfiebre\nfields\nfieles\nfiemos\nfieras\nfierro\nfiesta\nfigura\nfiguro\nfijaba\nfijada\nfijado\nfijaos\nfijara\nfijare\nfijará\nfijaré\nfijase\nfijáis\nfijéis\nfilete\nfilial\nfilman\nfilmar\nfilmas\nfilmes\nfiloso\nfiltra\nfiltro\nfiltró\nfinado\nfincas\nfingen\nfinges\nfingir\nfingió\nfingía\nfinito\nfinjas\nfinlay\nfinley\nfinney\nfirmad\nfirman\nfirmar\nfirmas\nfirmen\nfirmes\nfiscal\nfisgón\nfisión\nfisura\nflacas\nflacos\nflanco\nflauta\nflavia\nflavio\nflecha\nflecos\nflipar\nflojos\nfloral\nflores\nflotan\nflotar\nflotas\nfluido\nflujos\nfluyen\nfobias\nfogata\nfogueo\nfollan\nfollar\nfollas\nfollen\nfollón\nfondos\nfondue\nforbes\nforjar\nformad\nformal\nforman\nformar\nformas\nformen\nformes\nforzad\nforzar\nfoster\nfraile\nfranca\nfrance\nfranco\nfranja\nfrasco\nfraser\nfrases\nfraude\nfreebo\nfregad\nfregar\nfregué\nfreirá\nfreiré\nfremen\nfrenar\nfrenos\nfrente\nfresas\nfresca\nfresco\nfresno\nfreían\nfreías\nfriais\nfriday\nfrieda\nfriega\nfriego\nfriend\nfriera\nfriere\nfriese\nfrijol\nfringe\nfrisco\nfritas\nfritos\nfrotar\nfrotas\nfrotis\nfrutas\nfrutos\nfrágil\nfuegos\nfuente\nfueran\nfueras\nfuerce\nfueren\nfueres\nfueron\nfuerte\nfuerza\nfuerzo\nfuesen\nfueses\nfugado\nfuimos\nfuiste\nfulana\nfulano\nfulgor\nfuller\nfulton\nfumaba\nfumada\nfumado\nfumara\nfumare\nfumará\nfumaré\nfumase\nfumáis\nfuméis\nfundar\nfundas\nfunden\nfundir\nfundió\nfurcia\nfurgón\nfurias\nfusión\nfutura\nfuture\nfuturo\nfábula\nfásers\nfátima\nférrea\nfértil\nfígaro\nfíjate\nfíjese\nfísica\nfísico\nfútbol\ngacela\ngaceta\ngachas\ngaines\ngaitas\ngalera\ngaleón\ngallos\ngalope\ngalpón\ngalvin\ngambas\ngamble\ngamuza\nganaba\nganada\nganado\nganara\nganare\nganará\nganaré\nganase\ngancho\ngandhi\nganges\ngannon\ngansos\nganáis\nganéis\ngarage\ngaraje\ngarber\ngarcia\ngarcía\ngarden\ngarete\ngarfio\ngarito\ngarner\ngarras\ngarvey\ngarvin\ngaspar\ngastad\ngastan\ngastar\ngastas\ngasten\ngastes\ngaston\ngastos\ngastón\ngatear\ngatita\ngatito\ngaulle\ngaveta\ngeiger\ngellar\ngeller\ngemela\ngemelo\ngemida\ngemido\ngemini\ngemirá\ngemiré\ngemían\ngemías\ngenaro\ngenera\ngeneva\ngenial\ngenios\ngenoma\ngentes\ngentil\ngentío\ngeordi\ngeorge\ngeorgi\ngerald\ngerard\ngerber\ngermen\ngertie\ngestor\ngestos\ngianni\ngiants\ngibson\ngideon\ngigoló\ngilles\ngillis\ngilroy\ngimáis\nginger\nginnie\ngiraba\ngirado\ngirard\ngitana\ngitano\ngiulia\ngiulio\ngivens\nglades\ngladys\nglenda\nglobal\nglobos\ngloria\nglotón\nglover\ngluten\ngnomos\ngodiva\ngofres\ngolden\ngoldie\ngoleta\ngolpea\ngolpee\ngolpeo\ngolpes\ngolpeé\ngolpeó\ngoogle\ngordas\ngordon\ngordos\ngorila\ngorman\ngorras\ngorros\ngoryeo\ngospel\ngotera\ngotero\ngraban\ngrabar\ngrabas\ngrabes\ngracia\ngracie\ngradas\ngrados\ngradué\ngraduó\ngradúa\ngradúe\ngradúo\ngraeme\ngramos\ngrande\ngrange\ngranja\ngranos\ngrapas\ngrasas\ngratis\ngraves\ngrazia\ngrazie\ngrease\ngrecia\ngreene\ngregor\ngremio\ngretel\ngriega\ngriego\ngrieta\ngrifos\ngrilla\ngrillo\ngrimes\ngringo\ngrises\ngritad\ngritan\ngritar\ngritas\ngriten\ngrites\ngritos\ngritón\ngrogan\ngrosor\nground\ngrover\ngroves\ngruber\ngruesa\ngrueso\ngrulla\ngrunge\ngrunts\ngrupal\ngrupos\ngruñir\ngruñón\nguante\nguapas\nguapos\nguarda\nguarde\nguardo\nguardé\nguardó\nguarra\nguarro\nguasón\ngudrun\nguerra\nguiaba\nguiada\nguiado\nguiara\nguiare\nguiará\nguiaré\nguiase\nguinda\nguinea\nguitar\nguiáis\nguiéis\ngunnar\ngunner\ngunter\ngurney\nguruji\ngusano\ngustad\ngustan\ngustar\ngustas\ngusten\nguster\ngustes\ngustos\nguzmán\nguíame\ngénero\ngénova\ngérard\ngíralo\ngírate\ngótica\ngótico\nhabana\nhabida\nhabido\nhabita\nhablad\nhablan\nhablar\nhablas\nhablen\nhables\nhabrán\nhabrás\nhabría\nhabéis\nhabían\nhabías\nhacelo\nhachas\nhachís\nhacias\nhacéis\nhacían\nhacías\nhadley\nhagáis\nhailey\nhaines\nhalaga\nhalago\nhalcón\nhallad\nhallan\nhallar\nhallas\nhallen\nhaller\nhalles\nhalley\nhallie\nhalsey\nhamaca\nhambre\nhamlin\nhangar\nhanley\nhanlon\nhansel\nhansen\nhanson\nharald\nharbor\nhardin\nharias\nharina\nharlan\nharley\nharmon\nharold\nharper\nharris\nhartas\nhartos\nharvey\nharéis\nharían\nharías\nhauser\nhavana\nhayden\nhayley\nhaynes\nhayáis\nhazard\nhazaña\nhazles\nhazlos\nhaznos\nheaven\nhebras\nhebrea\nhebreo\nhechar\nhechas\nhechos\nhector\nhefner\nhelaba\nhelada\nhelado\nhelara\nhelare\nhelará\nhelase\nhelena\nhelene\nheller\nhelmer\nhembra\nhenchí\nhenley\nhenson\nherald\nherbie\nhereda\nheredé\nheredó\nhereje\nherida\nherido\nherirá\nheriré\nherman\nhermes\nhernia\nhernán\nheroes\nherpes\nhervid\nhervir\nhervía\nhervís\nherían\nherías\nhester\nheston\nhetero\nhiedra\nhielan\nhielen\nhielos\nhienas\nhieran\nhieras\nhierba\nhieren\nhieres\nhierro\nhierva\nhierve\nhiervo\nhijita\nhijito\nhilera\nhilton\nhimnos\nhincha\nhinche\nhincho\nhinojo\nhirvió\nhiráis\nhisopo\nhitler\nhitman\nhitomi\nhobson\nhocico\nhodges\nholden\nholder\nholger\nhollis\nhollín\nholman\nholmes\nhombre\nhombro\nhomero\nhongos\nhonran\nhonrar\nhooper\nhoover\nhorace\nhordas\nhornos\nhorror\nhorton\nhostal\nhostia\nhostil\nhoynes\nhudson\nhuecas\nhuecos\nhuelan\nhuelas\nhuelen\nhueles\nhuelga\nhuella\nhuerta\nhuerto\nhuesos\nhuevos\nhuevón\nhuidas\nhuidos\nhuimos\nhuirán\nhuirás\nhuiría\nhuiste\nhumana\nhumano\nhumvee\nhunden\nhundes\nhundir\nhundió\nhunter\nhurgar\nhurley\nhurras\nhuston\nhuxley\nhuyera\nhuyere\nhuyese\nhuyáis\nhuíais\nhábito\nhágala\nhágale\nhágalo\nhágame\nhágase\nhéctor\nhélice\nhéroes\nhétero\nhígado\nhúmeda\nhúmedo\nhúmero\nicarus\niceman\nichigo\nichiro\niconos\nideado\nidioma\nidiota\nidóneo\nignora\nignore\nignoro\nignoré\nignoró\niguala\niguana\nilegal\nilegar\nilesos\nimagen\nimanes\nimitar\nimpala\nimpedí\nimpida\nimpide\nimpido\nimpone\nimpune\nimpura\nimpuro\nimpuso\nincita\nincitó\nincluí\nindian\nindias\nindica\nindico\nindicó\nindios\ninduce\ninepto\ninerte\ninfame\ninfiel\ninflar\ninfluí\ningles\ninglés\ningmar\ningrid\ninhala\ninhale\ninicia\ninicie\ninicio\ninicié\ninició\ninmune\ninnata\ninnato\ninsano\ninside\nintuid\nintuir\nintuya\nintuye\nintuyo\nintuyó\nintuía\nintuís\ninunda\ninundó\ninvade\ninvita\ninvite\ninvito\ninvité\ninvitó\ninvoco\ninútil\niraquí\niremos\nirguió\nirgáis\nironía\nirreal\nirrita\nirvine\niríais\nisaacs\nisabel\nisaías\nisland\nismael\nisobel\nisolda\nisrael\nitalia\nitunes\nivamos\nivonne\njabalí\njabara\njaclyn\njacobi\njacobo\njacobs\njadeos\njadzia\njaguar\njaison\njajaja\njanice\njanina\njanine\njansen\njarabe\njardín\njarras\njarrod\njarrón\njarvis\njasper\njaulas\njauría\njavier\njazmín\njeanie\njeanne\njeeves\njefazo\njehová\njenner\njennie\njensen\njenson\njericó\njerome\njersey\njervis\njesper\njinete\njingle\njirafa\njoanie\njoanna\njoanne\njodete\njodida\njodido\njohann\njohnno\njolene\njonrón\njoplin\njordan\njorgen\njoroba\njoseon\njosete\njovial\njoyero\njoyner\njuarez\njubiló\njudios\njudson\njudías\njudíos\njueces\njuegan\njuegas\njuegos\njuegue\njuerga\njueves\njugaba\njugada\njugado\njugara\njugare\njugará\njugaré\njugase\njugosa\njugoso\njugáis\njuicio\njulian\njulien\njulius\njulián\njuncos\njungla\njungle\njunior\njuntad\njuntan\njuntar\njuntas\njunten\njuntes\njuntos\njuraba\njurada\njurado\njurara\njurare\njurará\njuraré\njurase\njuráis\njuréis\njustas\njustin\njustos\njuzgan\njuzgar\njuzgas\njuzgue\njuzgué\njuárez\njódete\njúbilo\njúnior\njúralo\njúrame\nlabial\nlabios\nlacayo\nladera\nladies\nladran\nladrar\nladrón\nlaguna\nlahore\nlainey\nlambda\nlancen\nlancer\nlances\nlancha\nlandau\nlandis\nlandon\nlanger\nlanzad\nlanzan\nlanzar\nlanzas\nlapsus\nlaredo\nlargan\nlargar\nlargas\nlargos\nlargue\nlargué\nlarsen\nlarson\nlarvas\nlasaña\nlastre\nlaszlo\nlatido\nlatina\nlatino\nlatour\nlaurel\nlauren\nlaurie\nlavaba\nlavabo\nlavada\nlavado\nlavara\nlavare\nlavará\nlavaré\nlavase\nlaváis\nlavéis\nlaxman\nlayton\nldiota\nleague\nleales\nleamos\nleanne\nlebron\nleches\nlechón\nlecter\nlector\nleemos\nleerla\nleerle\nleerlo\nleerme\nleerte\nleerán\nleerás\nleería\nlegado\nlegajo\nlegión\nleguas\nlehman\nlejana\nlejano\nleland\nlengua\nlennie\nlennon\nlennox\nlenore\nlentas\nlentes\nlentos\nleones\nleonid\nleonie\nleonor\nlerner\nlesión\nlesley\nleslie\nlester\nletras\nlevine\nleyera\nleyere\nleyese\nleíais\nleídas\nleídos\nleímos\nleíste\nliaban\nliabas\nliadas\nliados\nliamos\nliando\nliaoxi\nliaran\nliaras\nliaren\nliares\nliarme\nliaron\nliarán\nliarás\nliaría\nliasen\nliases\nliaste\nlibera\nlibere\nlibero\nliberé\nliberó\nlibido\nlibrar\nlibras\nlibres\nlibros\nlidera\nlideró\nlidiar\nliebre\nliemos\nlienzo\nligada\nligado\nligera\nligero\nlilian\nlillie\nlimita\nlimitó\nlimpia\nlimpie\nlimpio\nlimpié\nlimpió\nlinaje\nlindas\nlinden\nlindos\nlineal\nlineas\nlinton\nlionel\nlipton\nlirios\nlisboa\nlisbon\nlistas\nlisten\nlister\nlistos\nlistón\nlitera\nlitros\nllagas\nllamad\nllaman\nllamar\nllamas\nllamen\nllames\nllanta\nllanto\nllaves\nllegad\nllegan\nllegar\nllegas\nllegue\nllegué\nllenad\nllenan\nllenar\nllenas\nllendo\nllenen\nllenes\nllenos\nllevad\nllevan\nllevar\nllevas\nlleven\nlleves\nllorad\nlloran\nllorar\nlloras\nlloren\nllores\nllorón\nllover\nllovió\nllovía\nllueva\nllueve\nlluvia\nloable\nloción\nlocura\nlograd\nlogran\nlograr\nlogras\nlogren\nlogres\nlogros\nlolita\nlondon\nlonnie\nloomis\nlorena\nlorenz\nlouisa\nlouise\nlounge\nlouvre\nloxley\nlremos\nlubina\nlucero\nluchad\nluchan\nluchar\nluchas\nluchen\nluches\nlucian\nlucido\nlucien\nlucirá\nlucius\nlujosa\nlujoso\nlumbar\nlumbre\nlupita\nlutero\nluzcas\nlyndon\nláctea\nlámina\nlápida\nlátigo\nlávate\nlázaro\nlíbano\nlímite\nlíneas\nlírica\nlóbulo\nlógica\nlógico\nlúcida\nlúcido\nmaceta\nmachos\nmaciza\nmacizo\nmadama\nmadame\nmadera\nmadero\nmadres\nmadrid\nmadsen\nmadura\nmadure\nmaduro\nmagali\nmagica\nmagnus\nmahler\nmahoma\nmaiden\nmailer\nmaisie\nmaitre\nmaizal\nmalaya\nmaldad\nmaleta\nmaleza\nmalibu\nmalibú\nmallas\nmalley\nmalloy\nmalone\nmamada\nmamita\nmanada\nmancha\nmanche\nmanchó\nmandad\nmandan\nmandar\nmandas\nmanden\nmandes\nmandos\nmandón\nmaneja\nmaneje\nmanejo\nmanejé\nmanejó\nmanera\nmangas\nmangos\nmanija\nmanila\nmanita\nmanjar\nmanojo\nmanolo\nmanson\nmantas\nmantel\nmantis\nmantle\nmantra\nmantén\nmanual\nmanuel\nmanías\nmaníes\nmaquis\nmarcad\nmarcan\nmarcar\nmarcas\nmarcel\nmarcha\nmarche\nmarcho\nmarché\nmarchó\nmarcia\nmarcie\nmarcos\nmarcus\nmarear\nmareas\nmareos\nmarfil\nmargen\nmargie\nmarian\nmarica\nmarido\nmariel\nmarina\nmarine\nmarino\nmarion\nmarisa\nmarius\nmarley\nmarlin\nmarlon\nmarnie\nmarple\nmarque\nmarqué\nmarrón\nmartel\nmartes\nmartin\nmartín\nmarvel\nmarvin\nmasaje\nmascar\nmasiva\nmasivo\nmaster\nmataba\nmatada\nmatado\nmatara\nmatare\nmatará\nmataré\nmatase\nmatrix\nmatriz\nmatáis\nmatéis\nmatías\nmaxima\nmaxime\nmaxine\nmayday\nmañana\nmañoso\nmcavoy\nmcbain\nmcbeal\nmccabe\nmccain\nmccall\nmccann\nmccord\nmcgill\nmclean\nmcleod\nmcneil\nmeando\nmechas\nmechón\nmediar\nmedias\nmedici\nmedida\nmedido\nmedina\nmedios\nmedirá\nmediré\nmedusa\nmedían\nmedías\nmegumi\nmejora\nmejore\nmejoro\nmejoré\nmejoró\nmelaza\nmelena\nmellie\nmelman\nmelvin\nmendel\nmendez\nmenear\nmental\nmentas\nmentes\nmentid\nmentir\nmentor\nmentía\nmentís\nmentón\nmenuda\nmenudo\nmeollo\nmerced\nmercer\nmerche\nmercia\nmerece\nmerecí\nmerlin\nmerlyn\nmerlín\nmerrin\nmerton\nmesada\nmesera\nmesero\nmeseta\nmesita\nmesías\nmetano\nmeterá\nmeteré\nmetida\nmetido\nmetros\nmetáis\nmetéis\nmetían\nmetías\nmeyers\nmezcla\nmezcle\nmezclo\nmezclé\nmezcló\nmichel\nmicros\nmidori\nmidáis\nmiedos\nmienta\nmiente\nmiento\nmierda\nmiguel\nmiladi\nmilano\nmilena\nmillar\nmillas\nmiller\nmillie\nmillón\nmilner\nmilord\nmilton\nmimada\nmimado\nmimbre\nmimosa\nminado\nminera\nminero\nminino\nminmei\nminnie\nminori\nmintió\nminute\nminuto\nmiraba\nmirada\nmirado\nmiraos\nmirara\nmirare\nmirará\nmiraré\nmirase\nmirror\nmiráis\nmiréis\nmischa\nmisión\nmismas\nmismos\nmister\nmixtas\nmixtos\nmiyagi\nmobile\nmoción\nmocosa\nmocoso\nmodelo\nmodern\nmofeta\nmoines\nmoisés\nmojada\nmojado\nmojave\nmojito\nmoldes\nmolida\nmolido\nmolina\nmolino\nmollie\nmolloy\nmomias\nmonada\nmonday\nmoneda\nmongol\nmonica\nmonito\nmonjas\nmonjes\nmonroe\nmontad\nmontan\nmontar\nmontas\nmonten\nmontes\nmontez\nmontón\nmonzón\nmooney\nmorada\nmorado\nmordaz\nmorded\nmorder\nmordió\nmordor\nmordía\nmoreau\nmorena\nmoreno\nmorfeo\nmorgan\nmorgue\nmorira\nmorirá\nmoriré\nmoritz\nmorley\nmormón\nmorrie\nmorris\nmorros\nmortal\nmorten\nmortis\nmorton\nmorían\nmorías\nmoscas\nmosley\nmostré\nmostró\nmotiva\nmotivo\nmotora\nmotors\nmoulin\nmoveos\nmoverá\nmoveré\nmovida\nmovido\nmováis\nmovéis\nmovían\nmovías\nmucama\nmuchas\nmuchos\nmucosa\nmudado\nmudara\nmudará\nmudaré\nmueble\nmuecas\nmuelas\nmuelle\nmueran\nmueras\nmuerda\nmuerde\nmuerdo\nmueren\nmueres\nmuerta\nmuerte\nmuerto\nmuesca\nmuevan\nmuevas\nmueven\nmueves\nmulder\nmuleta\nmullen\nmuller\nmultas\nmumbai\nmundos\nmunson\nmurder\nmuriel\nmurray\nmuráis\nmuscle\nmuseos\nmusica\nmuslos\nmutual\nmutuos\nmuñeca\nmuñeco\nmylene\nmyrtle\nmágica\nmágico\nmálaga\nmármol\nmártir\nmáster\nmástil\nmátala\nmátale\nmátalo\nmátame\nmátelo\nmáteme\nmáxima\nmáximo\nmédica\nmédici\nmédico\nmédula\nméjico\nméndez\nmérito\nmétase\nmétela\nmétele\nmételo\nméteme\nmétete\nmétodo\nméxico\nmímica\nmínima\nmínimo\nmírala\nmírale\nmíralo\nmírame\nmírate\nmírela\nmírelo\nmíreme\nmírese\nmísero\nmíster\nmítica\nmítico\nmódulo\nmónaco\nmónica\nmúdate\nmúsica\nmúsico\nnacerá\nnaceré\nnachos\nnacida\nnacido\nnación\nnacéis\nnacían\nnacías\nnadaba\nnadada\nnadado\nnadara\nnadare\nnadará\nnadaré\nnadase\nnadine\nnadáis\nnadéis\nnaipes\nnalgas\nnapier\nnarcos\nnarnia\nnaruse\nnaruto\nnascar\nnation\nnativa\nnativo\nnavaja\nnavajo\nnavega\nnavego\nnavegó\nnavíos\nnazcan\nnazcas\nnecios\nneelix\nnegaba\nnegada\nnegado\nnegara\nnegare\nnegará\nnegaré\nnegase\nnegras\nnegros\nnegáis\nnellie\nnelson\nnenaza\nnenita\nnervio\nnestlé\nnestor\nneural\nneutro\nnevaba\nnevada\nnevado\nnevara\nnevare\nnevará\nnevase\nnevera\nnevers\nnevins\nnicola\nnicole\nnidito\nniebla\nniegan\nniegas\nniegue\nnietas\nnietos\nnievan\nnieven\nnieves\nninfas\nningún\nninjas\nniñato\nniñera\nniñero\nniñita\nniñito\nnobles\nnoches\nnoción\nnoelle\nnombra\nnombre\nnombro\nnombró\nnomine\nnomino\nnonato\nnoonan\nnooooo\nnoqueó\nnoreen\nnormal\nnorman\nnormas\nnormie\nnorrie\nnorris\nnorton\nnostra\nnotaba\nnotado\nnotara\nnotará\nnovata\nnovato\nnovela\nnovena\nnoveno\nnovias\nnovios\nnueces\nnuevas\nnueves\nnuevos\nnumber\nnutria\nnáusea\nnéctar\nnéstor\nníquel\nnómada\nnómina\nnúcleo\nnúmero\nobispo\nobjeto\nobliga\nobligo\nobligó\nobrera\nobrero\nobtuve\nobtuvo\nobvias\nobvios\nocioso\noctava\noctavo\nocular\noculta\noculte\noculto\noculté\nocultó\nocupan\nocupar\nocupas\nocupen\nocupes\nocurra\nocurre\nocurro\nocurrí\nocéano\nodiaba\nodiado\nodiara\nodiará\nodiaré\nodiosa\nodioso\nodisea\nodiseo\nofelia\nofenda\nofende\nofendo\nofendí\nofensa\noferta\noficio\nofrece\nofrecí\noigáis\noiréis\noirían\noirías\nojeada\nojeras\nojitos\nojivas\nolamos\noleada\noleaje\nolemos\nolerla\nolerlo\nolerte\nolerán\nolerás\nolería\nolfato\nolidas\nolidos\noliera\noliere\noliese\nolimos\nolimpo\noliste\noliver\nolivia\nolivos\nolores\nolvida\nolvide\nolvido\nolvidé\nolvidó\nolíais\nomitir\nonline\nopción\noperan\noperar\nopinan\nopinar\nopinas\noponen\noponer\nopones\noponga\nopongo\noponía\noporto\noprime\noptado\norador\norales\noramos\norando\norange\nordena\nordene\nordeno\nordené\nordenó\noregon\noregón\norejas\noremos\noreste\norgías\norigen\norilla\norinal\norinar\norines\norsini\nortega\norugas\nosadía\nosborn\noscars\noscura\noscuro\nosgood\nosiris\nositos\nostras\notorga\notorgó\novario\novejas\noverol\noxford\noyendo\noyente\noyeran\noyeras\noyeren\noyeres\noyeron\noyesen\noyeses\noíamos\noírlas\noírlos\noírnos\npacino\npactar\npactos\npadece\npadres\npaella\npagaba\npagada\npagado\npagana\npagano\npagara\npagare\npagará\npagaré\npagase\npaguen\npagues\npagáis\npajero\npajita\npalace\npaleta\npaleto\npalito\npaliza\npalmas\npalmer\npaloma\npalomo\npamela\npanamá\npancho\npandas\npandey\npanzer\npapada\npapaya\npapito\nparaba\nparace\nparada\nparado\nparara\nparare\nparará\npararé\nparase\nparche\npardon\nparece\nparecí\npareja\nparejo\nparias\nparido\nparque\nparris\npartan\nparten\npartes\npartir\npartió\nparton\npartos\npartía\nparáis\nparéis\npasaba\npasada\npasado\npasaje\npasara\npasare\npasará\npasaré\npasase\npascal\npascua\npasean\npasear\npaseas\npaseos\npasito\npasiva\npasivo\npasión\npastar\npastas\npastel\npastor\npastos\npasáis\npaséis\npatada\npatata\npatean\npatear\npateas\npateen\npatina\npatios\npatito\npatoso\npatria\npatris\npatrón\npaulie\npausas\npautas\npaxton\npayaso\npayson\npayton\npaíses\npearce\npeatón\npecado\npecera\npechos\npedazo\npedida\npedido\npedirá\npediré\npedían\npedías\npegaba\npegada\npegado\npegara\npegare\npegará\npegaré\npegase\npegaso\npeguen\npegues\npegáis\npeinad\npeinan\npeinar\npeinas\npeinen\npeines\npelada\npelado\npelaje\npelean\npelear\npeleas\npeleen\npelees\npelele\npelota\npeluca\npeluda\npeludo\npelusa\npelvis\npenner\npenosa\npenoso\npensad\npensar\npensas\npensás\npeones\npeople\npeores\npepino\npepita\npepito\npercha\nperded\nperder\nperdiz\nperdió\nperdía\nperdón\nperece\npereza\nperfil\nperico\nperito\nperlas\npernos\nperoné\nperras\nperrin\nperros\npersas\nperseo\npersia\npesaba\npesada\npesado\npesara\npesare\npesará\npesaré\npesase\npescan\npescar\npescas\npesqué\npestes\npesáis\npeséis\npetaca\npeters\npetrie\npeyote\npeyton\npianos\npicada\npicado\npicard\npicchu\npichón\npidáis\npiedad\npiedra\npieles\npiensa\npiense\npienso\npierce\npierda\npierde\npierdo\npierna\npierre\npieter\npietro\npiezas\npigmeo\npijama\npilato\npileta\npillan\npillar\npillas\npillen\npillos\npiloto\npincel\npincha\npinche\npincho\npinchó\npintad\npintan\npintar\npintas\npinten\npintes\npintor\npinzas\npiojos\npirado\npirata\npiraña\npisaba\npisada\npisado\npisara\npisare\npisará\npisaré\npisase\npiscis\npistas\npistón\npisáis\npiséis\npitada\npitido\npitufo\npiñata\nplacas\nplacer\nplagas\nplagio\nplanas\nplanea\nplanee\nplaneo\nplanes\nplaneé\nplaneó\nplanos\nplanta\nplanto\nplanté\nplantó\nplasma\nplasta\nplatea\nplatos\nplatón\nplayas\nplayer\nplazas\nplazca\nplazos\nplease\nplegad\nplegar\nplegué\npleito\npliega\npliego\nplumas\nplural\nplutón\npoblad\npoblar\npobres\npoción\npodias\npodida\npodido\npodras\npodrid\npodrir\npodrán\npodrás\npodría\npodrís\npodáis\npodéis\npodían\npodías\npoemas\npoesía\npoetas\npoints\npolaca\npolaco\npolice\npollas\npollos\npolvos\npomada\npomelo\npompas\nponche\nponcho\nponcio\npondrá\npondré\nponeos\npongan\npongas\nponlas\nponlos\nponéis\nponían\nponías\npoodle\npootie\npopeye\nporche\nporque\nporras\nporros\nportal\nportan\nportar\nportas\nporter\nportes\nportia\nportón\nposada\nposado\nposeen\nposeer\nposees\nposeyó\nposeía\nposner\npostal\nposter\npostes\npostor\npostre\npotros\nprados\nprasad\npraxis\nprecio\nprecoz\npreeti\npremio\nprenda\nprende\nprendo\nprendí\nprensa\npresas\npresos\npresta\npreste\npresto\npresté\nprestó\nprever\nprevia\nprevio\nprieto\nprimas\nprimer\nprimos\nprince\nprisas\nprisma\nprivar\nprobad\nprobar\nproeza\npronta\npronto\npropia\npropio\npropón\nprotón\nprovee\nprueba\npruebe\npruebo\nprusia\npsique\npsycho\npudran\npudras\npudren\npudrir\npudrió\npuebla\npueble\npueblo\npuedan\npuedas\npueden\npuedes\npuedra\npuedre\npuedro\npuente\npuerca\npuerco\npuerta\npuerto\npuesta\npuesto\npulcro\npulgar\npulgas\npulido\npulmón\npulpos\npulsar\npulsos\npuntas\npuntos\npunzón\npupila\npupilo\npureza\npurgar\npurple\nputada\nputita\npuñado\npágale\npágame\npágina\npájaro\npálida\npálido\npánico\npárala\npáralo\npáramo\npárate\npárese\npásala\npásale\npásalo\npásame\npásate\npáseme\npégale\npégame\npégate\npésame\npésima\npésimo\npétalo\npícara\npícaro\npídale\npídele\npídelo\npídeme\npóliza\npóquer\npóster\npúbico\nquayle\nquebré\nquebró\nquedad\nquedan\nquedar\nquedas\nqueden\nquedes\nqueens\nquejad\nquejan\nquejar\nquejas\nquejen\nquejes\nquemad\nqueman\nquemar\nquemas\nquemen\nquemes\nquepan\nquepas\nquered\nquerer\nqueres\nquerrá\nquerré\nquerés\nquería\nquesos\nquiche\nquicio\nquiera\nquiere\nquiero\nquieta\nquieto\nquilla\nquimio\nquince\nquinta\nquinto\nquique\nquiste\nquitad\nquitan\nquitar\nquitas\nquiten\nquites\nquizas\nquizás\nrabiar\nrabino\nrachel\nrachid\nracial\nracimo\nracine\nración\nradial\nradica\nradios\nradley\nrafael\nragnar\nraider\nrainer\nraines\nrainey\nrajado\nramera\nramiro\nramita\nramona\nramone\nrampas\nramsay\nramsey\nramsés\nrancho\nrancia\nrancio\nrandal\nranger\nrangos\nranura\nranvir\nrapada\nrapear\nrapero\nraptar\nraptor\nraquel\nrareza\nrarito\nrascar\nrascas\nrasgar\nrasgos\nrasmus\nraspar\nrastas\nrastro\nratero\nratito\nravens\nrayado\nraydor\nraylan\nrazona\nraíces\nraíles\nreacio\nreader\nreagan\nreales\nreaper\nrebaja\nrebaño\nrebeca\nrebela\nrebosa\nrebota\nrebote\nrebotó\nrecado\nrecaer\nrecelo\nreceso\nreceta\nrecetó\nreciba\nrecibe\nrecibo\nrecibí\nrecita\nrecién\nrecoge\nrecogí\nrecoja\nrecojo\nrecord\nrecreo\nrectal\nrectas\nrector\nrectos\nredada\nreduce\nreduje\nredujo\nreeves\nreferí\nrefrán\nregaba\nregada\nregado\nregala\nregale\nregalo\nregalé\nregaló\nregara\nregare\nregará\nregaré\nregase\nregata\nregazo\nregaña\nregaño\nregida\nregido\nregina\nregirá\nregiré\nregión\nreglas\nregula\nregáis\nregían\nregías\nrehusó\nrehúsa\nrehúso\nreiden\nreinar\nreinas\nreinos\nreirse\nreirte\nreirán\nreirás\nreiría\nrelaja\nrelaje\nrelajo\nrelajé\nrelajó\nrelato\nrelevo\nremate\nremera\nremesa\nremite\nremojo\nremota\nremoto\nrenace\nrenard\nrenata\nrenato\nrenaud\nrencor\nrendid\nrendir\nrendía\nrendís\nrennie\nrenoir\nrenové\nrenovó\nrentar\nrentas\nrepara\nrepare\nreparo\nreparé\nreparó\nrepaso\nrepetí\nrepisa\nrepita\nrepite\nrepito\nreposa\nreposo\nreptil\nresaca\nreseña\nreside\nresina\nrestan\nreston\nrestos\nresume\nretado\nretina\nretira\nretire\nretiro\nretiré\nretiró\nretoño\nretuvo\nreuben\nreunid\nreunir\nreunió\nreunía\nreunís\nrevela\nrevele\nrevelo\nreveló\nrevere\nrevisa\nrevise\nreviso\nrevisé\nrevisó\nrevive\nrevoir\nrezaba\nrezado\nrezaré\nreíais\nreídas\nreídos\nreímos\nreírme\nreírse\nreírte\nreíste\nreñida\nreñido\nreñirá\nreñiré\nreñían\nreñías\nreúnan\nreúnas\nreúnen\nreúnes\nrhodes\nrhonda\nriamos\nribera\nrichie\nricura\nridley\nriegan\nriegas\nriegue\nrieles\nrienda\nriendo\nrieran\nrieras\nrieren\nrieres\nrieron\nriesen\nrieses\nriesgo\nrifles\nrijáis\nrincón\nrindan\nrindas\nrinden\nrindes\nrindió\nripley\nrisita\nritmos\nritual\nrivera\nrivers\nrizada\nrizado\nriñera\nriñere\nriñese\nriñáis\nrobaba\nrobada\nrobado\nrobara\nrobare\nrobará\nrobaré\nrobase\nrobles\nrobots\nrobson\nrobáis\nrobéis\nrocher\nrociad\nrociar\nrocosa\nrocoso\nrocían\nrocías\nrocíen\nrocíes\nrodado\nrodaja\nrodaje\nrodean\nrodear\nrodeen\nrodeos\nrodger\nrodney\nroedor\nrogaba\nrogada\nrogado\nrogara\nrogare\nrogará\nrogaré\nrogase\nrogers\nrogáis\nrojizo\nroland\nroller\nrollie\nrollin\nrollos\nromana\nromano\nromero\nromney\nrompan\nrompas\nromped\nrompen\nromper\nrompes\nrompió\nrompía\nronald\nroncar\nroncas\nrondar\nrondas\nronnie\nronson\nrooney\nropero\nrosada\nrosado\nroscoe\nrosina\nrosita\nroslyn\nrostro\nrotura\nrounds\nrouter\nrovere\nrozado\nroñoso\nruanda\nrubens\nrubias\nrubios\nrubita\nrublos\nrubíes\nrudeza\nruedan\nruedas\nruegan\nruegas\nruegos\nruegue\nrufián\nrugido\nruidos\nruinas\nruleta\nrumana\nrumano\nrumple\nrunner\nrupaul\nrupias\nrutina\nrydell\nryland\nrábano\nráfaga\nrápida\nrápido\nrécord\nríanse\nrígida\nrígido\nrómulo\nrótula\nsabana\nsabias\nsabida\nsabido\nsabina\nsabine\nsabios\nsables\nsabrán\nsabrás\nsabría\nsabéis\nsabían\nsabías\nsacaba\nsacada\nsacado\nsacara\nsacare\nsacará\nsacaré\nsacase\nsachin\nsaciar\nsacuda\nsacude\nsacudo\nsacáis\nsadler\nsafari\nsahara\nsaigon\nsaigón\nsailor\nsaints\nsalada\nsalado\nsalame\nsalami\nsaldar\nsaldrá\nsaldré\nsalero\nsalgan\nsalgas\nsalida\nsalido\nsalina\nsalino\nsalita\nsaliva\nsallie\nsalman\nsalmos\nsalmón\nsalomé\nsaloon\nsalsas\nsaltad\nsaltan\nsaltar\nsaltas\nsalten\nsalter\nsaltes\nsaltos\nsaluda\nsalude\nsaludo\nsaludé\nsaludó\nsalvad\nsalvan\nsalvar\nsalvas\nsalven\nsalves\nsalvia\nsalvos\nsalían\nsalías\nsamara\nsameer\nsamira\nsamson\nsamuel\nsanada\nsanado\nsanará\nsancho\nsancti\nsander\nsandor\nsandra\nsandro\nsandía\nsangra\nsangre\nsangro\nsangró\nsanjay\nsansón\nsantas\nsantos\nsaquen\nsaqueo\nsaques\nsargen\nsarita\nsartre\nsartén\nsastre\nsatomi\nsauces\nsauron\nsavage\nsavino\nsayers\nschool\nscouts\nscylla\nseamos\nseamus\nseason\nseaver\nsecaba\nsecada\nsecado\nsecara\nsecare\nsecará\nsecaré\nsecase\nsecond\nsectas\nsector\nsecuaz\nsecáis\nsedada\nsedado\nsedona\nsedoso\nseduce\nsedujo\nseeley\nsegaba\nsegada\nsegado\nsegara\nsegare\nsegará\nsegaré\nsegase\nseguid\nseguir\nsegura\nseguro\nseguía\nseguís\nsegáis\nseises\nselena\nselfie\nselina\nsellar\nsellen\nseller\nsellos\nselvas\nsemana\nsembré\nsembró\nsemper\nsenado\nsenior\nsennin\nsenpai\nsensei\nsensor\nsentad\nsentar\nsentid\nsentir\nsentía\nsentís\nsepara\nsepare\nseparo\nseparé\nseparó\nsepsis\nsepáis\nsequen\nseques\nsequía\nserbia\nserbio\nserena\nsereno\nsergei\nsergey\nsergio\nserial\nserias\nseries\nserios\nsermón\nsernos\nserrín\nservid\nservil\nservir\nservía\nservís\nseréis\nserían\nserías\nsesión\nsevera\nsevero\nsexual\nseñala\nseñale\nseñalo\nseñalé\nseñaló\nseñora\nsforza\nsibley\nsidney\nsiegan\nsiegas\nsiegel\nsiegue\nsiendo\nsienna\nsienta\nsiente\nsiento\nsierra\nsierva\nsiervo\nsiesta\nsietes\nsigilo\nsiglas\nsiglos\nsignor\nsignos\nsigrid\nsiguen\nsigues\nsiguió\nsigurd\nsigáis\nsilbar\nsilene\nsillas\nsillón\nsilver\nsilvia\nsilvio\nsimbad\nsimcoe\nsimeon\nsimios\nsimona\nsimone\nsimons\nsimple\nsimran\nsimula\nsinbad\nsincro\nsinfín\nsinger\nsingle\nsintió\nsirena\nsirios\nsirius\nsirope\nsirvan\nsirvas\nsirven\nsirves\nsirvió\nsister\nsitios\nsituad\nsituar\nsitúan\nsitúas\nsitúen\nsitúes\nslater\nsledge\nsloane\nsmalls\nsmiley\nsnyder\nsoames\nsobran\nsobras\nsobres\nsobria\nsobrio\nsoccer\nsocial\nsocios\nsodoma\nsolano\nsolapa\nsoldar\nsoleil\nsolerá\nsoleré\nsolida\nsolido\nsolita\nsolito\nsoltad\nsoltar\nsoláis\nsoléis\nsolían\nsolías\nsombra\nsomete\nsonaba\nsonada\nsonado\nsonara\nsonare\nsonará\nsonaré\nsonase\nsonata\nsondas\nsondeo\nsondra\nsoneto\nsonido\nsonora\nsonoro\nsonreí\nsonrió\nsonría\nsonríe\nsonrío\nsonríé\nsonáis\nsonéis\nsoplan\nsoplar\nsoplón\nsorbos\nsordos\nsorete\nsorteo\nsosegó\nsostén\nsotana\nsoñaba\nsoñada\nsoñado\nsoñara\nsoñare\nsoñará\nsoñaré\nsoñase\nsoñáis\nsoñéis\nspears\nspence\nspicer\nspider\nspidey\nsports\nsquare\nstacey\nstacie\nstalin\nstanis\nstaten\nstatus\nsteele\nstefan\nstella\nsteven\nstevie\nstiles\nstoner\nstones\nstrand\nstroud\nstudio\nstupid\nstyles\nsuarez\nsuaves\nsubaru\nsubida\nsubido\nsubirá\nsubiré\nsubáis\nsubían\nsubías\nsuceda\nsucede\nsucedo\nsucedí\nsuceso\nsucias\nsucios\nsudada\nsudado\nsuecas\nsuecia\nsuecos\nsuegra\nsuegro\nsuelan\nsuelas\nsueldo\nsuelen\nsueles\nsuelos\nsuelta\nsuelte\nsuelto\nsuenan\nsuenas\nsuenen\nsuenes\nsuerte\nsueñan\nsueñas\nsueñen\nsueñes\nsueños\nsufran\nsufras\nsufren\nsufres\nsufrid\nsufrir\nsufrió\nsufría\nsufrís\nsugerí\nsuites\nsuizos\nsujeta\nsujete\nsujeto\nsultán\nsumado\nsumida\nsumido\nsumisa\nsumiso\nsumner\nsunbae\nsunday\nsupera\nsupere\nsupero\nsuperé\nsuperó\nsupone\nsupuse\nsupuso\nsurcos\nsureña\nsureño\nsurgen\nsurgir\nsurgió\nsurrey\nsusana\nsustos\nsutura\nsuárez\nsuéter\nsydney\nsylvia\nsylvie\nsábado\nsábana\nsácala\nsácale\nsácalo\nsácame\nsácate\nsádica\nsádico\nsátira\nsécate\nsémola\nsésamo\nsídney\nsígame\nsílaba\nsódico\nsólida\nsólido\nsóller\nsónica\nsónico\nsótano\nsúbase\nsúbela\nsúbele\nsúbelo\nsúbeme\nsúbete\nsúbita\nsúbito\nsúcubo\ntabaco\ntablas\ntablón\ntacaña\ntacaño\ntachar\ntachán\ntacoma\ntaelon\ntahití\ntaipei\ntajada\ntallar\ntallas\ntaller\ntallis\ntallos\ntalmud\ntalvez\ntamara\ntamaño\ntambor\ntampón\ntamsin\ntamura\ntangas\ntanner\ntanque\ntantas\ntantos\ntapada\ntapado\ntapete\ntarada\ntarado\ntardad\ntardan\ntardar\ntardas\ntarden\ntardes\ntardis\ntardía\ntardío\ntareas\ntarifa\ntarima\ntarros\ntartas\ntarzan\ntarzán\ntatara\ntatsuo\ntaurus\ntaylor\nteague\nteatro\ntechos\nteclas\nteeger\ntejado\ntejano\ntejido\nteller\ntemblé\ntembló\ntemerá\ntemeré\ntemida\ntemido\ntemple\ntemplo\ntemáis\nteméis\ntemían\ntemías\ntended\ntender\ntendió\ntendrá\ntendré\ntendía\ntendón\ntengan\ntengas\ntenida\ntenido\ntennis\ntensas\ntensos\ntentar\ntenzin\ntenéis\ntenían\ntenías\nteoría\ntercer\ntercio\ntercos\nteresa\ntermal\ntermas\nterror\nterrón\ntesoro\ntetera\ntetona\ntextil\ntextos\nteñida\nteñido\nteñirá\nteñiré\nteñían\nteñías\ntiempo\ntienda\ntiende\ntiendo\ntienen\ntienes\ntienta\ntierna\ntierno\ntierra\ntigres\ntijera\ntimado\ntimbre\ntinder\ntintas\ntintín\ntipejo\ntiraba\ntirada\ntirado\ntirano\ntirara\ntirare\ntirará\ntiraré\ntirase\ntirita\ntiráis\ntiréis\ntitula\ntiñera\ntiñere\ntiñese\ntiñáis\ntoalla\ntobias\ntobías\ntocaba\ntocada\ntocado\ntocara\ntocare\ntocará\ntocaré\ntocase\ntocino\ntocáis\ntoledo\ntolera\ntolero\ntomaba\ntomada\ntomado\ntomaos\ntomara\ntomare\ntomará\ntomaré\ntomase\ntomate\ntomáis\ntoméis\ntonino\ntontas\ntontos\ntontín\ntontón\ntopado\ntoquen\ntoques\ntorben\ntorced\ntorcer\ntorció\ntorcía\ntorero\ntorneo\ntorpes\ntorres\ntorrio\ntortas\ntostad\ntostar\ntouché\ntoulon\ntoxina\ntoyota\ntrabar\ntrabas\ntracey\ntracto\ntraerá\ntraeré\ntragan\ntragar\ntragas\ntrager\ntragos\ntrague\ntragué\ntraiga\ntraigo\ntrajes\ntraman\ntramas\ntramos\ntrampa\ntrance\ntrapos\ntraste\ntrasto\ntratad\ntratan\ntratar\ntratas\ntraten\ntrates\ntratos\ntrauma\ntraves\ntravez\ntravis\ntravés\ntrazar\ntrazas\ntrazos\ntraéis\ntraían\ntraías\ntraída\ntraído\ntrecho\ntregua\ntrenes\ntrenza\ntrepar\ntrevor\ntribal\ntribus\ntricia\ntrineo\ntripas\ntriple\ntriste\ntritón\ntrivia\ntrixie\ntrizas\ntroels\ntrofeo\ntrolls\ntrompa\ntrompo\ntronco\ntronos\ntropas\ntrotar\ntrozos\ntrucha\ntrucos\ntrueno\ntrufas\ntrullo\ntruman\ntráela\ntráele\ntráelo\ntráeme\ntráete\ntrébol\ntríada\ntucson\ntuerca\ntuerce\ntuerto\ntuerza\ntuerzo\ntuesta\ntueste\ntuesto\ntullio\ntumbar\ntumbas\ntumbos\ntundra\nturbia\nturbio\nturcas\nturcos\nturner\nturnos\nturtle\ntutela\ntutora\ntyrell\ntyrone\ntáctil\ntánger\ntápate\ntátara\ntímida\ntímido\ntípica\ntípico\ntírala\ntírale\ntíralo\ntírame\ntírate\ntírela\ntítere\ntítulo\ntócala\ntócalo\ntócame\ntómala\ntómale\ntómalo\ntómame\ntómate\ntómela\ntómelo\ntómese\ntónica\ntónico\ntópico\ntóxica\ntóxico\ntúnica\nubicar\nuchiha\nuganda\nuhtred\nulises\nultron\numbral\nunamos\nunidad\nunidas\nunidos\nuniera\nuniere\nuniese\nunimos\nunirme\nuniros\nunirse\nunirte\nunirán\nunirás\nuniría\nuniste\nunited\nuníais\nuranio\nurbana\nurbano\nurraca\nursula\nusaban\nusabas\nusadas\nusados\nusamos\nusando\nusanza\nusaran\nusaras\nusaren\nusares\nusarla\nusarlo\nusarme\nusaron\nusarse\nusarte\nusarán\nusarás\nusaría\nusasen\nusases\nusaste\nusemos\nutopía\nvaciad\nvaciar\nvacuna\nvacían\nvacías\nvacíen\nvacíes\nvacíos\nvagina\nvainas\nvaldez\nvaldrá\nvaldré\nvalens\nvalera\nvalgan\nvalgas\nvalida\nvalido\nvalija\nvallas\nvalles\nvalley\nvalora\nvaloro\nvaléis\nvalían\nvalías\nvarada\nvarado\nvargas\nvariad\nvariar\nvarias\nvarios\nvarita\nvarían\nvarías\nvaríen\nvaríes\nvasija\nvasili\nvasito\nvastas\nvastos\nvatios\nvayáis\nveamos\nvecina\nvecino\nvector\nvegana\nvegano\nvegeta\nveinte\nvejiga\nvelada\nvelcro\nvelero\nvellos\nvenado\nvenced\nvencen\nvencer\nvences\nvenció\nvencía\nvendan\nvendas\nvended\nvenden\nvender\nvendes\nvendió\nvendrá\nvendré\nvendía\nveneno\nvengan\nvengar\nvengas\nvenger\nvenice\nvenida\nvenido\nventas\nvenzan\nvenzas\nvenían\nvenías\nverano\nverbal\nverbos\nverdad\nverdes\nvereda\nvergas\nverlas\nverles\nverlos\nvernon\nvernos\nverona\nversos\nversus\nverted\nverter\nvertió\nvertía\nveréis\nverían\nverías\nvestid\nvestir\nvestía\nvestís\nveíais\nviable\nviagra\nviajad\nviajan\nviajar\nviajas\nviajen\nviajes\nviales\nvibrar\nvicios\nvictor\nvideos\nvidrio\nvieira\nviejas\nviejos\nviendo\nvienen\nvienes\nvienna\nviento\nvieran\nvieras\nvieren\nvieres\nvieron\nvierta\nvierte\nvierto\nviesen\nvieses\nvigata\nvigila\nvigile\nvigilo\nvigilé\nvigiló\nvillas\nvinilo\nvinnie\nviolan\nviolar\nviolas\nviolen\nviolín\nvirgen\nvirgil\nvirgin\nvirrey\nvirtud\nvisado\nvisera\nvisita\nvisite\nvisito\nvisité\nvisitó\nvisión\nvistan\nvistas\nvisten\nvistes\nvistió\nvistos\nvisual\nviudas\nvivero\nvivian\nvivida\nvivido\nvivien\nvivirá\nviviré\nvivito\nviváis\nvivían\nvivías\nviñedo\nvocero\nvogler\nvolaba\nvolada\nvolado\nvolara\nvolare\nvolará\nvolaré\nvolase\nvolcad\nvolcar\nvolcán\nvolqué\nvoltea\nvolteo\nvolteó\nvolved\nvolver\nvolvió\nvolvía\nvoláis\nvoléis\nvomita\nvomite\nvomito\nvomité\nvomitó\nvoodoo\nvorlon\nvotado\nvotará\nvotaré\nvoyage\nvuelan\nvuelas\nvuelca\nvuelco\nvuelen\nvueles\nvuelos\nvuelta\nvuelto\nvuelva\nvuelve\nvuelvo\nvulgar\nválida\nválido\nváyase\nvéanlo\nvíbora\nvíctor\nvídeos\nvómito\nxander\nxavier\nyahora\nyamada\nyamato\nyancey\nyanqui\nyardas\nyasmin\nyeguas\nyergan\nyergas\nyergue\nyerran\nyerras\nyerren\nyerres\nyoichi\nyonqui\nyuanes\nyunque\nyvonne\nzafiro\nzaheer\nzancos\nzander\nzanjas\nzapata\nzapato\nzarina\nzarpar\nzarpas\nzelena\nzolana\nzombie\nzombis\nzorras\nzorros\nzuecos\nábrala\nábralo\nábrela\nábrelo\nábreme\nábrete\nácidos\náfrica\nágiles\náguila\nálamos\nálvaro\námbito\nándale\nándate\nándele\nángela\nángelo\nángulo\nánimos\nántrax\nárabes\nártico\náspera\náspero\nátomos\néchala\néchale\néchalo\néchame\néchate\néchele\néchese\népicas\népocas\néramos\néticas\néticos\nétnica\nétnico\néxitos\níbamos\nídolos\nímpetu\níndice\níndico\níndole\níntima\níntimo\nóptica\nóptico\nóptima\nóptimo\nórbita\nórgano\nóvulos\núlcera\núltima\núltimo\núnanse\núnicas\núnicos\núrsula\nútiles",
   7: "abanico\nabarcar\nabatida\nabatido\nabdomen\nabierta\nabierto\nabigail\nabilene\nabogada\nabogado\nabordar\nabortar\naborten\nabortos\nabraces\nabramos\nabrazan\nabrazar\nabrazas\nabrazos\nabridor\nabriera\nabriere\nabriese\nabrigos\nabrimos\nabrirla\nabrirle\nabrirlo\nabrirme\nabrirse\nabrirte\nabrirán\nabrirás\nabriría\nabriste\nabríais\nabsceso\nabsenta\nabsolví\nabsorbe\nabsorto\nabsurda\nabsurdo\nabuelas\nabuelos\nabundan\naburren\naburres\naburrir\naburrió\naburría\nabusaba\nabusada\nabusado\nabusivo\nacababa\nacabada\nacabado\nacabara\nacabare\nacabará\nacabaré\nacabase\nacabáis\nacabéis\nacallar\nacampar\nacceder\naccedió\naccesos\nacechan\nacechar\naceites\nacelera\nacelere\naceleró\nacentos\nacentué\nacentuó\nacentúa\nacentúe\nacentúo\naceptad\naceptan\naceptar\naceptas\nacepten\naceptes\nacercad\nacercan\nacercar\nacercas\nacerque\nacerqué\nacertad\nacertar\nacetona\naceveda\nachille\nacierta\nacierte\nacierto\naclarar\nacogida\nacogido\nacomoda\nacordad\nacordar\nacordes\nacordás\nacortar\nacosaba\nacosada\nacosado\nacostad\nacostar\nactitud\nactivan\nactivar\nactivas\nactiven\nactivos\nactores\nactuaba\nactuada\nactuado\nactuara\nactuare\nactuará\nactuaré\nactuase\nactuáis\nactuéis\nacuario\nacudido\nacudirá\nacuerda\nacuerde\nacuerdo\nacuesta\nacueste\nacuesto\nacumula\nacusaba\nacusada\nacusado\nacusará\nacusaré\nacábalo\nadalind\nadaptan\nadaptar\nadebisi\nadelina\nadeline\nadentro\naderezo\nadición\nadictos\nadivina\nadivine\nadivino\nadiviné\nadivinó\nadjunta\nadjunto\nadmiran\nadmirar\nadmiras\nadmitan\nadmitas\nadmiten\nadmites\nadmitid\nadmitir\nadmitió\nadmitía\nadmitís\nadoptar\nadoraba\nadorada\nadorado\nadornar\nadornos\nadquirí\nadriana\nadriano\naduanas\nadultas\nadultos\nadvertí\naerosol\nafectan\nafectar\nafecten\nafectos\nafeitar\nafeitas\naferran\naferras\nafganos\nafiches\nafición\nafilada\nafilado\nafinado\nafirmad\nafirman\nafirmar\nafirmas\nafirmen\nafirmes\naflojar\nafrenta\nafronta\nafueras\nagallas\nagarran\nagarrar\nagarras\nagarren\nagarres\nagencia\nagendas\nagentes\nagitada\nagitado\nagotada\nagotado\nagradan\nagradar\nagradas\nagravio\nagredir\nagredió\nagregar\nagregas\nagregue\nagregué\nagresor\naguanta\naguante\naguanto\naguanté\naguantó\naguarda\naguarde\nagudeza\naguijón\naguilar\nagujero\nagustín\nahijada\nahijado\nahogaba\nahogada\nahogado\nahogara\nahogará\nahogues\nahorcar\nahorita\nahorrad\nahorran\nahorrar\nahorras\nahorren\nahorres\nahorros\nahumada\nahumado\nainsley\naislada\naislado\najedrez\najetreo\najustan\najustar\najusten\najustes\nalabado\nalabama\nalacena\naladino\nalambre\nalameda\nalarcón\nalargar\nalarmas\nalarmes\nalbacea\nalbania\nalbanés\nalbañil\nalberca\nalberga\nalberta\nalberto\nalcaide\nalcalde\nalcance\nalcancé\nalcanza\nalcanzo\nalcanzó\nalcohol\nalcázar\nalegato\nalegran\nalegrar\nalegras\nalegres\nalegría\nalejaba\nalejada\nalejado\nalejaos\nalejara\nalejará\nalejaré\naleluya\nalemana\nalentad\nalentar\nalergia\nalertar\nalertas\nalfalfa\nalfiler\nalfonso\nalfredo\nalférez\nalgodón\nalguien\nalgunas\nalgunos\naliadas\naliados\nalianza\nalienta\naliente\naliento\nalimaña\nalinean\nalinear\nalistar\naliviar\nallanar\nallegra\nallende\nallison\nalmacén\nalmeida\nalmejas\nalmenos\nalmidón\nalmorcé\nalmorzó\nalocada\nalocado\nalojaba\nalojada\nalojado\nalondra\nalquien\nalquila\nalquile\nalquilo\nalquilé\nalquiló\naltavoz\nalteran\nalterar\nalteres\nalterna\naltitud\nalturas\nalubias\nalumbra\nalumnas\nalumnos\nalusión\nalvarez\naléjalo\naléjate\naléjese\namabais\namables\namanece\namantes\namapola\namarais\namareis\namargas\namargos\namarlos\namarnos\namarrar\namarras\namaréis\namarían\namarías\namaseis\namateur\namazona\namañado\namberes\nambigua\nambiguo\nambrose\namenace\namenacé\namenaza\namenazó\namerita\namianto\namistad\namnesia\namorosa\namoroso\namoríos\nampliad\nampliar\namplias\namplios\namplían\namplías\namplíen\namplíes\nampolla\namputar\namuleto\namérica\nanalice\nanalicé\nanaliza\nanalizo\nanalizó\nanchoas\nanchura\nanciana\nanciano\nanclado\nandaban\nandabas\nandadas\nandados\nandamio\nandamos\nandando\nandante\nandarán\nandarás\nandaría\nandemos\nandreas\nanfibio\nangeles\nangelus\nangosto\nanguila\nangular\nanhelan\nanhelos\nanillos\nanimaba\nanimada\nanimado\nanimará\nannabel\nanormal\nanotado\nanotaré\nanselmo\nansiaba\nansiosa\nansioso\nantenas\nantigua\nantiguo\nantoine\nantojos\nantonia\nantonio\nanuales\nanuario\nanulada\nanulado\nanuncia\nanuncie\nanuncio\nanuncié\nanunció\nanzuelo\nanímate\nanímese\nanónima\nanónimo\nanótalo\napaches\napagaba\napagada\napagado\napagara\napagare\napagará\napagaré\napagase\napaguen\napagues\napagáis\naparato\naparcar\naparece\naparecí\naparejo\naparqué\napartad\napartan\napartar\napartas\naparten\napartes\napañado\napañaré\napegada\napegado\napenada\napenado\napestan\napestar\napestas\napetece\napetito\naplacar\naplasta\naplaste\naplasto\naplasté\naplastó\naplaude\naplaudo\naplauso\naplazar\naplican\naplicar\naplique\napodado\napodera\napoderó\naportar\napostad\napostar\napoyaba\napoyada\napoyado\napoyara\napoyare\napoyará\napoyaré\napoyase\napoyáis\napoyéis\naprecia\naprecie\naprecio\napremia\naprenda\naprende\naprendo\naprendí\napretad\napretar\napretón\naprieta\napriete\naprieto\naprobad\naprobar\naprueba\napruebe\napruebo\naptitud\napuesta\napueste\napuesto\napuntad\napuntan\napuntar\napuntas\napunten\napuntes\napuraba\napurada\napurado\napurara\napurare\napurará\napuraré\napurase\napuráis\napuréis\napuñala\napuñalé\napuñaló\napágala\napágalo\napégate\napóstol\napóyame\napóyate\napúrate\napúrese\naquaman\naquella\naquello\naquiles\narastoo\narañado\narañazo\narbusto\narcadas\narcades\narcadia\narchivo\narcilla\nardilla\narenque\nargelia\nariadne\narianna\narizona\narmadas\narmados\narmamos\narmando\narmario\narmaron\narmaste\narmazón\narmenia\narmenio\narmería\narmonía\narquero\narranca\narranco\narrancó\narrasar\narregla\narregle\narreglo\narreglé\narregló\narresta\narreste\narresto\narresté\narrestó\narrojan\narrojar\narrojas\narrojen\narroyos\narrugas\narruina\narruine\narruino\narruiné\narruinó\narsenal\nartemis\narteria\nartista\narvejas\nasaltan\nasaltar\nasaltos\nasbesto\nascendí\nascenso\nasegura\nasegure\naseguro\naseguré\naseguró\nasemeja\nasentir\naserrín\nasesina\nasesine\nasesino\nasesiné\nasesinó\nasesora\nasfalto\nasfixia\nasfixió\nasienta\nasiente\nasiento\nasignar\nasistan\nasistas\nasisten\nasistes\nasistid\nasistir\nasistió\nasistía\nasistís\nasociar\nasombra\nasombro\naspecto\naspirar\nastaire\nastilla\nastoria\nastucia\nastutas\nastutos\nasumido\nasumirá\nasumiré\nasuntos\nasustan\nasustar\nasustas\nasusten\nasustes\nasúmelo\natacaba\natacada\natacado\natacara\natacará\natacaré\natadura\nataquen\nataques\natascos\nataúdes\natended\natender\natendió\natendía\natentar\natentos\natenuad\natenuar\natenúan\natenúas\natenúen\natenúes\natienda\natiende\natiendo\natlanta\natletas\natorada\natorado\natracar\natracos\natraerá\natraiga\natraigo\natrapan\natrapar\natrapas\natrapen\natrapes\natraque\natravés\natraída\natraído\natrevan\natrevas\natreven\natreves\natrevió\natrevía\natribuí\natroces\natuendo\natómica\natómico\natónito\naudaces\naudacia\nauditor\naugurio\naugusta\nauguste\naugusto\naullido\naumenta\naumente\naumento\naumenté\naumentó\naurelio\naureola\nausente\naustria\nautismo\nautista\nautobús\nautores\nautovía\nauxilio\navancen\navances\navanzad\navanzan\navanzar\navanzas\navecina\navenida\naventón\naviador\naviones\navisaba\navisada\navisado\navisara\navisare\navisará\navisaré\navisase\navispas\navisáis\naviséis\navísale\navísame\navíseme\naxelrod\nayanami\nayudaba\nayudada\nayudado\nayudara\nayudare\nayudará\nayudaré\nayudase\nayudita\nayudáis\nayudéis\nayúdala\nayúdale\nayúdalo\nayúdame\nayúdeme\nazafata\nazafrán\nazotado\naztecas\nazulado\nazulejo\nañadida\nañadido\nañadirá\nañadiré\nañadáis\nañadían\nañadías\naórtica\nbabosas\nbabuino\nbabylon\nbacalao\nbachman\nbahamas\nbailaba\nbailada\nbailado\nbailara\nbailare\nbailará\nbailaré\nbailase\nbailáis\nbailéis\nbajaban\nbajabas\nbajadas\nbajados\nbajamos\nbajando\nbajaran\nbajaras\nbajaren\nbajares\nbajarla\nbajarle\nbajarlo\nbajarme\nbajaron\nbajarse\nbajarte\nbajarán\nbajarás\nbajaría\nbajasen\nbajases\nbajaste\nbajemos\nbajista\nbaladas\nbalagan\nbalance\nbalanza\nbalazos\nbaleado\nbalfour\nballard\nballena\nbalones\nbambino\nbananas\nbandada\nbandeja\nbandera\nbandido\nbannion\nbaranda\nbaratas\nbaratos\nbarbara\nbarbero\nbarbudo\nbarcaza\nbarclay\nbarnard\nbarneys\nbarones\nbarraca\nbarrera\nbarrida\nbarrido\nbarriga\nbarrios\nbarrita\nbarullo\nbasadas\nbasados\nbasarse\nbasilio\nbastaba\nbastada\nbastado\nbastara\nbastare\nbastará\nbastaré\nbastase\nbastión\nbastáis\nbastéis\nbasural\nbasuras\nbatalla\nbatatas\nbatería\nbatidos\nbatista\nbautizo\nbaviera\nbazofia\nbañador\nbañamos\nbañando\nbañarme\nbañarse\nbañarte\nbañeras\nbeatles\nbeatriz\nbebamos\nbebedor\nbebemos\nbeberla\nbeberlo\nbeberme\nbeberse\nbeberte\nbeberán\nbeberás\nbebería\nbebidas\nbebidos\nbebiera\nbebiere\nbebiese\nbebimos\nbebiste\nbebíais\nbecaria\nbecario\nbecause\nbecerro\nbedford\nbeecher\nbelcebú\nbelieve\nbelinda\nbellaco\nbelleza\nbellini\nbellota\nbeltrán\nbendice\nbendiga\nbendigo\nbendije\nbendijo\nbendita\nbendito\nbengala\nbengalí\nbenigno\nbentley\nbergman\nbermuda\nbernard\nbernice\nbesaban\nbesabas\nbesadas\nbesador\nbesados\nbesamos\nbesando\nbesaran\nbesaras\nbesaren\nbesares\nbesarla\nbesarle\nbesarlo\nbesarme\nbesaron\nbesarse\nbesarte\nbesarán\nbesarás\nbesaría\nbesasen\nbesases\nbesaste\nbesemos\nbesitos\nbestial\nbestias\nbeyonce\nbeyoncé\nbianchi\nbiberón\nbiblias\nbichito\nbidones\nbigamia\nbigotes\nbillete\nbinario\nbingley\nbiopsia\nbipolar\nbisonte\nbistecs\nbisturí\nbitcoin\nbizarro\nbiólogo\nblancas\nblanche\nblancos\nblandas\nblandos\nblondie\nbloquea\nbloquee\nbloqueo\nbloques\nbloqueó\nbobadas\nbobinas\nbocados\nbocazas\nbocetos\nbocinas\nbodegas\nbofetón\nbohemia\nbohemio\nboletas\nboletos\nboletín\nboliche\nbolitas\nbolivia\nbologna\nbolonia\nbolsita\nbombazo\nbombear\nbombero\nbonanza\nbonitas\nbonitos\nbonjour\nbonsoir\nboquita\nbordado\nborgoña\nborraba\nborrada\nborrado\nborrara\nborrare\nborrará\nborraré\nborrase\nborrosa\nborroso\nborráis\nborréis\nbosques\nbostezo\nbotando\nbotella\nbotines\nbotones\nboulder\nbourbon\nbouvier\nboynton\nbradley\nbraille\nbrandon\nbrannan\nbranson\nbraxton\nbrebaje\nbrendan\nbrendon\nbrennan\nbrenner\nbretaña\nbrianna\nbridger\nbridges\nbrigada\nbrillad\nbrillan\nbrillar\nbrillas\nbrillen\nbrilles\nbrincar\nbrindar\nbrindis\nbristol\nbritney\nbrixton\nbroches\nbromean\nbromear\nbromeas\nbromees\nbromita\nbronson\nbroyles\nbrunner\nbruscos\nbrócoli\nbrújula\nbudismo\nbudista\nbufanda\nbufetes\nbufones\nbuitres\nbulevar\nbulimia\nbullard\nburbuja\nburdeos\nburgués\nburlaba\nburlado\nburrell\nburrito\nbuscaba\nbuscada\nbuscado\nbuscara\nbuscare\nbuscará\nbuscaré\nbuscase\nbuscáis\nbusquen\nbusques\nbutacas\nbutchie\nbuzones\nbájenlo\nbájenme\nbájense\nbálsamo\nbáltico\nbárbara\nbárbaro\nbásicas\nbásicos\nbéisbol\nbélgica\nbíblica\nbíblico\nbóvedas\nbúfalos\nbúlgaro\nbúrlate\nbúscala\nbúscale\nbúscalo\nbúscame\nbúscate\ncabales\ncabalga\ncaballa\ncaballo\ncabañas\ncabello\ncabemos\ncabezas\ncabezón\ncabidas\ncabidos\ncabinas\ncabrear\ncabrera\ncabrito\ncabrona\ncabréis\ncabrían\ncabrías\ncabíais\ncacería\ncacique\ncadalso\ncadenas\ncaderas\ncadetes\ncadfael\ncadáver\ncaeréis\ncaerían\ncaerías\ncafeína\ncagadas\ncagamos\ncagando\ncagarla\ncagarme\ncagaron\ncagarse\ncagaste\ncaigáis\ncaitlin\ncaitlyn\ncajeros\ncajones\ncajuela\ncalamar\ncalcula\ncalculo\ncalculé\ncalcuta\ncaldera\ncaldero\ncalenté\ncalentó\ncalhoun\ncalibre\ncalidad\ncalidez\ncalista\ncallaba\ncallada\ncallado\ncallaos\ncallara\ncallare\ncallará\ncallaré\ncallase\ncalláis\ncalléis\ncalmada\ncalmado\ncalmaos\ncalmara\ncalmará\ncalmaré\ncalzada\ncalzado\ncamaras\ncamarín\ncamarón\ncambiad\ncambian\ncambiar\ncambias\ncambien\ncambies\ncambios\ncamboya\ncamello\ncameron\ncamilla\ncamille\ncaminad\ncaminan\ncaminar\ncaminas\ncaminen\ncamines\ncaminos\ncamisas\ncamisón\ncamorra\ncampana\ncampaña\ncampera\ncampeón\ncampiña\ncanales\ncanalla\ncanapés\ncanario\ncanasta\ncanasto\ncancela\ncancele\ncancelo\ncancelé\ncanceló\ncanchas\ncanción\ncandace\ncandado\ncandela\ncandice\ncanguro\ncanicas\ncaniche\ncanilla\ncaninos\ncannoli\ncansaba\ncansada\ncansado\ncansara\ncansare\ncansará\ncansaré\ncansase\ncansáis\ncanséis\ncantaba\ncantada\ncantado\ncantara\ncantare\ncantará\ncantaré\ncantase\ncantera\ncantina\ncantáis\ncantéis\ncaníbal\ncapaces\ncapataz\ncapella\ncapilar\ncapilla\ncapital\ncapitol\ncapitán\ncaprica\ncaprice\ncaptado\ncaptain\ncaptura\ncapture\ncapturé\ncapturó\ncapucha\ncapullo\ncaracas\ncaracol\ncarajos\ncaramba\ncarbono\ncarcasa\ncarecen\ncarecía\ncarente\ncarezco\ncargaba\ncargada\ncargado\ncargara\ncargará\ncargaré\ncarguen\ncargues\ncaricia\ncaridad\ncarisma\ncaritas\ncariños\ncarlene\ncarlito\ncarlota\ncarlson\ncarlton\ncarlyle\ncarmela\ncarmelo\ncarmesí\ncarmine\ncarnada\ncarnero\ncarolyn\ncarpeta\ncarrera\ncarreta\ncarrete\ncarrito\ncarroll\ncarroza\ncarroña\ncarsten\ncartago\ncartera\ncartero\ncartier\ncartman\ncasaban\ncasabas\ncasacas\ncasadas\ncasados\ncasamos\ncasando\ncasaran\ncasaras\ncasaren\ncasares\ncasarme\ncasaron\ncasaros\ncasarse\ncasarte\ncasarán\ncasarás\ncasaría\ncasasen\ncasases\ncasaste\ncascada\ncasemos\ncaseras\ncaseros\ncasilla\ncasinos\ncasitas\ncastaña\ncastaño\ncastiel\ncastiga\ncastigo\ncasucha\ncatalán\ncatania\ncatarro\ncatcher\ncatorce\ncatéter\ncausaba\ncausada\ncausado\ncausara\ncausará\ncausaré\ncauston\ncautela\ncautiva\ncautivo\ncautivó\ncavamos\ncavando\ncaverna\ncavidad\ncayendo\ncayeran\ncayeras\ncayeren\ncayeres\ncayeron\ncayesen\ncayeses\ncazador\ncazados\ncazamos\ncazando\ncazarlo\ncazuela\ncaíamos\ncañería\ncañones\ncaótica\ncaótico\ncebolla\ncecause\ncecilia\ncegaban\ncegabas\ncegadas\ncegados\ncegamos\ncegando\ncegaran\ncegaras\ncegaren\ncegares\ncegaron\ncegarán\ncegarás\ncegaría\ncegasen\ncegases\ncegaste\nceguera\nceguéis\ncelador\ncelebra\ncelebre\ncelebro\ncelebré\ncelebró\nceleste\ncelosas\ncelosos\ncelsius\nceltics\ncelular\ncemento\ncenaban\ncenabas\ncenadas\ncenados\ncenamos\ncenando\ncenaran\ncenaras\ncenaren\ncenares\ncenaron\ncenarán\ncenarás\ncenaría\ncenasen\ncenases\ncenaste\ncenemos\ncenizas\ncensura\ncentavo\ncenteno\ncentral\ncentran\ncentrar\ncentros\ncepilla\ncepillo\ncercado\ncercana\ncercano\ncerdeña\ncerdita\ncerdito\ncerebro\ncerezas\ncerezos\ncerilla\ncerraba\ncerrada\ncerrado\ncerrara\ncerrare\ncerrará\ncerraré\ncerrase\ncerrojo\ncerráis\ncerréis\ncertero\ncerteza\ncerveza\ncesárea\nceñidas\nceñidos\nceñimos\nceñirán\nceñirás\nceñiría\nceñiste\nceñíais\nchalado\nchaleco\nchamaco\nchampán\nchances\nchandra\nchannel\nchantal\nchapado\nchapera\nchaplin\nchapman\nchapuza\ncharada\ncharcos\ncharlad\ncharlan\ncharlar\ncharlas\ncharlen\ncharles\ncharley\ncharlie\ncharter\nchateau\nchavala\ncheetos\nchelsea\nchequea\nchequeo\ncheques\nchesney\nchester\nchevron\nchicago\nchichón\nchicles\nchileno\nchillar\nchillón\nchilton\nchirona\nchismes\nchispas\nchistes\nchivato\nchocado\nchoques\nchorizo\nchorros\nchrista\nchristi\nchuleta\nchupada\nchupado\nchupete\nchupito\nchurros\nchándal\nchévere\nchócala\nchúpame\nchúpate\ncianuro\ncicerón\ncieguen\nciegues\ncielito\nciencia\ncientos\nciernes\ncierran\ncierras\ncierren\ncierres\nciertas\nciertos\nciervos\ncifrado\ncigarro\ncigüeña\ncinismo\ncintura\ncircula\ncircule\nciruela\ncirugía\ncitando\nciviles\nciática\nciénaga\nciñamos\nciñendo\nciñeran\nciñeras\nciñeren\nciñeres\nciñeron\nciñesen\nciñeses\nclanton\nclapton\nclarice\nclaudia\nclaudio\nclavada\nclavado\nclavaré\nclayton\ncleaver\nclemens\nclichés\nclienta\ncliente\nclifton\nclinton\ncloacas\nclooney\ncloruro\nclásica\nclásico\nclérigo\nclínica\nclínico\ncobalto\ncobarde\ncobijas\ncobraba\ncobrado\ncobrará\ncobraré\ncocaína\ncocción\ncocemos\ncocerán\ncocerás\ncocería\ncochera\ncochero\ncochina\ncochino\ncochise\ncochran\ncocidas\ncocidos\ncociera\ncociere\ncociese\ncocimos\ncocinad\ncocinan\ncocinar\ncocinas\ncocinen\ncocines\ncociste\ncocíais\ncodeína\ncodicia\ncogedla\ncogedle\ncogedlo\ncogemos\ncogerla\ncogerle\ncogerlo\ncogerme\ncogerse\ncogerte\ncogerán\ncogerás\ncogería\ncogidas\ncogidos\ncogiera\ncogiere\ncogiese\ncogimos\ncogiste\ncogíais\ncohetes\ncojamos\ncojines\ncojones\ncolador\ncolapsa\ncolapso\ncolapsó\ncolarme\ncolarse\ncolarte\ncolchón\ncolecta\ncolegas\ncolegid\ncolegio\ncolegir\ncolegía\ncolegís\ncoleman\ncolgaba\ncolgada\ncolgado\ncolgara\ncolgare\ncolgará\ncolgaré\ncolgase\ncolgáis\ncolibrí\ncoligen\ncoliges\ncoligió\ncolijan\ncolijas\ncolilla\ncolinas\ncoliseo\ncollage\ncolleen\ncollege\ncollier\ncollins\ncolmena\ncolocan\ncolocar\ncolocas\ncolombo\ncolonia\ncolonna\ncolonos\ncoloque\ncoloqué\ncolores\ncolosal\ncolumbo\ncolumna\ncomamos\ncomanda\ncomando\ncomarca\ncombate\ncombina\ncombine\ncomedia\ncomedor\ncomemos\ncomencé\ncomenta\ncomente\ncomento\ncomenté\ncomentó\ncomenzó\ncomerla\ncomerlo\ncomerme\ncomerse\ncomerte\ncomerán\ncomerás\ncomería\ncometan\ncometas\ncometen\ncometer\ncometes\ncometió\ncomezón\ncomidas\ncomidos\ncomiera\ncomiere\ncomiese\ncomimos\ncomiste\ncomités\ncomodín\ncompara\ncompare\ncomparo\ncomparé\ncomparó\ncompetí\ncompita\ncompite\ncompito\ncompone\ncompota\ncomprad\ncompran\ncomprar\ncompras\ncompren\ncompres\ncompton\ncompuse\ncompuso\ncomunal\ncomunes\ncomíais\nconceda\nconcede\nconcedo\nconcejo\nconchas\nconciso\nconcluí\nconcord\ncondado\ncondena\ncondene\ncondeno\ncondenó\ncondesa\nconduce\nconduje\ncondujo\nconecta\nconecte\nconecto\nconecté\nconectó\nconejos\nconfesé\nconfesó\nconfeti\nconfiad\nconfiar\nconfusa\nconfuso\nconfían\nconfías\nconfíen\nconfíes\ncongela\ncongele\ncongelo\ncongeló\nconjuro\nconmigo\nconnell\nconners\nconnors\nconoced\nconocen\nconocer\nconoces\nconoció\nconocía\nconosco\nconozca\nconozco\nconsejo\nconsiga\nconsigo\nconsola\nconsolé\nconsoló\nconsuma\nconsume\nconsumo\ncontaba\ncontada\ncontado\ncontara\ncontare\ncontará\ncontaré\ncontase\ncontigo\ncontrae\ncontras\ncontrol\ncontáis\ncontéis\nconvoca\nconvoco\nconvocó\ncoopera\ncoopere\ncopiado\ncoqueta\ncorales\ncorazón\ncorbata\ncorbeta\ncordell\ncordero\ncordial\ncordova\ncordura\ncoreana\ncoreano\ncorinne\ncorinto\ncorista\ncornell\ncorneta\ncornisa\ncornudo\ncoronar\ncoronas\ncoronel\ncorpiño\ncorrado\ncorreas\ncorregí\ncorreos\ncorrerá\ncorreré\ncorrida\ncorrido\ncorrige\ncorrija\ncorrijo\ncorrine\ncorráis\ncorréis\ncorrían\ncorrías\ncortaba\ncortada\ncortado\ncortara\ncortare\ncortará\ncortaré\ncortase\ncortejo\ncorteza\ncortina\ncortáis\ncortéis\ncosacos\ncosecha\ncosilla\ncositas\ncostaba\ncostada\ncostado\ncostara\ncostare\ncostará\ncostaré\ncostase\ncostear\ncostera\ncostner\ncostosa\ncostoso\ncostura\ncostáis\ncostéis\ncotilla\ncotorra\ncoulson\ncoulter\ncoyotes\ncozamos\ncoágulo\ncraneal\ncreaban\ncreabas\ncreadas\ncreador\ncreados\ncreamos\ncreando\ncrearan\ncrearas\ncrearen\ncreares\ncrearon\ncrearán\ncrearás\ncrearía\ncreasen\ncreases\ncreaste\ncrecerá\ncreceré\ncrecida\ncrecido\ncrecéis\ncrecían\ncrecías\ncreedme\ncreemos\ncreerla\ncreerle\ncreerlo\ncreerme\ncreerse\ncreerte\ncreerán\ncreerás\ncreería\ncremado\ncremosa\ncremoso\ncretina\ncretino\ncreyera\ncreyere\ncreyese\ncrezcan\ncrezcas\ncreíais\ncreíble\ncreídas\ncreídos\ncreímos\ncreíste\ncriaban\ncriabas\ncriadas\ncriador\ncriados\ncriamos\ncriando\ncrianza\ncriaran\ncriaras\ncriaren\ncriares\ncriarlo\ncriaron\ncriarán\ncriarás\ncriaría\ncriasen\ncriases\ncriaste\ncriemos\ncrimson\ncristal\ncritica\ncritico\ncriticó\ncroacia\ncroatas\ncrucero\ncrucial\ncrucéis\ncrueles\ncruella\ncrujido\ncrupier\ncruzaba\ncruzada\ncruzado\ncruzara\ncruzare\ncruzará\ncruzaré\ncruzase\ncruzáis\ncrystal\ncráneos\ncréanme\ncrédito\ncrédulo\ncrítica\ncrítico\ncrónica\ncrónico\ncuadran\ncuadras\ncuadros\ncuajada\ncuantas\ncuantos\ncuartas\ncuartel\ncuartos\ncuatros\ncubanos\ncubitos\ncubrirá\ncubriré\ncubráis\ncubrían\ncubrías\ncuchara\ncuelgan\ncuelgas\ncuelgue\ncuellos\ncuentan\ncuentas\ncuenten\ncuentes\ncuentos\ncuerdas\ncuernos\ncuerpos\ncuervos\ncuestan\ncuestas\ncuesten\ncuestes\ncuidaba\ncuidada\ncuidado\ncuidaos\ncuidara\ncuidare\ncuidará\ncuidaré\ncuidase\ncuidáis\ncuidéis\nculebra\nculpaba\nculpado\nculpará\nculposo\ncultiva\ncultivo\ncultura\ncumbres\ncumplan\ncumplas\ncumplen\ncumples\ncumplid\ncumplir\ncumplió\ncumplía\ncumplís\ncupiera\ncupiere\ncupiese\ncupimos\ncupiste\ncupones\ncurador\ncurados\ncuramos\ncurando\ncurarla\ncurarle\ncurarlo\ncurarme\ncuraron\ncurarse\ncurarte\ncuraste\ncuriosa\ncurioso\ncuántas\ncuántos\ncuídala\ncuídalo\ncuídate\ncuídese\ncylones\ncáilate\ncálculo\ncálidas\ncálidos\ncállate\ncállese\ncálmate\ncálmese\ncámaras\ncántala\ncántame\ncápsula\ncárgalo\ncáscara\ncáspita\ncátedra\ncáucaso\ncélebre\ncélulas\ncéntimo\ncíclope\ncínicos\ncírculo\ncódigos\ncógelas\ncógelos\ncólicos\ncómicas\ncómicos\ncómodas\ncómodos\ncónyuge\ncórcega\ncórdoba\ncórrete\ncórtala\ncórtale\ncórtalo\ncórtame\ncórtate\ncósmica\ncósmico\ncúbicos\ncúbrelo\ncúbreme\ncúbrete\ncúmulos\ncúspide\ndamasco\ndaneses\ndaniela\ndaniele\ndaniels\ndanubio\ndanvers\ndaremos\ndarlene\ndarnell\ndarnley\ndarrell\ndaríais\ndavison\ndaytona\ndañadas\ndañados\ndañando\ndañaron\ndañarte\ndañaría\ndebacle\ndebamos\ndebates\ndebatir\ndebemos\ndeberas\ndeberes\ndeberán\ndeberás\ndebería\ndebidas\ndebidos\ndebiera\ndebiere\ndebiese\ndebimos\ndebiste\ndebíais\ndecaído\ndecenas\ndecente\ndecidan\ndecidas\ndeciden\ndecides\ndecidid\ndecidir\ndecidió\ndecidle\ndecidme\ndecidía\ndecidís\ndecimos\ndecirla\ndecirle\ndecirlo\ndecirme\ndeciros\ndecirse\ndecirte\ndeclara\ndeclare\ndeclaro\ndeclaré\ndeclaró\ndeclive\ndecorar\ndecreto\ndecíais\ndedicad\ndedican\ndedicar\ndedicas\ndedique\ndediqué\ndeditos\ndeducir\ndeduzco\ndefecar\ndefecto\ndefendí\ndefensa\ndefinen\ndefinir\ndeforme\ndeirdre\ndejaban\ndejabas\ndejadas\ndejadla\ndejadle\ndejadlo\ndejadme\ndejados\ndejamos\ndejando\ndejanos\ndejaran\ndejaras\ndejaren\ndejares\ndejarla\ndejarle\ndejarlo\ndejarme\ndejaron\ndejaros\ndejarse\ndejarte\ndejarán\ndejarás\ndejaría\ndejasen\ndejases\ndejaste\ndejemos\ndelaney\ndelante\ndelatar\ndelator\ndelegar\ndeleite\ndelfino\ndelgada\ndelgado\ndelicia\ndelinda\ndelirar\ndelirio\ndelitos\ndelores\ndemanda\ndemande\ndemando\ndemandó\ndemarco\ndemente\ndemoler\ndemonio\ndemorar\ndemoras\ndemores\ndempsey\ndenuevo\ndependa\ndepende\ndependo\ndependí\ndeporte\ndeprima\ndeprime\ndeprisa\nderecha\nderecho\nderrama\nderrame\nderramé\nderramó\nderrape\nderretí\nderriba\nderribe\nderribo\nderribé\nderribó\nderrita\nderrite\nderrito\nderrota\nderrote\nderrotó\ndesafía\ndesafío\ndesagüe\ndesarme\ndesatar\ndescaro\ndeseaba\ndeseada\ndeseado\ndeseara\ndeseare\ndeseará\ndesearé\ndesease\ndesecho\ndeseoso\ndesertó\ndeseáis\ndeseéis\ndesfile\ndesiree\ndesista\ndesiste\ndesleal\ndeslice\ndesliza\ndeslizó\ndesmaya\ndesmaye\ndesmayo\ndesmayé\ndesmayó\ndesmond\ndesnuda\ndesnudo\ndespedí\ndespega\ndespegó\ndespeja\ndespeje\ndespida\ndespide\ndespido\ndespués\ndestaca\ndestacó\ndestino\ndestruí\ndesviad\ndesviar\ndesvían\ndesvías\ndesvíen\ndesvíes\ndeséame\ndetalle\ndetecta\ndetecto\ndetecté\ndetectó\ndetened\ndetener\ndetenga\ndetengo\ndetenla\ndetenlo\ndetenme\ndetente\ndetenía\ndetesta\ndetesto\ndetiene\ndetonar\ndevalos\ndevolví\ndevoran\ndevorar\ndevotos\ndiablos\ndiadema\ndiamond\ndiarias\ndiarios\ndiarrea\ndibujad\ndibujan\ndibujar\ndibujas\ndibujen\ndibujes\ndibujos\ndicción\ndichosa\ndichoso\ndictado\ndientes\ndierais\ndiereis\ndieseis\ndiestra\ndiestro\ndiferid\ndiferir\ndifería\ndiferís\ndifiera\ndifiere\ndifiero\ndifirió\ndifunde\ndifunta\ndifunto\ndifícil\ndigamos\ndigerid\ndigerir\ndigería\ndigerís\ndigiera\ndigiere\ndigiero\ndigirió\ndigital\ndijeran\ndijeras\ndijeren\ndijeres\ndijeron\ndijesen\ndijeses\ndijimos\ndijiste\ndiluvio\ndimitir\ndimitió\ndimitri\ndinares\ndineral\ndiploma\ndirecta\ndirecto\ndiremos\ndirigen\ndiriges\ndirigid\ndirigir\ndirigió\ndirigía\ndirigís\ndirijan\ndirijas\ndiríais\ndiscuta\ndiscute\ndiscuto\ndiscutí\ndiseñar\ndiseños\ndisfraz\ndisipar\ndispara\ndispare\ndisparo\ndisparé\ndisparó\ndispone\ndispuso\ndisputa\ndisteis\ndistrae\ndivertí\ndividen\ndividir\ndividió\ndivinas\ndivinos\ndivisas\ndiácono\ndiálogo\ndióxido\ndoblada\ndoblado\ndoblaje\ndoblaré\ndocenas\ndocente\ndoctora\ndodgers\ndolamos\ndolemos\ndolerte\ndolerán\ndolerás\ndolería\ndolidas\ndolidos\ndoliera\ndoliere\ndoliese\ndolimos\ndoliste\ndolores\ndolíais\ndomador\ndominan\ndominar\ndominas\ndomingo\ndominio\ndominus\ndonahue\ndonante\ndonjuán\ndonnell\ndonovan\ndoquier\ndoradas\ndorados\ndormida\ndormido\ndormirá\ndormiré\ndormían\ndormías\ndotados\ndouglas\ndrenaje\ndresden\ndrexler\ndreyfus\ndrogaba\ndrogada\ndrogado\ndrogata\ndroides\ndruidas\ndrácula\nducados\nduchado\ndudaban\ndudabas\ndudadas\ndudados\ndudamos\ndudando\ndudaran\ndudaras\ndudaren\ndudares\ndudarlo\ndudaron\ndudarán\ndudarás\ndudaría\ndudasen\ndudases\ndudaste\ndudemos\ndudosos\nduendes\nduerman\nduermas\nduermen\nduermes\ndulzura\nduplica\nduplicó\nduquesa\nduraban\ndurabas\nduradas\ndurados\nduramos\ndurando\ndurango\ndurante\nduraran\nduraras\nduraren\ndurares\nduraron\ndurarán\ndurarás\nduraría\ndurasen\ndurases\nduraste\ndurazno\nduremos\ndurmáis\ndábamos\ndámelas\ndámelos\ndándole\ndándome\ndándose\ndándote\ndármela\ndármelo\ndársela\ndárselo\ndártela\ndártelo\ndáselas\ndáselos\ndébiles\ndécadas\ndéjalas\ndéjales\ndéjalos\ndéjanos\ndéjelos\ndéjenla\ndéjenle\ndéjenlo\ndéjenme\ndéjenos\ndéjense\ndémonos\ndémosle\ndígales\ndíganle\ndíganlo\ndíganme\ndíganos\ndígitos\ndínoslo\ndóciles\ndólares\neastern\neastman\nechaban\nechabas\nechadas\nechados\nechamos\nechando\necharan\necharas\necharen\nechares\necharla\necharle\necharlo\necharme\necharon\necharse\necharte\necharán\necharás\necharía\nechasen\nechases\nechaste\nechemos\neclipse\necuador\nedición\neditado\neditora\nedmundo\nedouard\nedredón\neduardo\neducada\neducado\nefectos\nefectué\nefectuó\nefectúa\nefectúe\nefectúo\nefímera\nefímero\negipcia\negipcio\negoísmo\negoísta\nejecuta\nejecute\nejecutó\nejemplo\nejercer\neleanor\nelectra\nelectro\nelegida\nelegido\nelegirá\nelegiré\nelegían\nelegías\nelevada\nelevado\nelevará\nelijáis\nelimina\nelimine\nelimino\neliminé\neliminó\nellison\nelogios\nelígeme\nelíseos\nemanuel\nembalar\nembalse\nembarcó\nembargo\nemblema\nembolia\nembrión\nemergen\nemerger\nemergió\nemerson\nemigrar\nemisión\nemisora\nemitida\nemitido\nemitirá\nemoción\nemotiva\nemotivo\nempacar\nempalme\nempaque\nempaqué\nempatar\nempatía\nempeora\nempeore\nempeoró\nempezad\nempezar\nempeñar\nempeñas\nempeños\nempiece\nempieza\nempiezo\nemplead\nemplean\nemplear\nempleas\nempleen\nemplees\nempleos\nemporio\nempresa\nempujad\nempujan\nempujar\nempujas\nempujen\nempujes\nempujón\nenaguas\nenamora\nenamore\nenamoro\nenamoré\nenamoró\nencajan\nencajar\nencajas\nencajes\nencanta\nencante\nencanto\nencanté\nencantó\nencarar\nencarga\nencargo\nencargó\nencarna\nencendí\nencerré\nencerró\nenchufe\nencinta\nencogió\nendeble\nenemiga\nenemigo\nenergon\nenergía\nenfadan\nenfadar\nenfadas\nenfades\nenferma\nenferme\nenfermo\nenfermé\nenfermó\nenfocar\nenfoque\nenfriar\nengañan\nengañar\nengañas\nengañen\nengañes\nengaños\nengland\nengorda\nenigmas\nenlaces\nenlazar\nenmedio\nenmendé\nenmendó\nenojaba\nenojada\nenojado\nenojará\nenormes\nenredar\nenredos\nenrique\nenrolla\nensayar\nensayos\nenserio\nenseñad\nenseñan\nenseñar\nenseñas\nenseñen\nenseñes\nensucia\nensucie\nensució\nensueño\nentendí\nenteran\nenterar\nenteras\nenteren\nenteres\nenteros\nenterré\nenterró\nentidad\nentoces\nentonce\nentones\nentorno\nentraba\nentrada\nentrado\nentrara\nentrare\nentrará\nentraré\nentrase\nentrega\nentrego\nentregó\nentrena\nentrene\nentreno\nentrené\nentrenó\nentráis\nentréis\nenvases\nenviaba\nenviada\nenviado\nenviara\nenviare\nenviará\nenviaré\nenviase\nenvidia\nenvidio\nenviáis\nenviéis\nenvolví\nenvíala\nenvíale\nenvíalo\nenvíame\nenvíelo\nenvíeme\nenzimas\nenésima\nepisode\nepstein\nepílogo\nequidad\nequipos\nerguida\nerguido\nerguirá\nerguiré\nerguían\nerguías\nernesto\nerosión\nerraban\nerrabas\nerradas\nerrados\nerramos\nerrando\nerrante\nerraran\nerraras\nerraren\nerrares\nerraron\nerrarán\nerrarás\nerraría\nerrasen\nerrases\nerraste\nerremos\nerrores\nerrónea\nerróneo\neructar\nerudito\neréctil\nerótica\nerótico\nesbelta\nescalar\nescalas\nescalón\nescamas\nescanea\nescaneo\nescapan\nescapar\nescapas\nescapen\nescapes\nescasas\nescasea\nescasez\nescasos\nescenas\nesclava\nesclavo\nesclusa\nescobar\nescobas\nescocia\nescocés\nescoged\nescogen\nescoger\nescoges\nescogió\nescogía\nescojan\nescojas\nescolar\nescolta\nescolte\nesconda\nesconde\nescondo\nescondí\nescoria\nescriba\nescribe\nescribo\nescribí\nescrita\nescrito\nescroto\nescucha\nescuche\nescucho\nescuché\nescuchó\nescudos\nescuela\nescupas\nescupen\nescupes\nescupir\nescupió\nescurre\nescáner\nesencia\nesferas\nesfinge\nesforcé\nesforzó\nesgrima\neslabón\neslogan\nesmalte\nespacio\nespadas\nespalda\nespanta\nespanto\nespantó\nesparce\nesparta\nespasmo\nespañas\nespañol\nespecia\nespecie\nespejos\nesperad\nesperan\nesperar\nesperas\nesperen\nesperes\nesperma\nespesor\nespiaba\nespiada\nespiado\nespiara\nespiare\nespiará\nespiaré\nespiase\nespinal\nespinas\nespiral\nespiáis\nespiéis\nesponja\nesporas\nesposas\nesposos\nesquema\nesquiad\nesquiar\nesquina\nesquiva\nesquían\nesquías\nesquíen\nesquíes\nestaban\nestabas\nestable\nestablo\nestacas\nestadas\nestadio\nestados\nestadía\nestafar\nestafas\nestalla\nestalle\nestalló\nestamos\nestampa\nestanco\nestando\nestante\nestaras\nestarlo\nestarme\nestarse\nestarte\nestarán\nestarás\nestaría\nestasis\nestatal\nestatua\nestatus\nesteban\nestelar\nestella\nestelle\nestemos\nestigma\nestilos\nestiman\nestimar\nestirar\nestirpe\nestoico\nestonia\nestorba\nestorbo\nestrada\nestrado\nestrena\nestreno\nestrenó\nestrofa\nestrías\nestuche\nestudia\nestudie\nestudio\nestudié\nestudió\nestéreo\nestéril\nesófago\neternas\neternos\netienne\netiopía\neuforia\neugenia\neugenio\neunucos\neuropea\neuropeo\neustace\nevacuar\nevacuen\nevacúen\nevaluad\nevaluar\nevalúan\nevalúas\nevalúen\nevalúes\nevapora\nevasiva\nevasivo\nevasión\neventos\nevitaba\nevitada\nevitado\nevitara\nevitare\nevitará\nevitaré\nevitase\nevitáis\nevitéis\nexactas\nexactos\nexagera\nexagere\nexagero\nexageré\nexageró\nexamina\nexamine\nexamino\nexaminé\nexaminó\nexcavar\nexcepto\nexcesos\nexcitan\nexcitar\nexcitas\nexcites\nexcluid\nexcluir\nexcluya\nexcluye\nexcluyo\nexcluyó\nexcluía\nexcluís\nexcusas\nexhibir\nexhumar\nexigida\nexigido\nexigirá\nexigiré\nexigían\nexigías\nexijáis\nexistan\nexistas\nexisten\nexistes\nexistid\nexistir\nexistió\nexistía\nexistís\nexitosa\nexitoso\nexmujer\nexnovia\nexnovio\nexpande\nexpedid\nexpedir\nexpedía\nexpedís\nexperta\nexperto\nexpidan\nexpidas\nexpiden\nexpides\nexpidió\nexplica\nexplico\nexplicó\nexplora\nexplota\nexplote\nexplotó\nexponen\nexponer\nexpones\nexponga\nexpongo\nexpresa\nexprese\nexpreso\nexpresé\nexpresó\nexpulsa\nexpulse\nexpulso\nexpulsó\nextendí\nextensa\nextenso\nexterna\nexterno\nextinto\nextraer\nextraje\nextrajo\nextraña\nextrañe\nextraño\nextrañé\nextrema\nextremo\nexótica\nexótico\nfabrico\nfabricó\nfacción\nfacetas\nfachada\nfactura\nfairfax\nfalafel\nfalange\nfalcone\nfaldero\nfallaba\nfallado\nfallara\nfallará\nfallaré\nfallida\nfallido\nfaltaba\nfaltada\nfaltado\nfaltara\nfaltare\nfaltará\nfaltaré\nfaltase\nfaltáis\nfaltéis\nfamilia\nfamosas\nfamosos\nfaraday\nfaroles\nfarrell\nfascina\nfatales\nfavores\nfealdad\nfebrero\nfechado\nfederal\nfeldman\nfelices\nfelicia\nfelinos\nfellini\nfelpudo\nfemoral\nferengi\nferiado\nfernand\nferoces\nferrara\nferrari\nfestejo\nfestiva\nfestivo\nfetiche\nfiabais\nfiables\nfiambre\nfianzas\nfiarais\nfiareis\nfiarnos\nfiaréis\nfiarían\nfiarías\nfiaseis\nficción\nfichado\nfichero\nfiebres\nfieltro\nfiestas\nfiguran\nfigurar\nfiguras\nfijaban\nfijabas\nfijadas\nfijador\nfijados\nfijamos\nfijando\nfijaran\nfijaras\nfijaren\nfijares\nfijarme\nfijaron\nfijarse\nfijarte\nfijarán\nfijarás\nfijaría\nfijasen\nfijases\nfijaste\nfijemos\nfiletes\nfilmaba\nfilmada\nfilmado\nfiltrar\nfiltros\nfinales\nfingido\nfingiré\nfirmaba\nfirmada\nfirmado\nfirmara\nfirmare\nfirmará\nfirmaré\nfirmase\nfirmeza\nfirmáis\nfirméis\nfischer\nfisuras\nfitzroy\nflancos\nflandes\nflautas\nflechas\nflirteo\nflorece\nflorero\nflorian\nflorida\nflotaba\nfluidez\nfluidos\nflácido\nfogatas\nfollado\nfollaje\nfolleto\nfomenta\nfontana\nforcéis\nforeman\nforense\nforever\nforjada\nforjado\nformaba\nformada\nformado\nformara\nformare\nformará\nformaré\nformase\nformato\nformáis\nforméis\nfornell\nfornido\nforrada\nforrado\nforraje\nforster\nforsyte\nfortuna\nfortune\nforzaba\nforzada\nforzado\nforzara\nforzare\nforzará\nforzaré\nforzase\nforzoso\nforzáis\nfotones\nfracasa\nfracase\nfracaso\nfracasé\nfracasó\nfragata\nfrances\nfrancia\nfrancie\nfrancis\nfrancos\nfrancés\nfranela\nfranjas\nfrannie\nfrascos\nfrasier\nfraudes\nfrazada\nfrazier\nfreeman\nfreezer\nfregaba\nfregada\nfregado\nfregara\nfregare\nfregará\nfregaré\nfregase\nfregona\nfregáis\nfreirán\nfreirás\nfreiría\nfrenado\nfrenesí\nfrentes\nfrescas\nfrescos\nfreíais\nfreímos\nfreíste\nfriamos\nfriegan\nfriegas\nfriegue\nfriendo\nfriends\nfrieran\nfrieras\nfrieren\nfrieres\nfrieron\nfriesen\nfrieses\nfrisbee\nfrontal\nfrustra\nfrígida\nfrívola\nfrívolo\nfuentes\nfuerais\nfuercen\nfuerces\nfuereis\nfuertes\nfuerzan\nfuerzas\nfueseis\nfugaces\nfugados\nfugarse\nfuistes\nfulanas\nfumaban\nfumabas\nfumadas\nfumador\nfumados\nfumamos\nfumando\nfumaran\nfumaras\nfumaren\nfumares\nfumarme\nfumaron\nfumarán\nfumarás\nfumaría\nfumasen\nfumases\nfumaste\nfumemos\nfunción\nfundada\nfundado\nfundida\nfundido\nfuneral\nfuriosa\nfurioso\nfurtiva\nfurtivo\nfusible\nfusilar\nfusiles\nfuturas\nfuturos\nfábrica\nfábulas\nfáciles\nfármaco\nfáseres\nféretro\nfíjense\nfírmalo\nfísicas\nfísicos\nfóllame\nfórceps\nfórmula\nfósforo\nfósiles\nfúnebre\ngabriel\ngaetano\ngagarin\ngalante\ngalavan\ngalaxia\ngaleras\ngalería\ngalilea\ngalileo\ngallego\ngalleta\ngallina\ngallito\ngalones\nganaban\nganabas\nganadas\nganador\nganados\nganamos\nganando\nganaran\nganaras\nganaren\nganares\nganarla\nganarle\nganarlo\nganarme\nganaron\nganarse\nganarte\nganarán\nganarás\nganaría\nganasen\nganases\nganaste\nganchos\nganemos\ngarajes\ngardens\ngardner\ngarland\ngarrote\ngaseosa\ngaseoso\ngastaba\ngastada\ngastado\ngastara\ngastare\ngastará\ngastaré\ngastase\ngastáis\ngastéis\ngatillo\ngatitas\ngatitos\ngauguin\ngavilán\ngaviota\ngayatri\ngaylord\ngemelas\ngemelos\ngemidas\ngemidos\ngemimos\ngemirán\ngemirás\ngemiría\ngemiste\ngemíais\ngeneral\ngeneran\ngenerar\ngenesis\ngenital\ngennaro\ngentuza\ngenuina\ngenuino\ngeorges\ngeorgia\ngeorgie\ngeraldo\ngerardo\ngerente\ngermain\ngertrud\ngervais\ngervase\ngestapo\ngestión\ngeólogo\ngiacomo\ngigante\ngillian\ngilmore\ngimamos\ngimiera\ngimiere\ngimiese\nginebra\ngiorgio\ngiramos\ngirando\ngirasol\ngiselle\ngitanos\nglacial\nglaciar\nglamour\ngleason\nglorias\nglucosa\nglúteos\ngoberné\ngobernó\ngodfrey\ngoldman\ngolpead\ngolpean\ngolpear\ngolpeas\ngolpeen\ngolpees\ngolpiza\ngomitas\ngomorra\ngonzalo\ngoodbye\ngoodman\ngordita\ngordito\ngordura\ngorilas\ngorrión\ngoteras\ngovinda\ngrababa\ngrabada\ngrabado\ngrabaré\ngracias\ngraduad\ngradual\ngraduar\ngradúan\ngradúas\ngradúen\ngradúes\ngrafiti\ngranada\ngrandes\ngranero\ngranger\ngranito\ngranizo\ngranjas\ngranola\ngranuja\ngrasoso\ngrayson\ngregson\ngrendel\ngriegas\ngriegos\ngrietas\ngrigori\ngrillos\ngringos\ngritaba\ngritada\ngritado\ngritara\ngritare\ngritará\ngritaré\ngritase\ngritáis\ngritéis\ngrosera\ngrosero\ngruesas\ngruesos\ngrumete\ngruñido\ngruñona\ngráfica\ngráfico\nguadaña\nguantes\nguardad\nguardan\nguardar\nguardas\nguarden\nguardes\nguardia\nguarida\nguarras\nguerras\nguevara\nguiaban\nguiabas\nguiadas\nguiados\nguiamos\nguiando\nguiaran\nguiaras\nguiaren\nguiares\nguiarme\nguiaron\nguiarte\nguiarán\nguiarás\nguiaría\nguiasen\nguiases\nguiaste\nguiemos\nguineas\nguiones\nguisado\ngunvald\ngusanos\ngustaba\ngustada\ngustado\ngustara\ngustare\ngustará\ngustaré\ngustase\ngustave\ngustavo\ngustoso\ngustáis\ngustéis\nguíanos\ngánster\ngéminis\ngéneros\ngénesis\ngóndola\ngüisqui\nhaberla\nhaberle\nhaberlo\nhaberme\nhaberos\nhaberse\nhaberte\nhabidas\nhabidos\nhabitan\nhabitar\nhabitué\nhabituó\nhabitúa\nhabitúe\nhabitúo\nhablaba\nhablada\nhablado\nhablara\nhablare\nhablará\nhablaré\nhablase\nhabláis\nhabléis\nhabréis\nhabrían\nhabrías\nhabíais\nhacedle\nhacedlo\nhacedme\nhacedor\nhacemos\nhacerla\nhacerle\nhacerlo\nhacerme\nhaceros\nhacerse\nhacerte\nhacíais\nhagamos\nhalagas\nhalagos\nhalford\nhalifax\nhallaba\nhallada\nhallado\nhallara\nhallare\nhallará\nhallaré\nhallase\nhalláis\nhalléis\nhampton\nhamster\nhanover\nhanuman\nharagán\nharapos\nharbour\nhardman\nharemos\nhartado\nhartley\nhartman\nharvard\nharíais\nhatcher\nhayamos\nhazañas\nheavens\nhebilla\nhebreos\nhechizo\nhelaban\nheladas\nhelados\nhelando\nhelaran\nhelaren\nhelaron\nhelarán\nhelaría\nhelasen\nhelecho\nhembras\nhenchid\nhenchir\nhenchía\nhenchís\nhendrix\nhepburn\nheraldo\nhercule\nheredar\nherejes\nherejía\nheridas\nheridos\nherimos\nherirla\nherirlo\nherirme\nherirte\nherirán\nherirás\nheriría\nheriste\nhermana\nhermann\nhermano\nhermosa\nhermoso\nherodes\nheroica\nheroico\nheroína\nherrera\nherrero\nhervida\nhervido\nhervirá\nherviré\nhervían\nhervías\nheríais\nheteros\nhiciera\nhiciere\nhiciese\nhicimos\nhiciste\nhidalgo\nhierbas\nhierros\nhiervan\nhiervas\nhierven\nhierves\nhigiene\nhiguera\nhileras\nhinchan\nhinchas\nhinchen\nhinches\nhinchió\nhindley\nhindúes\nhipoxia\nhiramos\nhiriera\nhiriere\nhiriese\nhirváis\nhispana\nhispano\nhodgins\nhogares\nhoguera\nholanda\nholiday\nholland\nhombres\nhombros\nhombría\nhonesta\nhonesto\nhonores\nhonoria\nhonrada\nhonrado\nhooters\nhoracio\nhoraria\nhorario\nhoratio\nhorizon\nhormiga\nhormona\nhornear\nhortera\nhospeda\nhostias\nhoteles\nhoudini\nhouston\nhubiera\nhubiere\nhubiese\nhubimos\nhubiste\nhuelgas\nhuellas\nhuesudo\nhuiréis\nhuirían\nhuirías\nhumanas\nhumanos\nhumedad\nhumilde\nhumilla\nhumilló\nhundida\nhundido\nhundirá\nhungría\nhuntley\nhuracán\nhurones\nhusmear\nhuyamos\nhuyendo\nhuyeran\nhuyeras\nhuyeren\nhuyeres\nhuyeron\nhuyesen\nhuyeses\nhuélelo\nhuésped\nhuíamos\nhábiles\nhábitos\nháblale\nháblame\nháblele\nhábleme\nháganle\nháganlo\nháganme\nháganos\nháganse\nhámster\nházmelo\nhélices\nhíbrida\nhíbrido\nhígados\nhúmedas\nhúmedos\nhúngara\nhúngaro\nichabod\nideales\nidiomas\nidiotas\nidiotez\niglesia\nignacio\nignoran\nignorar\nignoras\nignoren\nignores\nigualar\niguales\niljimae\nilumina\nilumine\niluminó\nilusión\nilustre\nilícita\nilícito\nilógico\nimagina\nimagine\nimagino\nimaginé\nimaginó\nimbécil\nimpacta\nimpacto\nimpactó\nimpares\nimpedid\nimpedir\nimpedía\nimpedís\nimperio\nimpidan\nimpidas\nimpiden\nimpides\nimpidió\nimplica\nimploro\nimponen\nimponer\nimporta\nimporte\nimporto\nimporté\nimportó\nimpresa\nimpreso\nimprima\nimprime\nimprimo\nimprimí\nimpulsa\nimpulso\nimpulsó\nimpunes\nimpuros\nincapaz\nincesto\nincheon\nincitar\ninclina\nincline\ninclino\ninclinó\nincluid\nincluir\nincluso\nincluya\nincluye\nincluyo\nincluyó\nincluía\nincluís\nincumbe\nindagar\nindiana\nindicad\nindican\nindicar\nindicas\nindicio\nindigna\nindigno\nindique\nindiqué\ninducir\nindulto\nineptos\ninercia\ninfames\ninfamia\ninfanta\ninfante\ninfarto\ninfecta\ninfecte\ninfectó\ninfeliz\ninferno\ninflado\ninfluid\ninfluir\ninfluya\ninfluye\ninfluyo\ninfluyó\ninfluía\ninfluís\ninforma\ninforme\ninformo\ninformé\ninformó\ningenio\ningenua\ningenuo\ningerir\ningirió\ninglesa\ningrata\ningrato\ningresa\ningrese\ningreso\ningresé\ningresó\ninhalar\ninicial\ninician\niniciar\ninicien\ninicios\ninjerto\ninjusta\ninjusto\ninmensa\ninmenso\ninmerso\ninmoral\ninmunda\ninmundo\ninmunes\ninmóvil\ninodoro\ninquirí\ninsecto\ninserta\ninsinué\ninsinuó\ninsinúa\ninsinúe\ninsinúo\ninsista\ninsiste\ninsisto\ninsistí\ninspira\ninspire\ninspiro\ninspiró\ninstala\ninstale\ninstalé\ninstaló\ninstruí\ninsulta\ninsulte\ninsulto\ninsultó\nintacta\nintacto\nintegra\nintensa\nintenso\nintenta\nintente\nintento\nintenté\nintentó\ninteres\ninterna\ninterno\ninterés\nintimar\nintriga\nintrusa\nintruso\nintubar\nintuida\nintuido\nintuirá\nintuiré\nintuyan\nintuyas\nintuyen\nintuyes\nintuían\nintuías\ninundar\ninusual\ninvaden\ninvadir\ninvadió\ninvasor\ninventa\ninvente\ninvento\ninventé\ninventó\ninversa\ninverso\ninvertí\ninvicto\ninvitad\ninvitan\ninvitar\ninvitas\ninviten\ninvites\ninvocar\ninyecta\ninyectó\niraníes\nirgamos\nirlanda\nironías\nirradia\nirritar\nirrumpe\niríamos\nirónica\nirónico\nisabela\nisleños\nisraelí\nivanova\njabones\njacinta\njacinto\njacques\njalando\njalapao\njamaica\njameson\njamison\njamones\njaneiro\njanelle\njapezoa\njaponés\njaqueca\njasmine\njeanine\njeannie\njemaine\njericho\njeringa\njesuita\njezabel\njillian\njiménez\njinetes\njirafas\njoaquin\njoaquín\njocelyn\njoderlo\njoderme\njoderse\njoderte\njodidas\njodidos\njodimos\njodiste\njohanna\njohnnie\njohnson\njornada\njournal\njovenes\njoyería\njuanita\njuanito\njubileo\njueguen\njuegues\njugaban\njugabas\njugadas\njugador\njugados\njugamos\njugando\njugaran\njugaras\njugaren\njugares\njugarlo\njugaron\njugarse\njugarán\njugarás\njugaría\njugasen\njugases\njugaste\njugosas\njugosos\njuguete\njuguéis\njuicios\njuliana\njulieta\njuniper\njuntaba\njuntada\njuntado\njuntara\njuntare\njuntará\njuntaré\njuntase\njuntáis\njuntéis\njuraban\njurabas\njuradas\njurados\njuramos\njurando\njuraran\njuraras\njuraren\njurares\njurarlo\njuraron\njurarán\njurarás\njuraría\njurasen\njurases\njuraste\njuremos\njustice\njustine\njuvenil\njuzgada\njuzgado\njuzgará\njuzgaré\njuzguen\njuzgues\njódanse\njóvenes\njúpiter\nlaboral\nlabores\nlacayos\nlachlan\nlacroix\nlactosa\nladeras\nladrido\nladrona\nlagarto\nlagunas\nlamenta\nlamente\nlamento\nlamenté\nlanchas\nlancéis\nlanders\nlangdon\nlangley\nlantern\nlanzaba\nlanzada\nlanzado\nlanzara\nlanzare\nlanzará\nlanzaré\nlanzase\nlanzáis\nlarabee\nlaramie\nlargado\nlargaos\nlargara\nlarguen\nlargues\nlaringe\nlaroche\nlasalle\nlasciva\nlascivo\nlastime\nlastimo\nlastimé\nlastimó\nlatente\nlateral\nlatidos\nlatimer\nlatinas\nlatinio\nlatinos\nlatitud\nlavaban\nlavabas\nlavabos\nlavadas\nlavados\nlavamos\nlavanda\nlavando\nlavaran\nlavaras\nlavaren\nlavares\nlavarla\nlavarle\nlavarlo\nlavarme\nlavaron\nlavarse\nlavarte\nlavarán\nlavarás\nlavaría\nlavasen\nlavases\nlavaste\nlavemos\nlaverne\nlavinia\nlaxante\nlazarus\nlealtad\nleandro\nlección\nlechera\nlechero\nlechuga\nlechuza\nlectora\nlectura\nleerlas\nleerles\nleerlos\nleeréis\nleerían\nleerías\nlegales\nlejanas\nlejanos\nlenguas\nlennier\nleonard\nleonora\nleopold\nleproso\nlesionó\nletales\nletargo\nleticia\nletitia\nletonia\nletrado\nletrero\nletrina\nlevanta\nlevante\nlevanto\nlevanté\nlevantó\nleyenda\nleyendo\nleyeran\nleyeras\nleyeren\nleyeres\nleyeron\nleyesen\nleyeses\nleíamos\nleñador\nlglesia\nliabais\nliarais\nliareis\nliaréis\nliarían\nliarías\nliaseis\nlibanés\nliberad\nliberal\nliberan\nliberar\nliberas\nliberen\nliberes\nliberia\nlibrado\nlibrará\nlibraré\nlibrero\nlibreta\nlibreto\nlibrito\nlicores\nlicuado\nliderar\nlidiado\nlidiaré\nliebres\nlienzos\nligados\nligando\nligeras\nligeros\nliliana\nlillian\nlimitan\nlimitar\nlimones\nlimosna\nlimpiad\nlimpian\nlimpiar\nlimpias\nlimpien\nlimpies\nlimpios\nlincoln\nlindsay\nlindsey\nlindura\nlinfoma\nlisiada\nlisiado\nlistado\nliteral\nliteras\nlitigio\nliviana\nliviano\nlividez\nllamaba\nllamada\nllamado\nllamara\nllamare\nllamará\nllamaré\nllamase\nllamáis\nllaméis\nllanero\nllantas\nllantos\nllanura\nllavero\nllegaba\nllegada\nllegado\nllegara\nllegare\nllegará\nllegaré\nllegase\nlleguen\nllegues\nllegáis\nllenaba\nllenada\nllenado\nllenara\nllenare\nllenará\nllenaré\nllenase\nllenáis\nllenéis\nllevaba\nllevada\nllevado\nllevaos\nllevara\nllevare\nllevará\nllevaré\nllevase\nlleváis\nllevéis\nlloraba\nllorada\nllorado\nllorara\nllorare\nllorará\nlloraré\nllorase\nllorona\nlloráis\nlloréis\nlloverá\nllovida\nllovido\nllovían\nlluevan\nllueven\nlluvias\nllámala\nllámale\nllámalo\nllámame\nllámela\nllámelo\nllámeme\nllénala\nllénalo\nllévala\nllévale\nllévalo\nllévame\nllévate\nllévela\nllévelo\nlléveme\nllévese\nlmbécil\nlncluso\nlntento\nlocales\nlocuras\nlocutor\nlograba\nlograda\nlogrado\nlograra\nlograre\nlogrará\nlograré\nlograse\nlográis\nlogréis\nlombard\nlombriz\nlondres\nloquero\nloquito\nlorelai\nlorelei\nlorenzo\nlotería\nlourdes\nluchaba\nluchada\nluchado\nluchara\nluchare\nluchará\nlucharé\nluchase\nlucháis\nluchéis\nluciana\nluciano\nlucidez\nlucifer\nlucille\nlucinda\nlucious\nluciría\nluciste\nlugares\nlujosas\nlujosos\nlujuria\nlunares\nlyndsey\nlácteos\nlágrima\nláminas\nlámpara\nlánzala\nlánzalo\nlánzame\nlánzate\nlápices\nlápidas\nlárgate\nláseres\nlástima\nlátigos\nláudano\nlésbico\nlíbrate\nlíderes\nlímites\nlíquida\nlíquido\nlóbulos\nlógicas\nlúgubre\nmacabra\nmacabro\nmacarra\nmacetas\nmachado\nmachete\nmachine\nmachote\nmaciste\nmaclean\nmacleod\nmaderas\nmaderos\nmadison\nmadonna\nmadrina\nmadurar\nmaduras\nmadurez\nmaduros\nmaestra\nmaestre\nmaestro\nmafioso\nmagenta\nmagnate\nmagneto\nmaguire\nmahatma\nmahmoud\nmahoney\nmalachi\nmalaria\nmalasia\nmaldice\nmaldiga\nmaldigo\nmaldije\nmaldijo\nmaldita\nmaldito\nmaletas\nmaletín\nmalicia\nmaligna\nmaligno\nmallard\nmaloney\nmalvada\nmalvado\nmamadas\nmamaíta\nmamones\nmanadas\nmanager\nmanchar\nmanchas\nmancini\nmancuso\nmandaba\nmandada\nmandado\nmandara\nmandare\nmandará\nmandaré\nmandase\nmandato\nmandela\nmandona\nmandáis\nmandéis\nmanejad\nmanejan\nmanejar\nmanejas\nmanejen\nmanejes\nmaneras\nmanfred\nmaniaco\nmanilla\nmaniquí\nmanitas\nmannion\nmansión\nmanteca\nmantuve\nmantuvo\nmanuela\nmanzana\nmanzano\nmaníaca\nmaníaco\nmapache\nmaqueta\nmaratón\nmarcaba\nmarcada\nmarcado\nmarcara\nmarcare\nmarcará\nmarcaré\nmarcase\nmarceau\nmarcela\nmarcelo\nmarchad\nmarchan\nmarchar\nmarchas\nmarchen\nmarches\nmarcial\nmarconi\nmarcáis\nmareada\nmareado\nmargaux\nmargene\nmariana\nmariano\nmaricas\nmaricón\nmaridos\nmarilla\nmarilyn\nmarinas\nmarines\nmarinos\nmarisco\nmarisol\nmarital\nmarlene\nmarmota\nmaroney\nmarquen\nmarques\nmarquez\nmarqués\nmarsden\nmarston\nmartina\nmartine\nmartini\nmartino\nmartins\nmaryann\nmasacre\nmasacró\nmasajes\nmascara\nmascota\nmasilla\nmasivas\nmasivos\nmasones\nmasters\nmastica\nmataban\nmatabas\nmatadas\nmatadle\nmatadlo\nmatador\nmatados\nmatamos\nmatando\nmatanza\nmataran\nmataras\nmataren\nmatares\nmatarla\nmatarle\nmatarlo\nmatarme\nmataron\nmataros\nmatarse\nmatarte\nmatarán\nmatarás\nmataría\nmatasen\nmatases\nmataste\nmatemos\nmateria\nmaterna\nmaterno\nmatices\nmatilda\nmatilde\nmatinal\nmatones\nmatrona\nmaureen\nmaurice\nmaximus\nmayfair\nmaynard\nmayores\nmayoría\nmazorca\nmañanas\nmcbride\nmcclane\nmccloud\nmcclure\nmcdeere\nmcguire\nmclaren\nmcmahon\nmcmanus\nmcquaid\nmcqueen\nmecenas\nmechero\nmedalla\nmediana\nmediano\nmedical\nmedidas\nmedidor\nmedidos\nmedimos\nmedirán\nmedirás\nmediría\nmediste\nmeditar\nmedusas\nmedíais\nmejilla\nmejorad\nmejoran\nmejorar\nmejoras\nmejoren\nmejores\nmejoría\nmelanie\nmelinda\nmelodía\nmelones\nmelrose\nmemoria\nmención\nmendiga\nmendigo\nmendoza\nmengele\nmenores\nmenoyos\nmensaje\nmensual\nmentida\nmentido\nmentira\nmentirá\nmentiré\nmentora\nmentían\nmentías\nmenudos\nmenéate\nmercado\nmercier\nmereced\nmerecen\nmerecer\nmereces\nmereció\nmerecía\nmerendé\nmerendó\nmerezca\nmerezco\nmerrill\nmeseros\nmesilla\nmestiza\nmestizo\nmetales\nmetamos\nmetemos\nmeteoro\nmeterla\nmeterle\nmeterlo\nmeterme\nmeteros\nmeterse\nmeterte\nmeterán\nmeterás\nmetería\nmetidas\nmetidos\nmetiera\nmetiere\nmetiese\nmetimos\nmetiste\nmetraje\nmetíais\nmezclan\nmezclar\nmezclas\nmezcles\nmeñique\nmichael\nmichele\nmidamos\nmidiera\nmidiere\nmidiese\nmidland\nmiedoso\nmiembro\nmientan\nmientas\nmienten\nmientes\nmierdas\nmigajas\nmigraña\nmilagro\nmildred\nmilenio\nmilford\nmilicia\nmilitar\nmillion\nmimosas\nminbari\nmineral\nmineros\nminerva\nminería\nminibar\nminivan\nminoría\nmintáis\nminutes\nminutos\nmiraban\nmirabas\nmiracle\nmiradas\nmiradle\nmiradlo\nmiradme\nmirador\nmirados\nmiramar\nmiramos\nmiranda\nmirando\nmiraran\nmiraras\nmiraren\nmirares\nmirarla\nmirarle\nmirarlo\nmirarme\nmiraron\nmirarse\nmirarte\nmirarán\nmirarás\nmiraría\nmirasen\nmirases\nmiraste\nmiremos\nmirilla\nmirones\nmiseria\nmisiles\nmitades\nmitchel\nmitigar\nmochila\nmocosos\nmodales\nmodelar\nmodelos\nmoderna\nmoderno\nmodesta\nmodesto\nmodista\nmohamed\nmojadas\nmojados\nmojando\nmojarme\nmojarse\nmojitos\nmoldear\nmolesta\nmoleste\nmolesto\nmolesté\nmolestó\nmolinos\nmomento\nmonarca\nmonedas\nmonique\nmonitor\nmonster\nmontaba\nmontada\nmontado\nmontaje\nmontana\nmontara\nmontare\nmontará\nmontaré\nmontase\nmontaña\nmontero\nmontoya\nmontura\nmontáis\nmontéis\nmoqueta\nmoradas\nmorados\nmorales\nmoratón\nmorbosa\nmorboso\nmordaza\nmorderá\nmorderé\nmordida\nmordido\nmordred\nmordáis\nmordéis\nmordían\nmordías\nmorelli\nmorello\nmorenas\nmorenos\nmoretón\nmorfina\nmorgana\nmorimos\nmoriras\nmorirme\nmorirse\nmorirte\nmorirán\nmorirás\nmoriría\nmoriste\nmormona\nmorstan\nmortaja\nmortero\nmoríais\nmosaico\nmoscada\nmostaza\nmostrad\nmostrar\nmoteles\nmoteros\nmotines\nmotivar\nmotivos\nmotoras\nmotores\nmovamos\nmovemos\nmoverla\nmoverlo\nmoverme\nmoveros\nmoverse\nmoverte\nmoverán\nmoverás\nmovería\nmovidas\nmovidos\nmoviera\nmoviere\nmoviese\nmovimos\nmoviste\nmovíais\nmudamos\nmudando\nmudanza\nmudaras\nmudarme\nmudaron\nmudarse\nmudarte\nmudarás\nmudaría\nmudaste\nmudemos\nmuebles\nmueller\nmuelles\nmuerdan\nmuerdas\nmuerden\nmuerdes\nmuertas\nmuertes\nmuertos\nmuescas\nmuestra\nmuestre\nmuestro\nmujeres\nmuldoon\nmuletas\nmullins\nmultado\nmundana\nmundano\nmundial\nmunster\nmuralla\nmuramos\nmuriera\nmuriere\nmuriese\nmurmura\nmurquía\nmusical\nmustafa\nmustafá\nmutante\nmutilar\nmuérete\nmuévase\nmuévela\nmuévelo\nmuévete\nmuñecas\nmuñecos\nmyspace\nmágicas\nmágicos\nmánager\nmándala\nmándale\nmándalo\nmándame\nmándeme\nmáquina\nmárquez\nmáscara\nmátalos\nmátenla\nmátenlo\nmátenme\nmédicas\nmédicos\nméritos\nmétanlo\nmétanse\nmétodos\nmétrica\nmínimas\nmínimos\nmíralas\nmírales\nmíralos\nmíranos\nmírelos\nmírenla\nmírenlo\nmírenme\nmírense\nmística\nmístico\nmódulos\nmóviles\nmúsculo\nmúsicos\nnacemos\nnacerán\nnacerás\nnacería\nnacidas\nnacidos\nnaciera\nnaciere\nnaciese\nnacimos\nnaciste\nnacíais\nnadaban\nnadabas\nnadadas\nnadador\nnadados\nnadamos\nnadando\nnadaran\nnadaras\nnadaren\nnadares\nnadaron\nnadarán\nnadarás\nnadaría\nnadasen\nnadases\nnadaste\nnademos\nnairobi\nnamaste\nnandini\nnapster\nnaranja\nnarciso\nnarices\nnasales\nnatacha\nnatalia\nnatalie\nnativas\nnativos\nnatsumi\nnatural\nnauseas\nnavajas\nnavales\nnavarra\nnavarro\nnavegad\nnavegan\nnavegar\nnavegas\nnavegue\nnavegué\nnavidad\nnazcáis\nnazismo\nneblina\nnefasto\nnegaban\nnegabas\nnegadas\nnegados\nnegamos\nnegando\nnegaran\nnegaras\nnegaren\nnegares\nnegarle\nnegarlo\nnegarme\nnegaron\nnegarse\nnegarte\nnegarán\nnegarás\nnegaría\nnegasen\nnegases\nnegaste\nnegocia\nnegocio\nnegrata\nnegrita\nnegrito\nneguéis\nneptune\nneptuno\nnervios\nnetflix\nneutral\nnevaban\nnevadas\nnevados\nnevando\nnevaran\nnevaren\nnevaron\nnevarán\nnevaría\nnevasen\nneville\nnichols\nnicolai\nnicolas\nnicolás\nnieguen\nniegues\nnielsen\nnigeria\nninguna\nninguno\nnirvana\nnitrato\nnitroso\nnivelar\nniveles\nniágara\nniñeras\nniñitas\nniñitos\nnobleza\nnodriza\nnombran\nnombrar\nnombres\nnominal\nnominar\nnoquear\nnoreste\nnorrell\nnoruega\nnoruego\nnostros\nnotable\nnotamos\nnotando\nnotario\nnotarlo\nnotaron\nnotarán\nnotarás\nnotaría\nnotaste\nnoticia\nnotorio\nnovatas\nnovatos\nnovedad\nnovelas\nnoventa\nnovicia\nnublado\nnuclear\nnudista\nnuestra\nnuestro\nnulidad\nnupcial\nnutrias\nnápoles\nnáuseas\nnáutico\nnémesis\nnódulos\nnómadas\nnóminas\nnórdico\nnúcleos\nnúmeros\nobedece\nobispos\nobjetar\nobjetos\nobligad\nobligan\nobligar\nobligas\nobligue\nobligué\nobreras\nobreros\nobscena\nobsceno\nobscuro\nobserva\nobserve\nobservo\nobservé\nobservó\nobstruí\nobtened\nobtener\nobtenga\nobtengo\nobtenía\nobtiene\nocasión\nochenta\noctavia\noctavio\noctubre\nocultan\nocultar\nocultas\nocultes\nocultos\nocupaba\nocupada\nocupado\nocupara\nocupará\nocuparé\nocurran\nocurras\nocurren\nocurres\nocurrid\nocurrir\nocurrió\nocurría\nocurrís\nocéanos\nocúpate\nocúpese\nodiaban\nodiabas\nodiamos\nodiando\nodiarla\nodiarlo\nodiarme\nodiarte\nodiarán\nodiarás\nodiaría\nodiaste\nodiosos\nofendas\nofenden\nofender\nofendes\nofendió\nofensas\nofertas\noficial\noficina\noficios\nofreced\nofrecen\nofrecer\nofreces\nofreció\nofrecía\nofrenda\nofrezca\nofrezco\noigamos\noiremos\noiríais\noleadas\noleréis\nolerían\nolerías\noliendo\nolieran\nolieras\nolieren\nolieres\nolieron\noliesen\nolieses\nolimpia\nolivier\noloroso\nolvidad\nolvidan\nolvidar\nolvidas\nolviden\nolvides\nolympia\nolíamos\nombligo\nomisión\nomitido\nontario\noperaba\noperada\noperado\nopinión\nopináis\nopondrá\nopresor\noprimir\noptimus\nopuesta\nopuesto\noración\norbital\norbitar\nordenan\nordenar\nordenas\nordenen\nordenes\nordeñar\norgasmo\norgullo\noriente\norigami\norigina\noriginó\norillas\norinado\norlando\norleans\norleáns\norville\noráculo\norégano\nosborne\noscuras\noscuros\nosvaldo\notomano\notorgar\novación\novarios\noxidada\noxidado\noxígeno\noyentes\noyerais\noyereis\noyeseis\noísteis\npablito\npacheco\npactado\npadecen\npadecer\npadecía\npadrino\npagaban\npagabas\npagadas\npagados\npagamos\npagando\npaganos\npagaran\npagaras\npagaren\npagares\npagarla\npagarle\npagarlo\npagarme\npagaron\npagarse\npagarte\npagarán\npagarás\npagarés\npagaría\npagasen\npagases\npagaste\npaguéis\npaisaje\npaisano\npaisley\npajaros\npalabra\npalacio\npaladar\npaladín\npalanca\npalermo\npaletas\npaletos\npalillo\npalitos\npalizas\npalmada\npalmera\npalomar\npalomas\npalpita\npalurdo\npanceta\npancita\npandora\npaneles\npantano\npantera\npanteón\npanties\npapaíto\npapeleo\npapeles\npaperas\npapilas\npapilla\npapitas\npaquete\npaquita\nparaban\nparabas\nparadas\nparador\nparados\nparamos\nparando\npararan\npararas\npararen\nparares\npararla\npararle\npararlo\npararme\npararon\npararse\npararte\npararán\npararás\npararía\nparasen\nparases\nparaste\nparaíso\nparcela\nparches\nparcial\npareced\nparecen\nparecer\npareces\npareció\nparecía\nparedes\nparedón\nparejas\nparejos\nparemos\nparezca\nparezco\nparnell\nparodia\nparques\nparsons\npartera\npartida\npartido\npartirá\npartiré\nparvati\npasaban\npasabas\npasadas\npasadlo\npasador\npasados\npasajes\npasamos\npasando\npasante\npasaran\npasaras\npasaren\npasares\npasarla\npasarle\npasarlo\npasarme\npasaron\npasarse\npasarte\npasarán\npasarás\npasaría\npasasen\npasases\npasaste\npascual\npascuas\npaseaba\npasemos\npaseíto\npasillo\npasivos\npasmado\npasteur\npastora\npatadas\npatanes\npatatas\npateado\npatearé\npatente\npaterna\npaterno\npatinar\npatines\npatitas\npatitos\npatmore\npatraña\npatrice\npatrona\npatrono\npatéale\npaulina\npauline\npaulino\npaulson\npavadas\npayasos\npañales\npañuelo\npeaches\npearson\npecador\npecados\npechuga\npedales\npedante\npedazos\npedidas\npedidos\npedigrí\npedimos\npedirla\npedirle\npedirlo\npedirme\npediros\npedirte\npedirán\npedirás\npediría\npediste\npedrito\npedíais\npegaban\npegabas\npegadas\npegados\npegamos\npegando\npegaran\npegaras\npegaren\npegares\npegarle\npegarme\npegaron\npegarse\npegarte\npegarán\npegarás\npegaría\npegasen\npegases\npegaste\npegasus\npeguéis\npeinaba\npeinada\npeinado\npeinara\npeinare\npeinará\npeinaré\npeinase\npeináis\npeinéis\npelados\npelando\npeldaño\npeleaba\npeleado\npeleará\npelearé\npeligra\npeligro\npellejo\npelmazo\npelotas\npelotón\npelucas\npeluche\npeludas\npeludos\npenales\npenalti\npendeja\npendejo\npenetra\npenetró\npenique\npenrose\npensaba\npensada\npensado\npensara\npensare\npensará\npensaré\npensase\npensión\npensáis\npenséis\npepinos\npepitas\npequeña\npequeño\nperalta\npercaté\nperchas\npercibe\npercibo\npercibí\nperderá\nperderé\nperdida\nperdido\nperdona\nperdone\nperdono\nperdoné\nperdonó\nperdura\nperdáis\nperdéis\nperdían\nperdías\nperecer\npereira\nperejil\nperfora\nperforó\nperfume\npericia\nperilla\nperiodo\npermiso\npermita\npermite\npermito\npermití\npernell\nperrera\nperrita\nperrito\npersiga\npersigo\npersona\nperíodo\npesaban\npesabas\npesadas\npesados\npesamos\npesando\npesaran\npesaras\npesaren\npesares\npesaron\npesarán\npesarás\npesaría\npesasen\npesases\npesaste\npescado\npesebre\npesemos\npesetas\npestaña\npetardo\npetunia\npezones\npezuela\npezuñas\npiadosa\npiadoso\npicando\npicante\npicazón\npiccolo\npicnics\npidamos\npidiera\npidiere\npidiese\npiedras\npiensan\npiensas\npiensen\npienses\npierdan\npierdas\npierden\npierdes\npiernas\npierson\npigmeos\npijamas\npilares\npilates\npilatos\npillada\npillado\npillaré\npilotar\npilotos\npinball\npinchar\npinches\npinchos\npinocho\npintaba\npintada\npintado\npintara\npintare\npintará\npintaré\npintase\npintora\npintura\npintáis\npintéis\npiojoso\npionera\npionero\npiquete\npiratas\npirañas\npirueta\npisaban\npisabas\npisadas\npisados\npisamos\npisando\npisaran\npisaras\npisaren\npisares\npisaron\npisarán\npisarás\npisaría\npisasen\npisases\npisaste\npiscina\npisemos\npistola\npistols\npitando\npitbull\npitcher\npitidos\npitillo\npitufos\npizarra\npizarro\nplacebo\nplagada\nplagado\nplancha\nplanead\nplanean\nplanear\nplaneas\nplaneen\nplanees\nplaneta\nplantar\nplantas\nplantea\nplanteó\nplantón\nplatica\nplatino\nplayboy\nplayera\nplebeyo\nplegaba\nplegada\nplegado\nplegara\nplegare\nplegará\nplegaré\nplegase\nplegáis\npleitos\npliegan\npliegas\npliegue\nplomero\nplumaje\nplumero\nplátano\nplática\npoblaba\npoblada\npoblado\npoblara\npoblare\npoblará\npoblaré\npoblase\npobláis\npobléis\npobreza\npocilga\npodamos\npodemos\npoderes\npoderío\npodidas\npodidos\npodrida\npodrido\npodrirá\npodriré\npodréis\npodrían\npodrías\npodíais\npoesías\npoetisa\npolacos\npolares\npolenta\npolicía\npolilla\npolizón\npollard\npollera\npollita\npollito\npolonia\npolonio\npompeya\npompeyo\npomposo\npondrán\npondrás\npondría\nponedle\nponedlo\nponemos\nponerla\nponerle\nponerlo\nponerme\nponeros\nponerse\nponerte\npongáis\nponíais\npopular\npopurrí\npoquito\nporción\nporotos\nporrazo\nporsche\nportaba\nportada\nportado\nportaré\nportazo\nportera\nportero\nportman\nposando\nposdata\nposeían\nposeída\nposeído\nposible\nposters\npostiza\npostres\npostura\npotable\npotasio\npotente\npoética\npoético\npradera\nprairie\nprecede\nprecios\nprecisa\npreciso\npredica\npredice\npredigo\npredije\npredijo\npreferí\nprefijo\npremier\npremios\npremisa\nprendan\nprendas\nprender\nprendió\nprepago\nprepara\nprepare\npreparo\npreparé\npreparó\npreside\npresión\npresley\nprestad\nprestan\nprestar\nprestas\npresten\nprestes\npreston\npresume\npresumo\npretzel\nprevias\nprevios\npreñada\nprimate\nprimera\nprimero\npringle\nprisión\nprivada\nprivado\nprivate\nprobaba\nprobada\nprobado\nprobara\nprobare\nprobará\nprobaré\nprobase\nprobáis\nprobéis\nproceda\nprocede\nprocesa\nproceso\nproctor\nprocura\nprocure\nprocuro\nproduce\nproduje\nprodujo\nproezas\nprofano\nprofeta\nprohibe\nprohibo\nprohibí\nprohíba\nprohíbe\nprohíbo\npromesa\nprometa\npromete\nprometo\nprometí\npropaga\npropagó\npropano\npropias\npropina\npropios\npropone\npropuse\npropuso\nprosiga\nprotege\nprotegí\nproteja\nprotejo\nproveen\nproveer\nprovino\nprovoca\nprovocó\nprueban\npruebas\nprueben\npruebes\npródigo\nprófugo\nprójimo\nprólogo\npróxima\npróximo\npublica\npuchero\npudiera\npudiere\npudiese\npudimos\npudiste\npudrirá\npudráis\npueblan\npueblas\npueblen\npuebles\npueblos\npuedran\npuedras\npuedren\npuedres\npuentes\npuercos\npuerros\npuertas\npuertos\npuestas\npuestos\npujando\npulgada\npullman\npulsado\npulsera\npunción\npunjabi\npuntada\npuntaje\npuntito\npuntual\npunzada\npupilas\npupitre\npurcell\npusiera\npusiere\npusiese\npusimos\npusiste\nputilla\npuñetas\npáginas\npájaros\npálidas\npálidos\npáramos\npárense\npárrafo\npárroco\npásenla\npélvico\npéndulo\npérdida\npésimas\npésimos\npétalos\npícaros\npídeles\npíldora\npólizas\npólvora\npómulos\npóngala\npóngale\npóngalo\npóngame\npóngase\npónmelo\npóntela\npóntelo\npórtate\npórtico\npósters\npóstumo\npública\npúblico\npúdrete\npúlpito\npúrpura\nquebrad\nquebrar\nquedaba\nquedada\nquedado\nquedaos\nquedara\nquedare\nquedará\nquedaré\nquedase\nquedáis\nquedéis\nqueenie\nquejaba\nquejada\nquejado\nquejara\nquejare\nquejará\nquejaré\nquejase\nquejica\nquejido\nquejáis\nquejéis\nquemaba\nquemada\nquemado\nquemara\nquemare\nquemará\nquemaré\nquemase\nquemáis\nqueméis\nquentin\nquepáis\nquerida\nquerido\nquerrán\nquerrás\nquerría\nqueráis\nqueréis\nquerían\nquerías\nquiebra\nquiebre\nquiebro\nquienes\nquieran\nquieras\nquieren\nquieres\nquietas\nquietos\nquietud\nquigley\nquijada\nquijote\nquimera\nquinina\nquinlan\nquinton\nquintín\nquiosco\nquitaba\nquitada\nquitado\nquitaos\nquitara\nquitare\nquitará\nquitaré\nquitase\nquitáis\nquitéis\nquiénes\nquédate\nquédese\nquémalo\nquímica\nquímico\nquítala\nquítale\nquítalo\nquítame\nquítate\nquítele\nquíteme\nquítese\nrabieta\nrabinos\nrabiosa\nrabioso\nrachael\nracismo\nracista\nradares\nradford\nradical\nraiders\nrallado\nralston\nrameras\nramirez\nramitas\nramones\nramírez\nranchos\nrandall\nrangers\nranuras\nraperos\nrapidez\nraptada\nraptado\nraqueta\nrarezas\nraritos\nrasgado\nrasguño\nraspado\nrastras\nrastrea\nrastree\nrastreo\nrastreé\nrastreó\nrastros\nrateros\nratings\nratones\nravioli\nrayanne\nrayburn\nraymond\nrazonar\nrazones\nreabrir\nreactor\nrealeza\nrealice\nrealicé\nrealiza\nrealizo\nrealizó\nreanuda\nreardon\nrebajar\nrebajas\nrebaños\nrebecca\nrebelde\nrebotan\nrebotar\nrecados\nrecarga\nrecargo\nrecaudo\nrecaída\nrecemos\nrecetar\nrecetas\nrechace\nrechacé\nrechaza\nrechazo\nrechazó\nreciban\nrecibas\nreciben\nrecibes\nrecibid\nrecibir\nrecibió\nrecibos\nrecibía\nrecibís\nrecinto\nrecital\nrecitar\nreclama\nreclame\nreclamo\nreclamó\nreclusa\nrecluso\nrecluta\nreclutó\nrecobre\nrecoged\nrecogen\nrecoger\nrecoges\nrecogió\nrecogía\nrecojan\nrecojas\nrecords\nrecordé\nrecordó\nrecorre\nrecorrí\nrecorte\nrecrear\nrecurre\nrecurso\nredadas\nrededor\nredford\nredimir\nredmond\nredoble\nredonda\nredondo\nreducen\nreduces\nreducid\nreducir\nreducía\nreducís\nreduzca\nreduzco\nreferid\nreferir\nrefería\nreferís\nrefiera\nrefiere\nrefiero\nrefirió\nrefleja\nrefleje\nreflejo\nreflujo\nreforma\nrefugio\nrefutar\nregaban\nregabas\nregadas\nregados\nregalad\nregalan\nregalar\nregalas\nregalen\nregales\nregaliz\nregalos\nregamos\nregando\nregaran\nregaras\nregaren\nregares\nregaron\nregarán\nregarás\nregaría\nregasen\nregases\nregaste\nregañar\nregente\nregidas\nregidos\nregimos\nregirán\nregirás\nregiría\nregiste\nregresa\nregrese\nregreso\nregresé\nregresó\nreguero\nregular\nreguéis\nregíais\nrehacer\nrehenes\nrehusar\nreinado\nreinará\nreiréis\nreirían\nreirías\nrejilla\nrelajad\nrelajan\nrelajar\nrelajas\nrelajen\nrelajes\nrelatos\nrelevar\nrelevos\nrelieve\nrellano\nrellena\nrellene\nrelleno\nrellenó\nrelojes\nrelucir\nremando\nrematar\nremedio\nremendé\nremendó\nremeras\nremonta\nremotas\nremotos\nremover\nremueve\nrenacer\nrendida\nrendido\nrendirá\nrendiré\nrendían\nrendías\nrenegar\nrenovad\nrenovar\nrentado\nrenueva\nrenueve\nrenuevo\nreparar\nreparos\nreparta\nreparte\nreparto\nrepasar\nrepeler\nrepente\nrepetid\nrepetir\nrepetía\nrepetís\nrepitan\nrepitas\nrepiten\nrepites\nrepitió\nrepleta\nrepleto\nreplica\nrepollo\nreponer\nreporta\nreporte\nreporto\nreportó\nreposar\nrepresa\nreprobé\nreprobó\nrepugna\nresalta\nresbala\nresbalo\nresbalé\nresbaló\nrescata\nrescate\nrescató\nreserva\nreserve\nreservo\nreservé\nreservó\nresfrié\nresfrió\nresfría\nresfríe\nresfrío\nresiden\nresiduo\nresista\nresiste\nresisto\nresistí\nresolví\nresopla\nresorte\nrespeta\nrespete\nrespeto\nrespeté\nrespira\nrespire\nrespiro\nresuena\nresulta\nresulte\nresulto\nresulté\nresultó\nresumen\nresumir\nretador\nretando\nretener\nretenga\nretengo\nretiene\nretiran\nretirar\nretiras\nretiren\nretires\nretiros\nretomar\nretoque\nretorna\nretorno\nretrasa\nretrase\nretraso\nretrasé\nretrasó\nretrato\nretrete\nretumba\nreunida\nreunido\nreunirá\nreuniré\nreunión\nreunáis\nreunían\nreunías\nrevelan\nrevelar\nrevelen\nreventé\nreventó\nreversa\nreverso\nrevisad\nrevisan\nrevisar\nrevisas\nrevisen\nrevises\nrevisor\nrevista\nrevivir\nrevivió\nrevocar\nrevolví\nrevuelo\nreynard\nreynold\nrezamos\nrezando\nreíamos\nreírnos\nreñidas\nreñidos\nreñimos\nreñirán\nreñirás\nreñiría\nreñiste\nreñíais\nreúnete\nrhoades\nricardo\nrichard\nrichter\nricitos\nrieguen\nriegues\nriendas\nrierais\nriereis\nrieseis\nriesgos\nrigidez\nrigiera\nrigiere\nrigiese\nrihanna\nrijamos\nrimbaud\nrinaldi\nrindáis\nripeado\nriqueza\nrisitas\nritalin\nritchie\nrivales\nriviera\nriñamos\nriñendo\nriñeran\nriñeras\nriñeren\nriñeres\nriñeron\nriñesen\nriñeses\nriñones\nrobaban\nrobabas\nrobadas\nrobados\nrobamos\nrobando\nrobaran\nrobaras\nrobaren\nrobares\nrobarla\nrobarle\nrobarlo\nrobarme\nrobaron\nrobarse\nrobarte\nrobarán\nrobarás\nrobaría\nrobasen\nrobases\nrobaste\nrobemos\nroberta\nroberto\nroberts\nrobusta\nrobusto\nrociaba\nrociada\nrociado\nrociara\nrociare\nrociará\nrociaré\nrociase\nrociáis\nrociéis\nrocosas\nrodajas\nrodamos\nrodando\nrodante\nrodeaba\nrodeada\nrodeado\nrodgers\nrodilla\nrodillo\nrodolfo\nrodrigo\nrogaban\nrogabas\nrogadas\nrogados\nrogamos\nrogando\nrogaran\nrogaras\nrogaren\nrogares\nrogarle\nrogaron\nrogarán\nrogarás\nrogaría\nrogasen\nrogases\nrogaste\nrogelio\nroguéis\nrollins\nrollito\nromanas\nromance\nromanos\nromperá\nromperé\nrompáis\nrompéis\nrompían\nrompías\nronaldo\nrooster\nrosadas\nrosados\nrosalee\nrosales\nrosalie\nrosanna\nrosario\nrosaura\nrosebud\nrositas\nrostros\nrotonda\nrotundo\nroxanne\nrozando\nrueguen\nruegues\nruidosa\nruidoso\nrumania\nrumanos\nrumanía\nrumorea\nrumores\nruptura\nrurales\nrutinas\nrábanos\nráfagas\nrápidas\nrápidos\nrécords\nrégimen\nréplica\nrígidos\nríndase\nríndete\nrítmica\nrómpelo\nrómpete\nrústica\nrústico\nsabemos\nsaberla\nsaberlo\nsaberse\nsabidas\nsabidos\nsaborea\nsabores\nsaboteó\nsabrina\nsabrosa\nsabroso\nsabréis\nsabrían\nsabrías\nsabueso\nsabíais\nsacaban\nsacabas\nsacadas\nsacadle\nsacadlo\nsacadme\nsacados\nsacamos\nsacando\nsacaran\nsacaras\nsacaren\nsacares\nsacarla\nsacarle\nsacarlo\nsacarme\nsacaron\nsacaros\nsacarse\nsacarte\nsacarán\nsacarás\nsacaría\nsacasen\nsacases\nsacaste\nsacudes\nsacudir\nsacudió\nsadismo\nsagrada\nsagrado\nsajones\nsaladas\nsalados\nsalario\nsalazar\nsaldada\nsaldrán\nsaldrás\nsaldría\nsalgáis\nsalidas\nsalidos\nsaliera\nsaliere\nsaliese\nsalimos\nsalinas\nsalirme\nsalirse\nsalirte\nsaliste\nsalomón\nsalones\nsalpica\nsaltaba\nsaltada\nsaltado\nsaltara\nsaltare\nsaltará\nsaltaré\nsaltase\nsaltáis\nsaltéis\nsaludad\nsaludan\nsaludar\nsaludas\nsaluden\nsaludes\nsaludos\nsalvaba\nsalvada\nsalvado\nsalvaje\nsalvara\nsalvará\nsalvaré\nsalíais\nsampson\nsamuels\nsamurai\nsamurái\nsanador\nsanando\nsanchez\nsanción\nsanders\nsandman\nsandías\nsanford\nsangran\nsangrar\nsangras\nsangría\nsanidad\nsanjana\nsantana\nsantini\nsantino\nsapiens\nsaquear\nsaqueos\nsaquéis\nsaracen\nsardina\nsarnoso\nsaroyan\nsastres\nsatanás\nsaturno\nsaudita\nsaverio\nsavitar\nsaxofón\nscanlon\nscanner\nscarran\nschrute\nschultz\nscooter\nscorpio\nscrooge\nseasons\nsecaban\nsecabas\nsecadas\nsecador\nsecados\nsecamos\nsecando\nsecaran\nsecaras\nsecaren\nsecares\nsecarme\nsecaron\nsecarse\nsecarte\nsecarán\nsecarás\nsecaría\nsecasen\nsecases\nsecaste\nsección\nsecreta\nsecreto\nsecuela\nsecular\nsecundo\nsedante\nseducir\nsegaban\nsegabas\nsegadas\nsegador\nsegados\nsegamos\nsegando\nsegaran\nsegaras\nsegaren\nsegares\nsegaron\nsegarán\nsegarás\nsegaría\nsegasen\nsegases\nsegaste\nsegovia\nseguida\nseguido\nseguirá\nseguiré\nsegunda\nsegundo\nseguras\nseguros\nseguéis\nseguían\nseguías\nselecto\nsellada\nsellado\nsellers\nsemanal\nsemanas\nsembrad\nsembrar\nsemilla\nsenador\nsendero\nsenegal\nsensata\nsensato\nsensual\nsentaba\nsentada\nsentado\nsentaos\nsentara\nsentare\nsentará\nsentaré\nsentase\nsentate\nsentida\nsentido\nsentirá\nsentiré\nsentáis\nsentéis\nsentían\nsentías\nsepamos\nseparad\nseparan\nseparar\nseparas\nseparen\nsepares\nsequéis\nserbios\nseremos\nserguéi\nserrano\nservice\nservida\nservido\nservirá\nserviré\nservían\nservías\nseríais\nsesenta\nsetenta\nseveras\nseveros\nsevilla\nsexista\nseymour\nseñalad\nseñalan\nseñalar\nseñalas\nseñalen\nseñales\nseñoras\nseñores\nseñoría\nseñuelo\nsiberia\nsicario\nsicilia\nsieguen\nsiegues\nsiembra\nsiembre\nsiembro\nsiempre\nsientan\nsientas\nsienten\nsientes\nsierras\nsiervos\nsiestas\nsigamos\nsigmund\nsignora\nsignore\nsilbato\nsilbido\nsilicio\nsilicon\nsilueta\nsilvana\nsimilar\nsimples\nsimplón\nsimpson\nsimular\nsinatra\nsincera\nsincero\nsintáis\nsinusal\nsiobhan\nsirenas\nsirváis\nsistema\nsisters\nsituaba\nsituada\nsituado\nsituara\nsituare\nsituará\nsituaré\nsituase\nsituáis\nsituéis\nsixtina\nsoborno\nsoborné\nsobornó\nsobrado\nsobrina\nsobrino\nsobrios\nsocavar\nsocorro\nsodomía\nsofocar\nsolamos\nsolange\nsolares\nsolaris\nsoldado\nsoleada\nsoleado\nsoledad\nsolemne\nsolemos\nsolerán\nsolerás\nsolería\nsolidas\nsolidos\nsoliera\nsoliere\nsoliese\nsolimos\nsolista\nsoliste\nsolloza\nsolomon\nsoltaba\nsoltada\nsoltado\nsoltara\nsoltare\nsoltará\nsoltaré\nsoltase\nsoltera\nsoltero\nsoltáis\nsoltéis\nsolíais\nsomalia\nsombras\nsombría\nsombrío\nsomeone\nsometer\nsometió\nsonaban\nsonabas\nsonadas\nsonados\nsonamos\nsonando\nsonaran\nsonaras\nsonaren\nsonares\nsonaron\nsonarán\nsonarás\nsonaría\nsonasen\nsonases\nsonaste\nsondear\nsondeos\nsonemos\nsonetos\nsonidos\nsonoras\nsonreir\nsonreía\nsonreíd\nsonreír\nsonreís\nsonrisa\nsonrían\nsonrías\nsonríen\nsonríes\nsopesar\nsoplaba\nsoplado\nsoplete\nsoplona\nsoporta\nsoporte\nsoporto\nsoporté\nsoportó\nsoprano\nsorbete\nsorbona\nsordera\nsortear\nsortija\nsosegad\nsosegar\nsosegué\nsosiega\nsosiego\nsostuve\nsostuvo\nsoñaban\nsoñabas\nsoñadas\nsoñador\nsoñados\nsoñamos\nsoñando\nsoñaran\nsoñaras\nsoñaren\nsoñares\nsoñarlo\nsoñaron\nsoñarán\nsoñarás\nsoñaría\nsoñasen\nsoñases\nsoñaste\nsoñemos\nspaniel\nspecial\nspecter\nspector\nspencer\nspender\nspitzer\nspoiler\nspooner\nsprings\nstabler\nstamper\nstanley\nstannis\nstanton\nstation\nstavros\nstefano\nsteiner\nstevens\nstiller\nstinson\nstrange\nstrigoi\nstrudel\nstudios\nsturgis\nsubamos\nsubasta\nsubidas\nsubidos\nsubidón\nsubiera\nsubiere\nsubiese\nsubimos\nsubirla\nsubirle\nsubirlo\nsubirme\nsubirse\nsubirte\nsubirán\nsubirás\nsubiría\nsubiste\nsubjefa\nsubjefe\nsublime\nsubíais\nsucción\nsucedan\nsucedas\nsuceded\nsuceden\nsuceder\nsucedes\nsucedió\nsucedía\nsucesor\nsucesos\nsudando\nsudario\nsudeste\nsudores\nsuegros\nsueldos\nsueltan\nsueltas\nsuelten\nsueltes\nsueltos\nsuertes\nsufrida\nsufrido\nsufrirá\nsufriré\nsufráis\nsufrían\nsufrías\nsugerid\nsugerir\nsugería\nsugerís\nsugiera\nsugiere\nsugiero\nsugirió\nsuicida\nsuicide\nsuicidó\nsujetar\nsujetas\nsujeten\nsujetos\nsulfato\nsulfuro\nsumando\nsumario\nsumerge\nsuperan\nsuperar\nsuperas\nsupiera\nsupiere\nsupiese\nsupimos\nsupiste\nsuplica\nsuplico\nsuplicó\nsuponed\nsuponen\nsuponer\nsupones\nsuponga\nsupongo\nsuponía\nsuprema\nsupremo\nsureste\nsureños\nsurfear\nsurgido\nsurgirá\nsurtido\nsusanna\nsusanne\nsuspira\nsuspiro\nsusurra\nsusurro\nsusurró\nsutiles\nsuturar\nsuturas\nsuzanne\nsábados\nsábanas\nsácalos\nsácanos\nsálvala\nsálvalo\nsálvame\nsálvate\nsálveme\nsálvese\nsánchez\nsáquela\nsáquelo\nsáqueme\nsáquese\nséptica\nséptico\nséptima\nséptimo\nséquito\nsífilis\nsíganlo\nsíganme\nsíguela\nsíguele\nsíguelo\nsígueme\nsílabas\nsímbolo\nsíntoma\nsírvase\nsírvele\nsírveme\nsírvete\nsísmica\nsólidas\nsólidos\nsórdida\nsórdido\nsótanos\nsúbanlo\nsúbanse\nsúbdito\nsúplica\ntabasco\ntaberna\ntabique\ntablero\ntableta\ntacaños\ntachado\ntacones\ntaelons\ntaladro\ntalento\ntalibán\ntallada\ntallado\ntalones\ntamabin\ntamales\ntamaños\ntambién\ntampoco\ntanques\ntapados\ntapando\ntaparlo\ntapioca\ntapones\ntarados\ntararea\ntardaba\ntardada\ntardado\ntardara\ntardare\ntardará\ntardaré\ntardase\ntardáis\ntardéis\ntarifas\ntarjeta\ntatiana\ntatuada\ntatuado\ntatuaje\ntaxista\ntazones\nteatral\nteatros\nteclado\ntedioso\nteherán\ntejados\ntejanos\ntejidos\ntejones\ntemamos\ntemblad\ntemblar\ntemblor\ntememos\ntemerle\ntemerán\ntemerás\ntemería\ntemible\ntemidas\ntemidos\ntemiera\ntemiere\ntemiese\ntemimos\ntemiste\ntemores\ntemplar\ntemplos\ntemíais\ntenaces\ntenazas\ntendero\ntenderá\ntenderé\ntendida\ntendido\ntendrán\ntendrás\ntendría\ntendáis\ntendéis\ntendían\ntendías\ntenedor\ntenemos\ntenerla\ntenerle\ntenerlo\ntenerme\nteneros\ntenerte\ntengáis\ntenidas\ntenidos\ntenista\ntensión\ntentada\ntentado\nteníais\nteodoro\nteorema\nteorías\ntequila\nterapia\ntercera\ntercero\ntercios\nterence\ntermina\ntermine\ntermino\nterminé\nterminó\ntermita\nternera\nternero\nternura\nterrace\nterraza\nterrell\nterreno\nterrier\ntesoros\ntestigo\ntetitas\ntextura\nteñidas\nteñidos\nteñimos\nteñirán\nteñirás\nteñiría\nteñiste\nteñíais\nteórica\nteórico\ntiberio\ntiburón\ntiembla\ntiemble\ntiemblo\ntiempos\ntiendan\ntiendas\ntienden\ntiendes\ntientas\ntientes\ntiernas\ntierney\ntiernos\ntierras\ntigresa\ntijeras\ntijuana\ntillman\ntimador\ntimbira\ntimbres\ntimidez\ntimonel\ntintura\ntiovivo\ntiraban\ntirabas\ntiradas\ntirador\ntirados\ntiramos\ntirando\ntiranos\ntirante\ntiranía\ntiraran\ntiraras\ntiraren\ntirares\ntirarla\ntirarle\ntirarlo\ntirarme\ntiraron\ntirarse\ntirarte\ntirarán\ntirarás\ntiraría\ntirasen\ntirases\ntiraste\ntiremos\ntiritas\ntirones\ntiroteo\ntitanes\ntitanio\ntitular\ntiñamos\ntiñendo\ntiñeran\ntiñeras\ntiñeren\ntiñeres\ntiñeron\ntiñesen\ntiñeses\ntoallas\ntobillo\ntobogán\ntocaban\ntocabas\ntocadas\ntocador\ntocados\ntocamos\ntocando\ntocaran\ntocaras\ntocaren\ntocares\ntocarla\ntocarle\ntocarlo\ntocarme\ntocaron\ntocarse\ntocarte\ntocarán\ntocarás\ntocaría\ntocasen\ntocases\ntocaste\ntodavía\ntoleran\ntolerar\ntolstoi\ntomaban\ntomabas\ntomadas\ntomados\ntomamos\ntomando\ntomaran\ntomaras\ntomaren\ntomares\ntomarla\ntomarle\ntomarlo\ntomarme\ntomaron\ntomarse\ntomarte\ntomarán\ntomarás\ntomaría\ntomasen\ntomases\ntomaste\ntomates\ntomemos\ntomillo\ntontear\ntontita\ntontito\ntopamos\ntopanga\ntoparme\ntoquéis\ntorcerá\ntorceré\ntorcida\ntorcido\ntorcéis\ntorcían\ntorcías\ntornado\ntorneos\ntoronto\ntorpedo\ntorpeza\ntorreta\ntorsión\ntorsten\ntortazo\ntortita\ntortuga\ntortura\ntorturó\ntorvald\ntorzáis\ntoscana\ntostaba\ntostada\ntostado\ntostara\ntostare\ntostará\ntostaré\ntostase\ntostáis\ntostéis\ntotales\ntoxinas\ntrabada\ntrabado\ntrabaja\ntrabaje\ntrabajo\ntrabajé\ntrabajó\ntractor\ntraduce\ntraduje\ntradujo\ntraedle\ntraedlo\ntraedme\ntraemos\ntraerla\ntraerle\ntraerlo\ntraerme\ntraeros\ntraerte\ntraerán\ntraerás\ntraería\ntrafica\ntragado\ntragará\ntragues\ntraidor\ntraigan\ntraigas\ntrailer\ntrajera\ntrajere\ntrajese\ntrampas\ntranqui\ntranvía\ntrasera\ntrasero\ntrastos\ntrataba\ntratada\ntratado\ntratara\ntratare\ntratará\ntrataré\ntratase\ntratáis\ntratéis\ntraumas\ntravers\ntrazado\ntraíais\ntraídas\ntraídos\ntreinta\ntrenton\ntrenzas\ntribeca\ntribuna\ntribune\ntribuno\ntributo\ntrieste\ntrillón\ntrimble\ntrineos\ntriples\ntristan\ntristes\ntristán\ntriunfa\ntriunfe\ntriunfo\ntriunfó\ntrivial\ntrocito\ntrofeos\ntrombón\ntrompas\ntroncos\ntropecé\ntropezó\ntrouble\ntroyano\ntroyzan\ntruchas\ntruenos\ntrueque\ntráelas\ntráelos\ntráenos\ntráfico\ntrágate\ntrágica\ntrágico\ntráiler\ntrámite\ntráquea\ntrátala\ntrátalo\ntrátame\ntrípode\ntrípoli\ntrópico\ntsunami\ntubería\ntuercas\ntuercen\ntuerces\ntuerzan\ntuerzas\ntuestan\ntuestas\ntuesten\ntuestes\ntugurio\ntulipán\ntullido\ntumbada\ntumbado\ntumores\ntumulto\nturbina\nturbios\nturismo\nturista\nturquía\ntutores\ntutoría\ntuviera\ntuviere\ntuviese\ntuvimos\ntuviste\ntylenol\ntáctica\ntáctico\ntámesis\ntártaro\ntécnica\ntécnico\nténgalo\ntérmica\ntérmico\ntérmino\ntétanos\ntímidas\ntímidos\ntímpano\ntípicas\ntípicos\ntíteres\ntítulos\ntómalas\ntómalos\ntómenlo\ntómense\ntópicos\ntóxicas\ntóxicos\ntúmbate\ntúmbese\ntúneles\ntúnicas\nubicada\nubicado\nucrania\nultraje\numberto\nuniendo\nunieran\nunieras\nunieren\nunieres\nunieron\nuniesen\nunieses\nuniones\nunirlos\nunirnos\nuniréis\nunirían\nunirías\nunánime\nuníamos\nunísono\nurbanas\nurbanos\nurgente\nuruguay\nusabais\nusarais\nusareis\nusarlas\nusarlos\nusaréis\nusarían\nusarías\nusaseis\nustedes\nusuales\nusuario\nusurero\nutilice\nutilicé\nutiliza\nutilizo\nutilizó\nvacante\nvaciaba\nvaciada\nvaciado\nvaciara\nvaciare\nvaciará\nvaciaré\nvaciase\nvacilar\nvaciáis\nvaciéis\nvacunas\nvagando\nvaginal\nvaginas\nvagones\nvajilla\nvaldrán\nvaldrás\nvaldría\nvalemos\nvalenti\nvaleria\nvalerie\nvalerio\nvalerse\nvalgáis\nvalidas\nvalidez\nvalidos\nvaliera\nvaliere\nvaliese\nvalijas\nvalimos\nvaliosa\nvalioso\nvaliste\nvaljean\nvaloran\nvalorar\nvaloras\nvalores\nvalíais\nvampira\nvampire\nvampiro\nvanidad\nvapores\nvaquera\nvaquero\nvarados\nvariaba\nvariada\nvariado\nvariara\nvariare\nvariará\nvariaré\nvariase\nvarilla\nvariáis\nvariéis\nvarones\nvaronil\nvasallo\nvasijas\nvasquez\nvayamos\nvecinal\nvecinas\nvecinos\nvegetal\nveladas\nvelando\nvelasco\nveloces\nvelorio\nvenados\nvencerá\nvenceré\nvencida\nvencido\nvencéis\nvencían\nvencías\nvendado\nvendaje\nvenderá\nvenderé\nvendida\nvendido\nvendrán\nvendrás\nvendría\nvendáis\nvendéis\nvendían\nvendías\nvenecia\nvenenos\nvengado\nvengará\nvengaré\nvengáis\nvenidas\nvenidos\nvenimos\nvenirme\nvenirse\nvenirte\nveniste\nventaja\nventana\nventoso\nventura\nventure\nvenzáis\nvenérea\nveníais\nveraneo\nveranos\nverbena\nverdugo\nverdura\nveremos\nvermeer\nverruga\nversace\nversión\nverterá\nverteré\nvertida\nvertido\nvertáis\nvertéis\nvertían\nvertías\nveríais\nvestida\nvestido\nvestirá\nvestiré\nvestían\nvestías\nvesubio\nveíamos\nviables\nviajaba\nviajada\nviajado\nviajara\nviajare\nviajará\nviajaré\nviajase\nviajera\nviajero\nviajáis\nviajéis\nvicario\nvicente\nviciosa\nvicioso\nvicodin\nvidente\nvidrios\nvieiras\nviejita\nviejito\nvientos\nvientre\nvierais\nviereis\nviernes\nviertan\nviertas\nvierten\nviertes\nvieseis\nvigente\nvigilad\nvigilan\nvigilar\nvigilas\nvigilen\nvigiles\nvigilia\nvillage\nvillana\nvillano\nvinagre\nvincula\nvincule\nviniera\nviniere\nviniese\nvinimos\nviniste\nvintage\nviolaba\nviolada\nviolado\nvioleta\nvirtual\nviruela\nvirutas\nvisados\nviscoso\nvisible\nvisitad\nvisitan\nvisitar\nvisitas\nvisiten\nvisites\nvistazo\nvisteis\nvistáis\nvitales\nvitrina\nvivaldi\nvivamos\nviviane\nvividas\nvividos\nviviera\nviviere\nviviese\nvivimos\nvivirla\nvivirlo\nvivirán\nvivirás\nviviría\nviviste\nvivíais\nviñedos\nvocales\nvodevil\nvolaban\nvolabas\nvoladas\nvolador\nvolados\nvolamos\nvolando\nvolante\nvolaran\nvolaras\nvolaren\nvolares\nvolarle\nvolarlo\nvolaron\nvolarte\nvolarán\nvolarás\nvolaría\nvolasen\nvolases\nvolaste\nvolcaba\nvolcada\nvolcado\nvolcara\nvolcare\nvolcará\nvolcaré\nvolcase\nvolcáis\nvolemos\nvoltaje\nvoltear\nvoltees\nvoltios\nvoltron\nvoluble\nvolumen\nvolvera\nvolverá\nvolveré\nvolváis\nvolvéis\nvolvían\nvolvías\nvolátil\nvomitar\nvomitas\nvomites\nvotamos\nvotando\nvotante\nvotaron\nvotarán\nvotaría\nvotaste\nvotemos\nvoyager\nvuelcan\nvuelcas\nvuelque\nvueltas\nvueltos\nvuelvan\nvuelvas\nvuelven\nvuelves\nvuestra\nvuestro\nvulcana\nvulcano\nválgame\nválidas\nválidos\nválvula\nvámonos\nvándalo\nvásquez\nváyanse\nvázquez\nvéndelo\nvértigo\nvíboras\nvíctima\nvínculo\nvíspera\nvístase\nvístete\nvítores\nvíveres\nvómitos\nvórtice\nyanquis\nyardley\nyerguen\nyergues\nyolanda\nyounger\nyoutube\nyugular\nyéndome\nyéndose\nyéndote\nzafiros\nzanjado\nzapatos\nzarpado\nzelanda\nziegler\nzodiaco\nzodíaco\nzombies\nzopenco\nzoquete\nzorrita\nzumbido\nábrelos\náguilas\nálbumes\nálgebra\nálvarez\nángeles\nángulos\nárbitro\nárboles\násperas\néchense\nénfasis\néxtasis\níndices\níntegro\níntimas\níntimos\nómnibus\nórbitas\nórdenes\nórganos\núlceras\núltimas\núltimos",
 };
+
+});
+
+__define("public/js/views/credits.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "renderCredits", { enumerable: true, get: () => renderCredits });
+const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
+const __import2 = __require("public/js/lib/i18n.js"); const { lang, t } = __import2;
+
+
+
+
+const LINKS = [
+  {
+    head: 'credits.dictionaries',
+    items: [
+      { language: 'es', name: 'Diccionario de la lengua española, Real Academia Española', url: 'https://dle.rae.es' },
+      { language: 'es', name: 'Wikcionario', url: 'https://es.wiktionary.org', licence: 'CC BY-SA 4.0' },
+      { language: 'fr', name: 'Wiktionnaire', url: 'https://fr.wiktionary.org', licence: 'CC BY-SA 4.0' },
+      { language: 'it', name: 'Wikizionario', url: 'https://it.wiktionary.org', licence: 'CC BY-SA 4.0' },
+      { language: 'de', name: 'Wiktionary', url: 'https://de.wiktionary.org', licence: 'CC BY-SA 4.0' },
+      { language: 'nl', name: 'WikiWoordenboek', url: 'https://nl.wiktionary.org', licence: 'CC BY-SA 4.0' },
+      { language: 'pt', name: 'Wikcionário', url: 'https://pt.wiktionary.org', licence: 'CC BY-SA 4.0' },
+      { language: 'en', name: 'Wiktionary', url: 'https://en.wiktionary.org', licence: 'CC BY-SA 4.0' },
+    ],
+  },
+  {
+    head: 'credits.sentences',
+    items: [{ name: 'Tatoeba', url: 'https://tatoeba.org', licence: 'CC BY 2.0 FR' }],
+  },
+  {
+    head: 'credits.words',
+    items: [{ name: 'FrequencyWords (OpenSubtitles)', url: 'https://github.com/hermitdave/FrequencyWords', licence: 'CC BY-SA 4.0' }],
+  },
+  {
+    head: 'credits.translations',
+    items: [{ name: 'DeepL', url: 'https://www.deepl.com' }],
+  },
+  {
+    head: 'credits.pronunciation',
+    items: [{ name: 'ElevenLabs', url: 'https://elevenlabs.io' }],
+  },
+];
+
+ 
+function languageName(code) {
+  try {
+    const name = new Intl.DisplayNames([lang()], { type: 'language' }).of(code);
+    return name ? name.charAt(0).toUpperCase() + name.slice(1) : code;
+  } catch {
+    return code;
+  }
+}
+
+function item({ language, name, url, licence }) {
+  return el('li', { class: 'credits__item' },
+    language ? el('span', { class: 'credits__language' }, `${languageName(language)}: `) : null,
+    el('a', { href: url, target: '_blank', rel: 'noopener' }, name),
+    licence ? `, ${licence}` : null);
+}
+
+function renderCredits(main) {
+  main.append(el('div', { class: 'page shell' },
+    el('div', { class: 'page__head' },
+      el('h1', {}, t('credits.title')),
+      el('p', {}, t('credits.lead'))),
+    ...LINKS.map((group) => el('section', { class: 'credits__group' },
+      el('h2', { class: 'mood__title' }, t(group.head)),
+      el('ul', { class: 'credits__list' }, ...group.items.map(item)))),
+    el('p', { class: 'page__footnote' }, t('credits.noAi'))));
+}
 
 });
 
