@@ -220,6 +220,8 @@
 
   --nav-h: 72px;
   --shell: 1080px;
+   
+  --margin: clamp(var(--sp-5), 4vw, var(--sp-7));
   --radius: 16px;
    
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
@@ -280,7 +282,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-xs); }
 
-.shell { width: 100%; max-width: calc(var(--shell) + 2 * clamp(20px, 4vw, 48px)); margin: 0 auto; padding: 0 clamp(var(--sp-5), 4vw, var(--sp-7)); }
+.shell { width: 100%; max-width: calc(var(--shell) + 2 * var(--margin)); margin: 0 auto; padding: 0 var(--margin); }
 
 .skip-link {
   position: absolute; left: var(--sp-3); top: -60px; z-index: 100;
@@ -1417,7 +1419,8 @@ h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
 
  
 .translator.has-pic { position: relative; isolation: isolate; }
-.translator__pic { position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: calc(50% + (100vw - 100%) / 2); height: 100%; object-fit: cover; }
+.translator.has-pic .trio { padding-right: var(--sp-6); }
+.translator__pic { position: absolute; z-index: -1; top: var(--sp-7); left: 50%; width: calc(50% - var(--margin)); height: calc(100% - var(--sp-7)); object-fit: cover; border-radius: var(--radius); }
 .translator.has-pic .pane { background: var(--bg); }
 .translator.has-pic .swap { background: var(--bg); }
 
@@ -1447,7 +1450,7 @@ h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
 .pics--stagger .pics__item { aspect-ratio: 3 / 4; }
 .pics--stagger .pics__item:nth-child(even) { margin-top: var(--sp-7); }
  
-.pics--strip .pics__grid { margin-right: calc((100% - 100vw) / 2); padding-right: var(--sp-5); display: flex; gap: var(--sp-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pics--strip .pics__grid { display: flex; gap: var(--sp-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .pics--strip .pics__grid::-webkit-scrollbar { display: none; }
 .pics--strip .pics__item { flex: 0 0 auto; height: 420px; scroll-snap-align: start; }
 .pics--strip .pics__item img { width: auto; }
@@ -1456,6 +1459,7 @@ h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
 
 @media (max-width: 760px) {
   .translator__pic { position: static; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: var(--sp-5); border-radius: var(--radius); }
+  .translator.has-pic .trio { padding-right: 0; }
   .translator.has-pic { display: flex; flex-direction: column; }
   .wotd-split { grid-template-columns: 1fr; gap: var(--sp-5); }
   .finder__pic { aspect-ratio: 4 / 3; }
