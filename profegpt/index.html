@@ -906,7 +906,7 @@ table.conj td.is-empty { color: var(--text-faint); }
   table.conj td { padding: var(--sp-2) var(--sp-3); gap: var(--sp-2); }
   table.conj td::before { font-size: var(--t-cap); }
 }
-.mark-irregular td.is-irregular { color: var(--red); font-weight: 900; }
+.mark-irregular td.is-irregular { color: var(--brand); font-weight: 900; }
 
  
 table.md-table { border-collapse: collapse; width: 100%; font-size: var(--t-small); }
@@ -982,7 +982,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 
  
 
-.chat { position: relative; display: flex; flex-direction: column; max-width: 820px; margin: 0 auto; min-height: calc(100svh - var(--nav-h) - 260px); }
+.chat { position: relative; display: flex; flex-direction: column; margin: 0; min-height: calc(100svh - var(--nav-h) - 260px); }
 .chat__log { flex: 1; padding: 0 0 var(--sp-5); }
 .chat__greeting h3 { font-family: var(--display); font-weight: 700; font-size: var(--t-h1); letter-spacing: -0.02em; color: var(--heading); }
 .chat__greeting .starters { justify-content: center; }
@@ -1476,6 +1476,137 @@ h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
 .nav__wordmark { font-size: 30px; }
 @media (max-width: 760px) { .nav__wordmark { font-size: 24px; } }
 
+ 
+a[data-link] { cursor: pointer; }
+
+ 
+.footer__brand { text-transform: lowercase; }
+.footer__by { color: var(--text-dim); font-family: var(--sans); font-size: var(--t-small); font-weight: 700; }
+.footer__site { color: var(--text-dim); }
+.footer__credits { color: var(--text); }
+
+ 
+:root { --muted: #8c8c8c; }
+:root[data-theme="dark"] { --muted: #8ea2ac; }
+:root, :root[data-theme="dark"] { --text-dim: var(--muted); --text-faint: var(--muted); --heading: var(--brand); }
+
+ 
+.nav__links a, .nav__switch { text-transform: lowercase; }
+
+ 
+:root { --section: var(--sp-7); }
+.translator, .finder, .wotd-row, .pics, .page { padding-top: var(--section); padding-bottom: var(--section); }
+.translator { padding-bottom: 0; }
+
+ 
+.idioms__item, .translator__down, .notice, .sense__example, .verbcard__forms > div {
+  border: 2px solid var(--line); background: var(--bg); color: var(--text);
+}
+.chip, a.chip, .chip--es, .chip--warn { border: 2px solid var(--line); background: var(--bg); color: var(--muted); }
+a.chip { color: var(--brand); }
+.sense__num { background: var(--bg); border: 2px solid var(--line); color: var(--brand); }
+table.conj thead th, table.conj tbody th, table.md-table thead th { background: var(--bg); }
+table.conj tbody tr:hover td { background: var(--bg); }
+.msg--user .msg__who, .msg--bot .msg__who { border: 2px solid var(--line); background: var(--bg); color: var(--brand); }
+.msg--user .msg__body { border-color: var(--line); background: var(--bg); }
+.msg__body code, .msg__body pre { background: var(--bg); border: 2px solid var(--line); }
+.finder__form input, .search__field, .composer { background: var(--bg); }
+
+ 
+.verbcard h2 { color: var(--brand); }
+
+ 
+.tinted { background: color-mix(in srgb, var(--tint, var(--bg)) 16%, var(--bg)); }
+.pics__title { color: var(--brand); }
+
+ 
+.inline-pic { display: block; width: 100%; height: auto; aspect-ratio: 21 / 7; object-fit: cover; margin: 0 0 var(--section); border-radius: var(--radius); }
+.with-aside { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.aside-pics { display: grid; gap: var(--sp-4); position: sticky; top: calc(var(--nav-h) + var(--sp-5)); }
+.aside-pics:empty { display: none; }
+.aside-pics__img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius); }
+.dict__results { margin-top: var(--sp-6); }
+.with-aside:has(.aside-pics:empty) { grid-template-columns: 1fr; }
+ 
+.pics--stagger .pics__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 1fr; }
+@media (max-width: 760px) {
+  .with-aside { grid-template-columns: 1fr; }
+  .aside-pics { position: static; grid-template-columns: 1fr 1fr; }
+  .aside-pics__img { aspect-ratio: 1 / 1; }
+  .inline-pic { aspect-ratio: 16 / 9; }
+  .pics--stagger .pics__grid { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+}
+
+ 
+ 
+.drawer-toggle, .nav__suffix { display: none; }
+html.is-tilde .drawer-toggle {
+  display: inline-grid; place-items: center; position: fixed; z-index: 60; top: var(--sp-4); left: var(--margin);
+  width: 44px; height: 44px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); cursor: pointer;
+}
+html.is-tilde .drawer-toggle:hover { border-color: var(--brand); color: var(--brand); }
+html.is-tilde .nav {
+  position: fixed; z-index: 70; top: 0; bottom: 0; left: 0; width: min(300px, 86vw); overflow-y: auto;
+  border-bottom: 0; border-right: 2px solid var(--line); transform: translateX(-102%); transition: transform 0.2s ease;
+}
+html.is-tilde.menu-open .nav { transform: none; }
+html.is-tilde .nav__inner { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--sp-6); max-width: none; min-height: 100%; padding: var(--sp-6) var(--sp-5); }
+html.is-tilde .nav__suffix { display: inline; font-family: var(--display); font-weight: 700; font-size: 30px; color: var(--muted); }
+html.is-tilde .nav__right { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-5); width: 100%; }
+html.is-tilde .nav__links { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-4); padding: 0; overflow: visible; }
+html.is-tilde .nav__links a { font-size: var(--t-body); }
+html.is-tilde .nav__switch, html.is-tilde .nav__end { order: 0; margin: 0; }
+@media (prefers-reduced-motion: reduce) { html.is-tilde .nav { transition: none; } }
+
+ 
+main[data-page="tilde"] .page { padding-top: var(--sp-5); padding-bottom: var(--sp-5); }
+main[data-page="tilde"] .tilde { max-width: none; }
+.tilde__layout { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.tilde__side { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-3); padding-top: var(--sp-7); }
+.tilde__side:last-child { align-items: stretch; }
+.tilde__meta { margin: 0; font-size: var(--t-small); font-weight: 800; color: var(--muted); }
+.tilde__play { --tile: clamp(40px, calc((100svh - 400px) / 6), 88px); }
+.tilde__board { max-width: none; width: calc(var(--size) * var(--tile) + (var(--size) - 1) * var(--sp-2)); }
+.tilde__board .tile { font-size: calc(var(--tile) * 0.5); }
+.keys { max-width: none; width: clamp(320px, calc(var(--tile) * 7), 620px); }
+.key { height: clamp(44px, calc(var(--tile) * 0.72), 60px); }
+ 
+.tilde__end { width: min(520px, calc(100vw - 2 * var(--margin))); padding: var(--sp-6); border: 2px solid var(--line); border-radius: var(--radius); background: var(--bg); color: var(--text); }
+.tilde__end::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
+@media (max-width: 960px) {
+  .tilde__layout { grid-template-columns: 1fr; gap: var(--sp-4); }
+  .tilde__side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; padding-top: 0; }
+  .tilde__side:first-child { order: 0; }
+  .tilde__layout > .tilde__play { order: 1; justify-self: center; }
+  .tilde__side:last-child { order: 2; }
+  .tilde__play { --tile: clamp(40px, calc((100svh - 380px) / 6), 64px); }
+}
+html.is-tilde main[data-page="tilde"] .page { padding-top: calc(var(--sp-4) + 44px + var(--sp-4)); }
+@media (min-width: 961px) { html.is-tilde main[data-page="tilde"] .page { padding-top: var(--sp-5); } }
+
+ 
+.nav__o { display: inline-block; width: 0.62em; height: 0.62em; margin: 0 0.03em; vertical-align: -0.02em; }
+.nav__logo { display: none; }
+ 
+.langbox.is-active .langbox__name { text-decoration: none; color: var(--brand); }
+
+ 
+.translator { padding-bottom: var(--section); }
+.translator.has-pic .trio { padding-bottom: var(--sp-6); }
+.translator__pic { height: calc(100% - var(--sp-7) - var(--section)); }
+@media (max-width: 760px) { .translator.has-pic .trio { padding-bottom: 0; } .translator__pic { height: auto; } }
+
+ 
+.tilde__side .tilde__card { padding: 0; border: 0; }
+.tilde__fill { background: var(--brand); color: #fff; }
+.tilde__bar.is-today .tilde__fill { background: var(--brand); }
+
+ 
+.nav__o { width: 0.74em; height: 0.74em; margin: 0 0.02em; vertical-align: -0.1em; }
+
+ 
+.msg__body .suggestions { flex-direction: row; flex-wrap: wrap; align-items: center; }
+
 </style>
   <script>
     
@@ -1512,11 +1643,14 @@ h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
 <body>
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
+  
+  <button class="drawer-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
   <header class="nav" id="nav">
     <div class="nav__inner shell">
-      <a class="nav__brand" href="/es" data-link>
-        <img class="nav__logo" src="data:image/svg&#43;xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMiAzMikgc2NhbGUoMC4yMTA5MzgpIj48Y2xpcFBhdGggaWQ9ImxvMSI&#43;PHBhdGggZD0iTTEyOCAwQTEyOCAxMjggMCAxIDAgLTEyOCAwQTEyOCAxMjggMCAxIDAgMTI4IDBaIi8&#43;PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjbG8xKSI&#43;PHJlY3QgeD0iLTEzMCIgeT0iLTEzMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiM5MkU0RkYiLz48cmVjdCB4PSItOTMuNCIgeT0iLTEzNC45IiB3aWR0aD0iODEuMyIgaGVpZ2h0PSI3OS42IiByeD0iMzkuOCIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzQuOSIgeT0iLTg2LjUiIHdpZHRoPSI3OS42IiBoZWlnaHQ9Ijg2LjUiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8&#43;PHJlY3QgeD0iMzIuOSIgeT0iLTg2LjUiIHdpZHRoPSI2MC41IiBoZWlnaHQ9IjUwLjIiIHJ4PSIyNS4xIiBmaWxsPSIjNzhDODAwIi8&#43;PHJlY3QgeD0iNTcuMSIgeT0iLTEyNi4zIiB3aWR0aD0iODQuOCIgaGVpZ2h0PSI2OS4yIiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii02LjkiIHk9Ii0yNy43IiB3aWR0aD0iMTE5LjQiIGhlaWdodD0iODEuMyIgcng9IjQwLjYiIGZpbGw9IiM3OEM4MDAiLz48cmVjdCB4PSIzNi4zIiB5PSIxNS42IiB3aWR0aD0iNjkuMiIgaGVpZ2h0PSI3NC40IiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzguNCIgeT0iMTcuMyIgd2lkdGg9IjkzLjQiIGhlaWdodD0iODMiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8&#43;PHJlY3QgeD0iLTMxLjEiIHk9Ii0xMDYuNCIgd2lkdGg9IjUzLjYiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSItMTE1LjkiIHk9Ii04My45IiB3aWR0aD0iNzAuOSIgaGVpZ2h0PSIzMy43IiByeD0iMTYuOSIgZmlsbD0iI0NDRUZGRiIvPjxyZWN0IHg9Ii03NyIgeT0iLTYxLjQiIHdpZHRoPSI1NC41IiBoZWlnaHQ9IjMzLjciIHJ4PSIxNi45IiBmaWxsPSIjQ0NFRkZGIi8&#43;PHJlY3QgeD0iNzkuNiIgeT0iMjguNSIgd2lkdGg9IjU1LjQiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSIxMy44IiB5PSI3NC40IiB3aWR0aD0iNzYuMSIgaGVpZ2h0PSIzMi45IiByeD0iMTYuNCIgZmlsbD0iI0NDRUZGRiIvPjwvZz48L2c&#43;PC9zdmc&#43;Cg==" alt="" width="40" height="40" />
-        <span class="nav__wordmark">profe</span>
+      <a class="nav__brand" href="/es" data-link aria-label="profe">
+        
+        <span class="nav__wordmark" aria-hidden="true">pr<img class="nav__o" src="data:image/svg&#43;xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMiAzMikgc2NhbGUoMC4yMTA5MzgpIj48Y2xpcFBhdGggaWQ9ImxvMSI&#43;PHBhdGggZD0iTTEyOCAwQTEyOCAxMjggMCAxIDAgLTEyOCAwQTEyOCAxMjggMCAxIDAgMTI4IDBaIi8&#43;PC9jbGlwUGF0aD48ZyBjbGlwLXBhdGg9InVybCgjbG8xKSI&#43;PHJlY3QgeD0iLTEzMCIgeT0iLTEzMCIgd2lkdGg9IjI2MCIgaGVpZ2h0PSIyNjAiIGZpbGw9IiM5MkU0RkYiLz48cmVjdCB4PSItOTMuNCIgeT0iLTEzNC45IiB3aWR0aD0iODEuMyIgaGVpZ2h0PSI3OS42IiByeD0iMzkuOCIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzQuOSIgeT0iLTg2LjUiIHdpZHRoPSI3OS42IiBoZWlnaHQ9Ijg2LjUiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8&#43;PHJlY3QgeD0iMzIuOSIgeT0iLTg2LjUiIHdpZHRoPSI2MC41IiBoZWlnaHQ9IjUwLjIiIHJ4PSIyNS4xIiBmaWxsPSIjNzhDODAwIi8&#43;PHJlY3QgeD0iNTcuMSIgeT0iLTEyNi4zIiB3aWR0aD0iODQuOCIgaGVpZ2h0PSI2OS4yIiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii02LjkiIHk9Ii0yNy43IiB3aWR0aD0iMTE5LjQiIGhlaWdodD0iODEuMyIgcng9IjQwLjYiIGZpbGw9IiM3OEM4MDAiLz48cmVjdCB4PSIzNi4zIiB5PSIxNS42IiB3aWR0aD0iNjkuMiIgaGVpZ2h0PSI3NC40IiByeD0iMzQuNiIgZmlsbD0iIzc4QzgwMCIvPjxyZWN0IHg9Ii0xMzguNCIgeT0iMTcuMyIgd2lkdGg9IjkzLjQiIGhlaWdodD0iODMiIHJ4PSI0MS41IiBmaWxsPSIjNzhDODAwIi8&#43;PHJlY3QgeD0iLTMxLjEiIHk9Ii0xMDYuNCIgd2lkdGg9IjUzLjYiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSItMTE1LjkiIHk9Ii04My45IiB3aWR0aD0iNzAuOSIgaGVpZ2h0PSIzMy43IiByeD0iMTYuOSIgZmlsbD0iI0NDRUZGRiIvPjxyZWN0IHg9Ii03NyIgeT0iLTYxLjQiIHdpZHRoPSI1NC41IiBoZWlnaHQ9IjMzLjciIHJ4PSIxNi45IiBmaWxsPSIjQ0NFRkZGIi8&#43;PHJlY3QgeD0iNzkuNiIgeT0iMjguNSIgd2lkdGg9IjU1LjQiIGhlaWdodD0iMzMuNyIgcng9IjE2LjkiIGZpbGw9IiNDQ0VGRkYiLz48cmVjdCB4PSIxMy44IiB5PSI3NC40IiB3aWR0aD0iNzYuMSIgaGVpZ2h0PSIzMi45IiByeD0iMTYuNCIgZmlsbD0iI0NDRUZGRiIvPjwvZz48L2c&#43;PC9zdmc&#43;Cg==" alt="" width="40" height="40" />fe</span>
+        <span class="nav__suffix">tilde</span>
       </a>
 
       <div class="nav__right">
@@ -1865,7 +1999,7 @@ const __import9 = __require("public/js/lib/dom.js"); const { clear } = __import9
 const __import10 = __require("public/js/lib/settings.js"); const { mountSettings } = __import10;
 const __import11 = __require("public/js/lib/i18n.js"); const { t } = __import11;
 const __import12 = __require("public/js/lib/study.js"); const { DEFAULT_STUDY, page, pageOf, setStudyLang, studyFromPath, studyLang } = __import12;
-const __import13 = __require("public/js/lib/site.js"); const { BASE, withBase, withoutBase } = __import13;
+const __import13 = __require("public/js/lib/site.js"); const { withBase, withoutBase } = __import13;
 
 
 
@@ -1882,11 +2016,16 @@ const HOME = { path: '/', nav: null, render: renderHome, home: true };
 
 const main = document.getElementById('main');
 
+
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.scrollTo(0, 0);
+
 mountSettings(document.querySelector('.nav__end'));
 
 
 
-const WEBSITE = 'https://profegpt.github.io';
+
+const SITE_NAME = 'profegpt.web.app';
 
 const NAV_KEYS = {
   traductor: 'translator',
@@ -1915,28 +2054,24 @@ function paintChrome() {
   document.documentElement.classList.toggle('is-home', onHome);
   for (const link of document.querySelectorAll('[data-nav]')) {
     const path = NAV_PATHS[link.dataset.nav];
-    if (path === 'languages') link.href = withBase('/idiomas');
-    else link.href = path.startsWith('/#') ? `${page()}${path.slice(1)}` : page(path);
+    if (path === 'languages') link.dataset.href = withBase('/idiomas');
+    else link.dataset.href = path.startsWith('/#') ? `${page()}${path.slice(1)}` : page(path);
+    link.removeAttribute('href');
     link.textContent = t(`nav.${NAV_KEYS[link.dataset.nav]}`);
   }
   const brand = document.querySelector('.nav__brand');
   
-  brand.href = page('/', DEFAULT_STUDY);
+  brand.dataset.href = page('/', DEFAULT_STUDY);
+  brand.removeAttribute('href');
   brand.title = t('home.back');
   document.querySelector('.skip-link').textContent = t('meta.skip');
+  
+  const brandLine = document.querySelector('.footer__brand');
+  clear(brandLine);
+  brandLine.append('profe ', Object.assign(document.createElement('span'), { className: 'footer__by', textContent: t('meta.copyright') }));
   const footer = document.querySelector('.footer__text');
   clear(footer);
-  
-  
-  if (`${window.location.origin}${BASE}` !== WEBSITE) {
-    footer.appendChild(Object.assign(document.createElement('a'), {
-      className: 'footer__site', href: WEBSITE, target: '_blank', rel: 'noopener', textContent: WEBSITE.replace(/^https:\/\//, ''),
-    }));
-  }
-  footer.appendChild(Object.assign(document.createElement('span'), {
-    className: 'footer__legal',
-    textContent: t('meta.copyright'),
-  }));
+  footer.appendChild(Object.assign(document.createElement('span'), { className: 'footer__site', textContent: SITE_NAME }));
   footer.appendChild(Object.assign(document.createElement('a'), {
     className: 'footer__credits', href: page('/creditos'), textContent: t('nav.credits'),
   }));
@@ -1997,6 +2132,9 @@ async function navigate() {
     clear(main);
     
     main.dataset.page = route.home ? 'home' : route.nav;
+    
+    document.documentElement.classList.toggle('is-tilde', route.nav === 'tilde');
+    closeDrawer();
     document.title = route.home || route.path === '/'
       ? t('meta.home')
       : `Profe: ${t(`nav.${NAV_KEYS[route.nav]}`)}`;
@@ -2012,14 +2150,28 @@ async function navigate() {
   if (hash) requestAnimationFrame(() => scrollToHash(hash));
 }
 
-function onClick(event) {
-  const link = event.target.closest('a[data-link]');
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
 
-  const url = new URL(link.href, window.location.origin);
+let depth = 0;
+
+ 
+function target(link) {
+  return new URL(link.dataset.href || link.getAttribute('href') || '/', window.location.origin);
+}
+
+function follow(link) {
+  closeDrawer();
+  const url = target(link);
   if (url.origin !== window.location.origin) return;
 
-  event.preventDefault();
+  
+  const here = url.pathname === window.location.pathname && url.search === window.location.search;
+  if (here && link.dataset.nav && !url.hash) {
+    if (depth > 0) { depth -= 1; history.back(); } else {
+      history.pushState({}, '', page('/', DEFAULT_STUDY));
+      navigate();
+    }
+    return;
+  }
 
   const samePage = url.pathname === window.location.pathname;
   if (samePage && url.hash) {
@@ -2032,20 +2184,69 @@ function onClick(event) {
     return;
   }
 
+  depth += 1;
   history.pushState({}, '', url.pathname + url.search + url.hash);
   navigate();
+}
+
+function onClick(event) {
+  const link = event.target.closest('a[data-link]');
+  if (!link || event.button !== 0) return;
+  event.preventDefault();
+  follow(link);
+}
+
+ 
+function onLinkKey(event) {
+  if (event.key !== 'Enter') return;
+  const link = event.target.closest?.('a[data-link]');
+  if (!link) return;
+  event.preventDefault();
+  follow(link);
+}
+
+
+
+function hideAddresses(root) {
+  for (const link of root.querySelectorAll('a[data-link][href]')) {
+    link.dataset.href = link.getAttribute('href');
+    link.removeAttribute('href');
+    link.setAttribute('role', 'link');
+    link.tabIndex = 0;
+  }
 }
 
  
 function go(to) {
   const url = new URL(to, window.location.origin);
+  depth += 1;
   history.pushState({}, '', url.pathname + url.search + url.hash);
   navigate();
 }
 
 
 document.addEventListener('click', onClick);
-window.addEventListener('popstate', () => navigate());
+window.addEventListener('popstate', () => { depth = Math.max(0, depth - 1); navigate(); });
+document.addEventListener('keydown', onLinkKey);
+
+
+function closeDrawer() {
+  document.documentElement.classList.remove('menu-open');
+  document.querySelector('.drawer-toggle')?.setAttribute('aria-expanded', 'false');
+}
+const drawerButton = document.querySelector('.drawer-toggle');
+drawerButton?.addEventListener('click', () => {
+  const open = !document.documentElement.classList.contains('menu-open');
+  document.documentElement.classList.toggle('menu-open', open);
+  drawerButton.setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeDrawer(); });
+document.addEventListener('click', (event) => {
+  if (!document.documentElement.classList.contains('menu-open')) return;
+  if (!event.target.closest('#nav, .drawer-toggle, .settings')) closeDrawer();
+});
+hideAddresses(document);
+new MutationObserver(() => hideAddresses(document)).observe(document.body, { childList: true, subtree: true });
 
 
 
@@ -2290,6 +2491,7 @@ __define("public/js/lib/gallery.js", function (exports) {
   Object.defineProperty(exports, "placed", { enumerable: true, get: () => placed });
   Object.defineProperty(exports, "placedTint", { enumerable: true, get: () => placedTint });
   Object.defineProperty(exports, "sections", { enumerable: true, get: () => sections });
+  Object.defineProperty(exports, "inline", { enumerable: true, get: () => inline });
   Object.defineProperty(exports, "landmark", { enumerable: true, get: () => landmark });
 const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
 const __import2 = __require("public/js/lib/site.js"); const { withBase } = __import2;
@@ -2360,6 +2562,11 @@ function sections(lang, path) {
 }
 
  
+function inline(lang, path, className, sizes = '(max-width: 760px) 100vw, 50vw') {
+  return (PLAN[lang]?.inline?.[path] || []).map((name) => picture(lang, name, { className, sizes }));
+}
+
+ 
 function landmark(lang, className) {
   return picture(lang, 'landmark', { className, sizes: '(max-width: 760px) 50vw, 25vw' });
 }
@@ -2420,7 +2627,7 @@ const PLAN = {
  "es": {
   "translator": "sevilla",
   "finder": "alhambra",
-  "word": "paella",
+  "word": "madrid",
   "pages": {
    "/": [
     {
@@ -2431,7 +2638,7 @@ const PLAN = {
       "segovia",
       "cuenca",
       "ronda",
-      "madrid"
+      "santiago"
      ]
     }
    ],
@@ -2440,6 +2647,7 @@ const PLAN = {
      "title": "a la mesa",
      "layout": "stagger",
      "photos": [
+      "paella",
       "tapas",
       "churros",
       "jamon",
@@ -2471,20 +2679,16 @@ const PLAN = {
       "semana"
      ]
     }
+   ]
+  },
+  "inline": {
+   "/conjugacion": [
+    "valencia",
+    "cordoba"
    ],
-   "/tilde": [
-    {
-     "title": "arquitectura",
-     "layout": "grid",
-     "photos": [
-      "landmark",
-      "valencia",
-      "bilbao",
-      "cordoba",
-      "guell",
-      "santiago"
-     ]
-    }
+   "/diccionario": [
+    "guell",
+    "bilbao"
    ]
   }
  },
@@ -2836,6 +3040,7 @@ const SPANISH = {
       'Respuestas del conjugador, el diccionario, el traductor y las fichas de gramática, sin ninguna IA',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: two('No pude responder: {error}', "I couldn't answer: {error}"),
+    welcome: two('Hola. Puedo conjugar cualquier verbo, explicar palabras y aclarar dudas de gramática. Puedes empezar por una de estas preguntas.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: two(
       'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué es «dijeron»|cómo se dice "I am tired" en español',
       'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué es «dijeron»|cómo se dice "I am tired" en español',
@@ -2888,6 +3093,7 @@ const SPANISH = {
     lookUp: two('Ver en el diccionario', 'See it in the dictionary'),
     conjugate: two('Conjuga {verb}', 'Conjugate {verb}'),
     share: two('Comparte', 'Share'),
+    result: two('Ver el resultado', 'See the result'),
     copied: two('Copiado', 'Copied'),
     copyFailed: two('No se pudo copiar', 'Could not copy'),
     tomorrow: two('Mañana hay otra.', 'There is another tomorrow.'),
@@ -2914,9 +3120,6 @@ const SPANISH = {
     howKeys: two(
       'Las vocales con tilde tienen su propia fila en el teclado de la pantalla. En un teclado sin tildes, escribe la vocal y luego un apóstrofo: a y \' dan á, u y " dan ü, n y ~ dan ñ.',
       'The accented vowels have a row of their own on the on-screen keyboard. On a keyboard without them, type the vowel and then an apostrophe: a then \' gives á, u then " gives ü, n then ~ gives ñ.'),
-    howHint: two(
-      'La pista enseña una frase escrita por alguien con la palabra tapada, y su traducción. Quien la usa lleva una bombilla en el resultado.',
-      'The hint shows a sentence someone wrote, with the word blanked out, and its translation. Using it puts a light bulb in your result.'),
     howShare: two(
       'Al compartir el resultado, cada casilla sale del color de su letra, igual que en el tablero.',
       'A shared result shows each square in the colour of its letter, as on the board.'),
@@ -3147,6 +3350,7 @@ const FRENCH = {
       'Réponses du conjugueur, du dictionnaire, du traducteur et des fiches de grammaire, sans aucune IA',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: deux('Je n’ai pas pu répondre : {error}', "I couldn't answer: {error}"),
+    welcome: deux('Bonjour. Je peux conjuguer n’importe quel verbe, expliquer des mots et répondre aux questions de grammaire. Vous pouvez commencer par l’une de ces questions.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: deux(
       'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|c’est quoi « vinrent »|comment dit-on "I am tired" en français',
       'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|c’est quoi « vinrent »|comment dit-on "I am tired" en français',
@@ -3358,6 +3562,7 @@ const ITALIAN = {
       'Risposte dal coniugatore, dal dizionario, dal traduttore e dalle schede di grammatica, senza alcuna IA',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: due('Non sono riuscito a rispondere: {error}', "I couldn't answer: {error}"),
+    welcome: due('Ciao. Posso coniugare qualsiasi verbo, spiegare parole e chiarire dubbi di grammatica. Puoi cominciare da una di queste domande.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: due(
       'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è «andarono»|come si dice "I\'m tired" in italiano',
       'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è «andarono»|come si dice "I\'m tired" in italiano',
@@ -3570,6 +3775,7 @@ const PORTUGUESE = {
       'Respostas do conjugador, do dicionário, do tradutor e das notas de gramática, sem qualquer IA',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: dois('Não consegui responder: {error}', "I couldn't answer: {error}"),
+    welcome: dois('Olá. Posso conjugar qualquer verbo, explicar palavras e esclarecer dúvidas de gramática. Pode começar por uma destas perguntas.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: dois(
       'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é «fizeram»|como se diz "I\'m tired" em português',
       'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é «fizeram»|como se diz "I\'m tired" em português',
@@ -3782,6 +3988,7 @@ const GERMAN = {
       'Antworten aus dem Konjugator, dem Wörterbuch, dem Übersetzer und den Grammatiknotizen, ganz ohne KI',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: zwei('Ich konnte nicht antworten: {error}', "I couldn't answer: {error}"),
+    welcome: zwei('Hallo. Ich kann jedes Verb konjugieren, Wörter erklären und Grammatikfragen beantworten. Du kannst mit einer dieser Fragen anfangen.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: zwei(
       'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist „ging“|wie sagt man "I\'m tired" auf Deutsch',
       'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist „ging“|wie sagt man "I\'m tired" auf Deutsch',
@@ -3994,6 +4201,7 @@ const DUTCH = {
       'Antwoorden uit de vervoeger, het woordenboek, de vertaler en de grammaticanotities, zonder enige AI',
       'Answers from the conjugator, the dictionary, the translator and the grammar notes, with no AI'),
     failed: twee('Ik kon geen antwoord geven: {error}', "I couldn't answer: {error}"),
+    welcome: twee('Hallo. Ik kan elk werkwoord vervoegen, woorden uitleggen en grammaticavragen beantwoorden. Je kunt met een van deze vragen beginnen.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: twee(
       'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is «ging»|hoe zeg je "I\'m tired" in het Nederlands',
       'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is «ging»|hoe zeg je "I\'m tired" in het Nederlands',
@@ -4156,10 +4364,11 @@ function renderTranslatorPage(main) {
   const finder = buildFinder();
 
   
-  const word = el('section', { class: 'wotd-row shell' },
-    el('div', { class: 'wotd-split' },
+  
+  const word = placedTint(el('section', { class: 'wotd-row tinted' },
+    el('div', { class: 'shell wotd-split' },
       wordCard(studyLang()),
-      placed(studyLang(), 'word', { className: 'wotd-split__pic', sizes: '(max-width: 760px) 100vw, 40vw' })));
+      placed(studyLang(), 'word', { className: 'wotd-split__pic', sizes: '(max-width: 760px) 100vw, 40vw' }))), studyLang(), 'word');
 
   
   const behind = placed(studyLang(), 'translator', { className: 'translator__pic', sizes: '50vw' });
@@ -4197,13 +4406,14 @@ function buildFinder() {
     openDictionary(input.value);
   });
 
-  return el('section', { class: 'finder', id: 'buscador' },
+  
+  return placedTint(el('section', { class: 'finder tinted', id: 'buscador' },
     el('div', { class: 'shell' },
       el('div', { class: 'finder__grid' },
         el('h2', {}, t('finder.title')),
         el('div', {},
           form)),
-      placed(studyLang(), 'finder', { className: 'finder__pic', sizes: '(max-width: 1200px) 100vw, 1100px' })));
+      placed(studyLang(), 'finder', { className: 'finder__pic', sizes: '(max-width: 1200px) 100vw, 1100px' }))), studyLang(), 'finder');
 }
 
 function buildTranslator(root) {
@@ -4444,7 +4654,7 @@ function buildTranslator(root) {
     counter.textContent = `${input.value.length} / ${MAX_CHARS}`;
 
     swap.classList.toggle('is-turning');
-    input.focus();
+    input.focus({ preventScroll: true });
 
     if (input.value.trim()) translate();
     else { clearAnswer(); status.textContent = t('translator.ready'); }
@@ -6094,21 +6304,22 @@ __define("public/js/views/conjugator.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "ENGINES", { enumerable: true, get: () => ENGINES });
   Object.defineProperty(exports, "renderConjugator", { enumerable: true, get: () => renderConjugator });
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, fold, getJson } = __import1;
-const __import2 = __require("public/js/lib/conjugator.js"); const spanish = __import2;
-const __import3 = __require("public/js/lib/conjugator-fr.js"); const french = __import3;
-const __import4 = __require("public/js/lib/conjugator-it.js"); const italian = __import4;
-const __import5 = __require("public/js/lib/conjugator-de.js"); const german = __import5;
-const __import6 = __require("public/js/lib/conjugator-nl.js"); const dutch = __import6;
-const __import7 = __require("public/js/lib/conjugator-pt.js"); const portuguese = __import7;
-const __import8 = __require("public/js/data/verbs.js"); const spanishVerbs = __import8;
-const __import9 = __require("public/js/data/verbs-fr.js"); const frenchVerbs = __import9;
-const __import10 = __require("public/js/data/verbs-it.js"); const italianVerbs = __import10;
-const __import11 = __require("public/js/data/verbs-de.js"); const germanVerbs = __import11;
-const __import12 = __require("public/js/data/verbs-nl.js"); const dutchVerbs = __import12;
-const __import13 = __require("public/js/data/verbs-pt.js"); const portugueseVerbs = __import13;
-const __import14 = __require("public/js/lib/i18n.js"); const { lang, t } = __import14;
-const __import15 = __require("public/js/lib/study.js"); const { studyLang } = __import15;
+const __import1 = __require("public/js/lib/gallery.js"); const { inline } = __import1;
+const __import2 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, fold, getJson } = __import2;
+const __import3 = __require("public/js/lib/conjugator.js"); const spanish = __import3;
+const __import4 = __require("public/js/lib/conjugator-fr.js"); const french = __import4;
+const __import5 = __require("public/js/lib/conjugator-it.js"); const italian = __import5;
+const __import6 = __require("public/js/lib/conjugator-de.js"); const german = __import6;
+const __import7 = __require("public/js/lib/conjugator-nl.js"); const dutch = __import7;
+const __import8 = __require("public/js/lib/conjugator-pt.js"); const portuguese = __import8;
+const __import9 = __require("public/js/data/verbs.js"); const spanishVerbs = __import9;
+const __import10 = __require("public/js/data/verbs-fr.js"); const frenchVerbs = __import10;
+const __import11 = __require("public/js/data/verbs-it.js"); const italianVerbs = __import11;
+const __import12 = __require("public/js/data/verbs-de.js"); const germanVerbs = __import12;
+const __import13 = __require("public/js/data/verbs-nl.js"); const dutchVerbs = __import13;
+const __import14 = __require("public/js/data/verbs-pt.js"); const portugueseVerbs = __import14;
+const __import15 = __require("public/js/lib/i18n.js"); const { lang, t } = __import15;
+const __import16 = __require("public/js/lib/study.js"); const { studyLang } = __import16;
 
 /**
  * Everything the page needs to render a paradigm, per language.
@@ -6437,11 +6648,6 @@ function renderConjugator(main) {
     return [mode, button];
   });
 
-  const highlightToggle = el('input', { type: 'checkbox', checked: true });
-  highlightToggle.addEventListener('change', () => {
-    state.highlight = highlightToggle.checked;
-    results.querySelector('.conj-tables')?.classList.toggle('mark-irregular', state.highlight);
-  });
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
@@ -6450,8 +6656,7 @@ function renderConjugator(main) {
       tabs,
       el('div', { class: 'search' },
         el('div', { class: 'search__field' }, icon(ICONS.search, { size: 15 }), searchInput),
-        suggestions),
-      el('label', { class: 'switch' }, highlightToggle, t('conjugator.highlight'))),
+        suggestions)),
     results,
   ));
 
@@ -6662,15 +6867,19 @@ function tables(result, highlight, { irregularCells, PERSONS, PERSON_LABELS }) {
   const wrap = el('div', { class: `conj-tables${highlight ? ' mark-irregular' : ''}` });
   const columns = { PERSONS, PERSON_LABELS };
 
+  
+  const pictures = inline(studyLang(), '/conjugacion', 'inline-pic', '(max-width: 1200px) 100vw, 1100px');
   wrap.append(
     mood(t('conjugator.indicative'), [
       tenseTable(result.table[moods.indicative], indicativeSimple, moods.indicative, marks, t('conjugator.simple'), columns),
       tenseTable(result.table[moods.indicative], indicativeCompound, moods.indicative, marks, t('conjugator.compound'), columns),
     ]),
+    pictures[0] || '',
     mood(t('conjugator.subjunctive'), [
       tenseTable(result.table[moods.subjunctive], subjunctiveSimple, moods.subjunctive, marks, t('conjugator.simple'), columns),
       tenseTable(result.table[moods.subjunctive], subjunctiveCompound, moods.subjunctive, marks, t('conjugator.compound'), columns),
     ]),
+    pictures[1] || '',
     ...extraMoods.map((extra) => mood(t(extra.title), [
       tenseTable(result.table[extra.key], extra.rows, extra.key, marks, t('conjugator.simple'), columns),
     ])),
@@ -13994,9 +14203,10 @@ const COMMON_VERBS = [
 __define("public/js/views/dictionary.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderDictionary", { enumerable: true, get: () => renderDictionary });
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, getJson } = __import1;
-const __import2 = __require("public/js/lib/i18n.js"); const { lang, t } = __import2;
-const __import3 = __require("public/js/lib/study.js"); const { studyLang } = __import3;
+const __import1 = __require("public/js/lib/gallery.js"); const { inline } = __import1;
+const __import2 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, getJson } = __import2;
+const __import3 = __require("public/js/lib/i18n.js"); const { lang, t } = __import3;
+const __import4 = __require("public/js/lib/study.js"); const { studyLang } = __import4;
 
 
 
@@ -14250,8 +14460,9 @@ function renderDictionary(main) {
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
       el('h1', {}, t('nav.dictionary'))),
-    form,
-    el('div', { style: { marginTop: '34px' } }, results),
+    el('div', { class: 'with-aside' },
+      el('div', {}, form, el('div', { class: 'dict__results' }, results)),
+      el('aside', { class: 'aside-pics' }, ...inline(studyLang(), '/diccionario', 'aside-pics__img', '30vw'))),
   ));
 
   async function search(rawWord) {
@@ -14282,7 +14493,7 @@ function renderDictionary(main) {
 
   const initial = new URLSearchParams(window.location.search).get('q');
   if (initial) search(initial);
-  else input.focus();
+  else input.focus({ preventScroll: true });
 
   return null;
 }
@@ -14539,10 +14750,14 @@ function renderChat(main) {
     }
   }
 
+   
   function greeting() {
-    return el('div', { class: 'empty chat__greeting' },
-      el('div', { class: 'starters', style: { justifyContent: 'center' } },
+    const body = bubble('bot');
+    body.append(
+      el('p', {}, t('chat.welcome')),
+      el('div', { class: 'suggestions' },
         ...t('chat.starters').split('|').map((starter) => el('button', {
+          class: 'suggestions__item',
           type: 'button',
           onclick: () => { input.value = starter; resize(); submit(); },
         }, starter))));
@@ -14553,7 +14768,7 @@ function renderChat(main) {
     clear(log);
 
     if (!state.messages.length && !state.busy) {
-      log.appendChild(greeting());
+      greeting();
       return;
     }
 
@@ -14604,7 +14819,7 @@ function renderChat(main) {
   paint(getState());
   resize();
 
-  input.focus();
+  input.focus({ preventScroll: true });
 
   
   
@@ -26478,7 +26693,7 @@ const __import2 = __require("public/js/lib/art.js"); const { art } = __import2;
 const __import3 = __require("public/js/lib/i18n.js"); const { t } = __import3;
 const __import4 = __require("public/js/lib/study.js"); const { page } = __import4;
 const __import5 = __require("public/js/lib/conjugator.js"); const { PERSON_LABELS } = __import5;
-const __import6 = __require("public/js/lib/tilde.js"); const { MAX_GUESSES, answerFor, check, currentStreak, emptyStats, keyStates, letters, lexicon, maskEnglish, nextMidnight, puzzleNumber, record, score, shareText } = __import6;
+const __import6 = __require("public/js/lib/tilde.js"); const { MAX_GUESSES, answerFor, check, currentStreak, emptyStats, keyStates, letters, lexicon, nextMidnight, puzzleNumber, record, score, shareText } = __import6;
 
 /**
  * Tilde, the daily word game — on the Spanish side only (the router offers it
@@ -26549,7 +26764,7 @@ function renderTilde(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', {}, t('nav.tilde'))),
+      el('h1', { class: 'sr-only' }, t('nav.tilde'))),
     root));
 
   let game = null;
@@ -26725,7 +26940,6 @@ function play(root, { answers, lex }) {
     paintTyping();
     paintKeys();
     if (over()) {
-      hintButton.hidden = true;
       const wait = still() ? 0 : (size - 1) * FLIP_STEP + FLIP_TIME;
       timer = setTimeout(finish, wait);
     }
@@ -26757,37 +26971,26 @@ function play(root, { answers, lex }) {
   }
   document.addEventListener('keydown', onKey);
 
-  
-
-  const hintBox = el('div', { class: 'tilde__hint', hidden: true });
-  const hintButton = el('button', {
-    class: 'btn btn--sm',
-    type: 'button',
-    title: t('tilde.hintLabel'),
-    onclick: () => { state.hint = true; persist(); showHint(); },
-  }, icon(ICONS.bulb, { size: 16 }), t('tilde.hint'));
-
-  function showHint() {
-    hintButton.hidden = true;
-    hintBox.hidden = false;
-    hintBox.replaceChildren(
-      el('p', { class: 'tilde__label' }, t('tilde.hintTitle')),
-      el('p', { class: 'tilde__sentence', lang: 'es' }, ...blanked(entry.hint.text, size)),
-      el('p', { class: 'tilde__english', lang: 'en' }, maskEnglish(entry.hint.en, entry.word)));
-  }
 
   
 
-  function finish() {
-    keyboard.replaceWith(result());
+  
+  const ending = el('dialog', { class: 'tilde__end', 'aria-label': t('tilde.title') });
+  ending.addEventListener('click', (event) => { if (event.target === ending) ending.close(); });
+  const reopen = el('button', { class: 'btn tilde__reopen', type: 'button', hidden: true, onclick: () => ending.showModal() }, t('tilde.result'));
+  function finish({ open = true } = {}) {
+    const close = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close'), onclick: () => ending.close() }, '×');
+    ending.replaceChildren(close, result());
+    reopen.hidden = false;
     paintStats();
+    if (open && !ending.open) ending.showModal();
   }
 
   function result() {
     const verdict = won() ? t('tilde.won').split('|')[state.guesses.length - 1] : t('tilde.lost');
     const share = el('button', { class: 'btn btn--primary', type: 'button' }, icon(ICONS.copy, { size: 16 }), t('tilde.share'));
     share.addEventListener('click', async () => {
-      const done = await copy(shareText(number, state.guesses, answer, { hint: state.hint }));
+      const done = await copy(shareText(number, state.guesses, answer));
       share.lastChild.textContent = done ? t('tilde.copied') : t('tilde.copyFailed');
       setTimeout(() => { if (share.isConnected) share.lastChild.textContent = t('tilde.share'); }, 1600);
     });
@@ -26857,25 +27060,22 @@ function play(root, { answers, lex }) {
     class: 'btn btn--sm tilde__help', type: 'button', title: t('tilde.colours'),
     onclick: () => info.showModal(),
   }, icon(ICONS.info, { size: 16 }), t('tilde.info'));
-  const bar = el('div', { class: 'tilde__bar-top' },
-    el('p', { class: 'tilde__meta' },
-      el('span', {}, t('tilde.number', { n: number })),
-      el('span', {}, t('tilde.letters', { n: size }))),
-    el('div', { class: 'tilde__tools' }, hintButton, help));
+  
+  const left = el('aside', { class: 'tilde__side' },
+    el('p', { class: 'tilde__meta' }, t('tilde.number', { n: number })),
+    el('p', { class: 'tilde__meta' }, t('tilde.letters', { n: size })),
+    help, reopen);
+  const right = el('aside', { class: 'tilde__side' }, statsBox);
 
   root.append(
-    el('div', { class: 'tilde__play' }, bar, hintBox, board, message, keyboard),
-    info);
+    el('div', { class: 'tilde__layout' }, left, el('div', { class: 'tilde__play' }, board, message, keyboard), right),
+    info, ending);
 
   state.guesses.forEach((guess, r) => paintRow(r, guess));
   paintTyping();
   paintKeys();
   paintStats();
-  if (state.hint) showHint();
-  if (over()) {
-    hintButton.hidden = true;
-    finish();
-  }
+  if (over()) finish({ open: false });
 
   return {
     stop() {
@@ -26904,12 +27104,6 @@ function describe(entry) {
       
       glossed.has(form.lemma) ? null : (glossed.add(form.lemma), el('span', { class: 'tilde__gloss', lang: 'en' }, form.gloss)));
   });
-}
-
- 
-function blanked(text, size) {
-  const [before, after = ''] = text.split('____');
-  return [before, el('span', { class: 'tilde__blank', 'aria-label': t('tilde.blank') }, '_'.repeat(size)), after];
 }
 
  
