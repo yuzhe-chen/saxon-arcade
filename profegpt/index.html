@@ -1303,12 +1303,12 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 
  
 @media (max-width: 760px) {
-  .nav__inner { flex-wrap: wrap; row-gap: 0; padding-top: var(--sp-3); }
-  .nav__right { display: contents; }
-  .nav__brand { order: 1; }
-  .nav__switch { order: 2; margin-left: auto; margin-right: var(--sp-2); padding: var(--sp-1) var(--sp-2); font-size: var(--t-cap); }
-  .nav__end { order: 3; }
-  .nav__links {
+  html:not(.is-tilde) .nav__inner { flex-wrap: wrap; row-gap: 0; padding-top: var(--sp-3); }
+  html:not(.is-tilde) .nav__right { display: contents; }
+  html:not(.is-tilde) .nav__brand { order: 1; }
+  html:not(.is-tilde) .nav__switch { order: 2; margin-left: auto; margin-right: var(--sp-2); padding: var(--sp-1) var(--sp-2); font-size: var(--t-cap); }
+  html:not(.is-tilde) .nav__end { order: 3; }
+  html:not(.is-tilde) .nav__links {
     order: 4;
     flex: 1 0 100%;
     justify-content: space-between;
@@ -1317,11 +1317,11 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
     padding: var(--sp-3) 0 var(--sp-4);
     scrollbar-width: none;
   }
-  .nav__links::-webkit-scrollbar { display: none; }
-  .nav__links a { font-size: var(--t-cap); }
+  html:not(.is-tilde) .nav__links::-webkit-scrollbar { display: none; }
+  html:not(.is-tilde) .nav__links a { font-size: var(--t-cap); }
    
-  html[data-study="es"]:not(.is-home) .nav__links { gap: var(--sp-1); }
-  html[data-study="es"]:not(.is-home) .nav__links a { font-size: var(--t-cap); letter-spacing: 0; }
+  html:not(.is-tilde)[data-study="es"]:not(.is-home) .nav__links { gap: var(--sp-1); }
+  html:not(.is-tilde)[data-study="es"]:not(.is-home) .nav__links a { font-size: var(--t-cap); letter-spacing: 0; }
 }
 
 @media (max-width: 560px) {
@@ -1760,6 +1760,22 @@ button svg, a svg, .key svg { display: block; flex: none; }
 @media (max-width: 860px) { .swap svg { transform: rotate(var(--turn, 0deg)); } }
 @media (prefers-reduced-motion: reduce) { .swap svg { transition: none; } }
 .wordlist__word { text-transform: none; }
+
+ 
+html:not(.is-tilde) .nav__inner { position: relative; }
+html:not(.is-tilde) .nav__end { position: static; }
+html:not(.is-tilde) .settings { top: calc(100% + 2px + var(--sp-3)); right: var(--margin); }
+ 
+html.is-tilde .nav__end { display: contents; }
+html.is-tilde .settings { position: static; grid-column: 1 / -1; width: auto; margin: calc(var(--sp-3) - var(--sp-5)) 0 0; }
+ 
+html.is-tilde .nav__inner { padding-right: var(--margin); padding-bottom: var(--margin); }
+ 
+.nav__settings[aria-expanded="true"], .nav__settings[aria-expanded="true"]:hover { background: var(--bg); color: var(--brand); border-color: var(--brand); }
+html.is-tilde .nav__right { grid-template-columns: auto minmax(0, 1fr); }
+html.is-tilde .nav__settings { justify-self: start; }
+html.is-tilde .settings { min-width: 0; }
+.settings__choices { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 
 </style>
   <script>
@@ -3385,7 +3401,7 @@ const SPANISH = {
   },
 
   word: {
-    title: two('Palabra del día', 'Word of the day'),
+    title: two('palabra del día', 'word of the day'),
     look: two('diccionario', 'dictionary'),
     story: two('historia', 'story'),
     hide: two('ocultar', 'hide'),
@@ -3697,7 +3713,7 @@ const FRENCH = {
   },
 
   word: {
-    title: deux('Mot du jour', 'Word of the day'),
+    title: deux('mot du jour', 'word of the day'),
     look: deux('dictionnaire', 'dictionary'),
     story: deux('histoire', 'story'),
     hide: deux('masquer', 'hide'),
@@ -3911,7 +3927,7 @@ const ITALIAN = {
   },
 
   word: {
-    title: due('Parola del giorno', 'Word of the day'),
+    title: due('parola del giorno', 'word of the day'),
     look: due('dizionario', 'dictionary'),
     story: due('storia', 'story'),
     hide: due('nascondi', 'hide'),
@@ -4126,7 +4142,7 @@ const PORTUGUESE = {
   },
 
   word: {
-    title: dois('Palavra do dia', 'Word of the day'),
+    title: dois('palavra do dia', 'word of the day'),
     look: dois('dicionário', 'dictionary'),
     story: dois('história', 'story'),
     hide: dois('ocultar', 'hide'),
@@ -4341,7 +4357,7 @@ const GERMAN = {
   },
 
   word: {
-    title: zwei('Wort des Tages', 'Word of the day'),
+    title: zwei('wort des tages', 'word of the day'),
     look: zwei('wörterbuch', 'dictionary'),
     story: zwei('geschichte', 'story'),
     hide: zwei('ausblenden', 'hide'),
@@ -4556,7 +4572,7 @@ const DUTCH = {
   },
 
   word: {
-    title: twee('Woord van de dag', 'Word of the day'),
+    title: twee('woord van de dag', 'word of the day'),
     look: twee('woordenboek', 'dictionary'),
     story: twee('verhaal', 'story'),
     hide: twee('verbergen', 'hide'),
@@ -29241,10 +29257,6 @@ function mountSettings(holder) {
   function open() {
     panel = build();
     holder.appendChild(panel);
-    
-    
-    const bar = document.documentElement.classList.contains('is-tilde') ? null : button.closest('header, .site-header, .nav');
-    if (bar) panel.style.top = `${Math.round(bar.getBoundingClientRect().bottom - holder.getBoundingClientRect().top + 12)}px`;
     button.setAttribute('aria-expanded', 'true');
 
     
