@@ -224,7 +224,8 @@
    
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
    
-  --t-cap: 13px; --t-small: 15px; --t-body: 17px; --t-h3: 22px; --t-h2: clamp(26px, 3vw, 30px); --t-h1: clamp(34px, 5vw, 48px);
+  --t-small: 15px; --t-body: 17px; --t-title: clamp(32px, 5vw, 48px);
+  --t-cap: var(--t-small); --t-h3: var(--t-body); --t-h2: var(--t-title); --t-h1: var(--t-title);
   --radius-xs: 8px;
   --radius-sm: 12px;
 
@@ -277,7 +278,7 @@ img { max-width: 100%; }
 button, input, textarea, select { font: inherit; color: inherit; }
 ::selection { background: var(--brand-light); color: #fff; }
 
-:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-xs); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: var(--radius-xs); }
 
 .shell { width: 100%; max-width: calc(var(--shell) + 2 * clamp(20px, 4vw, 48px)); margin: 0 auto; padding: 0 clamp(var(--sp-5), 4vw, var(--sp-7)); }
 
@@ -682,31 +683,8 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 .finder__form input:focus { border-color: var(--brand); background: var(--bg); }
 .finder__form input::placeholder { color: var(--text-faint); font-weight: 600; }
 .finder__form .btn { min-height: 54px; }
-.finder__hints { display: flex; flex-wrap: wrap; gap: var(--sp-2); align-items: center; margin-top: var(--sp-4); font-size: var(--t-small); color: var(--text-dim); }
-.finder__hints > * { flex: none; white-space: nowrap; }
 
  
-.finder__hints button,
-.wordlist button,
-.starters button {
-  padding: var(--sp-2) var(--sp-3);
-  border: 2px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
-  color: var(--text);
-  font-size: var(--t-small);
-  font-weight: 700;
-  cursor: pointer;
-}
-.finder__hints button:hover,
-.wordlist button:hover,
-.starters button:hover { background: var(--panel-soft); }
-.finder__hints button:active,
-.wordlist button:active,
-
- 
-
-.features { padding-top: var(--sp-2); padding-bottom: var(--sp-7); }
 .features__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
  
 .features__grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1042,7 +1020,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .msg__body pre code { padding: 0; background: none; }
 .msg__body h1, .msg__body h2, .msg__body h3 { margin: var(--sp-4) 0 var(--sp-2); font-family: var(--display); font-weight: 700; font-size: var(--t-h3); letter-spacing: -0.01em; color: var(--heading); }
 .msg__body strong { font-weight: 900; }
-.msg__body blockquote { margin: 0 0 var(--sp-3); padding-left: var(--sp-3); border-left: 4px solid var(--line); color: var(--text-dim); }
+.msg__body blockquote { margin: 0 0 var(--sp-3); padding-left: var(--sp-3); border-left: 2px solid var(--line); color: var(--text-dim); }
 
 .composer {
   display: flex;
@@ -1063,7 +1041,6 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
   width: 46px;
   height: 46px;
   border: 0;
-  border-bottom: 4px solid var(--brand-dark);
   border-radius: var(--radius-sm);
   background: var(--brand);
   color: #fff;
@@ -1379,6 +1356,10 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .nav__switch:hover, .nav__switch.is-active { color: var(--brand); border-color: var(--brand-light); }
 
  
+.nav__switch { flex: none; padding: var(--sp-2) var(--sp-3); border: 2px solid var(--line); border-radius: var(--radius-sm); color: var(--text-dim); font-size: var(--t-small); font-weight: 800; white-space: nowrap; }
+.nav__switch:hover, .nav__switch.is-active { color: var(--brand); border-color: var(--brand-light); }
+
+ 
 .gallery { display: grid; gap: var(--sp-4); padding-top: var(--sp-7); padding-bottom: var(--sp-7); }
 .gallery__item { margin: 0; min-width: 0; }
 .gallery__item img { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--panel-soft); }
@@ -1399,6 +1380,98 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .langgrid { list-style: none; margin: 0; padding: 0; }
 .langgrid > li { min-width: 0; }
 .chat .page__head { text-align: left; }
+
+ 
+ 
+h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
+.entry__head h2, .verbcard h2, .wotd__word, .tilde__answer, .msg__body h1, .msg__body h2, .msg__body h3 { text-transform: none; }
+
+ 
+.btn, .chip, .swap, .speak, .key, .tabs > button, .starters button, .suggestions__item,
+.nav__settings, .settings__choice, .nav__switch, .wotd-gallery__chip {
+  border: 2px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  font-size: var(--t-small);
+  font-weight: 800;
+}
+.btn:hover, .chip:hover, .swap:hover, .speak:hover, .key:hover, .tabs > button:hover, .starters button:hover,
+.suggestions__item:hover, .nav__settings:hover, .settings__choice:hover, .nav__switch:hover, .wotd-gallery__chip:hover {
+  border-color: var(--brand); background: var(--bg); color: var(--brand);
+}
+.btn--primary, .composer__send, .tabs > button.is-active, .settings__choice.is-active, .wotd-gallery__chip.is-active, .nav__switch.is-active {
+  border: 2px solid var(--brand); border-radius: var(--radius-sm); background: var(--brand); color: #fff;
+}
+.btn--primary:hover, .composer__send:hover, .tabs > button.is-active:hover { border-color: var(--brand); background: var(--brand); color: #fff; }
+.composer__send:disabled { border-color: var(--line); background: var(--bg); color: var(--text-faint); }
+ 
+.key--correct, .key--accent, .key--present, .key--absent { color: #fff; }
+.key--correct, .key--correct:hover { background: var(--green); border-color: var(--green); color: #fff; }
+.key--accent, .key--accent:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
+.key--present, .key--present:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+.key--absent, .key--absent:hover { background: var(--grey); border-color: var(--grey); color: #fff; }
+
+ 
+body { overflow-x: hidden; }
+.langbox__art { display: block; width: 100%; height: auto; aspect-ratio: 7 / 6; object-fit: cover; border-radius: var(--radius); background: var(--panel-soft); }
+
+ 
+.translator.has-pic { position: relative; isolation: isolate; }
+.translator__pic { position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: calc(50% + (100vw - 100%) / 2); height: 100%; object-fit: cover; }
+.translator.has-pic .pane { background: var(--bg); }
+.translator.has-pic .swap { background: var(--bg); }
+
+ 
+.finder__pic { display: block; width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; margin-top: var(--sp-5); border-radius: var(--radius); }
+
+ 
+.wotd-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); align-items: center; }
+.wotd-split__pic { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+
+ 
+.pics { padding: var(--sp-7) 0; background: color-mix(in srgb, var(--tint, var(--bg)) 16%, var(--bg)); }
+.pics__title { margin: 0 0 var(--sp-5); font-family: var(--display); font-weight: 700; font-size: var(--t-title); line-height: 1; color: color-mix(in srgb, var(--tint, var(--heading)) 65%, var(--text)); }
+.pics__item { min-width: 0; min-height: 0; }
+.pics__item img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+ 
+.pics--mosaic .pics__grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 180px; gap: var(--sp-4); }
+.pics--mosaic .pics__item--1 { grid-column: span 2; grid-row: span 2; }
+ 
+.pics--grid .pics__grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; gap: var(--sp-4); }
+.pics--grid .pics__item--1 { grid-column: span 2; grid-row: span 2; }
+ 
+.pics--split .pics__grid { display: grid; grid-template-columns: 3fr 2fr; grid-auto-rows: 150px; gap: var(--sp-4); }
+.pics--split .pics__item--1 { grid-row: span 3; }
+ 
+.pics--stagger .pics__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--sp-4); align-items: start; }
+.pics--stagger .pics__item { aspect-ratio: 3 / 4; }
+.pics--stagger .pics__item:nth-child(even) { margin-top: var(--sp-7); }
+ 
+.pics--strip .pics__grid { margin-right: calc((100% - 100vw) / 2); padding-right: var(--sp-5); display: flex; gap: var(--sp-4); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.pics--strip .pics__grid::-webkit-scrollbar { display: none; }
+.pics--strip .pics__item { flex: 0 0 auto; height: 420px; scroll-snap-align: start; }
+.pics--strip .pics__item img { width: auto; }
+ 
+.pics--pair .pics__grid { display: grid; grid-template-columns: 3fr 2fr; grid-auto-rows: 320px; gap: var(--sp-4); }
+
+@media (max-width: 760px) {
+  .translator__pic { position: static; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; margin-bottom: var(--sp-5); border-radius: var(--radius); }
+  .translator.has-pic { display: flex; flex-direction: column; }
+  .wotd-split { grid-template-columns: 1fr; gap: var(--sp-5); }
+  .finder__pic { aspect-ratio: 4 / 3; }
+  .pics--mosaic .pics__grid, .pics--grid .pics__grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
+  .pics--mosaic .pics__item--1, .pics--grid .pics__item--1 { grid-column: span 2; grid-row: span 1; }
+  .pics--split .pics__grid, .pics--pair .pics__grid { grid-template-columns: 1fr; grid-auto-rows: 220px; }
+  .pics--split .pics__item--1 { grid-row: span 1; }
+  .pics--stagger .pics__grid { grid-template-columns: 1fr 1fr; }
+  .pics--stagger .pics__item:nth-child(even) { margin-top: 0; }
+  .pics--strip .pics__item { height: 280px; }
+}
+
+ 
+.nav__wordmark { font-size: 30px; }
+@media (max-width: 760px) { .nav__wordmark { font-size: 24px; } }
 
 </style>
   <script>
@@ -1784,7 +1857,7 @@ const __import4 = __require("public/js/views/dictionary.js"); const { renderDict
 const __import5 = __require("public/js/views/chat.js"); const { renderChat } = __import5;
 const __import6 = __require("public/js/views/tilde.js"); const { renderTilde } = __import6;
 const __import7 = __require("public/js/views/credits.js"); const { renderCredits } = __import7;
-const __import8 = __require("public/js/lib/gallery.js"); const { gallery } = __import8;
+const __import8 = __require("public/js/lib/gallery.js"); const { sections } = __import8;
 const __import9 = __require("public/js/lib/dom.js"); const { clear } = __import9;
 const __import10 = __require("public/js/lib/settings.js"); const { mountSettings } = __import10;
 const __import11 = __require("public/js/lib/i18n.js"); const { t } = __import11;
@@ -1926,10 +1999,7 @@ async function navigate() {
       : `Profe: ${t(`nav.${NAV_KEYS[route.nav]}`)}`;
     teardown = (await route.render(main)) || null;
     
-    if (!route.home && route.path !== '/creditos') {
-      const pictures = gallery(studyLang());
-      if (pictures) main.append(pictures);
-    }
+    if (!route.home && route.path !== '/creditos') main.append(...sections(studyLang(), route.path));
     currentKey = key;
     if (!hash) window.scrollTo({ top: 0 });
   }
@@ -2212,11 +2282,15 @@ async function getJson(url, options = {}) {
 __define("public/js/lib/gallery.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "photoUrl", { enumerable: true, get: () => photoUrl });
-  Object.defineProperty(exports, "gallery", { enumerable: true, get: () => gallery });
+  Object.defineProperty(exports, "picture", { enumerable: true, get: () => picture });
+  Object.defineProperty(exports, "tint", { enumerable: true, get: () => tint });
+  Object.defineProperty(exports, "placed", { enumerable: true, get: () => placed });
+  Object.defineProperty(exports, "placedTint", { enumerable: true, get: () => placedTint });
+  Object.defineProperty(exports, "sections", { enumerable: true, get: () => sections });
   Object.defineProperty(exports, "landmark", { enumerable: true, get: () => landmark });
 const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
 const __import2 = __require("public/js/lib/site.js"); const { withBase } = __import2;
-const __import3 = __require("public/js/data/photos.js"); const { PHOTOS } = __import3;
+const __import3 = __require("public/js/data/photos.js"); const { PHOTOS, PLAN } = __import3;
 
 
 
@@ -2228,52 +2302,63 @@ function photoUrl(lang, name, small = false) {
   return OWN_FILES.test(window.location.hostname) ? withBase(`/assets/photos/${file}`) : CDN + file;
 }
 
-function picture(lang, photo, { wide = false } = {}) {
-  const ratio = photo.width / photo.height;
-  return el('figure', {
-    class: `gallery__item${wide ? ' gallery__item--wide' : ''}`,
-    style: wide ? {} : { flexGrow: String(ratio), flexBasis: `${Math.round(ratio * 160)}px` },
-  },
-  el('img', {
-    src: photoUrl(lang, photo.name, !wide),
-    srcset: `${photoUrl(lang, photo.name, true)} 600w, ${photoUrl(lang, photo.name)} 1200w`,
-    sizes: wide ? '(max-width: 1200px) 100vw, 1100px' : '(max-width: 760px) 50vw, 360px',
+const find = (lang, name) => PHOTOS[lang]?.find((photo) => photo.name === name) || null;
+
+ 
+function picture(lang, name, { className = '', sizes = '(max-width: 760px) 100vw, 50vw' } = {}) {
+  const photo = find(lang, name);
+  if (!photo) return null;
+  return el('img', {
+    class: className,
+    src: photoUrl(lang, name, true),
+    srcset: `${photoUrl(lang, name, true)} 600w, ${photoUrl(lang, name)} 1200w`,
+    sizes,
     alt: photo.caption,
     width: photo.width,
     height: photo.height,
     loading: 'lazy',
     decoding: 'async',
-    style: wide ? {} : { aspectRatio: `${photo.width} / ${photo.height}` },
-  }),
-  el('figcaption', {}, photo.caption));
+  });
 }
 
-/** The gallery for a language, or nothing if it has no pictures. */
-function gallery(lang) {
-  const photos = PHOTOS[lang];
-  if (!photos?.length) return null;
-  // The one chosen to run full width (a wide view, never a dish), else the widest.
-  const widest = photos.find((photo) => photo.wide)
-    || photos.reduce((a, b) => (b.width / b.height > a.width / a.height ? b : a));
-  const rest = photos.filter((photo) => photo !== widest);
-  return el('section', { class: 'gallery shell', 'aria-label': widest.caption },
-    picture(lang, widest, { wide: true }),
-    el('div', { class: 'gallery__row' }, ...rest.map((photo) => picture(lang, photo))));
+ 
+function tint(node, lang, names) {
+  const colors = names.map((name) => find(lang, name)?.color).filter(Boolean);
+  if (!colors.length) return node;
+  const mean = [0, 1, 2].map((i) => Math.round(colors.reduce((sum, c) => sum + c[i], 0) / colors.length));
+  node.style.setProperty('--tint', `rgb(${mean.join(' ')})`);
+  return node;
+}
+
+ 
+function placed(lang, slot, options) {
+  const name = PLAN[lang]?.[slot];
+  return name ? picture(lang, name, options) : null;
+}
+
+function placedTint(node, lang, slot) {
+  const name = PLAN[lang]?.[slot];
+  return name ? tint(node, lang, [name]) : node;
+}
+
+ 
+function sections(lang, path) {
+  const list = PLAN[lang]?.pages?.[path] || [];
+  return list.map((section) => {
+    const sizes = section.layout === 'strip' ? '420px' : '(max-width: 760px) 100vw, 50vw';
+    const items = section.photos.map((name, i) =>
+      el('div', { class: `pics__item pics__item--${i + 1}` }, picture(lang, name, { sizes })));
+    const node = el('section', { class: `pics pics--${section.layout}`, 'aria-label': section.title },
+      el('div', { class: 'shell' },
+        el('h2', { class: 'pics__title' }, section.title),
+        el('div', { class: 'pics__grid' }, ...items)));
+    return tint(node, lang, section.photos);
+  });
 }
 
  
 function landmark(lang, className) {
-  const photo = PHOTOS[lang]?.find((p) => p.name === 'landmark');
-  if (!photo) return null;
-  return el('img', {
-    class: className,
-    src: photoUrl(lang, 'landmark', true),
-    alt: '',
-    width: photo.width,
-    height: photo.height,
-    loading: 'lazy',
-    decoding: 'async',
-  });
+  return picture(lang, 'landmark', { className, sizes: '(max-width: 760px) 50vw, 25vw' });
 }
 
 });
@@ -2313,331 +2398,178 @@ function withoutBase(pathname) {
 __define("public/js/data/photos.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "PHOTOS", { enumerable: true, get: () => PHOTOS });
+  Object.defineProperty(exports, "PLAN", { enumerable: true, get: () => PLAN });
 /**
- * The photographs at the foot of each page (public/js/lib/gallery.js), painted
- * in oil from Wikimedia Commons originals by scripts/paint-photos.py, with what
- * their licences ask for: the author, the licence and a link to the original.
- * Shown on the Credits page.
+ * The photographs, painted in oil from Wikimedia Commons originals by
+ * scripts/paint-photos.py, with what their licences ask for: the author, the
+ * licence and a link to the original (shown on the Credits page). color is a
+ * picture's mean colour, which tints the section it sits in.
  */
-const PHOTOS = {
-  "es": [
+const PHOTOS = {"es": [{"name": "landmark", "caption": "Sagrada Família, Barcelona", "author": "Bernard Gagnon", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Sagrada_Familia_03.jpg", "width": 1200, "height": 1600, "color": [129, 137, 144]}, {"name": "alhambra", "caption": "La Alhambra, Granada", "author": "Jebulon", "licence": "Public domain", "licenceUrl": "", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Alhambra_in_the_evening.jpg", "width": 1200, "height": 424, "color": [144, 128, 107]}, {"name": "paella", "caption": "Paella", "author": "Wilfredo Rodríguez", "licence": "CC0", "licenceUrl": "http:/" + "/creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Paella_de_fruit_de_mer.jpg", "width": 1200, "height": 839, "color": [208, 186, 133]}, {"name": "flamenco", "caption": "Flamenco", "author": "Jakub Hałun", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:34._Ulica_-_Bogumi%C5%82a_Delimata_La_Bogusha_-_A_Trav%C3%A9s_del_Humo_-_20210710_1659_8746.jpg", "width": 1200, "height": 2249, "color": [139, 125, 120]}, {"name": "sevilla", "caption": "Plaza de España, Sevilla", "author": "kallerna", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a,_Seville_4.jpg", "width": 1200, "height": 800, "color": [106, 126, 152]}, {"name": "toledo", "caption": "Toledo", "author": "Misburg3014", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Toledo_cyl-panorama-mirador.jpg", "width": 1200, "height": 634, "color": [103, 121, 136]}, {"name": "segovia", "caption": "El acueducto de Segovia", "author": "Bernard Gagnon", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Aqueduct_of_Segovia_08.jpg", "width": 1200, "height": 900, "color": [134, 136, 135]}, {"name": "cuenca", "caption": "Las Casas Colgadas, Cuenca", "author": "Edmundo Sáez", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Casas_colgantes_de_Cuenca_iluminadas_01.jpg", "width": 1200, "height": 800, "color": [90, 128, 147]}, {"name": "ronda", "caption": "Ronda", "author": "Benjamin Smith", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Ronda_-_View_from_Puente_Nuevo_-_5.jpg", "width": 1200, "height": 801, "color": [117, 113, 90]}, {"name": "valencia", "caption": "La Ciudad de las Artes y las Ciencias, Valencia", "author": "Diego Delso", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Museo_Pr%C3%ADncipe_Felipe,_Ciudad_de_las_Artes_y_las_Ciencias,_Valencia,_Espa%C3%B1a,_2014-06-29,_DD_59.JPG", "width": 1200, "height": 730, "color": [130, 120, 110]}, {"name": "bilbao", "caption": "El Guggenheim, Bilbao", "author": "José Ligero Loarte", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Museo_Guggenheim_--_2021_--_Bilbao,_Euskadi,_Espa%C3%B1a.jpg", "width": 1200, "height": 750, "color": [99, 113, 121]}, {"name": "madrid", "caption": "El Palacio Real, Madrid", "author": "Carlos Delgado", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_-_13.jpg", "width": 1200, "height": 800, "color": [113, 138, 158]}, {"name": "cordoba", "caption": "La Mezquita, Córdoba", "author": "kallerna", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mezquita-catedral_de_C%C3%B3rdoba_interior_20.jpg", "width": 1200, "height": 991, "color": [91, 76, 57]}, {"name": "guell", "caption": "El Park Güell, Barcelona", "author": "Bernard Gagnon", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Park_G%C3%BCell_02.jpg", "width": 1200, "height": 905, "color": [141, 132, 115]}, {"name": "santiago", "caption": "Santiago de Compostela", "author": "Luis Miguel Bugallo Sánchez", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:2010-Catedral_de_Santiago_de_Compostela-Galicia_(Spain)_3.jpg", "width": 1200, "height": 800, "color": [112, 129, 154]}, {"name": "nerja", "caption": "La costa de Nerja", "author": "Tuxyso", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:View_from_Balc%C3%B3n_de_Europa_in_Nerja_2014.jpg", "width": 1200, "height": 829, "color": [140, 152, 155]}, {"name": "teide", "caption": "El Teide, Tenerife", "author": "Ingo Mehling", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Teide_Canadas.jpg", "width": 1200, "height": 518, "color": [143, 146, 154]}, {"name": "mallorca", "caption": "Una cala de Mallorca", "author": "Isiwal", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mallorca_Cala_Rajada_Cala_Pedruscada_rocks.jpg", "width": 1200, "height": 800, "color": [108, 128, 141]}, {"name": "olivos", "caption": "Olivares", "author": "Wildmountainscene", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Olive_groves_in_Andalucia.jpg", "width": 1200, "height": 900, "color": [115, 124, 120]}, {"name": "tapas", "caption": "Tapas", "author": "Basotxerri", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pincho_Vitoria_15.jpg", "width": 1200, "height": 901, "color": [58, 53, 35]}, {"name": "churros", "caption": "Churros con chocolate", "author": "Jorge Castro Ruso", "licence": "CC BY-SA 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Chocolate_con_churros_20180604_094957.jpg", "width": 1200, "height": 675, "color": [188, 175, 165]}, {"name": "jamon", "caption": "Jamón", "author": "Diego Delso", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Jam%C3%B3n_ib%C3%A9rico,_Set%C3%BAbal,_Portugal,_2012-05-11,_DD_01.JPG", "width": 1200, "height": 724, "color": [83, 91, 64]}, {"name": "gazpacho", "caption": "Gazpacho", "author": "Bocadorada", "licence": "CC BY-SA 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Gazpacho_Cazuela_Barro.jpg", "width": 1200, "height": 900, "color": [153, 124, 100]}, {"name": "tortilla", "caption": "Tortilla de patatas", "author": "Tamorlan", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tortilla_de_Patatas_(Corte_transversal).jpg", "width": 1200, "height": 800, "color": [124, 99, 34]}, {"name": "castells", "caption": "Castells", "author": "Castellers d'Esplugues", "licence": "CC BY 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Castellers_d%27Esplugues_-_Concurs_de_Castells_2018_-_31286939938.jpg", "width": 1200, "height": 1805, "color": [107, 99, 98]}, {"name": "feria", "caption": "La Feria de Abril, Sevilla", "author": "Frobles", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Caseta_de_Radio_Sevilla_en_la_Feria_de_Abril.JPG", "width": 1200, "height": 900, "color": [147, 124, 118]}, {"name": "semana", "caption": "Semana Santa", "author": "Sema MzB", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Procesi%C3%B3n_Semana_Santa_Lebrija_2015.jpg", "width": 1200, "height": 675, "color": [138, 129, 121]}], "fr": [{"name": "landmark", "caption": "La tour Eiffel, Paris", "author": "Benh LIEU SONG", "licence": "Public domain", "licenceUrl": "", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg", "width": 1200, "height": 2221, "color": [71, 97, 108]}, {"name": "montsaintmichel", "caption": "Le Mont-Saint-Michel", "author": "Lynx1211", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mont_St_Michel_at_sunrise.jpg", "width": 1200, "height": 800, "color": [149, 138, 117]}, {"name": "croissants", "caption": "Croissants", "author": "SKopp", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Croissant,_whole.jpg", "width": 1200, "height": 900, "color": [225, 186, 157]}, {"name": "baguettes", "caption": "Baguettes", "author": "jules / stonesoup", "licence": "CC BY 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Baguettes_-_stonesoup.jpg", "width": 1200, "height": 1803, "color": [225, 166, 117]}, {"name": "lavande", "caption": "Champs de lavande, Valensole", "author": "Einaz80", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Lavender_field_in_Valensole.jpg", "width": 1200, "height": 900, "color": [132, 142, 150]}], "it": [{"name": "landmark", "caption": "La Torre di Pisa", "author": "PaestumPaestum", "licence": "CC BY 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Exterior_of_the_Leaning_Tower_(Pisa)_in_April_2024.1.jpg", "width": 1200, "height": 2334, "color": [139, 142, 140]}, {"name": "colosseo", "caption": "Il Colosseo, Roma", "author": "Diliff", "licence": "CC BY-SA 2.5", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.5", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg", "width": 1200, "height": 704, "color": [62, 79, 111]}, {"name": "pizza", "caption": "Pizza margherita", "author": "Gatorfan252525", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Neapolitan_pizza_in_Fort_Lauderdale,_Florida.jpg", "width": 1200, "height": 1274, "color": [149, 112, 87]}, {"name": "venezia", "caption": "Il Canal Grande, Venezia", "author": "Wolfgang Moroder", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg", "width": 1200, "height": 807, "color": [116, 139, 155]}, {"name": "pasta", "caption": "Pasta", "author": "Rocky Masum", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:A_plate_of_red_sauce_pasta.jpg", "width": 1200, "height": 800, "color": [130, 109, 91]}], "de": [{"name": "landmark", "caption": "Das Brandenburger Tor, Berlin", "author": "Thomas Wolf, www.foto-tw.de", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Brandenburger_Tor_morgens.jpg", "width": 1200, "height": 802, "color": [163, 162, 159]}, {"name": "neuschwanstein", "caption": "Schloss Neuschwanstein", "author": "Thomas Wolf, www.foto-tw.de", "licence": "CC BY-SA 3.0 de", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/de/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_2013.jpg", "width": 1200, "height": 897, "color": [120, 142, 142]}, {"name": "brezel", "caption": "Brezel", "author": "Renee Comet", "licence": "Public domain", "licenceUrl": "", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pretzel_(1).jpg", "width": 1176, "height": 800, "color": [198, 182, 176]}, {"name": "weihnachtsmarkt", "caption": "Weihnachtsmarkt", "author": "Arild Vågen", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Breitscheidplatz_November_2013.jpg", "width": 1200, "height": 857, "color": [109, 79, 71]}, {"name": "koeln", "caption": "Der Kölner Dom", "author": "Thomas Wolf, www.foto-tw.de", "licence": "CC BY-SA 3.0 de", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/de/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_nachts_2013.jpg", "width": 1200, "height": 1119, "color": [36, 29, 27]}], "nl": [{"name": "landmark", "caption": "De molens van Kinderdijk", "author": "Tarod", "licence": "CC BY-SA 3.0 nl", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/nl/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:The_windmills_of_Kinderdijk.JPG", "width": 1200, "height": 800, "color": [138, 154, 140]}, {"name": "tulpen", "caption": "Tulpenvelden", "author": "Michielverbeek", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Noordwijkerhout,_veld_met_tulpen_aan_de_Oosterduinen_IMG_9032_2021-04-27_13.43.jpg", "width": 1200, "height": 724, "color": [142, 98, 104]}, {"name": "kaasmarkt", "caption": "De kaasmarkt van Alkmaar", "author": "Raimond Spekking", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Cheese_market_in_Alkmaar-0419.jpg", "width": 1200, "height": 800, "color": [128, 113, 97]}, {"name": "grachten", "caption": "Amsterdamse grachten", "author": "Basile Morin", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg", "width": 1200, "height": 675, "color": [58, 74, 109]}, {"name": "stroopwafels", "caption": "Stroopwafels", "author": "Takeaway", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Stroopwafels_01.jpg", "width": 1200, "height": 1200, "color": [165, 128, 101]}], "pt": [{"name": "landmark", "caption": "A Torre de Belém, Lisboa", "author": "Norbert Nagel", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Torre_de_Bel%C3%A9m_and_wooden_bridge_-_landscape_view_-_Lisbon_-_2026-05-14.jpg", "width": 1200, "height": 803, "color": [121, 145, 161]}, {"name": "eletrico", "caption": "O elétrico 28, Lisboa", "author": "Jakub Hałun", "licence": "CC BY 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon,_20250606_1958_0419.jpg", "width": 1200, "height": 1798, "color": [144, 133, 131]}, {"name": "nata", "caption": "Pastel de nata", "author": "Addshore", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pastel_de_nata_-_Nazare_2021.jpg", "width": 1200, "height": 898, "color": [156, 132, 106]}, {"name": "azulejos", "caption": "Azulejos", "author": "Y.ssk", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Azulejos,_Palacio_da_Pena.jpg", "width": 1200, "height": 1800, "color": [118, 121, 117]}, {"name": "porto", "caption": "O Douro no Porto", "author": "Jakub Hałun", "licence": "CC BY 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Rabelo_boats_and_Ribeira_seen_from_Cais_de_Gaia,_20250605_1623_9879.jpg", "width": 1200, "height": 801, "color": [131, 141, 157]}]};
+
+/**
+ * Where the pictures go (public/js/lib/gallery.js): behind half of the
+ * translator, under "find a word", beside the word of the day, and one themed
+ * section per page in its own layout (mosaic, grid, split, stagger, strip, pair).
+ * Section titles are in the language being studied.
+ */
+const PLAN = {
+ "es": {
+  "translator": "sevilla",
+  "finder": "alhambra",
+  "word": "paella",
+  "pages": {
+   "/": [
     {
-      "name": "landmark",
-      "caption": "Sagrada Família, Barcelona",
-      "author": "Bernard Gagnon",
-      "licence": "CC BY-SA 3.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Sagrada_Familia_03.jpg",
-      "width": 1200,
-      "height": 1600
-    },
-    {
-      "name": "alhambra",
-      "wide": true,
-      "caption": "La Alhambra, Granada",
-      "author": "Jebulon",
-      "licence": "Public domain",
-      "licenceUrl": "",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Alhambra_in_the_evening.jpg",
-      "width": 1200,
-      "height": 424
-    },
-    {
-      "name": "paella",
-      "caption": "Paella",
-      "author": "Wilfredo Rodríguez",
-      "licence": "CC0",
-      "licenceUrl": "http:/" + "/creativecommons.org/publicdomain/zero/1.0/deed.en",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Paella_de_fruit_de_mer.jpg",
-      "width": 1200,
-      "height": 839
-    },
-    {
-      "name": "flamenco",
-      "caption": "Flamenco",
-      "author": "Jakub Hałun",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:34._Ulica_-_Bogumi%C5%82a_Delimata_La_Bogusha_-_A_Trav%C3%A9s_del_Humo_-_20210710_1659_8746.jpg",
-      "width": 1200,
-      "height": 2249
-    },
-    {
-      "name": "sevilla",
-      "caption": "Plaza de España, Sevilla",
-      "author": "kallerna",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a,_Seville_4.jpg",
-      "width": 1200,
-      "height": 800
+     "title": "ciudades",
+     "layout": "mosaic",
+     "photos": [
+      "toledo",
+      "segovia",
+      "cuenca",
+      "ronda",
+      "madrid"
+     ]
     }
-  ],
-  "fr": [
+   ],
+   "/conjugacion": [
     {
-      "name": "landmark",
-      "caption": "La tour Eiffel, Paris",
-      "author": "Benh LIEU SONG",
-      "licence": "Public domain",
-      "licenceUrl": "",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg",
-      "width": 1200,
-      "height": 2221
-    },
-    {
-      "name": "montsaintmichel",
-      "wide": true,
-      "caption": "Le Mont-Saint-Michel",
-      "author": "Lynx1211",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mont_St_Michel_at_sunrise.jpg",
-      "width": 1200,
-      "height": 800
-    },
-    {
-      "name": "croissants",
-      "caption": "Croissants",
-      "author": "SKopp",
-      "licence": "CC BY-SA 3.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Croissant,_whole.jpg",
-      "width": 1200,
-      "height": 900
-    },
-    {
-      "name": "baguettes",
-      "caption": "Baguettes",
-      "author": "jules / stonesoup",
-      "licence": "CC BY 2.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Baguettes_-_stonesoup.jpg",
-      "width": 1200,
-      "height": 1803
-    },
-    {
-      "name": "lavande",
-      "caption": "Champs de lavande, Valensole",
-      "author": "Einaz80",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Lavender_field_in_Valensole.jpg",
-      "width": 1200,
-      "height": 900
+     "title": "a la mesa",
+     "layout": "stagger",
+     "photos": [
+      "tapas",
+      "churros",
+      "jamon",
+      "gazpacho",
+      "tortilla"
+     ]
     }
-  ],
-  "it": [
+   ],
+   "/diccionario": [
     {
-      "name": "landmark",
-      "caption": "La Torre di Pisa",
-      "author": "PaestumPaestum",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Exterior_of_the_Leaning_Tower_(Pisa)_in_April_2024.1.jpg",
-      "width": 1200,
-      "height": 2334
-    },
-    {
-      "name": "colosseo",
-      "wide": true,
-      "caption": "Il Colosseo, Roma",
-      "author": "Diliff",
-      "licence": "CC BY-SA 2.5",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.5",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg",
-      "width": 1200,
-      "height": 704
-    },
-    {
-      "name": "pizza",
-      "caption": "Pizza margherita",
-      "author": "Gatorfan252525",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Neapolitan_pizza_in_Fort_Lauderdale,_Florida.jpg",
-      "width": 1200,
-      "height": 1274
-    },
-    {
-      "name": "venezia",
-      "caption": "Il Canal Grande, Venezia",
-      "author": "Wolfgang Moroder",
-      "licence": "CC BY-SA 3.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg",
-      "width": 1200,
-      "height": 807
-    },
-    {
-      "name": "pasta",
-      "caption": "Pasta",
-      "author": "Rocky Masum",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:A_plate_of_red_sauce_pasta.jpg",
-      "width": 1200,
-      "height": 800
+     "title": "paisajes",
+     "layout": "split",
+     "photos": [
+      "teide",
+      "nerja",
+      "mallorca",
+      "olivos"
+     ]
     }
-  ],
-  "de": [
+   ],
+   "/chat": [
     {
-      "name": "landmark",
-      "caption": "Das Brandenburger Tor, Berlin",
-      "author": "Thomas Wolf, www.foto-tw.de",
-      "licence": "CC BY-SA 3.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Brandenburger_Tor_morgens.jpg",
-      "width": 1200,
-      "height": 802
-    },
-    {
-      "name": "neuschwanstein",
-      "wide": true,
-      "caption": "Schloss Neuschwanstein",
-      "author": "Thomas Wolf, www.foto-tw.de",
-      "licence": "CC BY-SA 3.0 de",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_2013.jpg",
-      "width": 1200,
-      "height": 897
-    },
-    {
-      "name": "brezel",
-      "caption": "Brezel",
-      "author": "Renee Comet",
-      "licence": "Public domain",
-      "licenceUrl": "",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pretzel_(1).jpg",
-      "width": 1176,
-      "height": 800
-    },
-    {
-      "name": "weihnachtsmarkt",
-      "caption": "Weihnachtsmarkt",
-      "author": "Arild Vågen",
-      "licence": "CC BY-SA 3.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Breitscheidplatz_November_2013.jpg",
-      "width": 1200,
-      "height": 857
-    },
-    {
-      "name": "koeln",
-      "caption": "Der Kölner Dom",
-      "author": "Thomas Wolf, www.foto-tw.de",
-      "licence": "CC BY-SA 3.0 de",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/de/deed.en",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_nachts_2013.jpg",
-      "width": 1200,
-      "height": 1119
+     "title": "fiestas",
+     "layout": "strip",
+     "photos": [
+      "flamenco",
+      "castells",
+      "feria",
+      "semana"
+     ]
     }
-  ],
-  "nl": [
+   ],
+   "/tilde": [
     {
-      "name": "landmark",
-      "caption": "De molens van Kinderdijk",
-      "author": "Tarod",
-      "licence": "CC BY-SA 3.0 nl",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:The_windmills_of_Kinderdijk.JPG",
-      "width": 1200,
-      "height": 800
-    },
-    {
-      "name": "tulpen",
-      "caption": "Tulpenvelden",
-      "author": "Michielverbeek",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Noordwijkerhout,_veld_met_tulpen_aan_de_Oosterduinen_IMG_9032_2021-04-27_13.43.jpg",
-      "width": 1200,
-      "height": 724
-    },
-    {
-      "name": "kaasmarkt",
-      "caption": "De kaasmarkt van Alkmaar",
-      "author": "Raimond Spekking",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Cheese_market_in_Alkmaar-0419.jpg",
-      "width": 1200,
-      "height": 800
-    },
-    {
-      "name": "grachten",
-      "wide": true,
-      "caption": "Amsterdamse grachten",
-      "author": "Basile Morin",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg",
-      "width": 1200,
-      "height": 675
-    },
-    {
-      "name": "stroopwafels",
-      "caption": "Stroopwafels",
-      "author": "Takeaway",
-      "licence": "CC BY-SA 3.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Stroopwafels_01.jpg",
-      "width": 1200,
-      "height": 1200
+     "title": "arquitectura",
+     "layout": "grid",
+     "photos": [
+      "landmark",
+      "valencia",
+      "bilbao",
+      "cordoba",
+      "guell",
+      "santiago"
+     ]
     }
-  ],
-  "pt": [
+   ]
+  }
+ },
+ "fr": {
+  "translator": "lavande",
+  "finder": "montsaintmichel",
+  "word": "croissants",
+  "pages": {
+   "/diccionario": [
     {
-      "name": "landmark",
-      "caption": "A Torre de Belém, Lisboa",
-      "author": "Norbert Nagel",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Torre_de_Bel%C3%A9m_and_wooden_bridge_-_landscape_view_-_Lisbon_-_2026-05-14.jpg",
-      "width": 1200,
-      "height": 803
-    },
-    {
-      "name": "eletrico",
-      "caption": "O elétrico 28, Lisboa",
-      "author": "Jakub Hałun",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon,_20250606_1958_0419.jpg",
-      "width": 1200,
-      "height": 1798
-    },
-    {
-      "name": "nata",
-      "caption": "Pastel de nata",
-      "author": "Addshore",
-      "licence": "CC BY-SA 3.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pastel_de_nata_-_Nazare_2021.jpg",
-      "width": 1200,
-      "height": 898
-    },
-    {
-      "name": "azulejos",
-      "caption": "Azulejos",
-      "author": "Y.ssk",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Azulejos,_Palacio_da_Pena.jpg",
-      "width": 1200,
-      "height": 1800
-    },
-    {
-      "name": "porto",
-      "wide": true,
-      "caption": "O Douro no Porto",
-      "author": "Jakub Hałun",
-      "licence": "CC BY 4.0",
-      "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0",
-      "source": "https:/" + "/commons.wikimedia.org/wiki/File:Rabelo_boats_and_Ribeira_seen_from_Cais_de_Gaia,_20250605_1623_9879.jpg",
-      "width": 1200,
-      "height": 801
+     "title": "paris et la table",
+     "layout": "pair",
+     "photos": [
+      "landmark",
+      "baguettes"
+     ]
     }
-  ]
+   ]
+  }
+ },
+ "it": {
+  "translator": "landmark",
+  "finder": "venezia",
+  "word": "pizza",
+  "pages": {
+   "/diccionario": [
+    {
+     "title": "roma e la tavola",
+     "layout": "pair",
+     "photos": [
+      "colosseo",
+      "pasta"
+     ]
+    }
+   ]
+  }
+ },
+ "de": {
+  "translator": "koeln",
+  "finder": "neuschwanstein",
+  "word": "brezel",
+  "pages": {
+   "/diccionario": [
+    {
+     "title": "berlin und der winter",
+     "layout": "pair",
+     "photos": [
+      "landmark",
+      "weihnachtsmarkt"
+     ]
+    }
+   ]
+  }
+ },
+ "nl": {
+  "translator": "tulpen",
+  "finder": "grachten",
+  "word": "stroopwafels",
+  "pages": {
+   "/diccionario": [
+    {
+     "title": "molens en kaas",
+     "layout": "pair",
+     "photos": [
+      "landmark",
+      "kaasmarkt"
+     ]
+    }
+   ]
+  }
+ },
+ "pt": {
+  "translator": "eletrico",
+  "finder": "porto",
+  "word": "nata",
+  "pages": {
+   "/diccionario": [
+    {
+     "title": "lisboa",
+     "layout": "pair",
+     "photos": [
+      "landmark",
+      "azulejos"
+     ]
+    }
+   ]
+  }
+ }
 };
 
 });
@@ -2799,9 +2731,7 @@ const SPANISH = {
       'Definitions with synonyms and examples.',
     ),
     button: two('Busca', 'Search'),
-    tryWith: two('Prueba con', 'Try'),
     label: two('Busca una palabra en el diccionario', 'Search for a word in the dictionary'),
-    samples: two('sobremesa,madrugar,entrañable,friolero,estrenar,ojalá,trasnochar,chiringuito', 'sobremesa,madrugar,entrañable,friolero,estrenar,ojalá,trasnochar,chiringuito'),
   },
 
   features: {
@@ -3114,9 +3044,7 @@ const FRENCH = {
       'Definitions with synonyms and examples.',
     ),
     button: deux('Cherchez', 'Search'),
-    tryWith: deux('Essayez', 'Try'),
     label: deux('Cherchez un mot dans le dictionnaire', 'Search for a word in the dictionary'),
-    samples: deux('flâner,dépaysement,râler,chaleureux,bricoler,bouquiner,débrouillard,chuchoter', 'flâner,dépaysement,râler,chaleureux,bricoler,bouquiner,débrouillard,chuchoter'),
   },
 
   features: {
@@ -3327,9 +3255,7 @@ const ITALIAN = {
       'Definitions with synonyms and examples.',
     ),
     button: due('Cerca', 'Search'),
-    tryWith: due('Prova con', 'Try'),
     label: due('Cerca una parola nel dizionario', 'Search for a word in the dictionary'),
-    samples: due('sprezzatura,magari,abbiocco,meriggiare,menefreghista,chiacchierare,pisolino,spuntino', 'sprezzatura,magari,abbiocco,meriggiare,menefreghista,chiacchierare,pisolino,spuntino'),
   },
 
   features: {
@@ -3542,9 +3468,7 @@ const PORTUGUESE = {
       'Definitions with synonyms and examples.',
     ),
     button: dois('Procurar', 'Search'),
-    tryWith: dois('Experimenta', 'Try'),
     label: dois('Procurar uma palavra no dicionário', 'Search for a word in the dictionary'),
-    samples: dois('saudade,desenrascar,desabafar,madrugada,pirilampo,petiscar,aconchego,alfacinha', 'saudade,desenrascar,desabafar,madrugada,pirilampo,petiscar,aconchego,alfacinha'),
   },
 
   features: {
@@ -3756,9 +3680,7 @@ const GERMAN = {
       'Definitions with synonyms and examples.',
     ),
     button: zwei('Suchen', 'Search'),
-    tryWith: zwei('Probier mal', 'Try'),
     label: zwei('Such ein Wort im Wörterbuch', 'Search for a word in the dictionary'),
-    samples: zwei('Fernweh,gemütlich,Feierabend,Kummerspeck,Schadenfreude,verschlimmbessern,Ohrwurm,Zeitgeist', 'Fernweh,gemütlich,Feierabend,Kummerspeck,Schadenfreude,verschlimmbessern,Ohrwurm,Zeitgeist'),
   },
 
   features: {
@@ -3970,9 +3892,7 @@ const DUTCH = {
       'Definitions with synonyms and examples.',
     ),
     button: twee('Zoek', 'Search'),
-    tryWith: twee('Probeer', 'Try'),
     label: twee('Zoek een woord in het woordenboek', 'Search for a word in the dictionary'),
-    samples: twee('gezellig,uitwaaien,voorpret,uitbuiken,natafelen,borrel,gedoe,lekker', 'gezellig,uitwaaien,voorpret,uitbuiken,natafelen,borrel,gedoe,lekker'),
   },
 
   features: {
@@ -4205,6 +4125,7 @@ const __import2 = __require("public/js/lib/i18n.js"); const { pick, t } = __impo
 const __import3 = __require("public/js/lib/study.js"); const { page, studyLang } = __import3;
 const __import4 = __require("public/js/lib/translator-state.js"); const { acceptsAnswer, initialDirection, requestBody, swapPanes } = __import4;
 const __import5 = __require("public/js/views/word-of-day.js"); const { wordCard } = __import5;
+const __import6 = __require("public/js/lib/gallery.js"); const { placed, placedTint } = __import6;
 
 
 
@@ -4232,7 +4153,14 @@ function renderTranslatorPage(main) {
   const finder = buildFinder();
 
   
-  const word = el('section', { class: 'wotd-row shell' }, wordCard(studyLang()));
+  const word = el('section', { class: 'wotd-row shell' },
+    el('div', { class: 'wotd-split' },
+      wordCard(studyLang()),
+      placed(studyLang(), 'word', { className: 'wotd-split__pic', sizes: '(max-width: 760px) 100vw, 40vw' })));
+
+  
+  const behind = placed(studyLang(), 'translator', { className: 'translator__pic', sizes: '50vw' });
+  if (behind) { translator.classList.add('has-pic'); translator.prepend(behind); placedTint(translator, studyLang(), 'translator'); }
 
   main.append(translator, finder, word);
 }
@@ -4251,7 +4179,7 @@ function buildFinder() {
   const input = el('input', {
     type: 'search',
     name: 'q',
-    placeholder: t('finder.samples').split(',')[0],
+    placeholder: t('finder.label'),
     autocomplete: 'off',
     spellcheck: false,
     'aria-label': t('finder.label'),
@@ -4266,31 +4194,13 @@ function buildFinder() {
     openDictionary(input.value);
   });
 
-  const hints = el('div', { class: 'finder__hints' },
-    el('span', {}, t('finder.tryWith')),
-    ...t('finder.samples').split(',').map((word) =>
-      el('button', { type: 'button', onclick: () => openDictionary(word) }, word)));
-  fitOnOneLine(hints);
-
   return el('section', { class: 'finder', id: 'buscador' },
     el('div', { class: 'shell' },
       el('div', { class: 'finder__grid' },
         el('h2', {}, t('finder.title')),
         el('div', {},
-          form,
-          hints))));
-}
-
-
-
-function fitOnOneLine(row) {
-  const fit = () => {
-    const items = [...row.children];
-    for (const item of items) item.hidden = false;
-    const top = items[0]?.offsetTop ?? 0;
-    for (const item of items) if (item.offsetTop > top + 4) item.hidden = true;
-  };
-  new ResizeObserver(fit).observe(row);
+          form)),
+      placed(studyLang(), 'finder', { className: 'finder__pic', sizes: '(max-width: 1200px) 100vw, 1100px' })));
 }
 
 function buildTranslator(root) {
