@@ -1607,6 +1607,61 @@ html.is-tilde main[data-page="tilde"] .page { padding-top: calc(var(--sp-4) + 44
  
 .msg__body .suggestions { flex-direction: row; flex-wrap: wrap; align-items: center; }
 
+ 
+main[data-page="conjugacion"] { text-transform: lowercase; }
+html[data-study="de"] main[data-page="conjugacion"] { text-transform: none; }
+table.conj thead th { white-space: nowrap; }
+table.conj tbody th { border-right: 0; }
+.search { max-width: none; flex: 1 1 280px; }
+
+ 
+ 
+.translator__pic { left: calc(50% - var(--sp-6) / 2); width: calc(50% + var(--sp-6) / 2 - var(--margin)); }
+ 
+.finder.tinted, .wotd-row.tinted { background: none; }
+.finder.tinted h2, .wotd-row.tinted .wotd__word { color: color-mix(in srgb, var(--tint, var(--brand)) 72%, var(--text)); }
+ 
+.footer__brand { display: grid; gap: var(--sp-1); }
+.footer__name { font-family: var(--display); font-weight: 700; color: var(--brand); }
+.footer__site { font-family: var(--sans); font-size: var(--t-small); font-weight: 700; color: var(--muted); }
+.footer__credits { text-transform: lowercase; }
+ 
+html.is-tilde .drawer-toggle { top: var(--margin); left: var(--margin); }
+.tilde__help { display: none; }
+html.is-tilde .tilde__help {
+  display: inline-grid; place-items: center; position: fixed; z-index: 60; top: var(--margin); left: calc(var(--margin) + 44px + var(--sp-2));
+  width: 44px; height: 44px; border: 2px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--text);
+  font-family: var(--display); font-weight: 700; font-size: var(--t-body); cursor: pointer;
+}
+html.is-tilde .tilde__help:hover { border-color: var(--brand); color: var(--brand); }
+main[data-page="tilde"] .page { padding-top: var(--margin); padding-bottom: var(--margin); }
+.tilde__layout { align-items: center; min-height: calc(100svh - 2 * var(--margin)); }
+.tilde__side { padding-top: 0; }
+.tilde__name { margin: 0; font-family: var(--display); font-weight: 700; font-size: var(--t-title); line-height: 1; color: var(--brand); }
+.tilde__play { align-items: center; justify-content: center; }
+ 
+.tilde__info-close {
+  position: absolute; top: var(--sp-4); right: var(--sp-4); display: grid; place-items: center;
+  width: 36px; height: 36px; padding: 0; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--bg);
+  color: var(--text); font-size: var(--t-body); line-height: 1; cursor: pointer;
+}
+.tilde__info-close:hover { border-color: var(--brand); color: var(--brand); }
+.tilde__end, .tilde__info { position: fixed; }
+ 
+html.is-tilde .nav__right { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: center; column-gap: var(--sp-3); row-gap: var(--sp-5); }
+html.is-tilde .nav__links { grid-column: 1 / -1; }
+@media (max-width: 960px) {
+  .tilde__layout { min-height: 0; padding-top: calc(44px + var(--sp-4)); }
+  .tilde__side:first-child { flex-direction: column; gap: var(--sp-1); }
+}
+ 
+html.is-tilde .drawer-toggle { z-index: 80; }
+html.is-tilde .nav__inner { padding-top: calc(var(--margin) + 44px + var(--sp-5)); padding-left: var(--margin); }
+ 
+.tilde__play { --tile: min(clamp(40px, calc((100svh - 400px) / 6), 88px), calc((100vw - 2 * var(--margin) - (var(--size) - 1) * var(--sp-2)) / var(--size))); }
+.keys { width: min(clamp(320px, calc(var(--tile, 64px) * 7), 620px), calc(100vw - 2 * var(--margin))); }
+@media (max-width: 960px) { .tilde__play { --tile: min(clamp(36px, calc((100svh - 420px) / 6), 64px), calc((100vw - 2 * var(--margin) - (var(--size) - 1) * var(--sp-2)) / var(--size))); } }
+
 </style>
   <script>
     
@@ -2069,10 +2124,11 @@ function paintChrome() {
   
   const brandLine = document.querySelector('.footer__brand');
   clear(brandLine);
-  brandLine.append('profe ', Object.assign(document.createElement('span'), { className: 'footer__by', textContent: t('meta.copyright') }));
+  const name = Object.assign(document.createElement('span'), { className: 'footer__name' });
+  name.append('profe ', Object.assign(document.createElement('span'), { className: 'footer__by', textContent: t('meta.copyright') }));
+  brandLine.append(name, Object.assign(document.createElement('span'), { className: 'footer__site', textContent: SITE_NAME }));
   const footer = document.querySelector('.footer__text');
   clear(footer);
-  footer.appendChild(Object.assign(document.createElement('span'), { className: 'footer__site', textContent: SITE_NAME }));
   footer.appendChild(Object.assign(document.createElement('a'), {
     className: 'footer__credits', href: page('/creditos'), textContent: t('nav.credits'),
   }));
@@ -2717,6 +2773,14 @@ const PLAN = {
       "mallorca",
       "olivos"
      ]
+    },
+    {
+     "title": "arquitectura",
+     "layout": "pair",
+     "photos": [
+      "guell",
+      "bilbao"
+     ]
     }
    ],
    "/chat": [
@@ -2736,10 +2800,6 @@ const PLAN = {
    "/conjugacion": [
     "valencia",
     "cordoba"
-   ],
-   "/diccionario": [
-    "guell",
-    "bilbao"
    ]
   }
  },
@@ -6792,31 +6852,36 @@ function renderConjugator(main) {
       button.classList.toggle('is-active', tabMode === state.mode && MODEL_VERBS[tabMode].verb === result.verb);
     }
 
-    paint(result);
-
     
     
     const url = new URL(window.location.href);
     url.searchParams.set('v', result.verb);
     history.replaceState({}, '', url.pathname + url.search);
 
-    if (!engine().authoritative) return;
-
+    
+    
     
     const ticket = (state.request += 1);
+    if (!engine().authoritative) { paint(result); return; }
+    clear(results);
+    results.appendChild(el('div', { class: 'empty' }, el('span', { class: 'spinner' })));
+    let rae = null;
     try {
-      const rae = await getJson(`/api/verbs/conjugations?verb=${encodeURIComponent(result.verb)}`);
-      if (ticket !== state.request) return;
-      paint({
-        ...result,
-        table: merge(result.table, rae.table, PERSONS),
-        source: 'rae',
-        definition: rae.definition,
-        voseo: rae.table.indicativo.presente?.voseo,
-      });
+      rae = await Promise.race([
+        getJson(`/api/verbs/conjugations?verb=${encodeURIComponent(result.verb)}`),
+        new Promise((resolve) => { setTimeout(() => resolve(null), 2500); }),
+      ]);
     } catch {
        
     }
+    if (ticket !== state.request) return;
+    paint(rae?.table ? {
+      ...result,
+      table: merge(result.table, rae.table, PERSONS),
+      source: 'rae',
+      definition: rae.definition,
+      voseo: rae.table.indicativo.presente?.voseo,
+    } : result);
   }
 
   function paint(result) {
@@ -7036,10 +7101,10 @@ const PERSONS = ['yo', 'tu', 'el', 'nosotros', 'vosotros', 'ellos'];
 const PERSON_LABELS = {
   yo: 'yo',
   tu: 'tú',
-  el: 'él / ella / usted',
-  nosotros: 'nosotros / nosotras',
-  vosotros: 'vosotros / vosotras',
-  ellos: 'ellos / ellas / ustedes',
+  el: 'él/ella/ud.',
+  nosotros: 'nosotros/as',
+  vosotros: 'vosotros/as',
+  ellos: 'ellos/ellas/uds.',
 };
 
 const VOWELS = 'aeiouáéíóú';
@@ -7889,12 +7954,12 @@ const PERSONS = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
 
 
 const PERSON_LABELS = {
-  je: "je / j'",
+  je: "je/j'",
   tu: 'tu',
-  il: 'il / elle / on',
+  il: 'il/elle/on',
   nous: 'nous',
   vous: 'vous',
-  ils: 'ils / elles',
+  ils: 'ils/elles',
 };
 
 const IMPERATIVE_PERSONS = ['tu', 'nous', 'vous'];
@@ -9140,7 +9205,7 @@ const PERSONS = ['io', 'tu', 'lui', 'noi', 'voi', 'loro'];
 const PERSON_LABELS = {
   io: 'io',
   tu: 'tu',
-  lui: 'lui / lei',
+  lui: 'lui/lei',
   noi: 'noi',
   voi: 'voi',
   loro: 'loro',
@@ -10315,10 +10380,10 @@ const PERSONS = ['ich', 'du', 'er', 'wir', 'ihr', 'sie'];
 const PERSON_LABELS = {
   ich: 'ich',
   du: 'du',
-  er: 'er / sie / es',
+  er: 'er/sie/es',
   wir: 'wir',
   ihr: 'ihr',
-  sie: 'sie / Sie',
+  sie: 'sie/Sie',
 };
 
  
@@ -11597,8 +11662,8 @@ const PERSONS = ['ik', 'jij', 'hij', 'wij', 'jullie', 'zij'];
 
 const PERSON_LABELS = {
   ik: 'ik',
-  jij: 'jij / u',
-  hij: 'hij / zij / het',
+  jij: 'jij/u',
+  hij: 'hij/zij/het',
   wij: 'wij',
   jullie: 'jullie',
   zij: 'zij',
@@ -13084,10 +13149,10 @@ const PERSONS = ['eu', 'tu', 'ele', 'nos', 'vos', 'eles'];
 const PERSON_LABELS = {
   eu: 'eu',
   tu: 'tu',
-  ele: 'ele / ela / você',
+  ele: 'ele/ela/você',
   nos: 'nós',
   vos: 'vós',
-  eles: 'eles / elas / vocês',
+  eles: 'eles/elas/vocês',
 };
 
 
@@ -14259,10 +14324,9 @@ __define("public/js/views/dictionary.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderDictionary", { enumerable: true, get: () => renderDictionary });
 const __import1 = __require("public/js/lib/usage.js"); const { count } = __import1;
-const __import2 = __require("public/js/lib/gallery.js"); const { inline } = __import2;
-const __import3 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, getJson } = __import3;
-const __import4 = __require("public/js/lib/i18n.js"); const { lang, t } = __import4;
-const __import5 = __require("public/js/lib/study.js"); const { studyLang } = __import5;
+const __import2 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, getJson } = __import2;
+const __import3 = __require("public/js/lib/i18n.js"); const { lang, t } = __import3;
+const __import4 = __require("public/js/lib/study.js"); const { studyLang } = __import4;
 
 
 
@@ -14502,7 +14566,7 @@ function renderDictionary(main) {
 
   const results = el('div', {});
 
-  const form = el('form', { class: 'search', style: { maxWidth: '560px' } },
+  const form = el('form', { class: 'search' },
     el('div', { class: 'search__field' },
       icon(ICONS.search, { size: 15 }),
       input,
@@ -14516,9 +14580,8 @@ function renderDictionary(main) {
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
       el('h1', {}, t('nav.dictionary'))),
-    el('div', { class: 'with-aside' },
-      el('div', {}, form, el('div', { class: 'dict__results' }, results)),
-      el('aside', { class: 'aside-pics' }, ...inline(studyLang(), '/diccionario', 'aside-pics__img', '30vw'))),
+    form,
+    el('div', { class: 'dict__results' }, results),
   ));
 
   async function search(rawWord) {
@@ -14766,7 +14829,8 @@ function renderChat(main) {
 
   // --- painting ------------------------------------------------------------
 
-  const scrollDown = () => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  // Keep the newest message and the box to type in on screen: never the page's end, where its pictures are.
+  const scrollDown = () => composer.scrollIntoView({ block: 'end', behavior: 'smooth' });
 
   function bubble(role) {
     const body = el('div', { class: 'msg__body' });
@@ -14776,7 +14840,7 @@ function renderChat(main) {
     return body;
   }
 
-  /** Render the tutor's block list into a message body. */
+   
   function paintBlocks(target, blocks) {
     for (const block of blocks) {
       if (block.type === 'md') {
@@ -14792,7 +14856,7 @@ function renderChat(main) {
             el('tbody', {}, ...block.rows.map(([left, ...cells]) =>
               el('tr', {}, el('th', { scope: 'row' }, left), ...cells.map((cell) => el('td', {}, cell))))))));
       } else if (block.type === 'suggestions') {
-        // Questions the tutor can answer, offered when it could not answer the
+        
         
         target.appendChild(el('div', { class: 'suggestions' },
           ...block.items.map((item) => el('button', {
@@ -14851,7 +14915,7 @@ function renderChat(main) {
   function onChange(state) {
     paint(state);
     resize();
-    scrollDown();
+    if (state.messages.length) scrollDown();
   }
 
   
@@ -27116,20 +27180,21 @@ function play(root, { answers, lex }) {
 
   
 
+  
   const help = el('button', {
-    class: 'btn btn--sm tilde__help', type: 'button', title: t('tilde.colours'),
+    class: 'tilde__help', type: 'button', 'aria-label': t('tilde.colours'), title: t('tilde.colours'),
     onclick: () => info.showModal(),
-  }, icon(ICONS.info, { size: 16 }), t('tilde.info'));
+  }, '?');
   
   const left = el('aside', { class: 'tilde__side' },
+    el('h2', { class: 'tilde__name' }, 'tilde'),
     el('p', { class: 'tilde__meta' }, t('tilde.number', { n: number })),
-    el('p', { class: 'tilde__meta' }, t('tilde.letters', { n: size })),
-    help, reopen);
+    reopen);
   const right = el('aside', { class: 'tilde__side' }, statsBox);
 
   root.append(
     el('div', { class: 'tilde__layout' }, left, el('div', { class: 'tilde__play' }, board, message, keyboard), right),
-    info, ending);
+    info, ending, help);
 
   state.guesses.forEach((guess, r) => paintRow(r, guess));
   paintTyping();
