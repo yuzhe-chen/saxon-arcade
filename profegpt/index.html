@@ -1738,6 +1738,29 @@ button svg, a svg, .key svg { display: block; flex: none; }
 @media (max-width: 480px) { .tilde__numbers { grid-template-columns: repeat(2, max-content); column-gap: var(--sp-7); } }
 .snap { position: relative; }
 
+ 
+.nav__settings { color: var(--text-faint); }
+.nav__settings:hover, .nav__settings[aria-expanded="true"] { color: var(--text-dim); }
+
+ 
+.captions { position: absolute; top: 0; left: 0; width: 0; height: 0; z-index: 40; pointer-events: none; }
+.captions__tag {
+  position: absolute; transform: translate(var(--sp-3), calc(-100% - var(--sp-3)));
+  padding: var(--sp-1) var(--sp-2); border-radius: var(--radius-xs); background: var(--bg); color: var(--text);
+  font-size: var(--t-small); font-weight: 700; white-space: nowrap;
+}
+.credits__heading { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+ 
+:is(a, button, [role="button"], summary, .key):hover:not(:disabled, [aria-disabled="true"], .btn--primary, .composer__send, .tabs > button.is-active, .settings__choice.is-active, .wotd-gallery__chip.is-active, .key--correct, .key--accent, .key--present, .key--absent, .skip-link) {
+  color: var(--brand) !important;
+  border-color: var(--brand) !important;
+}
+ 
+.swap svg { transform: rotate(calc(90deg + var(--turn, 0deg))); transition: transform 0.25s ease; }
+@media (max-width: 860px) { .swap svg { transform: rotate(var(--turn, 0deg)); } }
+@media (prefers-reduced-motion: reduce) { .swap svg { transition: none; } }
+
 </style>
   <script>
     
@@ -2284,7 +2307,11 @@ async function navigate() {
 }
 
 
-let depth = 0;
+
+const position = () => (Number.isInteger(history.state?.profe) ? history.state.profe : 0);
+if (!Number.isInteger(history.state?.profe)) history.replaceState({ ...(history.state || {}), profe: 0 }, '');
+let goingBack = false; 
+const push = (address) => history.pushState({ profe: position() + 1 }, '', address);
 
  
 function target(link) {
@@ -2299,8 +2326,9 @@ function follow(link) {
   
   const here = url.pathname === window.location.pathname && url.search === window.location.search;
   if (here && link.dataset.nav && !url.hash) {
-    if (depth > 0) { depth -= 1; history.back(); } else {
-      history.pushState({}, '', page('/', DEFAULT_STUDY));
+    if (goingBack) return;
+    if (position() > 0) { goingBack = true; history.back(); } else {
+      push(page('/', DEFAULT_STUDY));
       navigate();
     }
     return;
@@ -2317,8 +2345,8 @@ function follow(link) {
     return;
   }
 
-  depth += 1;
-  history.pushState({}, '', url.pathname + url.search + url.hash);
+  if (goingBack) return;
+  push(url.pathname + url.search + url.hash);
   navigate();
 }
 
@@ -2352,14 +2380,13 @@ function hideAddresses(root) {
  
 function go(to) {
   const url = new URL(to, window.location.origin);
-  depth += 1;
-  history.pushState({}, '', url.pathname + url.search + url.hash);
+  push(url.pathname + url.search + url.hash);
   navigate();
 }
 
 
 document.addEventListener('click', onClick);
-window.addEventListener('popstate', () => { depth = Math.max(0, depth - 1); navigate(); });
+window.addEventListener('popstate', () => { goingBack = false; navigate(); });
 document.addEventListener('keydown', onLinkKey);
 
 
@@ -2723,6 +2750,9 @@ async function getJson(url, options = {}) {
 __define("public/js/lib/gallery.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "photoUrl", { enumerable: true, get: () => photoUrl });
+  Object.defineProperty(exports, "shortName", { enumerable: true, get: () => shortName });
+  Object.defineProperty(exports, "captionsOn", { enumerable: true, get: () => captionsOn });
+  Object.defineProperty(exports, "toggleCaptions", { enumerable: true, get: () => toggleCaptions });
   Object.defineProperty(exports, "picture", { enumerable: true, get: () => picture });
   Object.defineProperty(exports, "tint", { enumerable: true, get: () => tint });
   Object.defineProperty(exports, "placed", { enumerable: true, get: () => placed });
@@ -2744,6 +2774,53 @@ function photoUrl(lang, name, small = false) {
   return OWN_FILES.test(window.location.hostname) ? withBase(`/assets/photos/${file}`) : CDN + file;
 }
 
+
+
+const ARTICLES = /^(?:el|la|los|las|un|una|le|les|l’|l'|il|lo|gli|i|der|die|das|de|het|een|o|a|os|as)\s+/i;
+function shortName(caption) {
+  return String(caption).split(',')[0].trim().replace(ARTICLES, '').toLocaleLowerCase();
+}
+
+
+
+const CAPTIONS = 'profegpt:captions';
+const captionsOn = () => { try { return localStorage.getItem(CAPTIONS) === '1'; } catch { return false; } };
+function toggleCaptions() {
+  const on = !captionsOn();
+  try { if (on) localStorage.setItem(CAPTIONS, '1'); else localStorage.removeItem(CAPTIONS); } catch {   }
+  placeCaptions();
+  return on;
+}
+let layer = null;
+let queued = false;
+function placeCaptions() {
+  queued = false;
+  if (!captionsOn()) { layer?.remove(); layer = null; return; }
+  if (!layer) { layer = el('div', { class: 'captions', 'aria-hidden': 'true' }); document.body.append(layer); }
+  const tags = [];
+  for (const img of document.querySelectorAll('img[data-name]')) {
+    const box = img.getBoundingClientRect();
+    if (!box.width || !box.height || img.closest('[hidden], dialog:not([open])')) continue;
+    if (img.closest('.translator')) continue; 
+    const tag = el('span', { class: 'captions__tag' }, img.dataset.name);
+    tag.style.left = `${Math.round(box.left + window.scrollX)}px`;
+    tag.style.top = `${Math.round(box.bottom + window.scrollY)}px`;
+    tags.push(tag);
+  }
+  layer.replaceChildren(...tags);
+}
+const queueCaptions = () => { if (!queued) { queued = true; requestAnimationFrame(placeCaptions); } };
+if (typeof window !== 'undefined' && typeof MutationObserver !== 'undefined') {
+  new MutationObserver((records) => {
+    if (records.every((record) => layer && (record.target === layer || layer.contains(record.target)))) return;
+    queueCaptions();
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  window.addEventListener('resize', queueCaptions);
+  window.addEventListener('load', queueCaptions, true);
+  document.addEventListener('load', queueCaptions, true);
+  queueCaptions();
+}
+
 const find = (lang, name) => PHOTOS[lang]?.find((photo) => photo.name === name) || null;
 
  
@@ -2756,6 +2833,7 @@ function picture(lang, name, { className = '', sizes = '(max-width: 760px) 100vw
     srcset: `${photoUrl(lang, name, true)} 600w, ${photoUrl(lang, name)} 1200w`,
     sizes,
     alt: photo.caption,
+    'data-name': shortName(photo.caption),
     width: photo.width,
     height: photo.height,
     loading: 'lazy',
@@ -4617,7 +4695,9 @@ function renderTranslatorPage(main) {
 function openDictionary(word) {
   const query = String(word || '').trim();
   if (!query) return;
-  history.pushState({}, '', `${page('/diccionario')}?q=${encodeURIComponent(query)}`);
+  
+  const at = Number.isInteger(history.state?.profe) ? history.state.profe : 0;
+  history.pushState({ profe: at + 1 }, '', `${page('/diccionario')}?q=${encodeURIComponent(query)}`);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
@@ -4869,7 +4949,11 @@ function buildTranslator(root) {
 
   const scheduleTranslate = debounce(() => translate(), 900);
 
+  
+  let turns = 0;
   swap.addEventListener('click', () => {
+    turns += 1;
+    swap.style.setProperty('--turn', `${(turns % 2) * 180}deg`);
     scheduleTranslate.cancel();
     state.pending?.abort();
 
@@ -28913,9 +28997,10 @@ const GUESSES = {
 __define("public/js/views/credits.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderCredits", { enumerable: true, get: () => renderCredits });
-const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
-const __import2 = __require("public/js/lib/i18n.js"); const { lang, t } = __import2;
-const __import3 = __require("public/js/data/photos.js"); const { PHOTOS } = __import3;
+const __import1 = __require("public/js/lib/gallery.js"); const { toggleCaptions } = __import1;
+const __import2 = __require("public/js/lib/dom.js"); const { el } = __import2;
+const __import3 = __require("public/js/lib/i18n.js"); const { lang, t } = __import3;
+const __import4 = __require("public/js/data/photos.js"); const { PHOTOS } = __import4;
 
 
 
@@ -28970,9 +29055,16 @@ function item({ language, name, url, licence }) {
 }
 
 function renderCredits(main) {
+  
+  const heading = el('h1', { class: 'credits__heading' }, t('credits.title'));
+  let last = 0;
+  heading.addEventListener('pointerup', () => {
+    const now = Date.now();
+    if (now - last < 450) { toggleCaptions(); last = 0; } else last = now;
+  });
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', {}, t('credits.title'))),
+      heading),
     ...LINKS.map((group) => el('section', { class: 'credits__group' },
       el('h2', { class: 'mood__title' }, t(group.head)),
       el('ul', { class: 'credits__list' }, ...group.items.map(item)))),
