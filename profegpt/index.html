@@ -1208,7 +1208,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .tilde__what strong { color: var(--brand-dark); }
 :root[data-theme="dark"] .tilde__what strong { color: var(--brand-light); }
 .tilde__gloss { color: var(--text-dim); }
-.tilde__gloss::before { content: '· '; color: var(--text-faint); }
+.tilde__gloss::before { content: ''; }
 .tilde__example { margin-top: var(--sp-4); }
 .tilde__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-4); }
 .tilde__next { margin-top: var(--sp-4); font-size: var(--t-small); color: var(--text-faint); }
@@ -1662,6 +1662,46 @@ html.is-tilde .nav__inner { padding-top: calc(var(--margin) + 44px + var(--sp-5)
 .keys { width: min(clamp(320px, calc(var(--tile, 64px) * 7), 620px), calc(100vw - 2 * var(--margin))); }
 @media (max-width: 960px) { .tilde__play { --tile: min(clamp(36px, calc((100svh - 420px) / 6), 64px), calc((100vw - 2 * var(--margin) - (var(--size) - 1) * var(--sp-2)) / var(--size))); } }
 
+ 
+html.is-tilde .drawer-toggle, html.is-tilde .tilde__tool {
+  display: inline-grid; place-items: center; position: fixed; z-index: 60; top: var(--margin);
+  width: 44px; height: 44px; padding: 0; border: 2px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--bg); color: var(--text); cursor: pointer;
+}
+html.is-tilde .drawer-toggle { z-index: 80; left: var(--margin); }
+html.is-tilde .tilde__help { left: calc(var(--margin) + 44px + var(--sp-2)); }
+html.is-tilde .tilde__statsbtn { left: calc(var(--margin) + 2 * (44px + var(--sp-2))); }
+html.is-tilde .drawer-toggle:hover, html.is-tilde .tilde__tool:hover { border-color: var(--brand); color: var(--brand); }
+.tilde__tool { display: none; }
+ 
+.tilde__info, .tilde__end { padding: var(--sp-6); }
+.tilde__info-close { top: var(--sp-6); right: var(--sp-6); width: 32px; height: 32px; margin-top: -4px; }
+.tilde__info .tilde__card-title, .tilde__end > :nth-child(2) { padding-right: calc(32px + var(--sp-4)); }
+.tilde__statsdlg .tilde__card { padding: 0; border: 0; }
+
+ 
+table.conj thead tr:last-child th { border-bottom: 2px solid var(--line); }
+
+ 
+.pics--strip .pics__grid { display: flex; overflow: visible; gap: var(--sp-4); }
+.pics--strip .pics__item { flex: 1 1 0; height: auto; min-width: 0; }
+.pics--strip .pics__item img { width: 100%; height: 420px; object-fit: cover; }
+@media (max-width: 760px) {
+  .pics--strip .pics__grid { flex-wrap: wrap; }
+  .pics--strip .pics__item { flex: 1 1 calc(50% - var(--sp-4)); }
+  .pics--strip .pics__item img { height: 240px; }
+}
+
+ 
+.dots span { animation: dots 1.2s infinite both; }
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dots { 0%, 80%, 100% { opacity: 0.15; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dots span { animation: none; } }
+
+ 
+.btn { text-transform: lowercase; }
+
 </style>
   <script>
     
@@ -1699,7 +1739,7 @@ html.is-tilde .nav__inner { padding-top: calc(var(--margin) + 44px + var(--sp-5)
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   
-  <button class="drawer-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+  <button class="drawer-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <header class="nav" id="nav">
     <div class="nav__inner shell">
       <a class="nav__brand" href="/es" data-link aria-label="profe">
@@ -2466,7 +2506,8 @@ const SVG_NS = 'http:' + '/' + '/www.w3.org/2000/svg';
  * may be filled or stroked at its own weight — filled bodies read far better
  * than outlines at 16px, which is the size these run at in the header.
  */
-function icon(shape, { size = 18, fill = false, width = 2.2 } = {}) {
+// Every drawn icon on the site is a 2px line on a 24px grid (DESIGN.md).
+function icon(shape, { size = 18, fill = false, width = 2 } = {}) {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('width', size);
@@ -2524,7 +2565,7 @@ const ICONS = {
     { d: 'M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm-1.25 4.6h2.5v2.5h-2.5Zm0 4.1h2.5v6.7h-2.5Z', fill: true, evenodd: true },
   ],
   
-  backspace: 'M9 5h10.5A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H9l-6.2-7L9 5Zm3.2 4.4 5.2 5.2m0-5.2-5.2 5.2',
+  backspace: 'M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4-6 4-6Zm3.5 3.5 5 5m0-5-5 5',
 
   
   
@@ -3027,7 +3068,7 @@ const SPANISH = {
     copied: two('Copiado', 'Copied'),
     copyFailed: two('No se pudo', 'Could not copy'),
     ready: two('Listo', 'Ready'),
-    working: two('traduciendo…', 'translating…'),
+    working: two('traduciendo', 'translating'),
     done: two('Traducido', 'Translated'),
     sourceLabel: two('Texto original', 'Source text'),
     swap: two('Intercambia el español y el inglés', 'Swap Spanish and English'),
@@ -3170,9 +3211,9 @@ const SPANISH = {
 
   word: {
     title: two('Palabra del día', 'Word of the day'),
-    look: two('Ver en el diccionario', 'See it in the dictionary'),
-    story: two('La historia', 'The story'),
-    hide: two('Ocultar la historia', 'Hide the story'),
+    look: two('diccionario', 'dictionary'),
+    story: two('historia', 'story'),
+    hide: two('ocultar', 'hide'),
   },
 
   // The daily word game, on the Spanish side only (views/tilde.js).
@@ -3181,14 +3222,14 @@ const SPANISH = {
     lead: two(
       'Una palabra al día, de cinco, seis o siete letras, en seis intentos. Valen las formas de los verbos, y las tildes cuentan.',
       'One word a day, five, six or seven letters long, in six guesses. Verb forms count as words, and so do the accents.'),
-    number: two('N.º {n}', 'No. {n}'),
+    number: two('nº {n}', 'no. {n}'),
     letters: two('{n} letras', '{n} letters'),
     loading: two('Cargando las palabras…', 'Loading the words…'),
     loadFailed: two('No se han podido cargar las palabras. Recarga la página.', 'The words could not be loaded. Reload the page.'),
     board: two('Tablero', 'Board'),
     row: two('Intento {n}', 'Guess {n}'),
     keyboard: two('Teclado', 'Keyboard'),
-    enter: two('Envía', 'Enter'),
+    enter: two('envía', 'enter'),
     delete: two('Borra', 'Delete'),
     tooShort: two('A la palabra le faltan letras.', 'The word needs more letters.'),
     unknown: two('«{word}» no está en la lista de palabras.', '“{word}” is not in the word list.'),
@@ -3201,7 +3242,7 @@ const SPANISH = {
     lost: two('La palabra se te escapó esta vez.', 'The word got away from you this time.'),
     was: two('La palabra era', 'The word was'),
     meaning: two('en inglés', 'in English'),
-    lookUp: two('Ver en el diccionario', 'See it in the dictionary'),
+    lookUp: two('diccionario', 'dictionary'),
     conjugate: two('Conjuga {verb}', 'Conjugate {verb}'),
     share: two('Comparte', 'Share'),
     result: two('Ver el resultado', 'See the result'),
@@ -3339,7 +3380,7 @@ const FRENCH = {
     copied: deux('Copié', 'Copied'),
     copyFailed: deux('Échec', 'Could not copy'),
     ready: deux('Prêt', 'Ready'),
-    working: deux('traduction…', 'translating…'),
+    working: deux('traduction', 'translating'),
     done: deux('Traduit', 'Translated'),
     sourceLabel: deux('Texte d’origine', 'Source text'),
     swap: deux('Intervertissez le français et l’anglais', 'Swap French and English'),
@@ -3480,9 +3521,9 @@ const FRENCH = {
 
   word: {
     title: deux('Mot du jour', 'Word of the day'),
-    look: deux('Voir dans le dictionnaire', 'See it in the dictionary'),
-    story: deux('L’histoire', 'The story'),
-    hide: deux('Masquer l’histoire', 'Hide the story'),
+    look: deux('dictionnaire', 'dictionary'),
+    story: deux('histoire', 'story'),
+    hide: deux('masquer', 'hide'),
   },
 
   credits: {
@@ -3551,7 +3592,7 @@ const ITALIAN = {
     copied: due('Copiato', 'Copied'),
     copyFailed: due('Non riuscito', 'Could not copy'),
     ready: due('Pronto', 'Ready'),
-    working: due('traduzione in corso…', 'translating…'),
+    working: due('traduzione in corso', 'translating'),
     done: due('Tradotto', 'Translated'),
     sourceLabel: due('Testo originale', 'Source text'),
     swap: due('Inverti italiano e inglese', 'Swap Italian and English'),
@@ -3692,9 +3733,9 @@ const ITALIAN = {
 
   word: {
     title: due('Parola del giorno', 'Word of the day'),
-    look: due('Vedi nel dizionario', 'See it in the dictionary'),
-    story: due('La storia', 'The story'),
-    hide: due('Nascondi la storia', 'Hide the story'),
+    look: due('dizionario', 'dictionary'),
+    story: due('storia', 'story'),
+    hide: due('nascondi', 'hide'),
   },
 
   credits: {
@@ -3765,7 +3806,7 @@ const PORTUGUESE = {
     copied: dois('Copiado', 'Copied'),
     copyFailed: dois('Não deu para copiar', 'Could not copy'),
     ready: dois('Pronto', 'Ready'),
-    working: dois('a traduzir…', 'translating…'),
+    working: dois('a traduzir', 'translating'),
     done: dois('Traduzido', 'Translated'),
     sourceLabel: dois('Texto original', 'Source text'),
     swap: dois('Trocar português e inglês', 'Swap Portuguese and English'),
@@ -3905,9 +3946,9 @@ const PORTUGUESE = {
 
   word: {
     title: dois('Palavra do dia', 'Word of the day'),
-    look: dois('Ver no dicionário', 'See it in the dictionary'),
-    story: dois('A história', 'The story'),
-    hide: dois('Esconder a história', 'Hide the story'),
+    look: dois('dicionário', 'dictionary'),
+    story: dois('história', 'story'),
+    hide: dois('ocultar', 'hide'),
   },
 
   credits: {
@@ -3978,7 +4019,7 @@ const GERMAN = {
     copied: zwei('Kopiert', 'Copied'),
     copyFailed: zwei('Hat nicht geklappt', 'Could not copy'),
     ready: zwei('Bereit', 'Ready'),
-    working: zwei('wird übersetzt…', 'translating…'),
+    working: zwei('wird übersetzt', 'translating'),
     done: zwei('Übersetzt', 'Translated'),
     sourceLabel: zwei('Ausgangstext', 'Source text'),
     swap: zwei('Deutsch und Englisch tauschen', 'Swap German and English'),
@@ -4118,9 +4159,9 @@ const GERMAN = {
 
   word: {
     title: zwei('Wort des Tages', 'Word of the day'),
-    look: zwei('Im Wörterbuch nachschlagen', 'See it in the dictionary'),
-    story: zwei('Die Geschichte', 'The story'),
-    hide: zwei('Geschichte ausblenden', 'Hide the story'),
+    look: zwei('wörterbuch', 'dictionary'),
+    story: zwei('geschichte', 'story'),
+    hide: zwei('ausblenden', 'hide'),
   },
 
   credits: {
@@ -4191,7 +4232,7 @@ const DUTCH = {
     copied: twee('Gekopieerd', 'Copied'),
     copyFailed: twee('Niet gelukt', 'Could not copy'),
     ready: twee('Klaar', 'Ready'),
-    working: twee('bezig met vertalen…', 'translating…'),
+    working: twee('bezig met vertalen', 'translating'),
     done: twee('Vertaald', 'Translated'),
     sourceLabel: twee('Brontekst', 'Source text'),
     swap: twee('Wissel Nederlands en Engels om', 'Swap Dutch and English'),
@@ -4331,9 +4372,9 @@ const DUTCH = {
 
   word: {
     title: twee('Woord van de dag', 'Word of the day'),
-    look: twee('Bekijk in het woordenboek', 'See it in the dictionary'),
-    story: twee('Het verhaal', 'The story'),
-    hide: twee('Verhaal verbergen', 'Hide the story'),
+    look: twee('woordenboek', 'dictionary'),
+    story: twee('verhaal', 'story'),
+    hide: twee('verbergen', 'hide'),
   },
 
   credits: {
@@ -4705,7 +4746,8 @@ function buildTranslator(root) {
     const request = requestBody(text, direction(), study);
 
     clear(status);
-    status.append(el('span', { class: 'spinner' }), ` ${t('translator.working')}`);
+    
+    status.append(t('translator.working'), el('span', { class: 'dots', 'aria-hidden': 'true' }, el('span', {}, '.'), el('span', {}, '.'), el('span', {}, '.')));
 
     try {
       const data = await postJson('/api/translate', request, { signal: controller.signal });
@@ -4716,7 +4758,8 @@ function buildTranslator(root) {
       if (data.translation) count('t');
       state.shown = data.translation ? { text, from: request.from, to: request.to } : null;
       paintNotes(data.notes);
-      engine.textContent = data.engine ? t('translator.engine', { engine: data.engine }) : '';
+      
+      engine.textContent = '';
       status.textContent = force ? t('translator.done') : t('translator.ready');
     } catch (error) {
       if (controller.signal.aborted || error.name === 'AbortError') return;
@@ -6419,7 +6462,7 @@ __define("public/js/views/conjugator.js", function (exports) {
   Object.defineProperty(exports, "renderConjugator", { enumerable: true, get: () => renderConjugator });
 const __import1 = __require("public/js/lib/usage.js"); const { count } = __import1;
 const __import2 = __require("public/js/lib/gallery.js"); const { inline } = __import2;
-const __import3 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, fold, getJson } = __import3;
+const __import3 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, fold } = __import3;
 const __import4 = __require("public/js/lib/conjugator.js"); const spanish = __import4;
 const __import5 = __require("public/js/lib/conjugator-fr.js"); const french = __import5;
 const __import6 = __require("public/js/lib/conjugator-it.js"); const italian = __import6;
@@ -6493,14 +6536,14 @@ const ENGINES = {
       ['conjugator.compoundGer', 'gerundioCompuesto'],
     ],
     stemChangeLabels: {
-      'e:ie': 'e → ie',
-      'o:ue': 'o → ue',
-      'e:i': 'e → i',
-      'u:ue': 'u → ue',
-      'i:ie': 'i → ie',
-      'o:hue': 'o → hue',
-      'i:í': 'i → í',
-      'u:ú': 'u → ú',
+      'e:ie': 'e/ie',
+      'o:ue': 'o/ue',
+      'e:i': 'e/i',
+      'u:ue': 'u/ue',
+      'i:ie': 'i/ie',
+      'o:hue': 'o/hue',
+      'i:í': 'i/í',
+      'u:ú': 'u/ú',
       uir: 'inserta y',
     },
     // The RAE publishes its own tables; the local ones are merged under them.
@@ -6542,9 +6585,9 @@ const ENGINES = {
       ['conjugator.compoundGer', 'participeCompose'],
     ],
     stemChangeLabels: {
-      'e→è': 'e → è',
-      'é→è': 'é → è',
-      'y→i': 'y → i',
+      'e→è': 'e/è',
+      'é→è': 'é/è',
+      'y→i': 'y/i',
       double: 'consonne doublée',
     },
     // There is no French authority with an API to merge in — see
@@ -6589,7 +6632,7 @@ const ENGINES = {
       ['conjugator.compoundGer', 'gerundioPassato'],
     ],
     // The only stem change Italian has is the -isc- infix; spelling changes
-    // (c → ch, gi → g) come from the engine already worded for display.
+    // (c/ch, gi/g) come from the engine already worded for display.
     stemChangeLabels: { isc: '-isc-' },
     // As for French, there is no authority with an API, so the engine is the table.
     authoritative: false,
@@ -6859,29 +6902,8 @@ function renderConjugator(main) {
     history.replaceState({}, '', url.pathname + url.search);
 
     
-    
-    
-    const ticket = (state.request += 1);
-    if (!engine().authoritative) { paint(result); return; }
-    clear(results);
-    results.appendChild(el('div', { class: 'empty' }, el('span', { class: 'spinner' })));
-    let rae = null;
-    try {
-      rae = await Promise.race([
-        getJson(`/api/verbs/conjugations?verb=${encodeURIComponent(result.verb)}`),
-        new Promise((resolve) => { setTimeout(() => resolve(null), 2500); }),
-      ]);
-    } catch {
-       
-    }
-    if (ticket !== state.request) return;
-    paint(rae?.table ? {
-      ...result,
-      table: merge(result.table, rae.table, PERSONS),
-      source: 'rae',
-      definition: rae.definition,
-      voseo: rae.table.indicativo.presente?.voseo,
-    } : result);
+    state.request += 1;
+    paint(result);
   }
 
   function paint(result) {
@@ -6908,41 +6930,6 @@ function renderConjugator(main) {
 
 
 
-
-
-function merge(local, rae, PERSONS) {
-  const out = structuredClone(local);
-
-  for (const mood of ['indicativo', 'subjuntivo']) {
-    for (const [tense, forms] of Object.entries(rae[mood] ?? {})) {
-      if (!out[mood][tense]) continue;
-      for (const person of PERSONS) {
-        if (forms[person]) out[mood][tense][person] = forms[person];
-      }
-    }
-  }
-
-  for (const [person, form] of Object.entries(rae.imperativo?.afirmativo ?? {})) {
-    if (form && person in out.imperativo.afirmativo) out.imperativo.afirmativo[person] = form;
-  }
-
-  for (const [name, form] of Object.entries(rae.formas ?? {})) {
-    if (form && name in out.formas) out.formas[name] = form;
-  }
-
-  const subjunctive = out.subjuntivo.presente;
-  if (out.imperativo.afirmativo.nosotros) out.imperativo.afirmativo.nosotros = subjunctive.nosotros;
-  out.imperativo.negativo = {
-    tu: `no ${subjunctive.tu}`,
-    usted: `no ${subjunctive.el}`,
-    nosotros: `no ${subjunctive.nosotros}`,
-    vosotros: `no ${subjunctive.vosotros}`,
-    ustedes: `no ${subjunctive.ellos}`,
-  };
-
-  return out;
-}
-
 function verbCard(result, glosses) {
   const { moods, nonFinite, stemChangeLabels } = engine();
   const gloss = glosses.get(result.verb);
@@ -6959,7 +6946,6 @@ function verbCard(result, glosses) {
   
   if (result.flags.separable) tags.push(el('span', { class: 'chip' }, t('conjugator.separable', { prefix: result.flags.separable })));
   if (result.pronominal) tags.push(el('span', { class: 'chip' }, t('conjugator.pronominal')));
-  if (result.voseo) tags.push(el('span', { class: 'chip' }, t('conjugator.voseo', { form: result.voseo.tu })));
   
   
   if (result.auxiliary) tags.push(el('span', { class: 'chip chip--es' }, t('conjugator.auxiliary', { aux: result.auxiliary })));
@@ -7554,15 +7540,18 @@ function conjugate(input, options = {}) {
     flags: {
       irregular: Boolean(verb.base),
       stemChange: verb.stemChange,
-      ortho: verb.ortho ? `${verb.ortho.from} → ${verb.ortho.to}` : null,
+      ortho: verb.ortho ? `${verb.ortho.from}/${verb.ortho.to}` : null,
       derivedFrom: verb.prefix ? verb.base : null,
     },
     table,
   };
 }
 
-
-
+/**
+ * Cells where a table differs from the naive regular conjugation — i.e. the
+ * forms a learner has to remember. Pass a table to check the one actually on
+ * screen (which may carry RAE's forms rather than ours).
+ */
 function irregularCells(infinitive, table = null) {
   const shown = table ?? conjugate(infinitive).table;
   const plain = conjugate(infinitive, { plain: true });
@@ -7598,10 +7587,19 @@ __define("public/js/data/verbs.js", function (exports) {
   Object.defineProperty(exports, "PREFIXABLE", { enumerable: true, get: () => PREFIXABLE });
   Object.defineProperty(exports, "MODEL_VERBS", { enumerable: true, get: () => MODEL_VERBS });
   Object.defineProperty(exports, "COMMON_VERBS", { enumerable: true, get: () => COMMON_VERBS });
+/**
+ * Verb data for the local conjugation engine.
+ *
+ * Three kinds of information live here:
+ *   STEM_CHANGES  — verbs whose stressed stem vowel shifts (pensar → pienso).
+ *   IRREGULARS    — verbs that need explicit forms or irregular stems.
+ *   COMMON_VERBS  — the search index for the conjugator page.
+ *
+ * Orthographic changes (-car → -qué, -ger → -jo, -eer → -eyó …) are rules, not
+ * data, and live in lib/conjugator.js.
+ */
 
-
-
- 
+/** vowel shift applied to the stressed stem: 'e:ie' | 'o:ue' | 'e:i' | 'u:ue' | 'i:ie' | 'o:hue' | 'i:í' | 'u:ú' | 'uir' */
 const STEM_CHANGES = {};
 
 function addStemChange(type, verbs) {
@@ -7615,7 +7613,7 @@ addStemChange('e:ie', [
   'manifestar', 'merendar', 'negar', 'nevar', 'pensar', 'perder', 'plegar', 'quebrar', 'recomendar',
   'regar', 'remendar', 'reventar', 'segar', 'sembrar', 'sentar', 'sosegar', 'temblar', 'tender',
   'tropezar', 'verter',
-  
+  // -ir verbs: these also take the weak e→i change (sentir → sintió, sintiendo)
   'advertir', 'arrepentir', 'consentir', 'convertir', 'diferir', 'digerir', 'discernir', 'divertir',
   'herir', 'hervir', 'invertir', 'mentir', 'preferir', 'presentir', 'referir', 'sentir', 'sugerir',
 ]);
@@ -7626,7 +7624,7 @@ addStemChange('o:ue', [
   'envolver', 'esforzar', 'forzar', 'llover', 'morder', 'mostrar', 'mover', 'poblar', 'probar', 'recordar',
   'renovar', 'resolver', 'revolver', 'rogar', 'soler', 'soltar', 'sonar', 'soñar', 'torcer', 'tostar',
   'volar', 'volcar', 'volver',
-  
+  // -ir verbs: weak o→u (dormir → durmió, durmiendo)
   'dormir', 'morir', 'podrir',
 ]);
 
@@ -7640,7 +7638,7 @@ addStemChange('u:ue', ['jugar']);
 addStemChange('i:ie', ['adquirir', 'inquirir']);
 addStemChange('o:hue', ['oler']);
 
-
+// Accent shift rather than a vowel change: enviar → envío, continuar → continúo.
 addStemChange('i:í', [
   'ampliar', 'confiar', 'criar', 'desviar', 'enviar', 'espiar', 'esquiar', 'fiar', 'guiar', 'liar',
   'prohibir', 'resfriar', 'rociar', 'vaciar', 'variar',
@@ -7650,14 +7648,25 @@ addStemChange('u:ú', [
   'insinuar', 'perpetuar', 'reunir', 'situar',
 ]);
 
-
+// -uir verbs insert a y before o/e/a: construir → construyo, construya, construyendo.
 addStemChange('uir', [
   'atribuir', 'concluir', 'constituir', 'construir', 'contribuir', 'destruir', 'disminuir', 'distribuir',
   'excluir', 'huir', 'incluir', 'influir', 'instruir', 'intuir', 'obstruir', 'restituir', 'sustituir',
 ]);
 
-
-
+/**
+ * Explicit irregularities. Every field is optional:
+ *   presente        full six-person present indicative
+ *   presenteYo      irregular yo only; the rest is built from the stem
+ *   presenteSubj    full present subjunctive (otherwise derived from presenteYo)
+ *   imperfecto      full imperfect indicative (only ser, ir, ver)
+ *   preterito       full preterite
+ *   preteritoStem   strong preterite stem (tuv- → tuve, tuviste, …)
+ *   preteritoOverrides  per-person patches on top of the generated preterite
+ *   futuroStem      irregular future/conditional stem (tendr- → tendré, tendría)
+ *   participio / gerundio / imperativoTu
+ *   defectivo       persons that do not exist (weather verbs)
+ */
 const IRREGULARS = {
   ser: {
     presente: ['soy', 'eres', 'es', 'somos', 'sois', 'son'],
@@ -7758,7 +7767,7 @@ const IRREGULARS = {
   caer: { presenteYo: 'caigo' },
   oír: {
     presente: ['oigo', 'oyes', 'oye', 'oímos', 'oís', 'oyen'],
-    presenteYo: 'oigo', 
+    presenteYo: 'oigo', // also seeds the subjunctive stem: oiga, oigamos
     imperativoTu: 'oye',
   },
   andar: { preteritoStem: 'anduv' },
@@ -7828,22 +7837,25 @@ const IRREGULARS = {
   helar: { stemChange: 'e:ie', defectivo: ['yo', 'tu', 'nosotros', 'vosotros'] },
 };
 
-
-
+/**
+ * Bases whose irregularity is inherited by prefixed derivatives
+ * (obtener, componer, deshacer, describir …). Deliberately excludes ser, ir,
+ * estar, haber and dar, whose "derivatives" are unrelated verbs.
+ */
 const PREFIXABLE = [
   'tener', 'poner', 'venir', 'hacer', 'decir', 'traer', 'salir', 'valer', 'caer', 'poder',
   'querer', 'saber', 'caber', 'volver', 'escribir', 'cubrir', 'abrir', 'seguir', 'sentir', 'dormir',
   'morir', 'pedir', 'vestir', 'reír',
 ];
 
- 
+/** Model verbs shown on the conjugator's -ar / -er / -ir tabs. */
 const MODEL_VERBS = {
   ar: { verb: 'hablar', gloss: 'to speak' },
   er: { verb: 'comer', gloss: 'to eat' },
   ir: { verb: 'vivir', gloss: 'to live' },
 };
 
- 
+/** Search index: [infinitive, English gloss]. */
 const COMMON_VERBS = [
   ['abrir', 'to open'], ['acabar', 'to finish'], ['aceptar', 'to accept'], ['acercar', 'to bring closer'],
   ['acompañar', 'to accompany'], ['aconsejar', 'to advise'], ['acordar', 'to agree'], ['acostar', 'to put to bed'],
@@ -7944,15 +7956,41 @@ __define("public/js/lib/conjugator-fr.js", function (exports) {
   Object.defineProperty(exports, "classify", { enumerable: true, get: () => classify });
   Object.defineProperty(exports, "conjugate", { enumerable: true, get: () => conjugate });
   Object.defineProperty(exports, "irregularCells", { enumerable: true, get: () => irregularCells });
-
-
+/**
+ * French conjugation engine.
+ *
+ * The counterpart to lib/conjugator.js, built the same way — rules first, data
+ * only where rules run out — but French divides its work differently:
+ *
+ *   1. regular endings for the three groups: -er, -ir (with the -iss- infix)
+ *      and -re, plus the -oir verbs, which are irregular to a verb.
+ *   2. spelling changes that only preserve pronunciation
+ *      (commencer → commençons, manger → mangeons, payer → paie)
+ *   3. the mute-e stem changes: lever → lève, appeler → appelle,
+ *      acheter → achète, préférer → préfère
+ *   4. explicit irregular forms and stems, inherited by prefixed derivatives
+ *      (prendre → comprendre, couvrir → découvrir)
+ *
+ * Two things have no Spanish equivalent and shape the code:
+ *
+ *   The auxiliary. Compound tenses take avoir or être, and the être ones agree
+ *   with their subject, so the participle is not one string but two.
+ *
+ *   The stem splits in two rather than shifting. French changes the stem before
+ *   a *mute* ending — je, tu, il, ils of the present and subjunctive — and
+ *   leaves it alone before nous and vous, where the ending is heard. Every
+ *   verb therefore carries a strong stem and a weak one, and most verbs have
+ *   the same string in both.
+ */
 
 const __import1 = __require("public/js/data/verbs-fr.js"); const { ETRE_VERBS, IRREGULARS, PREFIXABLE, SHORT_IR, SPELLING_EXCEPTIONS, UIRE_SHORT_PARTICIPLE } = __import1;
 
 const PERSONS = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
 
-
-
+/**
+ * French verb forms do not stand alone the way Spanish ones do — *parle* is
+ * both je and il — so the pronoun is part of the label rather than optional.
+ */
 const PERSON_LABELS = {
   je: "je/j'",
   tu: 'tu',
@@ -7964,7 +8002,7 @@ const PERSON_LABELS = {
 
 const IMPERATIVE_PERSONS = ['tu', 'nous', 'vous'];
 
- 
+/** How this table is laid out, so the views and the tutor can stay generic. */
 const SHAPE = {
   moods: ['indicatif', 'subjonctif'],
   imperative: 'imperatif',
@@ -7975,12 +8013,12 @@ const SHAPE = {
 const VOWELS = 'aeiouâàéèêëîïôûùü';
 const CIRCUMFLEX = { a: 'â', e: 'ê', i: 'î', o: 'ô', u: 'û' };
 
-
+// --- endings ---------------------------------------------------------------
 
 const PRESENT = {
   er: ['e', 'es', 'e', 'ons', 'ez', 'ent'],
   ir: ['is', 'is', 'it', 'issons', 'issez', 'issent'],
-  re: ['s', 's', null, 'ons', 'ez', 'ent'],   
+  re: ['s', 's', null, 'ons', 'ez', 'ent'],   // the 3sg is worked out below
   shortIr: ['s', 's', 't', 'ons', 'ez', 'ent'],
 };
 
@@ -7990,7 +8028,7 @@ const CONDITIONNEL = IMPARFAIT;
 const SUBJONCTIF = ['e', 'es', 'e', 'ions', 'iez', 'ent'];
 const SUBJ_IMPARFAIT = ['sse', 'sses', null, 'ssions', 'ssiez', 'ssent'];
 
- 
+/** Passé simple, by the vowel that carries it. */
 const PASSE_SIMPLE = {
   er: ['ai', 'as', 'a', 'âmes', 'âtes', 'èrent'],
   i: ['is', 'is', 'it', 'îmes', 'îtes', 'irent'],
@@ -8023,13 +8061,13 @@ const AUX = {
   },
 };
 
-
+// --- small helpers ---------------------------------------------------------
 
 function normalizeVerb(input) {
   return String(input ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
- 
+/** Strip a reflexive pronoun: "se lever" and "s'appeler" are both pronominal. */
 function stripPronoun(verb) {
   const match = /^(?:se\s+|s['’]\s*)(.+)$/.exec(verb);
   return match ? { verb: match[1], pronominal: true } : { verb, pronominal: false };
@@ -8041,8 +8079,10 @@ function row(forms) {
 
 const startsWithVowel = (word) => /^[aeiouâàéèêëîïôûùüh]/i.test(word || '');
 
-
-
+/**
+ * A c or a g only keeps its soft sound before e and i, so it has to be written
+ * differently before the a and o of an ending: nous commençons, nous mangeons.
+ */
 function soften(stem, ending, kind) {
   if (!kind || !/^[aâoô]/.test(ending)) return stem;
   if (kind === 'c') return `${stem.slice(0, -1)}ç`;
@@ -8054,38 +8094,45 @@ function join(stem, ending, kind) {
   return soften(stem, ending, kind) + ending;
 }
 
- 
+/** Put a circumflex on the last plain vowel — how the passé simple builds its subjunctive. */
 function circumflexLastVowel(word) {
   for (let i = word.length - 1; i >= 0; i -= 1) {
     const replacement = CIRCUMFLEX[word[i]];
     if (replacement) return word.slice(0, i) + replacement + word.slice(i + 1);
-    
+    // A vowel that already carries a diacritic is left alone: il haït, il crût.
     if (VOWELS.includes(word[i])) return word;
   }
   return word;
 }
 
+// --- analysis --------------------------------------------------------------
 
-
- 
+/** Split an infinitive into stem + group, or null if it is not one. */
 function classify(infinitive) {
   if (/oir$/.test(infinitive)) return { stem: infinitive.slice(0, -3), ending: 'oir' };
   if (/re$/.test(infinitive)) return { stem: infinitive.slice(0, -2), ending: 're' };
   if (/er$/.test(infinitive)) return { stem: infinitive.slice(0, -2), ending: 'er' };
-  
+  // haïr keeps its tréma, so the group is not spelled with a plain i.
   if (/[iï]r$/.test(infinitive)) return { stem: infinitive.slice(0, -2), ending: 'ir' };
   return null;
 }
 
- 
+/** The sound-preserving softening a stem needs, if any. */
 function softeningKind(infinitive) {
   if (/cer$/.test(infinitive)) return 'c';
   if (/ger$/.test(infinitive)) return 'g';
   return null;
 }
 
-
-
+/**
+ * How an -er verb's stem changes before a mute ending.
+ *
+ * Order matters. -eler and -eter are checked first because their stems also
+ * satisfy the plainer e_er shape — *appeler* would otherwise come out
+ * *j'apèle*. Consonant clusters separate the two vowel rules: a single
+ * consonant after e (lever → lève) but one or two after é (régler → règle),
+ * which is why *rester* stays *je reste*.
+ */
 function stemChange(infinitive, stem) {
   if (/(?:eler|eter)$/.test(infinitive) && !SPELLING_EXCEPTIONS.has(infinitive)) {
     return { strong: stem + stem.at(-1), weak: stem, futureFrom: 'strong', kind: 'double' };
@@ -8101,7 +8148,7 @@ function stemChange(infinitive, stem) {
     return {
       strong: `${stem.slice(0, -1 - accented[1].length)}è${accented[1]}`,
       weak: stem,
-      
+      // Traditional spelling keeps the é right through the future: je préférerai.
       futureFrom: 'weak',
       kind: 'é→è',
     };
@@ -8109,7 +8156,7 @@ function stemChange(infinitive, stem) {
   return null;
 }
 
- 
+/** Look up explicit irregularity, following prefixed derivatives to their base. */
 function findIrregular(verb) {
   if (IRREGULARS[verb]) return { data: IRREGULARS[verb], prefix: '', base: verb };
 
@@ -8124,14 +8171,14 @@ function findIrregular(verb) {
   return best?.data ? best : null;
 }
 
- 
+/** French prefixes never move an accent, so a derivative is the prefix plus the form. */
 function withPrefix(value, prefix) {
   if (!prefix || value == null) return value;
   if (Array.isArray(value)) return value.map((item) => (item == null ? null : prefix + item));
   return prefix + value;
 }
 
-
+// --- the verb --------------------------------------------------------------
 
 class FrenchVerb {
   constructor(infinitive, { plain = false } = {}) {
@@ -8147,19 +8194,19 @@ class FrenchVerb {
     this.base = found?.base ?? null;
 
     this.shortIr = this.class === 'ir' && SHORT_IR.has(infinitive);
-    
-    
-    
+    // conduire, traduire, construire, cuire … one pattern, so a rule rather
+    // than a dozen entries. The s that appears before a sounded ending is the
+    // whole of it: je conduis, nous conduisons, j'ai conduit.
     this.uire = !this.base && /uire$/.test(infinitive) ? infinitive.slice(0, -2) : null;
     this.change = this.class === 'er' && !this.irr.present ? stemChange(infinitive, parts.stem) : null;
   }
 
-   
+  /** The stem before a mute ending: je, tu, il, ils of the present and subjunctive. */
   get strongStem() {
     return this.change?.strong ?? this.stem;
   }
 
-   
+  /** The stem before an ending that is heard: nous, vous, and the imperfect. */
   get weakStem() {
     return this.change?.weak ?? this.stem;
   }
@@ -8175,7 +8222,7 @@ class FrenchVerb {
       });
     }
     if (this.shortIr) {
-      
+      // The singular drops the last consonant of the stem: partir → je pars.
       const short = this.stem.slice(0, -1);
       return PRESENT.shortIr.map((ending, index) =>
         (index < 3 ? short : this.stem) + ending);
@@ -8186,22 +8233,22 @@ class FrenchVerb {
     }
     if (this.class === 'ir') return PRESENT.ir.map((ending) => this.stem + ending);
     if (this.class === 're') {
-      
-      
+      // A stem already ending in d or t carries the third person on its own:
+      // il vend, but il rompt.
       const third = /[dt]$/.test(this.stem) ? this.stem : `${this.stem}t`;
       return PRESENT.re.map((ending, index) => (index === 2 ? third : this.stem + ending));
     }
-    
+    // -oir has no productive pattern; anything reaching here is a gap in the data.
     return PRESENT.re.map((ending, index) => (index === 2 ? `${this.stem}t` : this.stem + (ending ?? '')));
   }
 
-   
+  /** Almost always the nous-present minus its ending — which is why être is the exception. */
   imparfaitStem() {
     if (this.irr.imparfaitStem) return this.prefix + this.irr.imparfaitStem;
     const nous = this.present()[3];
     if (nous?.endsWith('ons')) {
       const stem = nous.slice(0, -3);
-      
+      // Undo the softening: it belongs to the ending, and -ions does not take it.
       if (this.soften === 'g' && stem.endsWith('e')) return stem.slice(0, -1);
       if (this.soften === 'c' && stem.endsWith('ç')) return `${stem.slice(0, -1)}c`;
       return stem;
@@ -8232,7 +8279,7 @@ class FrenchVerb {
     return PASSE_SIMPLE.i.map((ending) => this.stem + ending);
   }
 
-   
+  /** [strong, weak] — the subjunctive splits its stem exactly as the present does. */
   subjonctifStems() {
     if (this.irr.subjonctifStem) {
       const stem = this.prefix + this.irr.subjonctifStem;
@@ -8252,8 +8299,11 @@ class FrenchVerb {
       join([0, 1, 2, 5].includes(index) ? strong : weak, ending, this.soften));
   }
 
-  
-
+  /**
+   * Built from the passé simple, which is the only place it comes from: take
+   * the second person singular without its s, and the third from the third
+   * person with a circumflex.
+   */
   subjonctifImparfait() {
     const ps = this.passeSimple();
     if (!ps[1] || !ps[2]) return [null, null, ps[2] ? circumflexLastVowel(ps[2]) : null, null, null, null];
@@ -8287,10 +8337,13 @@ class FrenchVerb {
   }
 }
 
+// --- agreement -------------------------------------------------------------
 
-
-
-
+/**
+ * A participle after être agrees with its subject, so the table cannot print
+ * one string. The bracketed endings are how a French table writes it: *je suis
+ * allé(e)*, *nous sommes allé(e)s*.
+ */
 function agree(participle, plural) {
   const feminine = participle.endsWith('e') ? participle : `${participle}(e)`;
   if (!plural) return feminine;
@@ -8317,10 +8370,12 @@ function blankDefective(table, persons) {
   }
 }
 
+// --- the paradigm ----------------------------------------------------------
 
-
-
-
+/**
+ * Build the full paradigm for a verb.
+ * @returns {{ok: boolean, verb?: string, table?: object, error?: string}}
+ */
 function conjugate(input, { plain = false } = {}) {
   const raw = normalizeVerb(input);
   if (!raw) return { ok: false, error: 'empty' };
@@ -8358,8 +8413,8 @@ function conjugate(input, { plain = false } = {}) {
     plusQueParfait: row(compound(aux.subjImparfait, participePasse, agreeing)),
   };
 
-  
-  
+  // The tu imperative loses the s it only had before a written vowel:
+  // tu parles but parle, tu ouvres but ouvre. -ir and -re verbs keep theirs.
   const explicit = verb.irr.imperatif ? withPrefix(verb.irr.imperatif, verb.prefix) : null;
   const tuForm = explicit
     ? explicit[0]
@@ -8420,7 +8475,7 @@ function conjugate(input, { plain = false } = {}) {
     flags: {
       irregular: Boolean(verb.base),
       stemChange: verb.change?.kind ?? null,
-      ortho: verb.soften ? (verb.soften === 'c' ? 'c → ç' : 'g → ge') : null,
+      ortho: verb.soften ? (verb.soften === 'c' ? 'c/ç' : 'g/ge') : null,
       derivedFrom: verb.prefix ? verb.base : null,
       auxiliary: auxName,
       group: verb.class === 'er' ? 1 : (verb.class === 'ir' && !verb.shortIr && !verb.base) ? 2 : 3,
@@ -8429,8 +8484,10 @@ function conjugate(input, { plain = false } = {}) {
   };
 }
 
-
-
+/**
+ * Cells where a table differs from the naive regular conjugation — the forms a
+ * learner actually has to remember.
+ */
 function irregularCells(infinitive, table = null) {
   const shown = table ?? conjugate(infinitive).table;
   const plain = conjugate(infinitive, { plain: true });
@@ -8469,26 +8526,49 @@ __define("public/js/data/verbs-fr.js", function (exports) {
   Object.defineProperty(exports, "UIRE_SHORT_PARTICIPLE", { enumerable: true, get: () => UIRE_SHORT_PARTICIPLE });
   Object.defineProperty(exports, "ETRE_VERBS", { enumerable: true, get: () => ETRE_VERBS });
   Object.defineProperty(exports, "COMMON_VERBS", { enumerable: true, get: () => COMMON_VERBS });
+/**
+ * Verb data for the French conjugation engine.
+ *
+ * The Spanish file next to this one splits its knowledge into stem changes,
+ * irregulars and a search index. French divides differently, so this one holds:
+ *
+ *   SPELLING_EXCEPTIONS — the -eler / -eter verbs that take è rather than a
+ *                         doubled consonant (acheter → achète, not achette).
+ *   SHORT_IR            — -ir verbs of the partir family, which drop the last
+ *                         stem consonant in the singular (partir → je pars).
+ *   IRREGULARS          — explicit forms and stems.
+ *   PREFIXABLE          — bases whose irregularity is inherited by derivatives.
+ *   ETRE_VERBS          — the verbs whose compound tenses take être.
+ *   COMMON_VERBS        — the search index for the conjugator page.
+ *
+ * Everything a rule can produce — the three regular patterns, -cer/-ger/-yer,
+ * e_er and é_er — lives in lib/conjugator-fr.js instead.
+ */
 
-
-
- 
+/** Model verbs on the conjugator's three tabs. */
 const MODEL_VERBS = {
   er: { verb: 'parler', gloss: 'to speak' },
   ir: { verb: 'finir', gloss: 'to finish' },
   re: { verb: 'vendre', gloss: 'to sell' },
 };
 
-
-
+/**
+ * -eler and -eter verbs that lengthen the vowel with a grave accent instead of
+ * doubling the consonant. The doubling pattern (appeler → j'appelle) is the
+ * default, so only the exceptions are listed.
+ */
 const SPELLING_EXCEPTIONS = new Set([
   'acheter', 'racheter', 'crocheter', 'fureter', 'haleter',
   'celer', 'déceler', 'receler', 'ciseler', 'démanteler', 'écarteler', 'geler',
   'dégeler', 'congeler', 'surgeler', 'marteler', 'modeler', 'peler', 'harceler',
 ]);
 
-
-
+/**
+ * -ir verbs conjugated like *partir* rather than like *finir*: no -iss- infix,
+ * and the singular drops the final consonant of the stem (part- → je pars).
+ * A closed list, because the two families are told apart by history rather
+ * than by spelling — *finir* and *sentir* look identical from the outside.
+ */
 const SHORT_IR = new Set([
   'partir', 'repartir', 'départir',
   'sortir', 'ressortir',
@@ -8499,8 +8579,21 @@ const SHORT_IR = new Set([
   'se repentir',
 ]);
 
-
-
+/**
+ * Explicit irregularity. Every field is optional; anything absent is generated.
+ *
+ *   present          full six-person present indicative
+ *   imparfaitStem    stem for the imperfect (default: nous-present minus -ons)
+ *   futurStem        stem for the future and conditional (default: infinitive)
+ *   passeSimple      full passé simple
+ *   passeSimpleStem  stem plus a type: 'i' (finis), 'u' (fus), 'in' (vins)
+ *   subjonctif       full present subjunctive
+ *   subjonctifStem   one stem for all six persons
+ *   participePasse / participePresent
+ *   imperatif        [tu, nous, vous] when it is not the present indicative
+ *   aux              'être' when the compound tenses do not take avoir
+ *   defective        persons that do not exist (weather and modal verbs)
+ */
 const IRREGULARS = {
   être: {
     present: ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'],
@@ -8584,7 +8677,7 @@ const IRREGULARS = {
     subjonctif: ['voie', 'voies', 'voie', 'voyions', 'voyiez', 'voient'],
     participePasse: 'vu',
   },
-  
+  // Same stem as voir everywhere except the future, which is regular.
   prévoir: {
     present: ['prévois', 'prévois', 'prévoit', 'prévoyons', 'prévoyez', 'prévoient'],
     futurStem: 'prévoir',
@@ -8761,7 +8854,7 @@ const IRREGULARS = {
     participePasse: 'mort',
     aux: 'être',
   },
-  
+  // The -vrir / -frir family conjugates its present like an -er verb.
   ouvrir: {
     present: ['ouvre', 'ouvres', 'ouvre', 'ouvrons', 'ouvrez', 'ouvrent'],
     passeSimpleStem: 'ouvr', passeSimpleType: 'i',
@@ -8793,8 +8886,8 @@ const IRREGULARS = {
     subjonctifStem: 'cueill',
     participePasse: 'cueilli',
   },
-  
-  
+  // The base of acquérir, conquérir and requérir — none of which is a word on
+  // its own any more, but all of which conjugate as prefixings of it.
   quérir: {
     present: ['quiers', 'quiers', 'quiert', 'quérons', 'quérez', 'quièrent'],
     futurStem: 'querr',
@@ -8844,9 +8937,9 @@ const IRREGULARS = {
     subjonctifStem: 'moul',
     participePasse: 'moulu',
   },
-  
-  
-  
+  // recevoir, apercevoir, décevoir, concevoir and percevoir are all this one
+  // base with a prefix on it. Spelled out separately, percevoir would have
+  // fallen through to *voir* and come back as *je percevois*.
   cevoir: {
     present: ['çois', 'çois', 'çoit', 'cevons', 'cevez', 'çoivent'],
     futurStem: 'cevr',
@@ -8868,8 +8961,8 @@ const IRREGULARS = {
     subjonctif: ['meuve', 'meuves', 'meuve', 'mouvions', 'mouviez', 'meuvent'],
     participePasse: 'mû',
   },
-  
-  
+  // The circumflex on *mû* marks a contraction that its prefixed forms lost:
+  // ému and promu are spelled plainly.
   émouvoir: {
     present: ['émeus', 'émeus', 'émeut', 'émouvons', 'émouvez', 'émeuvent'],
     futurStem: 'émouvr',
@@ -8897,7 +8990,7 @@ const IRREGULARS = {
     subjonctif: ['envoie', 'envoies', 'envoie', 'envoyions', 'envoyiez', 'envoient'],
     participePasse: 'envoyé',
   },
-  
+  // Impersonal: only the third person singular exists.
   falloir: {
     present: [null, null, 'faut', null, null, null],
     futurStem: 'faudr',
@@ -8920,8 +9013,13 @@ const IRREGULARS = {
   },
 };
 
-
-
+/**
+ * Bases whose irregularity is inherited by prefixed derivatives, so *reprendre*
+ * comes free from *prendre* and *découvrir* from *couvrir*. Longest first, so
+ * *entreprendre* matches *prendre* and not the shorter *prendre* inside another
+ * candidate. French prefixes never move an accent, so a derivative is simply
+ * the prefix stuck onto every form.
+ */
 const PREFIXABLE = [
   'prendre', 'mettre', 'venir', 'tenir', 'dire', 'faire', 'écrire',
   'lire', 'voir', 'courir', 'ouvrir', 'couvrir', 'offrir', 'souffrir', 'battre', 'rompre',
@@ -8932,12 +9030,21 @@ const PREFIXABLE = [
   'vaincre', 'cevoir',
 ];
 
-
-
+/**
+ * The -uire family: conduire, traduire, construire, cuire and the rest all run
+ * on one pattern, so they are a rule rather than twelve near-identical entries.
+ * A handful end in -ui rather than -uit.
+ */
 const UIRE_SHORT_PARTICIPLE = new Set(['nuire', 'entrenuire', 'luire', 'reluire']);
 
-
-
+/**
+ * Verbs whose compound tenses take *être*, plus every pronominal verb.
+ *
+ * Several of these take *avoir* when used transitively — *j'ai sorti la
+ * poubelle* against *je suis sorti* — which is a lesson in itself rather than
+ * something a table can show, so the table gives the intransitive reading and
+ * the grammar note covers the rest.
+ */
 const ETRE_VERBS = new Set([
   'aller', 'arriver', 'entrer', 'rentrer', 'monter', 'remonter', 'descendre', 'redescendre',
   'tomber', 'retomber', 'rester', 'passer', 'naître', 'renaître', 'mourir', 'décéder',
@@ -8945,7 +9052,7 @@ const ETRE_VERBS = new Set([
   'survenir', 'intervenir', 'retourner', 'apparaître', 'demeurer',
 ]);
 
- 
+/** Search index: [infinitive, English gloss]. */
 const COMMON_VERBS = [
   ['être', 'to be'],
   ['avoir', 'to have'],
@@ -9194,14 +9301,49 @@ __define("public/js/lib/conjugator-it.js", function (exports) {
   Object.defineProperty(exports, "classify", { enumerable: true, get: () => classify });
   Object.defineProperty(exports, "conjugate", { enumerable: true, get: () => conjugate });
   Object.defineProperty(exports, "irregularCells", { enumerable: true, get: () => irregularCells });
-
-
+/**
+ * Italian conjugation engine.
+ *
+ * The third of its kind after lib/conjugator.js and lib/conjugator-fr.js, and
+ * built the same way — rules first, data only where rules run out:
+ *
+ *   1. regular endings for the three conjugations, -are, -ere and -ire, with
+ *      the -isc- infix for the capire family
+ *   2. spelling that only preserves the sound (cercare → cerchi,
+ *      mangiare → mangi, studiare → studi but inviare → invii)
+ *   3. the contracted infinitives, which are regular from the longer form they
+ *      were cut down from (tradurre ← traducere, porre ← ponere)
+ *   4. explicit irregular forms and stems, inherited by prefixed derivatives
+ *      (tenere → ottenere, fare → rifare)
+ *
+ * Three things shape the code beyond what the other two engines needed:
+ *
+ *   Two infinitives. A contracted verb shows one infinitive and conjugates from
+ *   another: *fare* builds facevo, facendo and facessi on *facere*. The verb
+ *   therefore carries a "full" infinitive beside the one it is cited by, and
+ *   everything outside the present, the future and the participle runs on it.
+ *
+ *   The 1-3-3 passato remoto. An irregular passato remoto is irregular in
+ *   exactly three persons — io, lui, loro (presi, prese, presero) — while
+ *   tu, noi and voi stay regular (prendesti, prendemmo, prendeste). So the data
+ *   records one strong stem and the engine fills in the rest.
+ *
+ *   Reflexive pronouns. Spanish and French can leave them out of a table and
+ *   nobody minds; an Italian reflexive is learned *as* "mi alzo", and its
+ *   compound tenses change auxiliary, so the pronouns are part of the forms.
+ *
+ * The conditional is a mood of its own in Italian grammar. It lives inside
+ * `indicativo` here, as the tenses `condizionale` and `condizionalePassato`,
+ * the same way French files its conditionnel under the indicatif: the
+ * conjugator page draws two moods of two tables each, and a third mood with a
+ * single row in each table would only be a gap in the layout.
+ */
 
 const __import1 = __require("public/js/data/verbs-it.js"); const { ESSERE_VERBS, IRREGULARS, ISC_VERBS, NOT_DERIVED, PREFIXABLE, STRESSED_IARE } = __import1;
 
 const PERSONS = ['io', 'tu', 'lui', 'noi', 'voi', 'loro'];
 
- 
+/** The third person is also the polite "you", so lei is named with lui. */
 const PERSON_LABELS = {
   io: 'io',
   tu: 'tu',
@@ -9211,11 +9353,13 @@ const PERSON_LABELS = {
   loro: 'loro',
 };
 
-
-
+/**
+ * Italian commands a polite *lei* as well as tu, noi and voi — borrowed from
+ * the subjunctive, but learned as part of the imperative.
+ */
 const IMPERATIVE_PERSONS = ['tu', 'lei', 'noi', 'voi'];
 
- 
+/** How this table is laid out, so the views and the tutor can stay generic. */
 const SHAPE = {
   moods: ['indicativo', 'congiuntivo'],
   imperative: 'imperativo',
@@ -9226,15 +9370,18 @@ const SHAPE = {
 const REFLEXIVE = ['mi', 'ti', 'si', 'ci', 'vi', 'si'];
 const GRAVE = { a: 'à', e: 'è', i: 'ì', o: 'ò', u: 'ù' };
 
-
-
+/**
+ * The three infinitives that were shortened without changing how the verb
+ * conjugates. Every verb ending this way is one of these families, so they are
+ * a rule, not a list.
+ */
 const CONTRACTED = [
   ['durre', 'ducere'],
   ['porre', 'ponere'],
   ['trarre', 'traere'],
 ];
 
-
+// --- endings ---------------------------------------------------------------
 
 const PRESENTE = {
   a: ['o', 'i', 'a', 'iamo', 'ate', 'ano'],
@@ -9288,22 +9435,25 @@ const AUX = {
   },
 };
 
-
+// --- small helpers ---------------------------------------------------------
 
 function normalizeVerb(input) {
   return String(input ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
-
-
+/**
+ * Strip the reflexive -si: alzarsi → alzare, porsi → porre, tradursi →
+ * tradurre. The pronoun is welded to the infinitive in Italian, so it comes
+ * off the end rather than the front as in French.
+ */
 function stripPronoun(verb) {
   const match = /^(.+r)si$/.exec(verb);
   if (!match) return { verb, pronominal: false };
   const stem = match[1];
-  
-  
-  
-  
+  // The contracted families lost a whole syllable, not just the final e.
+  // -dursi and -porsi can only be -durre and -porre, but -trarsi is just as
+  // often an -are verb (mostrarsi, incontrarsi), so trarre is only assumed
+  // after one of its own prefixes.
   const contracted = /(?:dur|por)$/.test(stem)
     || (stem.endsWith('trar') && TRARRE_PREFIXES.has(stem.slice(0, -4)));
   return { verb: contracted ? `${stem}re` : `${stem}e`, pronominal: true };
@@ -9311,7 +9461,7 @@ function stripPronoun(verb) {
 
 const TRARRE_PREFIXES = new Set(['', 'at', 'as', 'con', 'de', 'dis', 'es', 'pro', 'ri', 'sot', 'sottos']);
 
- 
+/** The citation form of a reflexive: alzare → alzarsi, porre → porsi. */
 function reflexiveInfinitive(infinitive) {
   return /rre$/.test(infinitive) ? `${infinitive.slice(0, -2)}si` : `${infinitive.slice(0, -1)}si`;
 }
@@ -9320,8 +9470,21 @@ function row(forms) {
   return Object.fromEntries(PERSONS.map((person, index) => [person, forms[index] ?? null]));
 }
 
-
-
+/**
+ * The spelling an -are stem needs before an ending, so that the sound of the
+ * stem does not change with it.
+ *
+ *   'h'  cercare, pagare: c and g go soft before e and i, so an h keeps them
+ *        hard — cerchi, paghiamo, cercherò.
+ *   'ci' mangiare, cominciare, lasciare: the i is only there to soften the
+ *        consonant before a and o, and e and i do that on their own —
+ *        mangi, mangiamo, mangerò.
+ *   'i'  studiare, sbagliare: an unstressed i merges into an ending that
+ *        starts with i — studi, studiamo, studino — but stays before e
+ *        (studierò).
+ *   'í'  inviare, sciare: the i is stressed and a vowel in its own right, so
+ *        it survives everywhere except where -iamo/-iate would double it.
+ */
 function respell(stem, ending, kind) {
   if (stem == null || ending == null) return null;
   if (kind === 'h' && /^[ei]/.test(ending)) return `${stem}h${ending}`;
@@ -9331,8 +9494,10 @@ function respell(stem, ending, kind) {
   return stem + ending;
 }
 
-
-
+/**
+ * A prefix can make a stressed monosyllable into the last syllable of a longer
+ * word, and Italian writes that stress: fa → rifà, sto → sottostò.
+ */
 function withPrefix(value, prefix) {
   if (!prefix || value == null) return value;
   if (Array.isArray(value)) return value.map((item) => withPrefix(item, prefix));
@@ -9342,10 +9507,15 @@ function withPrefix(value, prefix) {
   return prefix + accented;
 }
 
+// --- analysis --------------------------------------------------------------
 
-
-
-
+/**
+ * Split an infinitive into stem + conjugation, or null if it is not one.
+ *
+ * `ending` is the conjugation the verb is cited under; `full` is the
+ * infinitive it actually conjugates from, which differs only for the
+ * contracted families.
+ */
 function classify(infinitive) {
   if (!/^[a-zàèéìòù]+$/.test(infinitive || '')) return null;
   for (const [short, long] of CONTRACTED) {
@@ -9369,13 +9539,13 @@ function spellingKind(full) {
 }
 
 const SPELLING_LABELS = {
-  h: (stem) => `${stem.at(-1)} → ${stem.at(-1)}h`,
-  ci: (stem) => `${stem.slice(-2)} → ${stem.at(-2)}`,
-  i: () => 'ii → i',
+  h: (stem) => `${stem.at(-1)}/${stem.at(-1)}h`,
+  ci: (stem) => `${stem.slice(-2)}/${stem.at(-2)}`,
+  i: () => 'ii/i',
   í: () => 'í tonica',
 };
 
- 
+/** Look up explicit irregularity, following prefixed derivatives to their base. */
 function findIrregular(verb) {
   if (IRREGULARS[verb]) return { data: IRREGULARS[verb], prefix: '', base: verb };
   if (NOT_DERIVED.has(verb)) return null;
@@ -9391,7 +9561,7 @@ function findIrregular(verb) {
   return best;
 }
 
-
+// --- the verb --------------------------------------------------------------
 
 class ItalianVerb {
   constructor(infinitive, { plain = false } = {}) {
@@ -9404,7 +9574,7 @@ class ItalianVerb {
     this.prefix = found?.prefix ?? '';
     this.base = found?.base ?? null;
 
-    
+    // Everything regular runs on the full infinitive: facere, traducere.
     this.full = this.irr.full ? this.prefix + this.irr.full : parts.full;
     this.stem = this.full.slice(0, -3);
     this.theme = this.full.at(-3);
@@ -9413,7 +9583,7 @@ class ItalianVerb {
     this.spelling = spellingKind(this.full);
   }
 
-   
+  /** The stem plus its theme vowel: parla-, crede-, dormi-, face-. */
   get weak() {
     return this.stem + this.theme;
   }
@@ -9439,16 +9609,22 @@ class ItalianVerb {
     return REMOTO[this.theme].map((ending) => this.stem + ending);
   }
 
-  
-
+  /**
+   * -are verbs weaken their a to e (parlerò); the others keep the infinitive
+   * and drop its final vowel (crederò, dormirò, and porrò, tradurrò for the
+   * contracted ones).
+   */
   futuroStem() {
     if (this.irr.futuroStem) return this.prefix + this.irr.futuroStem;
     if (this.theme === 'a') return respell(this.stem, 'er', this.spelling);
     return this.infinitive.slice(0, -1);
   }
 
-  
-
+  /**
+   * A verb with an irregular present builds its subjunctive on the first
+   * person: vengo → venga, faccio → faccia, esco → esca. noi and voi follow
+   * the present noi, which is why it is *veniamo, veniate* and not *vengiamo*.
+   */
   congiuntivo() {
     if (this.irr.congiuntivo) return withPrefix(this.irr.congiuntivo, this.prefix);
     if (this.irr.presente) {
@@ -9466,8 +9642,10 @@ class ItalianVerb {
     return CONG_IMPERFETTO.map((ending) => stem + ending);
   }
 
-  
-
+  /**
+   * -ere verbs whose stem ends in a soft c keep it soft with an i:
+   * conosciuto, piaciuto, taciuto.
+   */
   participio() {
     if (this.irr.participio) return this.prefix + this.irr.participio;
     if (this.theme === 'a') return `${this.stem}ato`;
@@ -9487,18 +9665,24 @@ class ItalianVerb {
     return this.stem + (this.theme === 'a' ? 'ante' : 'ente');
   }
 
-  
-
+  /**
+   * Looked up by the verb itself, never inherited from a base: a prefix
+   * changes the auxiliary often enough (venire/mantenere-style pairs) that
+   * derivatives are listed by name.
+   */
   auxiliary(pronominal) {
     if (pronominal) return 'essere';
     return ESSERE_VERBS.has(this.infinitive) ? 'essere' : 'avere';
   }
 }
 
+// --- agreement -------------------------------------------------------------
 
-
-
-
+/**
+ * After essere the participle agrees with its subject, so the table prints
+ * both genders the way an Italian grammar does: *sono andato/a*, *siamo
+ * andati/e*. Every Italian participle ends in -o, which keeps this simple.
+ */
 function agree(participle, plural) {
   const stem = participle.slice(0, -1);
   return plural ? `${stem}i/e` : `${stem}o/a`;
@@ -9525,18 +9709,27 @@ function blankDefective(table, persons) {
   }
 }
 
-
-
+/**
+ * An enclitic pronoun on a truncated imperative doubles its consonant:
+ * fa' + ti → fatti, di' + mi → dimmi.
+ */
 function enclitic(form, pronoun) {
   if (!form) return null;
   if (form.endsWith("'")) return form.slice(0, -1) + pronoun[0] + pronoun;
   return form + pronoun;
 }
 
+// --- the paradigm ----------------------------------------------------------
 
-
-
-
+/**
+ * Build the full paradigm for a verb.
+ *
+ * A reflexive is reported under its citation form — `verb` is "alzarsi", with
+ * the bare infinitive in `infinitive` — so that a link or a gloss lookup made
+ * from the result comes back to the same reflexive table.
+ *
+ * @returns {{ok: boolean, verb?: string, table?: object, error?: string}}
+ */
 function conjugate(input, { plain = false } = {}) {
   const raw = normalizeVerb(input);
   if (!raw) return { ok: false, error: 'empty' };
@@ -9581,9 +9774,9 @@ function conjugate(input, { plain = false } = {}) {
     trapassato: perfect(aux.congImperfetto),
   };
 
-  
-  
-  
+  // tu: -are verbs take -a (parla), the rest borrow the present (credi,
+  // dormi, finisci). lei is the subjunctive; noi and voi are the present.
+  // A truncated form like fa' does not survive a prefix: rifare says rifai.
   const explicit = verb.irr.imperativo;
   const fromData = (index) => {
     const form = explicit[index];
@@ -10415,11 +10608,11 @@ const CLASS_LABELS = {
 
  
 const STEM_CHANGE_LABELS = {
-  'e→i': 'e → i',
-  'e→ie': 'e → ie',
-  'a→ä': 'a → ä',
-  'au→äu': 'au → äu',
-  'o→ö': 'o → ö',
+  'e→i': 'e/i',
+  'e→ie': 'e/ie',
+  'a→ä': 'a/ä',
+  'au→äu': 'au/äu',
+  'o→ö': 'o/ö',
 };
 
 const VOWEL = /[aeiouäöüy]/;
@@ -10714,9 +10907,9 @@ class GermanVerb {
    
   ortho() {
     if (this.irr.praesens) return null;
-    if (this.kind === 'eln') return '-ele → -le';
+    if (this.kind === 'eln') return '-ele/-le';
     if (this.insert) return 'e-Einschub';
-    if (this.kind === 'en' && SIBILANT.test(this.stem)) return '-st → -t';
+    if (this.kind === 'en' && SIBILANT.test(this.stem)) return '-st/-t';
     return null;
   }
 }
@@ -11928,9 +12121,9 @@ function stemOf(root, names) {
   if (/([bcdfgklmnprstz])\1$/.test(raw)) {
     
     stem = raw.slice(0, -1);
-    ortho.push(`${raw.slice(-2)} → ${raw.at(-1)}`);
+    ortho.push(`${raw.slice(-2)}/${raw.at(-1)}`);
   } else {
-    
+    // A single a, e, o or u before a single final consonant is long in the
     
     
     
@@ -11949,18 +12142,18 @@ function stemOf(root, names) {
         
         const doubled = vowel === 'ë' ? (previous === 'i' ? 'ee' : 'ëe') : vowel + vowel;
         stem = head + doubled + consonant;
-        ortho.push(`${vowel} → ${doubled}`);
+        ortho.push(`${vowel}/${doubled}`);
       }
     }
   }
 
-  
+  // v and z are not written at the end of a word.
   if (stem.endsWith('v')) {
     stem = `${stem.slice(0, -1)}f`;
-    ortho.push('v → f');
+    ortho.push('v/f');
   } else if (stem.endsWith('z')) {
     stem = `${stem.slice(0, -1)}s`;
-    ortho.push('z → s');
+    ortho.push('z/s');
   }
 
   
@@ -13169,17 +13362,17 @@ const SHAPE = {
 
  
 const STEM_CHANGE_LABELS = {
-  'e→i': 'e → i',
-  'o→u': 'o → u',
-  'u→o': 'u → o',
-  'e→i:todas': 'e → i (agrido, agrides)',
-  'o→u:todas': 'o → u (pulo, pules)',
-  'e→ei': 'e → ei',
-  'i→ei': 'i → ei',
-  'i→í': 'i → í',
-  'u→ú': 'u → ú',
-  'u→ó': 'u → ó',
-  'a→ai': 'a → ai',
+  'e→i': 'e/i',
+  'o→u': 'o/u',
+  'u→o': 'u/o',
+  'e→i:todas': 'e/i (agrido, agrides)',
+  'o→u:todas': 'o/u (pulo, pules)',
+  'e→ei': 'e/ei',
+  'i→ei': 'i/ei',
+  'i→í': 'i/í',
+  'u→ú': 'u/ú',
+  'u→ó': 'u/ó',
+  'a→ai': 'a/ai',
 };
 
 
@@ -13518,8 +13711,8 @@ class PortugueseVerb {
 
   /** Shown on the card after the word "spelling". */
   spelling() {
-    if (this.ortho) return `${this.ortho.from} → ${this.ortho.to}`;
-    return this.hiatus ? 'i → í' : null;
+    if (this.ortho) return `${this.ortho.from}/${this.ortho.to}`;
+    return this.hiatus ? 'i/í' : null;
   }
 }
 
@@ -13527,7 +13720,7 @@ function compound(auxiliary, participle) {
   return row(auxiliary.map((form) => `${form} ${participle}`));
 }
 
-/** Weather verbs have no first or second person, and nobody to command. */
+ 
 function blankDefective(table, persons) {
   if (!persons?.length) return;
   for (const mood of [...SHAPE.moods, 'infinitivo']) {
@@ -13540,7 +13733,7 @@ function blankDefective(table, persons) {
   }
 }
 
-// --- the paradigm ----------------------------------------------------------
+
 
 
 
@@ -14789,7 +14982,7 @@ function renderSense(sense, example, exampleSource, search) {
   }
 
   return el('div', { class: 'sense' },
-    el('div', { class: 'sense__num' }, String(sense.number ?? '·')),
+    el('div', { class: 'sense__num' }, String(sense.number ?? '')),
     body);
 }
 
@@ -14806,10 +14999,12 @@ __define("public/js/views/chat.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderChat", { enumerable: true, get: () => renderChat });
 const __import1 = __require("public/js/lib/usage.js"); const { count } = __import1;
-const __import2 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear } = __import2;
-const __import3 = __require("public/js/lib/markdown.js"); const { renderMarkdown } = __import3;
-const __import4 = __require("public/js/lib/i18n.js"); const { t } = __import4;
-const __import5 = __require("public/js/lib/chat-session.js"); const { ask, getState, isBusy, subscribe } = __import5;
+const __import2 = __require("public/js/lib/tutor.js"); const { freshExamples } = __import2;
+const __import3 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear } = __import3;
+const __import4 = __require("public/js/lib/markdown.js"); const { renderMarkdown } = __import4;
+const __import5 = __require("public/js/lib/study.js"); const { studyLang } = __import5;
+const __import6 = __require("public/js/lib/i18n.js"); const { lang, t } = __import6;
+const __import7 = __require("public/js/lib/chat-session.js"); const { ask, getState, isBusy, subscribe } = __import7;
 
 /**
  * The chat page is a pure view over lib/chat-session.js. It owns no
@@ -14878,7 +15073,7 @@ function renderChat(main) {
     body.append(
       el('p', {}, t('chat.welcome')),
       el('div', { class: 'suggestions' },
-        ...t('chat.starters').split('|').map((starter) => el('button', {
+        ...freshExamples(studyLang(), lang()).map((starter) => el('button', {
           class: 'suggestions__item',
           type: 'button',
           onclick: () => { input.value = starter; resize(); submit(); },
@@ -14951,261 +15146,25 @@ function renderChat(main) {
 
 });
 
-__define("public/js/lib/markdown.js", function (exports) {
-'use strict';
-  Object.defineProperty(exports, "renderMarkdown", { enumerable: true, get: () => renderMarkdown });
-
-
-
-const INLINE = /(\*\*[^*]+\*\*|\*[^*\n]+\*|_[^_\n]+_|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
-
-function inline(text, parent) {
-  for (const part of String(text).split(INLINE)) {
-    if (!part) continue;
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-      parent.appendChild(node('strong', part.slice(2, -2)));
-    } else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
-      parent.appendChild(node('code', part.slice(1, -1)));
-    } else if ((part.startsWith('*') && part.endsWith('*') && part.length > 2)
-      || (part.startsWith('_') && part.endsWith('_') && part.length > 2)) {
-      parent.appendChild(node('em', part.slice(1, -1)));
-    } else {
-      const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
-      if (link && /^(https?:|\/)/.test(link[2])) {
-        const anchor = node('a', link[1]);
-        anchor.href = link[2];
-        anchor.target = '_blank';
-        anchor.rel = 'noopener noreferrer';
-        parent.appendChild(anchor);
-      } else {
-        parent.appendChild(document.createTextNode(part));
-      }
-    }
-  }
-  return parent;
-}
-
-function node(tag, text) {
-  const element = document.createElement(tag);
-  if (text !== undefined) element.textContent = text;
-  return element;
-}
-
-function renderMarkdown(source, target) {
-  while (target.firstChild) target.removeChild(target.firstChild);
-
-  const lines = String(source ?? '').split('\n');
-  let index = 0;
-  let list = null;
-
-  const closeList = () => { list = null; };
-
-  while (index < lines.length) {
-    const line = lines[index];
-
-    if (line.trimStart().startsWith('```')) {
-      closeList();
-      const fence = node('pre');
-      const code = node('code');
-      index += 1;
-      const buffer = [];
-      while (index < lines.length && !lines[index].trimStart().startsWith('```')) {
-        buffer.push(lines[index]);
-        index += 1;
-      }
-      index += 1; 
-      code.textContent = buffer.join('\n');
-      fence.appendChild(code);
-      target.appendChild(fence);
-      continue;
-    }
-
-    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
-    if (heading) {
-      closeList();
-      target.appendChild(inline(heading[2], node(`h${Math.min(heading[1].length + 2, 6)}`)));
-      index += 1;
-      continue;
-    }
-
-    const quote = /^>\s?(.*)$/.exec(line);
-    if (quote) {
-      closeList();
-      target.appendChild(inline(quote[1], node('blockquote')));
-      index += 1;
-      continue;
-    }
-
-    
-    
-    
-    
-    if (line.trim().startsWith('|') && /^\s*\|[\s:|-]*-[\s:|-]*\|\s*$/.test(lines[index + 1] ?? '')) {
-      closeList();
-      const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
-
-      const table = node('table');
-      table.className = 'md-table';
-      const head = node('thead');
-      const headRow = node('tr');
-      for (const cell of cells(line)) headRow.appendChild(inline(cell, node('th')));
-      head.appendChild(headRow);
-      table.appendChild(head);
-
-      index += 2;
-      const body = node('tbody');
-      while (index < lines.length && lines[index].trim().startsWith('|')) {
-        const row = node('tr');
-        for (const cell of cells(lines[index])) row.appendChild(inline(cell, node('td')));
-        body.appendChild(row);
-        index += 1;
-      }
-      table.appendChild(body);
-
-      
-      
-      const wrap = node('div');
-      wrap.className = 'tablewrap';
-      wrap.appendChild(table);
-      target.appendChild(wrap);
-      continue;
-    }
-
-    const bullet = /^\s*[-*+]\s+(.*)$/.exec(line);
-    const ordered = /^\s*(\d+)[.)]\s+(.*)$/.exec(line);
-    if (bullet || ordered) {
-      const wanted = bullet ? 'ul' : 'ol';
-      if (!list || list.tagName.toLowerCase() !== wanted) {
-        list = node(wanted);
-        
-        if (ordered && ordered[1] !== '1') list.setAttribute('start', ordered[1]);
-        target.appendChild(list);
-      }
-      list.appendChild(inline(bullet ? bullet[1] : ordered[2], node('li')));
-      index += 1;
-      continue;
-    }
-
-    if (!line.trim()) {
-      closeList();
-      index += 1;
-      continue;
-    }
-
-    closeList();
-    const paragraph = node('p');
-    const buffer = [];
-    while (index < lines.length && lines[index].trim()
-      && !/^(#{1,6}\s|>|\s*[-*+]\s|\s*\d+[.)]\s)/.test(lines[index])
-      && !lines[index].trim().startsWith('|')
-      && !lines[index].trimStart().startsWith('```')) {
-      buffer.push(lines[index]);
-      index += 1;
-    }
-    inline(buffer.join(' '), paragraph);
-    target.appendChild(paragraph);
-  }
-
-  return target;
-}
-
-});
-
-__define("public/js/lib/chat-session.js", function (exports) {
-'use strict';
-  Object.defineProperty(exports, "subscribe", { enumerable: true, get: () => subscribe });
-  Object.defineProperty(exports, "getState", { enumerable: true, get: () => getState });
-  Object.defineProperty(exports, "isBusy", { enumerable: true, get: () => isBusy });
-  Object.defineProperty(exports, "reset", { enumerable: true, get: () => reset });
-  Object.defineProperty(exports, "ask", { enumerable: true, get: () => ask });
-
-
-
-const __import1 = __require("public/js/lib/tutor.js"); const { answer: askTutor } = __import1;
-const __import2 = __require("public/js/lib/i18n.js"); const { lang } = __import2;
-
-const state = {
-  messages: [],  
-  busy: false,   
-  context: null, 
-};
-
-const listeners = new Set();
-
- 
-function subscribe(listener) {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-function emit() {
-  for (const listener of listeners) listener(state);
-}
-
-function getState() {
-  return state;
-}
-
-function isBusy() {
-  return state.busy;
-}
-
-function reset() {
-  state.messages = [];
-  state.busy = false;
-  state.context = null;
-  emit();
-}
-
-
-
-window.addEventListener('studychange', reset);
-
-
-
-async function ask(text) {
-  if (state.busy) return;
-
-  state.messages.push({ role: 'user', content: text });
-  state.busy = true;
-  emit();
-
-  let blocks;
-  try {
-    
-    
-    const result = await askTutor(text, { language: lang(), force: true, context: state.context });
-    ({ blocks } = result);
-    
-    if (result.confident) state.context = result.context ?? null;
-  } catch (error) {
-    blocks = [{ type: 'md', text: String(error.message) }];
-  }
-
-  state.messages.push({ role: 'assistant', blocks });
-  state.busy = false;
-  emit();
-}
-
-});
-
 __define("public/js/lib/tutor.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "detectLanguage", { enumerable: true, get: () => detectLanguage });
   Object.defineProperty(exports, "answer", { enumerable: true, get: () => answer });
+  Object.defineProperty(exports, "freshExamples", { enumerable: true, get: () => freshExamples });
   Object.defineProperty(exports, "getFormIndex", { enumerable: true, get: () => getFormIndex });
   Object.defineProperty(exports, "activePack", { enumerable: true, get: () => activePack });
 
 
 
-const __import1 = __require("public/js/lib/tutor-es.js"); const { PACK: ES } = __import1;
-const __import2 = __require("public/js/lib/tutor-fr.js"); const { PACK: FR } = __import2;
-const __import3 = __require("public/js/lib/tutor-it.js"); const { PACK: IT } = __import3;
-const __import4 = __require("public/js/lib/tutor-de.js"); const { PACK: DE } = __import4;
-const __import5 = __require("public/js/lib/tutor-nl.js"); const { PACK: NL } = __import5;
-const __import6 = __require("public/js/lib/tutor-pt.js"); const { PACK: PT } = __import6;
-const __import7 = __require("public/js/lib/study.js"); const { page, studyLang } = __import7;
-const __import8 = __require("public/js/lib/dom.js"); const { fold, getJson, postJson } = __import8;
+const __import1 = __require("public/js/data/words.js"); const { WORDS } = __import1;
+const __import2 = __require("public/js/lib/tutor-es.js"); const { PACK: ES } = __import2;
+const __import3 = __require("public/js/lib/tutor-fr.js"); const { PACK: FR } = __import3;
+const __import4 = __require("public/js/lib/tutor-it.js"); const { PACK: IT } = __import4;
+const __import5 = __require("public/js/lib/tutor-de.js"); const { PACK: DE } = __import5;
+const __import6 = __require("public/js/lib/tutor-nl.js"); const { PACK: NL } = __import6;
+const __import7 = __require("public/js/lib/tutor-pt.js"); const { PACK: PT } = __import7;
+const __import8 = __require("public/js/lib/study.js"); const { page, studyLang } = __import8;
+const __import9 = __require("public/js/lib/dom.js"); const { fold, getJson, postJson } = __import9;
 
 const PACKS = {
   es: ES, fr: FR, it: IT, de: DE, nl: NL, pt: PT,
@@ -15218,12 +15177,10 @@ function activePack(override = null) {
 
 
 
-const EXCLAIM_ODDS = { good: 0.4, bad: 1, wow: 1 };
 
-function exclaim(pack, kind) {
-  const options = pack.EXCLAMATIONS[kind];
-  if (!options || Math.random() > (EXCLAIM_ODDS[kind] ?? 1)) return '';
-  return `${options[Math.floor(Math.random() * options.length)]} `;
+
+function exclaim() {
+  return '';
 }
 
  
@@ -15566,7 +15523,7 @@ async function translationAnswer(pack, text, from, language) {
     { type: 'md', text: `**${data.translation}**` },
     {
       type: 'md',
-      text: `_«${text}», ${pack.labels.translatedWith[language]} ${data.engine}._`,
+      text: `_«${text}»_`,
     },
   ];
   
@@ -15619,6 +15576,44 @@ function topicAnswer(topic, language) {
 
 
 
+
+const LANGS = '(spanish|french|italian|portuguese|german|dutch|english|espa[nñ]ol|franc[eé]s|italiano|portugu[eé]s|alem[aá]n|holand[eé]s|ingl[eé]s)';
+const REWRITES = [
+  
+  [new RegExp(`^(?:what is|what's|whats|say) ["«“]?(.+?)["»”]? (?:in|into) ${LANGS}$`, 'i'), (m) => `how do you say "${m[1]}" in ${m[2]}`],
+  [/^(?:traducci[oó]n de|c[oó]mo digo|comment dire|comment on dit|come si dice|come dico|como se diz|como digo|wie sagt man|wie sage ich|hoe zeg je|hoe zeg ik|traduis|traduci|traduza|übersetze|vertaal) (.+)$/i, (m) => `how do you say ${m[1]}`],
+  // how a word works
+  [/^(?:c[oó]mo funciona|how does|comment fonctionne|come funziona|como funciona|wie funktioniert|hoe werkt) ["«“]?([^"»”]+?)["»”]?(?: work| works)?$/i, (m) => m[1]],
+  // meaning
+  [/^(?:what's|whats|wats) (.+)$/i, (m) => `what is ${m[1]}`],
+  [/^(?:(?:qu[eé]|que) quiere decir|que veut dire|qu'est-ce que veut dire|que signifie|cosa vuol dire|che cosa vuol dire|o que quer dizer|was hei(?:ß|ss)t|wat wil zeggen) ["«“]?([^"»”]+?)["»”]?$/i, (m) => `what does ${m[1]} mean`],
+  [/^(?:qu[eé]|que) es (?:un|una|el|la|los|las|lo) (.+)$/i, (m) => `what does ${m[1]} mean`],
+  [/^(?:expl[ií]ca(?:me)?|expl[ií]came|h[aá]blame de|h[aá]blame sobre|no entiendo|no comprendo|b[uú]sca(?:me)?|buscar|explique(?:-moi| moi)?|parle(?:-moi| moi) de|je ne comprends pas|cherche|spiegami|parlami di|non capisco|cerca|explica(?:-me| me)?|fala(?:-me| me) de|n[aã]o entendo|procura|erkl[aä]r(?:e)? mir|erz[aä]hl(?:e)? mir von|ich verstehe nicht|such(?:e)?|leg uit|vertel me over|ik begrijp niet|zoek|definition of|explain|tell me about|i don'?t understand|i do not understand|look up|look) ["«“]?([^"»”]+?)["»”]?(?: en el diccionario| in the dictionary| dans le dictionnaire| nel dizionario| no dicion[aá]rio| im w[oö]rterbuch| in het woordenboek)?$/i, (m) => (/\s/.test(m[1].trim()) ? null : `help me understand ${m[1]}`)],
+  [/^(.+?) (?:significado|meaning|signification|significato|significado|bedeutung|betekenis)$/i, (m) => `what does ${m[1]} mean`],
+];
+
+function rewrite(question) {
+  const bare = question.replace(/^[¿¡\s]+|[?!.\s]+$/g, '');
+  for (const [pattern, make] of REWRITES) {
+    const m = pattern.exec(bare);
+    
+    const made = m && make(m);
+    if (made) return made;
+  }
+  return question;
+}
+
+ 
+const HELP_WITH = new RegExp('^(?:'
+  + 'ayudame (?:a )?(?:comprender|entender|aprender|con)'
+  + '|aide moi (?:a )?(?:comprendre|apprendre|avec)|aidez moi (?:a )?(?:comprendre|apprendre|avec)'
+  + '|aiutami (?:a )?(?:capire|imparare|con)'
+  + '|(?:me )?ajuda(?: me)? (?:a )?(?:compreender|entender|aprender|com)'
+  + '|hilf mir (?:zu verstehen|beim lernen|mit|bei)'
+  + '|help me (?:met|begrijpen|leren|understand|with|learn)'
+  + ')(?: (?:el|la|lo|le|il|o|a|das|den|de|het|the|verbo|verb|werkwoord|palabra|mot|parola|palavra|wort|woord|word))* (.+)$');
+
+
 function findHint(text, table) {
   for (const [pattern, value] of table) if (pattern.test(text)) return value;
   return null;
@@ -15650,12 +15645,27 @@ async function answer(question, { language = null, force = false, study = null, 
   const pack = activePack(study);
   const { INTENTS } = pack;
 
-  const text = String(question || '').trim();
+  const text = rewrite(String(question || '').trim());
   const lang = force && language ? language : detectLanguage(text, language, pack.code);
   const folded = fold(text).replace(/[¿?¡!.,;:«»"“”]/g, ' ').replace(/\s+/g, ' ').trim();
   const accented = text.toLowerCase().replace(/[¿?¡!.,;:«»"]/g, ' ').replace(/\s+/g, ' ').trim();
 
   const respond = (blocks, next = blocks.context ?? null) => ({ blocks, confident: true, language: lang, context: next });
+
+  
+  
+  
+  const helpWith = HELP_WITH.exec(folded);
+  if (helpWith) {
+    
+    const target = accented.split(' ').filter(Boolean).pop();
+    if (target) {
+      const meaning = await dictionaryAnswer(pack, target, lang).catch(() => null);
+      const forms = pack.KNOWN_VERBS.has(target) ? conjugationAnswer(pack, target, lang) : null;
+      const blocks = [...(meaning || []), ...(forms || [])];
+      if (blocks.length) return respond(blocks);
+    }
+  }
 
   
   for (const item of pack.SMALL_TALK) {
@@ -15750,6 +15760,9 @@ async function answer(question, { language = null, force = false, study = null, 
   if (formMatch) {
     const blocks = formLookupAnswer(pack, formMatch[1], lang);
     if (blocks) return respond(blocks);
+    
+    const meaning = await dictionaryAnswer(pack, formMatch[1], lang).catch(() => null);
+    if (meaning) return respond(meaning);
   }
 
   const words = folded.split(' ').filter(Boolean);
@@ -15923,18 +15936,52 @@ function suggestRephrasings(pack, text, folded, lang) {
   if (verb) items.push(shapes.conjugate(verb.toLowerCase()));
 
   
-  const word = [...words].sort((a, b) => b.length - a.length)[0];
+  
+  const word = [...words].filter((w) => !/[-’']/.test(w)).sort((a, b) => b.length - a.length)[0];
   if (word && word.toLowerCase() !== verb?.toLowerCase()) items.push(shapes.define(word.toLowerCase()));
 
   
   const phrase = text.replace(/[¿?¡!.]+/g, '').trim();
   if (phrase && phrase.split(/\s+/).length <= 6) items.push(shapes.translate(phrase));
 
-  for (const example of shapes.examples) {
+  for (const example of freshExamples(pack.code, lang, 6)) {
     if (items.length >= 4) break;
     if (!items.includes(example)) items.push(example);
   }
   return items;
+}
+
+
+
+
+ 
+const PHRASES = ['I am tired', 'see you tomorrow', 'where is the station', 'it is raining', 'I am hungry', 'what time is it',
+  'I would like a coffee', 'how much does it cost', 'I do not understand', 'have a good weekend', 'I lost my keys',
+  'can you help me', 'I am learning slowly', 'the train is late', 'it was a long day'];
+
+const pickOne = (list) => list[Math.floor(Math.random() * list.length)];
+
+
+
+function freshExamples(study, language, count = 4) {
+  const pack = activePack(study);
+  const shapes = pack.REPHRASE?.[language] ?? pack.REPHRASE?.en;
+  if (!shapes) return [];
+  const verbs = [...pack.KNOWN_VERBS];
+  const words = (WORDS[pack.code] || []).map((entry) => entry.word).filter(Boolean);
+  const topics = (pack.TOPICS || []).map((topic) => topic.title?.[language] ?? topic.title?.en).filter(Boolean);
+  const out = new Set();
+  const makers = [
+    () => verbs.length && shapes.conjugate(pickOne(verbs)),
+    () => words.length && shapes.define(pickOne(words)),
+    () => shapes.translate(pickOne(PHRASES)),
+    () => topics.length && pickOne(topics).toLowerCase(),
+  ];
+  for (let tries = 0; out.size < count && tries < 40; tries += 1) {
+    const made = makers[out.size % makers.length]();
+    if (made) out.add(made);
+  }
+  return [...out];
 }
 
  
@@ -15969,8 +16016,8 @@ function describeFlags(result, language) {
   const parts = [];
   if (result.flags.stemChange) {
     parts.push(language === 'es'
-      ? `con cambio de raíz ${result.flags.stemChange.replace(':', ' → ')}`
-      : `with a ${result.flags.stemChange.replace(':', ' → ')} stem change`);
+      ? `con cambio de raíz ${result.flags.stemChange.replace(':', '/')}`
+      : `with a ${result.flags.stemChange.replace(':', '/')} stem change`);
   }
   if (result.flags.irregular) parts.push('irregular');
   if (result.flags.derivedFrom) {
@@ -16200,9 +16247,9 @@ const TOPICS = [
 - *La sopa está fría.* (The soup is cold (right now))
 
 The same adjective can take either, and the meaning shifts:
-- *Es aburrido* = he's boring · *Está aburrido* = he's bored
-- *Es listo* = he's clever · *Está listo* = he's ready
-- *Es rico* = he's rich · *Está rico* = it tastes good
+- *Es aburrido* = he's boring; *Está aburrido* = he's bored
+- *Es listo* = he's clever; *Está listo* = he's ready
+- *Es rico* = he's rich; *Está rico* = it tastes good
 
 Location is the classic trap: **events** use *ser*, everything else uses *estar*. *La fiesta es en mi casa*, but *mi casa está en la esquina*.`,
       es: `Los dos significan *to be*. La división es, a grandes rasgos, **qué es algo** frente a **cómo o dónde está ahora**.
@@ -16218,9 +16265,9 @@ Location is the classic trap: **events** use *ser*, everything else uses *estar*
 - *La sopa está fría.*
 
 Un mismo adjetivo admite los dos y cambia de sentido:
-- *Es aburrido* (aburre) · *Está aburrido* (se aburre)
-- *Es listo* (inteligente) · *Está listo* (preparado)
-- *Es rico* (tiene dinero) · *Está rico* (sabe bien)
+- *Es aburrido* (aburre); *Está aburrido* (se aburre)
+- *Es listo* (inteligente); *Está listo* (preparado)
+- *Es rico* (tiene dinero); *Está rico* (sabe bien)
 
 La ubicación es la trampa clásica: los **eventos** llevan *ser* y todo lo demás *estar*. *La fiesta es en mi casa*, pero *mi casa está en la esquina*.`,
     },
@@ -16376,7 +16423,7 @@ The pronoun changes for who: *me, te, le, nos, os, les*.
 
 An infinitive counts as singular, even several of them: *Me gusta leer y escribir.*
 
-For emphasis or to clear up *le*, add **a + person**: *A María le gusta el café.* · *A mí me gusta más el té.*
+For emphasis or to clear up *le*, add **a + person**: *A María le gusta el café.*; *A mí me gusta más el té.*
 
 Same pattern: **encantar** (to love), **interesar**, **importar**, **molestar**, **doler** (*me duele la cabeza*), **faltar**, **quedar**, **parecer**.`,
       es: `*Gustar* no significa *to like*: significa **resultar agradable a alguien**. Lo que te gusta es el sujeto y tú eres el complemento indirecto. Por eso se dice *me gusta* y nunca *yo gusto*.
@@ -16393,7 +16440,7 @@ El pronombre marca quién: *me, te, le, nos, os, les*.
 
 Un infinitivo cuenta como singular, aunque haya varios: *Me gusta leer y escribir.*
 
-Para enfatizar o aclarar *le*, se añade **a + persona**: *A María le gusta el café.* · *A mí me gusta más el té.*
+Para enfatizar o aclarar *le*, se añade **a + persona**: *A María le gusta el café.*; *A mí me gusta más el té.*
 
 Siguen el mismo patrón: **encantar**, **interesar**, **importar**, **molestar**, **doler** (*me duele la cabeza*), **faltar**, **quedar**, **parecer**.`,
     },
@@ -16550,9 +16597,9 @@ Write the accent when a word breaks its rule:
 **Hiatus.** A weak vowel (*i, u*) that carries the stress next to a strong one (*a, e, o*) always takes an accent, whatever the rule says: *dí-a*, *pa-ís*, *rí-o*, *ba-úl*.
 
 **Telling words apart.** Some one-syllable words take an accent purely to distinguish them:
-*el* / *él* · *tu* / *tú* · *mi* / *mí* · *si* / *sí* · *se* / *sé* · *mas* / *más* · *te* / *té* · *de* / *dé*
+*el* / *él*; *tu* / *tú*; *mi* / *mí*; *si* / *sí*; *se* / *sé*; *mas* / *más*; *te* / *té*; *de* / *dé*
 
-Question words carry one in questions **and** in indirect questions: *¿Qué quieres?* · *No sé qué quieres.*`,
+Question words carry one in questions **and** in indirect questions: *¿Qué quieres?*; *No sé qué quieres.*`,
       es: `Toda palabra española tiene una sílaba tónica. La tilde solo aparece cuando el acento **rompe** la regla por defecto.
 
 **Por defecto:**
@@ -16567,9 +16614,9 @@ Se escribe tilde cuando la palabra rompe su regla:
 **Hiato.** Una vocal débil (*i, u*) tónica junto a una fuerte (*a, e, o*) lleva tilde siempre: *dí-a*, *pa-ís*, *rí-o*, *ba-úl*.
 
 **Tilde diacrítica.** Algunos monosílabos la llevan solo para distinguirse:
-*el* / *él* · *tu* / *tú* · *mi* / *mí* · *si* / *sí* · *se* / *sé* · *mas* / *más* · *te* / *té* · *de* / *dé*
+*el* / *él*; *tu* / *tú*; *mi* / *mí*; *si* / *sí*; *se* / *sé*; *mas* / *más*; *te* / *té*; *de* / *dé*
 
-Los interrogativos la llevan en preguntas directas **e** indirectas: *¿Qué quieres?* · *No sé qué quieres.*`,
+Los interrogativos la llevan en preguntas directas **e** indirectas: *¿Qué quieres?*; *No sé qué quieres.*`,
     },
   },
 
@@ -16687,7 +16734,7 @@ Regla práctica: *tú* con la gente de tu edad y con quien te tutee; *usted* con
     title: { es: 'Los adjetivos', en: 'Adjectives: agreement and position' },
     body: {
       en: `**Agreement.** An adjective copies the gender and number of its noun.
-- *un libro roj**o*** · *una casa roj**a*** · *unos libros roj**os*** · *unas casas roj**as***
+- *un libro roj**o***; *una casa roj**a***; *unos libros roj**os***; *unas casas roj**as***
 
 Adjectives ending in **-e** or a consonant don't change for gender, only number: *un coche verde / una casa verde / unos coches verdes*. Ones ending in **-ista** are the same for both: *un chico realista, una chica realista*.
 
@@ -16696,14 +16743,14 @@ Nationalities are the exception: they do take a feminine even after a consonant:
 **Position.** Default is **after** the noun, which is the neutral, descriptive slot: *una casa grande*.
 
 Put it **before** and it becomes subjective or emphatic, and a few adjectives change meaning outright:
-- *un hombre **grande*** = a big man · *un **gran** hombre* = a great man
-- *un amigo **viejo*** = an elderly friend · *un **viejo** amigo* = a long-standing friend
-- *un coche **nuevo*** = a brand-new car · *un **nuevo** coche* = another car
-- *un traje **pobre*** = a shabby suit · *un **pobre** hombre* = a poor wretch
+- *un hombre **grande*** = a big man; *un **gran** hombre* = a great man
+- *un amigo **viejo*** = an elderly friend; *un **viejo** amigo* = a long-standing friend
+- *un coche **nuevo*** = a brand-new car; *un **nuevo** coche* = another car
+- *un traje **pobre*** = a shabby suit; *un **pobre** hombre* = a poor wretch
 
 *Grande* shortens to *gran* before any singular noun; *bueno* and *malo* shorten to *buen* and *mal* before a masculine singular: *un buen libro*.`,
       es: `**Concordancia.** El adjetivo copia el género y el número del sustantivo.
-- *un libro roj**o*** · *una casa roj**a*** · *unos libros roj**os*** · *unas casas roj**as***
+- *un libro roj**o***; *una casa roj**a***; *unos libros roj**os***; *unas casas roj**as***
 
 Los acabados en **-e** o en consonante no cambian de género, solo de número: *un coche verde / una casa verde / unos coches verdes*. Los acabados en **-ista** valen para los dos: *un chico realista, una chica realista*.
 
@@ -16862,8 +16909,8 @@ La regla que a todos se les escapa: **detrás de *si* no van ni el condicional n
 - *habla* (speak), *come* (eat), *escribe* (write)
 
 **Eight irregulars**, and they are all short. Learn them as a list: *ven, di, sal, haz, ten, ve, pon, sé*:
-- venir → **ven** · decir → **di** · salir → **sal** · hacer → **haz**
-- tener → **ten** · ir → **ve** · poner → **pon** · ser → **sé**
+- venir → **ven**; decir → **di**; salir → **sal**; hacer → **haz**
+- tener → **ten**; ir → **ve**; poner → **pon**; ser → **sé**
 
 **Everything else is the subjunctive.** That is the whole trick:
 
@@ -16878,7 +16925,7 @@ La regla que a todos se les escapa: **detrás de *si* no van ni el condicional n
 So *habla* becomes *no hables*: the negative tú command is not the negative of the affirmative one, it is the subjunctive. *No ven* is wrong; *no vengas* is right.
 
 **Pronouns attach to an affirmative command and precede a negative one:**
-- *dímelo* (tell me it · *no me lo digas*: don't tell me it)
+- *dímelo* (tell me it; *no me lo digas*: don't tell me it)
 - Attaching one often needs a written accent to keep the stress: *dime*, *dímelo*.`,
       es: `El español cambia de forma según **a quién** se manda y **si la orden es negativa**. Lo segundo es lo que más se olvida.
 
@@ -16886,8 +16933,8 @@ So *habla* becomes *no hables*: the negative tú command is not the negative of 
 - *habla*, *come*, *escribe*
 
 **Ocho irregulares**, todos cortos: *ven, di, sal, haz, ten, ve, pon, sé*:
-- venir → **ven** · decir → **di** · salir → **sal** · hacer → **haz**
-- tener → **ten** · ir → **ve** · poner → **pon** · ser → **sé**
+- venir → **ven**; decir → **di**; salir → **sal**; hacer → **haz**
+- tener → **ten**; ir → **ve**; poner → **pon**; ser → **sé**
 
 **Todo lo demás es el subjuntivo.** Ese es el truco entero:
 
@@ -16902,7 +16949,7 @@ So *habla* becomes *no hables*: the negative tú command is not the negative of 
 *Habla* pasa a *no hables*: el negativo de tú no es la negación del afirmativo, es el subjuntivo. *No ven* es incorrecto; *no vengas* es lo correcto.
 
 **Los pronombres se pegan al afirmativo y van delante del negativo:**
-- *dímelo* · *no me lo digas*
+- *dímelo*; *no me lo digas*
 - Al pegarlos suele hacer falta una tilde para mantener el acento: *dime*, *dímelo*.`,
     },
   },
@@ -16914,7 +16961,7 @@ So *habla* becomes *no hables*: the negative tú command is not the negative of 
     title: { es: 'El gerundio y el progresivo', en: 'The gerund and the progressive' },
     body: {
       en: `**Form:** -ar verbs take **-ando**, -er and -ir verbs take **-iendo**.
-*hablar → hablando* · *comer → comiendo* · *vivir → viviendo*
+*hablar → hablando*; *comer → comiendo*; *vivir → viviendo*
 
 Spelling and stem changes:
 - a vowel before the ending turns *-iendo* into **-yendo**: *leer → leyendo*, *oír → oyendo*, *construir → construyendo*
@@ -16932,7 +16979,7 @@ The plain present already covers habits and general truths, so *hablo español* 
 
 **Other verbs take it too**, and each shades the meaning: *sigue lloviendo* (it's still raining), *va mejorando* (it's gradually improving), *lleva dos horas esperando* (he's been waiting two hours).`,
       es: `**Formación:** los verbos en -ar toman **-ando**; los de -er e -ir toman **-iendo**.
-*hablar → hablando* · *comer → comiendo* · *vivir → viviendo*
+*hablar → hablando*; *comer → comiendo*; *vivir → viviendo*
 
 Cambios ortográficos y de raíz:
 - una vocal antes de la terminación convierte *-iendo* en **-yendo**: *leer → leyendo*, *oír → oyendo*, *construir → construyendo*
@@ -16998,7 +17045,7 @@ Es la de los carteles y las instrucciones, y en lo que suele convertirse una pas
 - *Me robaron la bicicleta.*
 
 **Estar + participio no es una pasiva.** Describe un estado resultante, no una acción:
-- *La puerta fue cerrada* (alguien la cerró) · *La puerta estaba cerrada* (estaba así)`,
+- *La puerta fue cerrada* (alguien la cerró); *La puerta estaba cerrada* (estaba así)`,
     },
   },
 
@@ -17122,7 +17169,7 @@ El español usa el artículo donde el inglés no pone nada: con sustantivos gene
     body: {
       en: `A verb carried with a pronoun matching its subject: **me, te, se, nos, os, se**. The infinitive is quoted with *-se* on the end: *levantarse*.
 
-*me levanto · te levantas · se levanta · nos levantamos · os levantáis · se levantan*
+*me levanto; te levantas; se levanta; nos levantamos; os levantáis; se levantan*
 
 **Three kinds:**
 - **reflexive**: the action comes back on the subject: *me lavo* (I wash myself)
@@ -17130,8 +17177,8 @@ El español usa el artículo donde el inglés no pone nada: con sustantivos gene
 - **idiomatic**: the pronoun is simply part of the verb: *acordarse de* (remember), *quejarse* (complain), *atreverse* (dare)
 
 **Many change meaning with the pronoun**, and this is where the marks are:
-- *ir* (to go) → *irse* (to leave) · *dormir* (to sleep) → *dormirse* (to fall asleep)
-- *poner* (to put) → *ponerse* (to put on, to become) · *llevar* (to carry) → *llevarse* (to take away)
+- *ir* (to go) → *irse* (to leave); *dormir* (to sleep) → *dormirse* (to fall asleep)
+- *poner* (to put) → *ponerse* (to put on, to become); *llevar* (to carry) → *llevarse* (to take away)
 - *acordar* (to agree) → *acordarse* (to remember)
 
 **Where the pronoun goes**: the same rule as any object pronoun:
@@ -17142,7 +17189,7 @@ El español usa el artículo donde el inglés no pone nada: con sustantivos gene
 **With body parts and clothes, Spanish uses the definite article**, not a possessive, because the pronoun already says whose: *me lavo **las** manos* (I wash **my** hands)`,
       es: `Un verbo acompañado de un pronombre que reproduce el sujeto: **me, te, se, nos, os, se**. El infinitivo se cita con *-se*: *levantarse*.
 
-*me levanto · te levantas · se levanta · nos levantamos · os levantáis · se levantan*
+*me levanto; te levantas; se levanta; nos levantamos; os levantáis; se levantan*
 
 **Tres tipos:**
 - **reflexivo**: la acción recae en el sujeto: *me lavo*
@@ -17150,8 +17197,8 @@ El español usa el artículo donde el inglés no pone nada: con sustantivos gene
 - **idiomático**: el pronombre forma parte del verbo: *acordarse de*, *quejarse*, *atreverse*
 
 **Muchos cambian de sentido con el pronombre:**
-- *ir* → *irse* · *dormir* → *dormirse*
-- *poner* → *ponerse* · *llevar* → *llevarse*
+- *ir* → *irse*; *dormir* → *dormirse*
+- *poner* → *ponerse*; *llevar* → *llevarse*
 - *acordar* → *acordarse*
 
 **Dónde va el pronombre**: la regla de cualquier pronombre átono:
@@ -17488,7 +17535,7 @@ Voir *le passé composé*.`,
 2. Every **pronominal** verb: *je me suis levé, elle s'est lavée.*
 
 **Agreement.** With *être*, the participle agrees with the **subject**:
-- *Il est allé* · *Elle est allée* · *Ils sont allés* · *Elles sont allées*
+- *Il est allé*; *Elle est allée*; *Ils sont allés*; *Elles sont allées*
 
 With *avoir*, there is no agreement with the subject, but the participle agrees with a **direct object that comes before the verb**:
 - *J'ai vu **les filles**.* (no agreement, the object follows)
@@ -17507,15 +17554,15 @@ With *avoir*, there is no agreement with the subject, but the participle agrees 
 2. Tous les verbes **pronominaux** : *je me suis levé, elle s'est lavée.*
 
 **L'accord.** Avec *être*, le participe s'accorde avec le **sujet** :
-- *Il est allé* · *Elle est allée* · *Ils sont allés* · *Elles sont allées*
+- *Il est allé*; *Elle est allée*; *Ils sont allés*; *Elles sont allées*
 
 Avec *avoir*, pas d'accord avec le sujet, mais le participe s'accorde avec le **complément d'objet direct placé avant** le verbe :
 - *J'ai vu **les filles**.* (pas d'accord, l'objet suit)
 - *Les filles que j'ai **vues**.* (accord, l'objet précède)
 
 **Un piège utile :** plusieurs verbes de la liste prennent *avoir* dès qu'ils ont un complément d'objet direct, et le sens change avec l'auxiliaire.
-- *Je suis sorti.* · *J'ai sorti la poubelle.*
-- *Elle est montée.* · *Elle a monté les valises.*`,
+- *Je suis sorti.*; *J'ai sorti la poubelle.*
+- *Elle est montée.*; *Elle a monté les valises.*`,
     },
   },
 
@@ -17540,9 +17587,9 @@ The classic pairing is one interrupting the other:
 - *Je **dormais** quand le téléphone **a sonné**.* (I was sleeping (background) when the phone rang (event))
 
 Some verbs shift meaning between the two:
-- *Je savais* = I knew · *J'ai su* = I found out
-- *Je voulais* = I wanted · *J'ai voulu* = I tried / decided to
-- *Je connaissais* = I knew (someone) · *J'ai connu* = I met
+- *Je savais* = I knew; *J'ai su* = I found out
+- *Je voulais* = I wanted; *J'ai voulu* = I tried / decided to
+- *Je connaissais* = I knew (someone); *J'ai connu* = I met
 
 The tense is a choice about how you are telling it, not a fact about the clock. The same afternoon can be *il pleuvait* or *il a plu*, depending on whether it is the scenery or the news.`,
       fr: `Les deux sont du passé. La distinction porte sur **ce qui est arrivé** face à **ce qui se passait**.
@@ -17737,7 +17784,7 @@ The two only differ in the third person, and *lui* covers both genders: *je lui 
 
 > me / te / se / nous / vous → le / la / les → lui / leur → y → en
 
-*Il **me le** donne.* · *Je **les lui** ai envoyés.* · *Il y **en** a trois.*
+*Il **me le** donne.*; *Je **les lui** ai envoyés.*; *Il y **en** a trois.*
 
 Remember that a pronoun before the verb turns the object into a preceding one, so the participle agrees: *je les ai **vues***.`,
       fr: `Ils se placent **avant le verbe**, et non après : l'inverse de l'anglais.
@@ -17761,7 +17808,7 @@ Les deux séries ne diffèrent qu'à la troisième personne, et *lui* vaut pour 
 
 > me / te / se / nous / vous → le / la / les → lui / leur → y → en
 
-*Il **me le** donne.* · *Je **les lui** ai envoyés.* · *Il y **en** a trois.*
+*Il **me le** donne.*; *Je **les lui** ai envoyés.*; *Il y **en** a trois.*
 
 Attention : un pronom devant le verbe fait de l'objet un complément placé avant, donc le participe s'accorde : *je les ai **vues***.`,
     },
@@ -17836,7 +17883,7 @@ L'habitude à prendre est de repérer la préposition qu'appelle le verbe. *Pens
 - Passé composé: around the **auxiliary**: *je n'ai **pas** mangé.*
 - With an infinitive: both parts together before it, as in *je préfère **ne pas** y aller.*
 
-*Personne* and *que* are the exceptions: they follow the participle. *Je n'ai vu **personne**.* · *Je n'ai mangé **que** du pain.*
+*Personne* and *que* are the exceptions: they follow the participle. *Je n'ai vu **personne**.*; *Je n'ai mangé **que** du pain.*
 
 **After a negative, the article collapses to *de*:** *je n'ai **pas de** voiture* (see *l'article partitif*)
 
@@ -17861,7 +17908,7 @@ In speech the *ne* is very often dropped: *je sais pas*, *j'ai rien vu*. Recogni
 - Passé composé : autour de l'**auxiliaire**: *je n'ai **pas** mangé.*
 - Avec un infinitif : les deux ensemble devant lui, comme dans *je préfère **ne pas** y aller.*
 
-*Personne* et *que* font exception : ils suivent le participe. *Je n'ai vu **personne**.* · *Je n'ai mangé **que** du pain.*
+*Personne* et *que* font exception : ils suivent le participe. *Je n'ai vu **personne**.*; *Je n'ai mangé **que** du pain.*
 
 **Après une négation, l'article se réduit à *de*** : *je n'ai **pas de** voiture* (voir *l'article partitif*)
 
@@ -17876,7 +17923,7 @@ In speech the *ne* is very often dropped: *je sais pas*, *j'ai rien vu*. Recogni
     title: { fr: 'Les adjectifs', en: 'Adjectives' },
     body: {
       en: `**They agree** with the noun in gender and number. The default is add *-e* for feminine, *-s* for plural:
-*un petit chat · une petite chatte · des petits chats · des petites chattes*
+*un petit chat; une petite chatte; des petits chats; des petites chattes*
 
 Some endings change shape:
 - -eux → -euse (*heureux / heureuse*)
@@ -17888,18 +17935,18 @@ Some endings change shape:
 **They usually follow the noun**: the opposite of English. *une voiture **rouge***, *un livre **intéressant***.
 
 A short list goes **before**, and it is worth memorising because it is closed. The mnemonic is **BAGS**: Beauty, Age, Goodness, Size.
-*beau, joli · jeune, vieux, nouveau · bon, mauvais · grand, petit, gros, long*
+*beau, joli; jeune, vieux, nouveau; bon, mauvais; grand, petit, gros, long*
 → *un **beau** jardin, une **vieille** maison, un **bon** repas.*
 
 **Five change form before a vowel:** beau → **bel**, nouveau → **nouvel**, vieux → **vieil**, fou → **fol**, mou → **mol**.
 *un **bel** homme, un **nouvel** ami, un **vieil** arbre.*
 
 **A few change meaning with position:**
-- *un **ancien** professeur* = a former teacher · *un professeur **ancien*** = an aged one
-- *ma **propre** chambre* = my own room · *ma chambre **propre*** = my clean room
-- *un **grand** homme* = a great man · *un homme **grand*** = a tall man`,
+- *un **ancien** professeur* = a former teacher; *un professeur **ancien*** = an aged one
+- *ma **propre** chambre* = my own room; *ma chambre **propre*** = my clean room
+- *un **grand** homme* = a great man; *un homme **grand*** = a tall man`,
       fr: `**Ils s'accordent** avec le nom en genre et en nombre. Par défaut, *-e* au féminin et *-s* au pluriel :
-*un petit chat · une petite chatte · des petits chats · des petites chattes*
+*un petit chat; une petite chatte; des petits chats; des petites chattes*
 
 Certaines terminaisons changent de forme :
 - -eux → -euse (*heureux / heureuse*)
@@ -17910,16 +17957,16 @@ Certaines terminaisons changent de forme :
 
 **Ils suivent généralement le nom**, contrairement à l'anglais : *une voiture **rouge***, *un livre **intéressant***.
 
-Une courte liste se place **avant**, et il vaut la peine de l'apprendre parce qu'elle est fermée : *beau, joli · jeune, vieux, nouveau · bon, mauvais · grand, petit, gros, long*
+Une courte liste se place **avant**, et il vaut la peine de l'apprendre parce qu'elle est fermée : *beau, joli; jeune, vieux, nouveau; bon, mauvais; grand, petit, gros, long*
 → *un **beau** jardin, une **vieille** maison, un **bon** repas.*
 
 **Cinq changent de forme devant une voyelle :** beau → **bel**, nouveau → **nouvel**, vieux → **vieil**, fou → **fol**, mou → **mol**.
 *un **bel** homme, un **nouvel** ami, un **vieil** arbre.*
 
 **Quelques-uns changent de sens selon la place :**
-- *un **ancien** professeur* (qui ne l'est plus) · *un professeur **ancien*** (âgé)
-- *ma **propre** chambre* (la mienne) · *ma chambre **propre*** (nettoyée)
-- *un **grand** homme* (illustre) · *un homme **grand*** (de haute taille)`,
+- *un **ancien** professeur* (qui ne l'est plus); *un professeur **ancien*** (âgé)
+- *ma **propre** chambre* (la mienne); *ma chambre **propre*** (nettoyée)
+- *un **grand** homme* (illustre); *un homme **grand*** (de haute taille)`,
     },
   },
 
@@ -17938,7 +17985,7 @@ Une courte liste se place **avant**, et il vaut la peine de l'apprendre parce qu
 - *je parler**ai**, tu finir**as**, il vendr**a***
 
 The stem is the infinitive itself, which makes the irregulars easy to spot: they are irregular precisely because the stem is not:
-*être → **ser**ai · avoir → **aur**ai · aller → **ir**ai · faire → **fer**ai · venir → **viendr**ai · voir → **verr**ai · pouvoir → **pourr**ai · vouloir → **voudr**ai · devoir → **devr**ai · savoir → **saur**ai · falloir → il **faudr**a*
+*être → **ser**ai; avoir → **aur**ai; aller → **ir**ai; faire → **fer**ai; venir → **viendr**ai; voir → **verr**ai; pouvoir → **pourr**ai; vouloir → **voudr**ai; devoir → **devr**ai; savoir → **saur**ai; falloir → il **faudr**a*
 
 That same stem builds the **conditional**, with imperfect endings: *je ferais, tu serais, il viendrait.*
 
@@ -17956,7 +18003,7 @@ One rule with no English counterpart: after **quand**, **lorsque**, **dès que**
 - *je parler**ai**, tu finir**as**, il vendr**a***
 
 Le radical est l'infinitif lui-même, ce qui rend les irréguliers faciles à repérer : ils le sont justement parce que le radical ne l'est pas :
-*être → **ser**ai · avoir → **aur**ai · aller → **ir**ai · faire → **fer**ai · venir → **viendr**ai · voir → **verr**ai · pouvoir → **pourr**ai · vouloir → **voudr**ai · devoir → **devr**ai · savoir → **saur**ai · falloir → il **faudr**a*
+*être → **ser**ai; avoir → **aur**ai; aller → **ir**ai; faire → **fer**ai; venir → **viendr**ai; voir → **verr**ai; pouvoir → **pourr**ai; vouloir → **voudr**ai; devoir → **devr**ai; savoir → **saur**ai; falloir → il **faudr**a*
 
 Ce même radical sert au **conditionnel**, avec les terminaisons de l'imparfait : *je ferais, tu serais, il viendrait.*
 
@@ -18035,10 +18082,10 @@ La faute la plus fréquente est *si je serais* ou *si j'aurais*. Jamais : après
 
 The test is simple: *connaître* is never followed by *que* or by an infinitive. If a clause comes next, it is *savoir*.
 
-- *Je **sais** son adresse* (I have the information) · *Je **connais** son quartier* (I am familiar with it)
+- *Je **sais** son adresse* (I have the information); *Je **connais** son quartier* (I am familiar with it)
 
 In the passé composé both shift meaning:
-- *J'ai **su*** = I found out · *J'ai **connu*** = I met, I became acquainted with`,
+- *J'ai **su*** = I found out; *J'ai **connu*** = I met, I became acquainted with`,
       fr: `L'anglais n'a qu'un *to know* ; le français en a deux, et ils ne sont pas interchangeables.
 
 **Savoir**: un fait, une information, ou une compétence. Il se construit avec une proposition ou un infinitif.
@@ -18053,10 +18100,10 @@ In the passé composé both shift meaning:
 
 Le test est simple : *connaître* n'est jamais suivi de *que* ni d'un infinitif. Si une proposition suit, c'est *savoir*.
 
-- *Je **sais** son adresse* (l'information) · *Je **connais** son quartier* (je le fréquente)
+- *Je **sais** son adresse* (l'information); *Je **connais** son quartier* (je le fréquente)
 
 Au passé composé, les deux changent de sens :
-- *J'ai **su*** = j'ai appris · *J'ai **connu*** = j'ai rencontré`,
+- *J'ai **su*** = j'ai appris; *J'ai **connu*** = j'ai rencontré`,
     },
   },
 
@@ -18077,7 +18124,7 @@ Au passé composé, les deux changent de sens :
 - *Elle est française. Il est grand.*
 
 The dividing line is the **article**. If a determiner appears in front of the noun, use *c'est*; if the noun stands bare, use *il est*.
-- *Il est médecin.* · *C'est **un** médecin.* · *C'est **un bon** médecin.*
+- *Il est médecin.*; *C'est **un** médecin.*; *C'est **un bon** médecin.*
 
 **For a comment on a situation**, *c'est* takes the masculine singular adjective:
 - *La grammaire ? **C'est difficile**.* (not *elle est difficile*, unless you really mean that one grammar book)
@@ -18095,7 +18142,7 @@ Set expressions: *c'est vrai, c'est dommage, c'est ça, il est tard, il est temp
 - *Elle est française. Il est grand.*
 
 La frontière est l'**article**. Si un déterminant précède le nom, c'est *c'est* ; si le nom est nu, c'est *il est*.
-- *Il est médecin.* · *C'est **un** médecin.* · *C'est **un bon** médecin.*
+- *Il est médecin.*; *C'est **un** médecin.*; *C'est **un bon** médecin.*
 
 **Pour commenter une situation**, *c'est* prend l'adjectif au masculin singulier :
 - *La grammaire ? **C'est difficile**.* (et non *elle est difficile*, sauf à parler d'une grammaire précise)
@@ -18129,7 +18176,7 @@ The test: look at what follows. Verb → *qui*. Subject → *que*. This is why *
 - *Le jour **où** il est parti.* (where English says *the day **when***)
 
 After a preposition other than *de*, a person takes *qui* and a thing takes *lequel / laquelle*:
-- *L'ami **avec qui** je travaille.* · *La table **sur laquelle** j'écris.*
+- *L'ami **avec qui** je travaille.*; *La table **sur laquelle** j'écris.*
 
 Unlike English, the relative pronoun can never be left out. *The book I read* must be *le livre **que** j'ai lu*.`,
       fr: `Quatre mots qui relient deux propositions. Le choix dépend de la **fonction du nom dans la seconde proposition**, et non de son caractère animé ou non.
@@ -18151,7 +18198,7 @@ Le test : regarder ce qui suit. Un verbe → *qui*. Un sujet → *que*. C'est po
 - *Le jour **où** il est parti.*
 
 Après une préposition autre que *de*, une personne appelle *qui* et une chose *lequel / laquelle* :
-- *L'ami **avec qui** je travaille.* · *La table **sur laquelle** j'écris.*
+- *L'ami **avec qui** je travaille.*; *La table **sur laquelle** j'écris.*
 
 Contrairement à l'anglais, le pronom relatif ne peut jamais être omis : *the book I read* se dit *le livre **que** j'ai lu*.`,
     },
@@ -18168,7 +18215,7 @@ Contrairement à l'anglais, le pronom relatif ne peut jamais être omis : *the b
 **é: accent aigu.** Only on e, and it fixes the sound: *é* as in *été, parlé, préférer*.
 
 **è: accent grave.** On e, it opens the vowel: *père, très, achète*. On *a* and *u* it does not change the sound at all. It only tells two words apart:
-- *a* (has) vs *à* (to) · *ou* (or) vs *où* (where) · *la* (the) vs *là* (there)
+- *a* (has) vs *à* (to); *ou* (or) vs *où* (where); *la* (the) vs *là* (there)
 
 **ê: accent circonflexe.** Often the ghost of a lost *s*, which is why the English cousin still has one: *forêt / forest, hôpital / hospital, île / island, château / castle*. It also separates *sur* (on) from *sûr* (sure), and marks the *nous* form of the passé simple: *nous fûmes*.
 
@@ -18184,7 +18231,7 @@ The keyboard is the real obstacle, not the rule. On a Mac: ⌥+e then the letter
 **é : accent aigu.** Seulement sur le e, dont il ferme le son : *été, parlé, préférer*.
 
 **è : accent grave.** Sur le e, il ouvre la voyelle : *père, très, achète*. Sur *a* et *u*, il ne change rien à la prononciation. Il distingue seulement deux mots :
-- *a* / *à* · *ou* / *où* · *la* / *là*
+- *a* / *à*; *ou* / *où*; *la* / *là*
 
 **ê : accent circonflexe.** Souvent la trace d'un *s* disparu, ce que l'anglais a gardé : *forêt / forest, hôpital / hospital, île / island, château / castle*. Il distingue aussi *sur* de *sûr*, et marque la forme *nous* du passé simple : *nous fûmes*.
 
@@ -18237,7 +18284,7 @@ Par rapport à l'espagnol, le français penche nettement plus vers la forme poli
     body: {
       en: `A verb carried with a pronoun that matches its subject: **me, te, se, nous, vous, se**.
 
-*je **me** lève · tu **te** lèves · il **se** lève · nous **nous** levons · vous **vous** levez · ils **se** lèvent*
+*je **me** lève; tu **te** lèves; il **se** lève; nous **nous** levons; vous **vous** levez; ils **se** lèvent*
 
 **Three kinds:**
 - **reflexive**: the action comes back on the subject: *je me lave*, *elle se regarde*.
@@ -18254,7 +18301,7 @@ The agreement is subtler than it looks. The participle agrees when the pronoun i
 **In the imperative**, the pronoun goes after in the affirmative and *te* becomes *toi*: *lève-**toi**!* (but *ne **te** lève pas.*)`,
       fr: `Un verbe accompagné d'un pronom qui reprend le sujet : **me, te, se, nous, vous, se**.
 
-*je **me** lève · tu **te** lèves · il **se** lève · nous **nous** levons · vous **vous** levez · ils **se** lèvent*
+*je **me** lève; tu **te** lèves; il **se** lève; nous **nous** levons; vous **vous** levez; ils **se** lèvent*
 
 **Trois types :**
 - **réfléchi**: l'action revient sur le sujet : *je me lave*, *elle se regarde*.
@@ -18296,7 +18343,7 @@ With a noun it is *plus **de*** : *j'ai **plus de** livres que toi.*
 - *bien* → **mieux** (adverb): *elle chante **mieux***
 
 English uses *better* for both, which is exactly why they get swapped. If it describes a noun, *meilleur*; if it describes a verb, *mieux*.
-- *C'est un **meilleur** livre.* · *Je vais **mieux**.*
+- *C'est un **meilleur** livre.*; *Je vais **mieux**.*
 
 *mauvais* → *pire* (or the regular *plus mauvais*); *petit* → *moindre* for abstract things, *plus petit* for size.`,
       fr: `**Le comparatif**: un seul schéma suffit, sans terminaison à apprendre.
@@ -18317,7 +18364,7 @@ Avec un nom, on emploie *plus **de*** : *j'ai **plus de** livres que toi.*
 - *bien* → **mieux** (adverbe) : *elle chante **mieux***
 
 L'anglais dit *better* pour les deux, d'où la confusion. Si le mot qualifie un nom, c'est *meilleur* ; s'il modifie un verbe, c'est *mieux*.
-- *C'est un **meilleur** livre.* · *Je vais **mieux**.*
+- *C'est un **meilleur** livre.*; *Je vais **mieux**.*
 
 *mauvais* → *pire* (ou *plus mauvais*) ; *petit* → *moindre* pour l'abstrait, *plus petit* pour la taille.`,
     },
@@ -18386,14 +18433,14 @@ Comparez : *j'habite ici depuis trois ans* (j'y suis encore) et *j'ai habité ic
 **The tu form of an -er verb loses its -s.** *Tu parles* but *parle !* (and the same for *aller* (*va !*) and the -frir/-vrir verbs (*ouvre !*). Other verbs keep it: *finis !*, *attends !*)
 
 **Four are irregular**, and they are the ones you need:
-- être → **sois, soyons, soyez** · avoir → **aie, ayons, ayez**
-- savoir → **sache, sachons, sachez** · vouloir → **veuillez** (the polite "please")
+- être → **sois, soyons, soyez**; avoir → **aie, ayons, ayez**
+- savoir → **sache, sachons, sachez**; vouloir → **veuillez** (the polite "please")
 
 **Negation wraps the verb**, as always: *ne parle pas*, *n'ouvre pas*.
 
 **Pronouns move.** After an affirmative command, joined by a hyphen, with *me* becoming *moi*; before a negative one:
-- *donne-**moi** le livre* · *ne **me** donne pas le livre*
-- *lève-**toi*** · *ne **te** lève pas*
+- *donne-**moi** le livre*; *ne **me** donne pas le livre*
+- *lève-**toi***; *ne **te** lève pas*
 - Two pronouns after an affirmative go direct then indirect, the opposite of the usual order: *donne-**le-moi***.
 
 **The -s comes back before y and en**, for sound: *vas-y*, *parles-en*.`,
@@ -18408,14 +18455,14 @@ Comparez : *j'habite ici depuis trois ans* (j'y suis encore) et *j'ai habité ic
 **La forme de tu perd son -s aux verbes en -er.** *Tu parles* mais *parle !* (de même pour *aller* (*va !*) et les verbes en -frir/-vrir (*ouvre !*). Les autres la gardent : *finis !*, *attends !*)
 
 **Quatre sont irréguliers**, et ce sont ceux dont on a besoin :
-- être → **sois, soyons, soyez** · avoir → **aie, ayons, ayez**
-- savoir → **sache, sachons, sachez** · vouloir → **veuillez**
+- être → **sois, soyons, soyez**; avoir → **aie, ayons, ayez**
+- savoir → **sache, sachons, sachez**; vouloir → **veuillez**
 
 **La négation entoure le verbe** : *ne parle pas*, *n'ouvre pas*.
 
 **Les pronoms se déplacent.** Après un impératif affirmatif, avec un trait d'union et *me* devenu *moi* ; devant un impératif négatif :
-- *donne-**moi** le livre* · *ne **me** donne pas le livre*
-- *lève-**toi*** · *ne **te** lève pas*
+- *donne-**moi** le livre*; *ne **me** donne pas le livre*
+- *lève-**toi***; *ne **te** lève pas*
 - Deux pronoms après un affirmatif vont direct puis indirect, à l'inverse de l'ordre habituel : *donne-**le-moi***.
 
 **Le -s revient devant y et en**, pour la liaison : *vas-y*, *parles-en*.`,
@@ -18429,7 +18476,7 @@ Comparez : *j'habite ici depuis trois ans* (j'y suis encore) et *j'ai habité ic
     title: { fr: 'Le participe présent et le passif', en: 'The present participle and the passive' },
     body: {
       en: `**The present participle** is the *nous* form of the present with **-ons** swapped for **-ant**:
-*nous parlons → parlant* · *nous finissons → finissant* · *nous buvons → buvant*
+*nous parlons → parlant*; *nous finissons → finissant*; *nous buvons → buvant*
 
 Three irregulars: *être → **étant***, *avoir → **ayant***, *savoir → **sachant***.
 
@@ -18447,12 +18494,12 @@ The two actions must have the **same subject**. That is the rule people break.
 - *avant de **partir*** (before leaving), *sans **rien dire*** (without saying anything)
 
 **The passive** is *être* + the past participle, and the participle **agrees with the subject**:
-- *La lettre **est écrite** par Marie.* · *Les lettres **sont écrites**.*
+- *La lettre **est écrite** par Marie.*; *Les lettres **sont écrites**.*
 - The tense sits on *être*: *fut écrite*, *sera écrite*, *a été écrite*.
 
 **French avoids it**, though, and prefers **on**: *on parle français ici* rather than *le français est parlé ici*. A reflexive does the same job for things: *ça **se** dit* (that is said)`,
       fr: `**Le participe présent** est la forme *nous* du présent, **-ons** remplacé par **-ant** :
-*nous parlons → parlant* · *nous finissons → finissant* · *nous buvons → buvant*
+*nous parlons → parlant*; *nous finissons → finissant*; *nous buvons → buvant*
 
 Trois irréguliers : *être → **étant***, *avoir → **ayant***, *savoir → **sachant***.
 
@@ -18467,10 +18514,10 @@ Les deux actions doivent avoir le **même sujet**. C'est la règle qu'on enfrein
 - *des enfants **criant** dans la rue* (verbal, invariable)
 
 **Après une préposition autre que *en*, le français prend l'infinitif**, là où l'anglais met *-ing* :
-- *avant de **partir*** · *sans **rien dire***
+- *avant de **partir***; *sans **rien dire***
 
 **Le passif** est *être* + participe passé, et le participe **s'accorde avec le sujet** :
-- *La lettre **est écrite** par Marie.* · *Les lettres **sont écrites**.*
+- *La lettre **est écrite** par Marie.*; *Les lettres **sont écrites**.*
 - Le temps se porte sur *être* : *fut écrite*, *sera écrite*, *a été écrite*.
 
 **Mais le français l'évite** et préfère **on** : *on parle français ici* plutôt que *le français est parlé ici*. Un pronominal fait le même travail pour les choses : *ça **se** dit*.`,
@@ -18496,7 +18543,7 @@ Les deux actions doivent avoir le **même sujet**. C'est la règle qu'on enfrein
 *et* appears only in 21, 31, 41, 51, 61 and 71: *vingt et un*, but *vingt-deux*.
 
 **The time** uses *il est* and the 24-hour clock in anything official:
-- *Il est trois heures.* · *Il est trois heures et quart / et demie / moins le quart.*
+- *Il est trois heures.*; *Il est trois heures et quart / et demie / moins le quart.*
 - *à quatorze heures trente* (at 14:30)
 
 **Dates** take the **cardinal** number, not the ordinal, with one exception:
@@ -18516,7 +18563,7 @@ Les deux actions doivent avoir le **même sujet**. C'est la règle qu'on enfrein
 *et* n'apparaît qu'à 21, 31, 41, 51, 61 et 71 : *vingt et un*, mais *vingt-deux*.
 
 **L'heure** se dit avec *il est*, et en chiffres de 0 à 24 dans tout usage officiel :
-- *Il est trois heures.* · *Il est trois heures et quart / et demie / moins le quart.*
+- *Il est trois heures.*; *Il est trois heures et quart / et demie / moins le quart.*
 - *à quatorze heures trente*
 
 **La date** prend le nombre **cardinal**, sauf une exception :
@@ -18866,8 +18913,8 @@ Learn these as fixed expressions rather than translating word by word.
 - **essere** with most verbs of movement and change of state (*andare, venire, arrivare, partire, entrare, uscire, tornare, nascere, morire, diventare, restare, rimanere*), with *essere* itself (*sono stato*), with every reflexive verb (*mi sono alzato*) and with *piacere* (*mi è piaciuto*).
 
 Not every verb of movement takes *essere*: *camminare, viaggiare, nuotare, passeggiare* take *avere*. And a few verbs take both, depending on whether they have an object:
-- *Ho finito il lavoro.* · *Il film è finito.*
-- *Ho cominciato il libro.* · *La lezione è cominciata.*
+- *Ho finito il lavoro.*; *Il film è finito.*
+- *Ho cominciato il libro.*; *La lezione è cominciata.*
 
 With *essere*, the participle agrees with the subject like an adjective: *Marco è andato, Giulia è andata, i ragazzi sono andati, le ragazze sono andate.*
 
@@ -18897,8 +18944,8 @@ Sono espressioni fisse: conviene impararle così, senza tradurle parola per paro
 - **essere** con la maggior parte dei verbi di movimento e di cambiamento di stato (*andare, venire, arrivare, partire, entrare, uscire, tornare, nascere, morire, diventare, restare, rimanere*), con *essere* stesso (*sono stato*), con tutti i verbi riflessivi (*mi sono alzato*) e con *piacere* (*mi è piaciuto*).
 
 Non tutti i verbi di movimento vogliono *essere*: *camminare, viaggiare, nuotare, passeggiare* vogliono *avere*. E alcuni verbi accettano tutti e due, a seconda che abbiano o no un oggetto:
-- *Ho finito il lavoro.* · *Il film è finito.*
-- *Ho cominciato il libro.* · *La lezione è cominciata.*
+- *Ho finito il lavoro.*; *Il film è finito.*
+- *Ho cominciato il libro.*; *La lezione è cominciata.*
 
 Con *essere* il participio si accorda con il soggetto, come un aggettivo: *Marco è andato, Giulia è andata, i ragazzi sono andati, le ragazze sono andate.*
 
@@ -18928,7 +18975,7 @@ Per il quadro completo, vedi *il passato prossimo*.`,
 **Which auxiliary?** Most verbs take *avere*. Verbs of movement and change of state, *essere* itself and every reflexive verb take *essere* (see *essere e avere*)
 
 **Agreement.** With *essere*, the participle agrees with the **subject**:
-- *Luca è uscito* · *Anna è uscita* · *Sono usciti* · *Sono uscite*
+- *Luca è uscito*; *Anna è uscita*; *Sono usciti*; *Sono uscite*
 
 With *avere*, it does not agree with the subject, but it **must** agree with a direct object pronoun *lo, la, li, le* placed before it:
 - *Hai visto Anna? Sì, l'ho vista.*
@@ -18957,7 +19004,7 @@ With *mi, ti, ci, vi* the agreement is optional: *Maria, ti ho visto / vista ier
 **Quale ausiliare?** La maggior parte dei verbi prende *avere*. I verbi di movimento e di cambiamento di stato, *essere* stesso e tutti i verbi riflessivi prendono *essere* (vedi *essere e avere*)
 
 **L'accordo.** Con *essere* il participio si accorda con il **soggetto**:
-- *Luca è uscito* · *Anna è uscita* · *Sono usciti* · *Sono uscite*
+- *Luca è uscito*; *Anna è uscita*; *Sono usciti*; *Sono uscite*
 
 Con *avere* non si accorda con il soggetto, ma **deve** accordarsi con un pronome diretto *lo, la, li, le* che lo precede:
 - *Hai visto Anna? Sì, l'ho vista.*
@@ -18996,10 +19043,10 @@ The classic pairing is one interrupting the other:
 - *Leggevo quando è arrivata Giulia.* (I was reading (background) when Giulia arrived (event))
 
 Some verbs shift meaning between the two:
-- *sapevo* = I knew · *ho saputo* = I found out
-- *conoscevo* = I knew (someone) · *ho conosciuto* = I met
-- *dovevo* = I was supposed to (and perhaps didn't) · *ho dovuto* = I had to (and did)
-- *volevo* = I wanted · *ho voluto* = I insisted on it, I chose to
+- *sapevo* = I knew; *ho saputo* = I found out
+- *conoscevo* = I knew (someone); *ho conosciuto* = I met
+- *dovevo* = I was supposed to (and perhaps didn't); *ho dovuto* = I had to (and did)
+- *volevo* = I wanted; *ho voluto* = I insisted on it, I chose to
 
 The tense is a choice about how you are telling it, not a fact about the clock. The same afternoon can be *pioveva* or *è piovuto*, depending on whether it is the scenery or the news.
 
@@ -19067,7 +19114,7 @@ Common irregulars: *essere → sia, avere → abbia, andare → vada, fare → f
 
 **Not** after verbs of certainty: *So che è vero. Sono sicuro che viene.*
 
-**Sequence.** When the main verb is past or conditional, the congiuntivo moves to the imperfect: *Penso che sia vero → Pensavo che fosse vero.* · *Vorrei che tu venissi.*
+**Sequence.** When the main verb is past or conditional, the congiuntivo moves to the imperfect: *Penso che sia vero → Pensavo che fosse vero.*; *Vorrei che tu venissi.*
 
 In relaxed speech many Italians use the indicative after *penso che*; in writing and in careful speech the congiuntivo is expected, and getting it right is noticed.`,
       it: `Non è un tempo ma un **modo**. L'indicativo dice ciò che è; il congiuntivo esprime ciò che si pensa, si vuole, si teme o si giudica. Vive quasi sempre in una frase introdotta da **che** o da una congiunzione.
@@ -19100,7 +19147,7 @@ Irregolari frequenti: *essere → sia, avere → abbia, andare → vada, fare �
 
 **Non** dopo i verbi di certezza: *So che è vero. Sono sicuro che viene.*
 
-**La concordanza.** Se il verbo principale è al passato o al condizionale, il congiuntivo passa all'imperfetto: *Penso che sia vero → Pensavo che fosse vero.* · *Vorrei che tu venissi.*
+**La concordanza.** Se il verbo principale è al passato o al condizionale, il congiuntivo passa all'imperfetto: *Penso che sia vero → Pensavo che fosse vero.*; *Vorrei che tu venissi.*
 
 Nel parlato informale molti usano l'indicativo dopo *penso che*; nello scritto e nel parlato curato ci si aspetta il congiuntivo, e chi lo usa bene si fa notare.`,
     },
@@ -19117,9 +19164,9 @@ Nel parlato informale molti usano l'indicativo dopo *penso che*; nello scritto e
 
 | | masculine | feminine |
 | --- | --- | --- |
-| definite, singular | **il** · **lo** · **l'** | **la** · **l'** |
-| definite, plural | **i** · **gli** | **le** |
-| indefinite | **un** · **uno** | **una** · **un'** |
+| definite, singular | **il**; **lo**; **l'** | **la**; **l'** |
+| definite, plural | **i**; **gli** | **le** |
+| indefinite | **un**; **uno** | **una**; **un'** |
 
 **Masculine:**
 - **il / i / un** before most consonants: *il libro, i libri, un libro*
@@ -19135,24 +19182,24 @@ Note the apostrophe: *un amico* (masculine, no apostrophe) but *un'amica* (femin
 **Guessing the gender.**
 - **-o** is usually masculine: *il libro*. Exceptions: *la mano*, and shortened words like *la foto, la moto, la radio*.
 - **-a** is usually feminine: *la casa*. Exceptions: many words from Greek in -ma (*il problema, il programma, il sistema, il tema, il clima*) and *il pianeta, il poeta*.
-- **-e** can be either: *il fiore, il mare* · *la chiave, la notte*. Learn it with the article.
+- **-e** can be either: *il fiore, il mare*; *la chiave, la notte*. Learn it with the article.
 - **-zione, -sione, -tà, -tù** are feminine: *la stazione, la città, la virtù*.
 - Borrowed words ending in a consonant are usually masculine: *il bar, lo sport, il computer*.
 
 **Plurals.**
-- -o → -i (*libro, libri*) · -a → -e (*casa, case*) · -e → -i (*fiore, fiori; chiave, chiavi*)
+- -o → -i (*libro, libri*); -a → -e (*casa, case*); -e → -i (*fiore, fiori; chiave, chiavi*)
 - masculine -a → -i: *il problema, i problemi*
 - **invariable**: words stressed on the last vowel (*la città, le città; il caffè, i caffè*), one-syllable words (*il re, i re*), foreign words (*il film, i film*) and shortened words (*la foto, le foto*)
-- irregular: *l'uomo, gli uomini* · *la mano, le mani* · *l'uovo, le uova* · *il braccio, le braccia* · *il dito, le dita*
+- irregular: *l'uomo, gli uomini*; *la mano, le mani*; *l'uovo, le uova*; *il braccio, le braccia*; *il dito, le dita*
 
 Learn every noun with its article: *lo zaino*, not *zaino*. Recovering it later is much harder than storing it now.`,
       it: `Ogni nome italiano è maschile o femminile, e l'articolo lo mostra. Per i maschili, dipende anche dal **suono con cui comincia la parola che segue**.
 
 | | maschile | femminile |
 | --- | --- | --- |
-| determinativo, singolare | **il** · **lo** · **l'** | **la** · **l'** |
-| determinativo, plurale | **i** · **gli** | **le** |
-| indeterminativo | **un** · **uno** | **una** · **un'** |
+| determinativo, singolare | **il**; **lo**; **l'** | **la**; **l'** |
+| determinativo, plurale | **i**; **gli** | **le** |
+| indeterminativo | **un**; **uno** | **una**; **un'** |
 
 **Maschile:**
 - **il / i / un** davanti alla maggior parte delle consonanti: *il libro, i libri, un libro*
@@ -19168,15 +19215,15 @@ Attenzione all'apostrofo: *un amico* (maschile, senza apostrofo) ma *un'amica* (
 **Indovinare il genere.**
 - **-o** di solito è maschile: *il libro*. Eccezioni: *la mano*, e le parole accorciate come *la foto, la moto, la radio*.
 - **-a** di solito è femminile: *la casa*. Eccezioni: molte parole di origine greca in -ma (*il problema, il programma, il sistema, il tema, il clima*) e *il pianeta, il poeta*.
-- **-e** può essere l'uno o l'altro: *il fiore, il mare* · *la chiave, la notte*. Va imparato con l'articolo.
+- **-e** può essere l'uno o l'altro: *il fiore, il mare*; *la chiave, la notte*. Va imparato con l'articolo.
 - **-zione, -sione, -tà, -tù** sono femminili: *la stazione, la città, la virtù*.
 - Le parole straniere che finiscono in consonante sono di solito maschili: *il bar, lo sport, il computer*.
 
 **Il plurale.**
-- -o → -i (*libro, libri*) · -a → -e (*casa, case*) · -e → -i (*fiore, fiori; chiave, chiavi*)
+- -o → -i (*libro, libri*); -a → -e (*casa, case*); -e → -i (*fiore, fiori; chiave, chiavi*)
 - maschili in -a → -i: *il problema, i problemi*
 - **invariabili**: le parole accentate sull'ultima vocale (*la città, le città; il caffè, i caffè*), i monosillabi (*il re, i re*), le parole straniere (*il film, i film*) e quelle accorciate (*la foto, le foto*)
-- irregolari: *l'uomo, gli uomini* · *la mano, le mani* · *l'uovo, le uova* · *il braccio, le braccia* · *il dito, le dita*
+- irregolari: *l'uomo, gli uomini*; *la mano, le mani*; *l'uovo, le uova*; *il braccio, le braccia*; *il dito, le dita*
 
 Impara ogni nome con il suo articolo: *lo zaino*, non *zaino*. Recuperarlo dopo costa molto più che memorizzarlo subito.`,
     },
@@ -19210,12 +19257,12 @@ Note that *in* becomes **ne-**: *nel, nella, negli*.
 *Con* may fuse too (*col, coi*), but *con il, con i* are more usual in writing. *Per, tra* and *fra* never fuse.
 
 **When there is no article, there is nothing to fuse.** Many common places take a bare preposition:
-- **a** with towns and cities: *a Roma, a Milano* · and *a casa, a scuola, a letto*
+- **a** with towns and cities: *a Roma, a Milano*; and *a casa, a scuola, a letto*
 - **in** with countries, regions, rooms, shops and means of transport: *in Italia, in Toscana, in cucina, in banca, in ufficio, in treno, in macchina*
 
-But once the place is qualified, the article returns and fuses: *in Italia* → ***nell'**Italia del Nord* · *in cucina* → ***nella** cucina di mia nonna*.
+But once the place is qualified, the article returns and fuses: *in Italia* → ***nell'**Italia del Nord*; *in cucina* → ***nella** cucina di mia nonna*.
 
-**Da + a person** means *at* or *to someone's place*: *Vado **da** Marco.* · *Sono **dal** dentista.*`,
+**Da + a person** means *at* or *to someone's place*: *Vado **da** Marco.*; *Sono **dal** dentista.*`,
       it: `Cinque preposizioni si fondono con l'articolo determinativo che le segue, e la fusione è obbligatoria: *nel libro*, mai *in il libro*.
 
 | | il | lo | l' | la | i | gli | le |
@@ -19237,12 +19284,12 @@ Nota che *in* diventa **ne-**: *nel, nella, negli*.
 Anche *con* può fondersi (*col, coi*), ma nello scritto sono più comuni *con il, con i*. *Per, tra* e *fra* non si fondono mai.
 
 **Senza articolo non c'è niente da fondere.** Molti luoghi comuni vogliono la preposizione semplice:
-- **a** con le città: *a Roma, a Milano* · e *a casa, a scuola, a letto*
+- **a** con le città: *a Roma, a Milano*; e *a casa, a scuola, a letto*
 - **in** con i paesi, le regioni, le stanze, i negozi e i mezzi di trasporto: *in Italia, in Toscana, in cucina, in banca, in ufficio, in treno, in macchina*
 
-Ma quando il luogo è determinato, l'articolo torna e si fonde: *in Italia* → ***nell'**Italia del Nord* · *in cucina* → ***nella** cucina di mia nonna*.
+Ma quando il luogo è determinato, l'articolo torna e si fonde: *in Italia* → ***nell'**Italia del Nord*; *in cucina* → ***nella** cucina di mia nonna*.
 
-**Da + una persona** significa *a casa di* o *presso*: *Vado **da** Marco.* · *Sono **dal** dentista.*`,
+**Da + una persona** significa *a casa di* o *presso*: *Vado **da** Marco.*; *Sono **dal** dentista.*`,
     },
   },
 
@@ -19259,7 +19306,7 @@ Ma quando il luogo è determinato, l'articolo torna e si fonde: *in Italia* → 
 | masculine | **del** pane, **dello** zucchero, **dell'**olio | **dei** libri, **degli** amici, **degli** studenti |
 | feminine | **della** frutta, **dell'**acqua | **delle** mele |
 
-In the plural it is simply the plural of *un / uno / una*: *un libro → dei libri* · *uno studente → degli studenti* · *una mela → delle mele*.
+In the plural it is simply the plural of *un / uno / una*: *un libro → dei libri*; *uno studente → degli studenti*; *una mela → delle mele*.
 
 **Unlike French, Italian can usually leave it out.** *Compro pane e latte* is perfectly natural, and so is *Vuoi del caffè?* or simply *Vuoi un caffè?*. The partitive adds the idea of *a bit of*, *some*; it is never required the way *du pain* is in French.
 
@@ -19278,7 +19325,7 @@ The pronoun that replaces a partitive is **ne**: *Vuoi del pane? Sì, ne prendo 
 | maschile | **del** pane, **dello** zucchero, **dell'**olio | **dei** libri, **degli** amici, **degli** studenti |
 | femminile | **della** frutta, **dell'**acqua | **delle** mele |
 
-Al plurale è semplicemente il plurale di *un / uno / una*: *un libro → dei libri* · *uno studente → degli studenti* · *una mela → delle mele*.
+Al plurale è semplicemente il plurale di *un / uno / una*: *un libro → dei libri*; *uno studente → degli studenti*; *una mela → delle mele*.
 
 **A differenza del francese, l'italiano di solito può ometterlo.** *Compro pane e latte* è del tutto naturale, come *Vuoi del caffè?* o semplicemente *Vuoi un caffè?*. Il partitivo aggiunge l'idea di *un po'*, *una certa quantità*; non è mai obbligatorio come *du pain* in francese.
 
@@ -19311,10 +19358,10 @@ Il pronome che sostituisce un partitivo è **ne**: *Vuoi del pane? Sì, ne prend
 | Lei (formal) | La | Le |
 | noi | ci | ci |
 | voi | vi | vi |
-| loro | **li** (m.) · **le** (f.) | **gli** · *loro* |
+| loro | **li** (m.); **le** (f.) | **gli**; *loro* |
 
-- *Vedo Marco.* → ***Lo** vedo.* · *Vedo Anna.* → ***La** vedo.*
-- *Parlo a Marco.* → ***Gli** parlo.* · *Parlo ad Anna.* → ***Le** parlo.*
+- *Vedo Marco.* → ***Lo** vedo.*; *Vedo Anna.* → ***La** vedo.*
+- *Parlo a Marco.* → ***Gli** parlo.*; *Parlo ad Anna.* → ***Le** parlo.*
 - *Telefono ai miei genitori.* → ***Gli** telefono.* (or, more formally, *Telefono **loro**.* *Loro* is the only one that goes after the verb)
 
 *Lo* and *la* drop their vowel before a vowel or *h*: *l'ho visto, l'ho vista.*
@@ -19346,10 +19393,10 @@ In the passato prossimo, *lo, la, li, le* still make the participle agree: *Le c
 | Lei (formale) | La | Le |
 | noi | ci | ci |
 | voi | vi | vi |
-| loro | **li** (m.) · **le** (f.) | **gli** · *loro* |
+| loro | **li** (m.); **le** (f.) | **gli**; *loro* |
 
-- *Vedo Marco.* → ***Lo** vedo.* · *Vedo Anna.* → ***La** vedo.*
-- *Parlo a Marco.* → ***Gli** parlo.* · *Parlo ad Anna.* → ***Le** parlo.*
+- *Vedo Marco.* → ***Lo** vedo.*; *Vedo Anna.* → ***La** vedo.*
+- *Parlo a Marco.* → ***Gli** parlo.*; *Parlo ad Anna.* → ***Le** parlo.*
 - *Telefono ai miei genitori.* → ***Gli** telefono.* (oppure, in registro formale, *Telefono **loro**.* *Loro* è l'unico che va dopo il verbo)
 
 *Lo* e *la* si apostrofano davanti a vocale o *h*: *l'ho visto, l'ho vista.*
@@ -19386,23 +19433,23 @@ Al passato prossimo *lo, la, li, le* continuano a far accordare il participio: *
 - *Vai a Roma domani? Sì, **ci** vado in treno.* (there)
 - *Sei mai stato in Sicilia? Sì, **ci** sono stato due volte.*
 - *Pensi all'esame? Sì, **ci** penso sempre.* (*pensare a* → *ci*)
-- *Non **ci** credo!* (I don't believe it.) · *Non **ci** riesco.* (I can't manage it.)
+- *Non **ci** credo!* (I don't believe it.); *Non **ci** riesco.* (I can't manage it.)
 
 It also lives inside some everyday expressions:
 - ***c'è** / **ci sono*** (there is / there are: *C'è un problema. Ci sono due problemi.*)
 - ***ci vuole** / **ci vogliono*** (it takes (time, things needed): *Ci vuole un'ora. Ci vogliono tre uova.*)
 - ***metterci*** (it takes *me / you* (time): *Ci metto venti minuti.*)
-- ***averci*** in speech, with *ce* before the pronoun: *Hai le chiavi? Sì, **ce le** ho.* · *Ce l'ho!*
+- ***averci*** in speech, with *ce* before the pronoun: *Hai le chiavi? Sì, **ce le** ho.*; *Ce l'ho!*
 
 **Ne** replaces **di + something**, and any **quantity**:
 - *Parli spesso del viaggio? Sì, **ne** parlo spesso.* (*parlare di* → *ne*)
 - *Che **ne** pensi?* (What do you think of it?)
 - *Quanti caffè bevi? **Ne** bevo tre.* (The number stays, the noun goes.)
-- *Hai dei soldi? Sì, **ne** ho un po'.* · *No, non **ne** ho.*
+- *Hai dei soldi? Sì, **ne** ho un po'.*; *No, non **ne** ho.*
 
 In the passato prossimo, the participle agrees with what *ne* stands for: *Ho mangiato tre mele → **Ne** ho mangiat**e** tre.*
 
-*Andarsene* (to leave, go away) is built on it: ***Me ne** vado.* · *Se n'è andato.*
+*Andarsene* (to leave, go away) is built on it: ***Me ne** vado.*; *Se n'è andato.*
 
 **Together**, *ci* becomes *ce*: ***ce n'è** uno* (there is one of them), ***ce ne** sono tanti*.
 
@@ -19413,23 +19460,23 @@ The habit to build is noticing the preposition the verb takes. *Pensare **a*** g
 - *Vai a Roma domani? Sì, **ci** vado in treno.*
 - *Sei mai stato in Sicilia? Sì, **ci** sono stato due volte.*
 - *Pensi all'esame? Sì, **ci** penso sempre.* (*pensare a* → *ci*)
-- *Non **ci** credo!* · *Non **ci** riesco.*
+- *Non **ci** credo!*; *Non **ci** riesco.*
 
 Vive anche dentro alcune espressioni di tutti i giorni:
 - ***c'è** / **ci sono***: *C'è un problema. Ci sono due problemi.*
 - ***ci vuole** / **ci vogliono***: *Ci vuole un'ora. Ci vogliono tre uova.*
 - ***metterci*** (tempo impiegato da qualcuno): *Ci metto venti minuti.*
-- ***averci*** nel parlato, con *ce* davanti al pronome: *Hai le chiavi? Sì, **ce le** ho.* · *Ce l'ho!*
+- ***averci*** nel parlato, con *ce* davanti al pronome: *Hai le chiavi? Sì, **ce le** ho.*; *Ce l'ho!*
 
 **Ne** sostituisce **di + qualcosa**, e qualsiasi **quantità**:
 - *Parli spesso del viaggio? Sì, **ne** parlo spesso.* (*parlare di* → *ne*)
 - *Che **ne** pensi?*
 - *Quanti caffè bevi? **Ne** bevo tre.* (Il numero resta, il nome se ne va.)
-- *Hai dei soldi? Sì, **ne** ho un po'.* · *No, non **ne** ho.*
+- *Hai dei soldi? Sì, **ne** ho un po'.*; *No, non **ne** ho.*
 
 Al passato prossimo il participio si accorda con ciò che *ne* rappresenta: *Ho mangiato tre mele → **Ne** ho mangiat**e** tre.*
 
-Su *ne* si costruisce *andarsene*: ***Me ne** vado.* · *Se n'è andato.*
+Su *ne* si costruisce *andarsene*: ***Me ne** vado.*; *Se n'è andato.*
 
 **Insieme**, *ci* diventa *ce*: ***ce n'è** uno*, ***ce ne** sono tanti*.
 
@@ -19446,7 +19493,7 @@ L'abitudine da prendere è guardare la preposizione che il verbo richiede. *Pens
     body: {
       en: `**Non** goes before the verb, and before any object pronoun attached to it.
 
-- *Non parlo tedesco.* · *Non lo so.* · *Non mi piace.*
+- *Non parlo tedesco.*; *Non lo so.*; *Non mi piace.*
 
 **Other negative words** go after the verb, and **non stays**:
 
@@ -19464,18 +19511,18 @@ L'abitudine da prendere è guardare la preposizione che il verbo richiede. *Pens
 **The double negative is standard Italian**, and required. *Non vedo nessuno* is correct; *vedo nessuno* is not. English logic does not apply.
 
 **When the negative word comes first, *non* goes:**
-- *Nessuno è venuto.* · *Niente è cambiato.* · *Neanche io lo so.*
+- *Nessuno è venuto.*; *Niente è cambiato.*; *Neanche io lo so.*
 
 **In compound tenses**, *mai, più, ancora* and *affatto* usually go between the auxiliary and the participle, while *niente* and *nessuno* go after:
-- *Non ho **mai** visto Venezia.* · *Non sono **più** tornato.*
-- *Non ho visto **niente**.* · *Non ho incontrato **nessuno**.*
+- *Non ho **mai** visto Venezia.*; *Non sono **più** tornato.*
+- *Non ho visto **niente**.*; *Non ho incontrato **nessuno**.*
 
-**Nessuno as an adjective** is always singular and takes the shapes of *un / uno / una*: *Non c'è **nessun** problema.* · *Non ho **nessuna** idea.*
+**Nessuno as an adjective** is always singular and takes the shapes of *un / uno / una*: *Non c'è **nessun** problema.*; *Non ho **nessuna** idea.*
 
-Short answers: *Mai!* · *Per niente.* · *Neanch'io.* (me neither)`,
+Short answers: *Mai!*; *Per niente.*; *Neanch'io.* (me neither)`,
       it: `**Non** va prima del verbo, e prima di qualsiasi pronome che lo accompagna.
 
-- *Non parlo tedesco.* · *Non lo so.* · *Non mi piace.*
+- *Non parlo tedesco.*; *Non lo so.*; *Non mi piace.*
 
 **Le altre parole negative** vanno dopo il verbo, e **non resta**:
 
@@ -19493,15 +19540,15 @@ Short answers: *Mai!* · *Per niente.* · *Neanch'io.* (me neither)`,
 **La doppia negazione è italiano standard**, ed è obbligatoria. *Non vedo nessuno* è corretto; *vedo nessuno* no. La logica dell'inglese qui non vale.
 
 **Quando la parola negativa viene prima del verbo, *non* sparisce:**
-- *Nessuno è venuto.* · *Niente è cambiato.* · *Neanche io lo so.*
+- *Nessuno è venuto.*; *Niente è cambiato.*; *Neanche io lo so.*
 
 **Nei tempi composti** *mai, più, ancora* e *affatto* di solito stanno tra l'ausiliare e il participio, mentre *niente* e *nessuno* vanno dopo:
-- *Non ho **mai** visto Venezia.* · *Non sono **più** tornato.*
-- *Non ho visto **niente**.* · *Non ho incontrato **nessuno**.*
+- *Non ho **mai** visto Venezia.*; *Non sono **più** tornato.*
+- *Non ho visto **niente**.*; *Non ho incontrato **nessuno**.*
 
-**Nessuno come aggettivo** è sempre singolare e prende le forme di *un / uno / una*: *Non c'è **nessun** problema.* · *Non ho **nessuna** idea.*
+**Nessuno come aggettivo** è sempre singolare e prende le forme di *un / uno / una*: *Non c'è **nessun** problema.*; *Non ho **nessuna** idea.*
 
-Risposte brevi: *Mai!* · *Per niente.* · *Neanch'io.*`,
+Risposte brevi: *Mai!*; *Per niente.*; *Neanch'io.*`,
     },
   },
 
@@ -19526,11 +19573,11 @@ Risposte brevi: *Mai!* · *Per niente.* · *Neanch'io.*`,
 **Position.** Most adjectives go **after** the noun, and colours and nationalities always do: *una macchina rossa, un vino italiano, un ragazzo simpatico*.
 
 A handful also go before, and change meaning with the move:
-- *un **grande** uomo* (a great man) · *un uomo **grande*** (a big man)
-- *una **vecchia** amica* (a friend of many years) · *un'amica **vecchia*** (an elderly friend)
-- *un **povero** ragazzo* (a poor, unfortunate boy) · *un ragazzo **povero*** (a poor, penniless boy)
-- *un **caro** amico* (a dear friend) · *un ristorante **caro*** (an expensive restaurant)
-- ***diversi** libri* (several books) · *libri **diversi*** (different books)
+- *un **grande** uomo* (a great man); *un uomo **grande*** (a big man)
+- *una **vecchia** amica* (a friend of many years); *un'amica **vecchia*** (an elderly friend)
+- *un **povero** ragazzo* (a poor, unfortunate boy); *un ragazzo **povero*** (a poor, penniless boy)
+- *un **caro** amico* (a dear friend); *un ristorante **caro*** (an expensive restaurant)
+- ***diversi** libri* (several books); *libri **diversi*** (different books)
 
 **Bello, buono and grande before the noun** change shape like articles.
 
@@ -19562,11 +19609,11 @@ After the noun, all three behave normally: *un ragazzo bello, un uomo buono, una
 **La posizione.** La maggior parte degli aggettivi va **dopo** il nome, e i colori e le nazionalità sempre: *una macchina rossa, un vino italiano, un ragazzo simpatico*.
 
 Alcuni possono andare anche prima, e cambiano significato:
-- *un **grande** uomo* (importante) · *un uomo **grande*** (alto, grosso)
-- *una **vecchia** amica* (di lunga data) · *un'amica **vecchia*** (anziana)
-- *un **povero** ragazzo* (sfortunato) · *un ragazzo **povero*** (senza soldi)
-- *un **caro** amico* (amato) · *un ristorante **caro*** (costoso)
-- ***diversi** libri* (parecchi) · *libri **diversi*** (differenti)
+- *un **grande** uomo* (importante); *un uomo **grande*** (alto, grosso)
+- *una **vecchia** amica* (di lunga data); *un'amica **vecchia*** (anziana)
+- *un **povero** ragazzo* (sfortunato); *un ragazzo **povero*** (senza soldi)
+- *un **caro** amico* (amato); *un ristorante **caro*** (costoso)
+- ***diversi** libri* (parecchi); *libri **diversi*** (differenti)
 
 **Bello, buono e grande prima del nome** cambiano forma come gli articoli.
 
@@ -19686,7 +19733,7 @@ Watch the double *m*: *parleremo* is *we will speak*; *parleremmo* is *we would 
 
 | | the se clause | the main clause | example |
 | --- | --- | --- | --- |
-| **reale**: real | present or future indicative | indicative or imperative | *Se piove, resto a casa.* · *Se avrai tempo, chiamami.* |
+| **reale**: real | present or future indicative | indicative or imperative | *Se piove, resto a casa.*; *Se avrai tempo, chiamami.* |
 | **possibile**: possible | imperfect subjunctive | present conditional | *Se avessi tempo, viaggerei di più.* |
 | **irreale**: contrary to fact, past | pluperfect subjunctive | past conditional | *Se avessi studiato, avrei passato l'esame.* |
 
@@ -19716,7 +19763,7 @@ Attenzione alla doppia *m*: *parleremo* è futuro; *parleremmo* è condizionale.
 
 | | la frase con se | la frase principale | esempio |
 | --- | --- | --- | --- |
-| **della realtà** | indicativo presente o futuro | indicativo o imperativo | *Se piove, resto a casa.* · *Se avrai tempo, chiamami.* |
+| **della realtà** | indicativo presente o futuro | indicativo o imperativo | *Se piove, resto a casa.*; *Se avrai tempo, chiamami.* |
 | **della possibilità** | congiuntivo imperfetto | condizionale presente | *Se avessi tempo, viaggerei di più.* |
 | **dell'irrealtà** (passato) | congiuntivo trapassato | condizionale passato | *Se avessi studiato, avrei passato l'esame.* |
 
@@ -19742,7 +19789,7 @@ Nel parlato informale si sente l'imperfetto in tutte e due le parti di un'ipotes
 - *Non lo so.* (I don't know)
 
 **Sapere + infinitive** = to know how to, a skill:
-- *So nuotare.* (I can swim. · *Sai guidare?*)
+- *So nuotare.* (I can swim.; *Sai guidare?*)
 
 Compare *potere*, which is about permission or circumstance: *So guidare, ma oggi non posso: ho bevuto.*
 
@@ -19767,7 +19814,7 @@ Compare *potere*, which is about permission or circumstance: *So guidare, ma ogg
 - *Non lo so.*
 
 **Sapere + infinito** = essere capaci di fare qualcosa:
-- *So nuotare.* · *Sai guidare?*
+- *So nuotare.*; *Sai guidare?*
 
 Confronta con *potere*, che riguarda il permesso o le circostanze: *So guidare, ma oggi non posso: ho bevuto.*
 
@@ -19812,15 +19859,15 @@ The person is an indirect pronoun:
 | Le piace | you like (formal) |
 | ci piace | we like |
 | vi piace | you (all) like |
-| gli piace · piace loro | they like |
+| gli piace; piace loro | they like |
 
 With a name or a stressed pronoun, use **a**: *A Marco piace il calcio. A me piace, e a te?* (*A me mi piace* says it twice: common in speech, avoided in writing.)
 
 **Negative:** *Non mi piace il pesce.* To dislike strongly: *Odio il pesce.*
 
 **Past:** *piacere* takes **essere**, and the participle agrees with the thing liked:
-- *Mi è piaciuto il film.* · *Mi è piaciuta la pizza.*
-- *Mi sono piaciuti i libri.* · *Ti sono piaciute le foto?*
+- *Mi è piaciuto il film.*; *Mi è piaciuta la pizza.*
+- *Mi sono piaciuti i libri.*; *Ti sono piaciute le foto?*
 
 **The same backwards pattern** runs through several common verbs:
 - *mancare* (*Mi manchi.* I miss you, literally *you are missing to me*)
@@ -19848,21 +19895,21 @@ La persona è un pronome indiretto:
 | Le piace | a Lei (formale) |
 | ci piace | a noi |
 | vi piace | a voi |
-| gli piace · piace loro | a loro |
+| gli piace; piace loro | a loro |
 
 Con un nome o un pronome tonico si usa **a**: *A Marco piace il calcio. A me piace, e a te?* (*A me mi piace* lo dice due volte: si sente nel parlato, ma nello scritto si evita.)
 
 **Negativo:** *Non mi piace il pesce.* Per un rifiuto netto: *Odio il pesce.*
 
 **Passato:** *piacere* vuole **essere**, e il participio si accorda con la cosa che piace:
-- *Mi è piaciuto il film.* · *Mi è piaciuta la pizza.*
-- *Mi sono piaciuti i libri.* · *Ti sono piaciute le foto?*
+- *Mi è piaciuto il film.*; *Mi è piaciuta la pizza.*
+- *Mi sono piaciuti i libri.*; *Ti sono piaciute le foto?*
 
 **Lo stesso schema** vale per diversi verbi comuni:
 - *mancare* (*Mi manchi.*)
 - *servire* (*Mi serve una penna.*)
 - *interessare, sembrare, bastare* (*Non mi interessa. Mi sembra giusto. Ti basta?*)
-- *dispiacere* (*Mi dispiace.* · *Ti dispiace se apro la finestra?*)
+- *dispiacere* (*Mi dispiace.*; *Ti dispiace se apro la finestra?*)
 
 E da solo, ***Piacere!*** è quello che si dice quando si viene presentati a qualcuno.`,
     },
@@ -19878,19 +19925,19 @@ E da solo, ***Piacere!*** è quello che si dice quando si viene presentati a qua
 
 - *Come stai?* (how are you? to a friend)
 - *Come sta?* (how are you? to a stranger, a client, an older person)
-- *Di dov'è Lei?* · *Lei è italiano?*
+- *Di dov'è Lei?*; *Lei è italiano?*
 
 **Tu** for friends, family, children, pets, people your own age when you're young, and very often among colleagues.
 **Lei** for strangers, shop staff and customers, officials, older people, and teachers, at least at first.
 
-The switch has a name: ***dare del tu*** / ***dare del Lei***. *Possiamo darci del tu?* (Shall we say *tu*?) · *Diamoci del tu!*
+The switch has a name: ***dare del tu*** / ***dare del Lei***. *Possiamo darci del tu?* (Shall we say *tu*?); *Diamoci del tu!*
 
 **Everything follows the third person:**
-- object pronouns: ***La** chiamo domani.* · *Posso offrir**Le** un caffè?*
+- object pronouns: ***La** chiamo domani.*; *Posso offrir**Le** un caffè?*
 - possessives: *È **Sua** questa borsa?*
-- imperatives, which borrow the congiuntivo: ***Venga!** · **Si accomodi.** · **Mi dica.***
+- imperatives, which borrow the congiuntivo: ***Venga!**; **Si accomodi.**; **Mi dica.***
 
-Pronouns stay feminine even to a man (*La ringrazio, signor Rossi*), but adjectives and participles usually agree with the real person: *Lei è stanco, signor Rossi?* · *Lei è stanca, signora?*
+Pronouns stay feminine even to a man (*La ringrazio, signor Rossi*), but adjectives and participles usually agree with the real person: *Lei è stanco, signor Rossi?*; *Lei è stanca, signora?*
 
 **In the plural**, *voi* covers everyone, formal or not: *Cosa prendete?* A formal *Loro* survives only in very ceremonious service: *Loro desiderano?*
 
@@ -19901,19 +19948,19 @@ When in doubt, start with *Lei*. If the other person wants *tu*, they'll say so,
 
 - *Come stai?* (a un amico)
 - *Come sta?* (a uno sconosciuto, a un cliente, a una persona anziana)
-- *Di dov'è Lei?* · *Lei è italiano?*
+- *Di dov'è Lei?*; *Lei è italiano?*
 
 **Tu** con amici, familiari, bambini, animali, coetanei quando si è giovani, e molto spesso tra colleghi.
 **Lei** con sconosciuti, commessi e clienti, impiegati pubblici, persone più anziane e insegnanti, almeno all'inizio.
 
-Il passaggio ha un nome: ***dare del tu*** / ***dare del Lei***. *Possiamo darci del tu?* · *Diamoci del tu!*
+Il passaggio ha un nome: ***dare del tu*** / ***dare del Lei***. *Possiamo darci del tu?*; *Diamoci del tu!*
 
 **Tutto segue la terza persona:**
-- i pronomi: ***La** chiamo domani.* · *Posso offrir**Le** un caffè?*
+- i pronomi: ***La** chiamo domani.*; *Posso offrir**Le** un caffè?*
 - i possessivi: *È **Sua** questa borsa?*
-- l'imperativo, che prende il congiuntivo: ***Venga!** · **Si accomodi.** · **Mi dica.***
+- l'imperativo, che prende il congiuntivo: ***Venga!**; **Si accomodi.**; **Mi dica.***
 
-I pronomi restano femminili anche con un uomo (*La ringrazio, signor Rossi*), ma aggettivi e participi di solito si accordano con la persona reale: *Lei è stanco, signor Rossi?* · *Lei è stanca, signora?*
+I pronomi restano femminili anche con un uomo (*La ringrazio, signor Rossi*), ma aggettivi e participi di solito si accordano con la persona reale: *Lei è stanco, signor Rossi?*; *Lei è stanca, signora?*
 
 **Al plurale** *voi* va bene per tutti, formale o no: *Cosa prendete?* Il *Loro* formale sopravvive solo in contesti molto cerimoniosi: *Loro desiderano?*
 
@@ -19950,18 +19997,18 @@ The *si* changes with the subject:
 - formal imperative, before: ***Si** accomodi.*
 
 **In the passato prossimo** every reflexive verb takes **essere**, and the participle agrees with the subject:
-- *Mi sono alzato* (a man) · *Mi sono alzata* (a woman) · *Ci siamo divertiti* · *Anna si è vestita.*
+- *Mi sono alzato* (a man); *Mi sono alzata* (a woman); *Ci siamo divertiti*; *Anna si è vestita.*
 
-**With parts of the body and clothes**, Italian uses the reflexive and the article where English uses a possessive: *Mi lavo le mani.* (I wash my hands. · *Marco si è rotto la gamba.*)
+**With parts of the body and clothes**, Italian uses the reflexive and the article where English uses a possessive: *Mi lavo le mani.* (I wash my hands.; *Marco si è rotto la gamba.*)
 
-**Reciprocal**: *each other*: *Ci vediamo domani!* · *Si sono conosciuti a Roma.*
+**Reciprocal**: *each other*: *Ci vediamo domani!*; *Si sono conosciuti a Roma.*
 
 **Some change meaning:**
-- *chiamare* to call · *chiamarsi* to be called: *Come ti chiami? Mi chiamo Luca.*
-- *trovare* to find · *trovarsi* to be (somewhere), to get on: *Mi trovo bene a Torino.*
-- *sentire* to hear, to feel · *sentirsi* to feel (a certain way): *Non mi sento bene.*
+- *chiamare* to call; *chiamarsi* to be called: *Come ti chiami? Mi chiamo Luca.*
+- *trovare* to find; *trovarsi* to be (somewhere), to get on: *Mi trovo bene a Torino.*
+- *sentire* to hear, to feel; *sentirsi* to feel (a certain way): *Non mi sento bene.*
 
-**Impersonal *si*** (*one*, *people*, *you* in general: *Come **si** dice…? · In Italia **si** mangia bene.* With a plural noun the verb goes plural: ***Si** vendono case.*)`,
+**Impersonal *si*** (*one*, *people*, *you* in general: *Come **si** dice…?; In Italia **si** mangia bene.* With a plural noun the verb goes plural: ***Si** vendono case.*)`,
       it: `Un verbo riflessivo ha **-si** alla fine dell'infinito: *lavarsi, alzarsi, chiamarsi, vestirsi, divertirsi, sentirsi*.
 
 Il *si* cambia con il soggetto:
@@ -19982,18 +20029,18 @@ Il *si* cambia con il soggetto:
 - all'imperativo formale, prima: ***Si** accomodi.*
 
 **Al passato prossimo** tutti i verbi riflessivi vogliono **essere**, e il participio si accorda con il soggetto:
-- *Mi sono alzato* (un uomo) · *Mi sono alzata* (una donna) · *Ci siamo divertiti* · *Anna si è vestita.*
+- *Mi sono alzato* (un uomo); *Mi sono alzata* (una donna); *Ci siamo divertiti*; *Anna si è vestita.*
 
-**Con le parti del corpo e i vestiti** l'italiano usa il riflessivo e l'articolo dove l'inglese usa il possessivo: *Mi lavo le mani.* · *Marco si è rotto la gamba.*
+**Con le parti del corpo e i vestiti** l'italiano usa il riflessivo e l'articolo dove l'inglese usa il possessivo: *Mi lavo le mani.*; *Marco si è rotto la gamba.*
 
-**Reciproci**: *Ci vediamo domani!* · *Si sono conosciuti a Roma.*
+**Reciproci**: *Ci vediamo domani!*; *Si sono conosciuti a Roma.*
 
 **Alcuni cambiano significato:**
-- *chiamare* · *chiamarsi*: *Come ti chiami? Mi chiamo Luca.*
-- *trovare* · *trovarsi* (essere in un luogo, stare bene o male): *Mi trovo bene a Torino.*
-- *sentire* · *sentirsi* (stato fisico o d'animo): *Non mi sento bene.*
+- *chiamare*; *chiamarsi*: *Come ti chiami? Mi chiamo Luca.*
+- *trovare*; *trovarsi* (essere in un luogo, stare bene o male): *Mi trovo bene a Torino.*
+- *sentire*; *sentirsi* (stato fisico o d'animo): *Non mi sento bene.*
 
-**Il *si* impersonale** (la gente in generale: *Come **si** dice…? · In Italia **si** mangia bene.* Con un nome plurale il verbo va al plurale: ***Si** vendono case.*)`,
+**Il *si* impersonale** (la gente in generale: *Come **si** dice…?; In Italia **si** mangia bene.* Con un nome plurale il verbo va al plurale: ***Si** vendono case.*)`,
     },
   },
 
@@ -20005,8 +20052,8 @@ Il *si* cambia con il soggetto:
     title: { it: 'Comparativi e superlativi', en: 'Comparatives and superlatives' },
     body: {
       en: `**More / less: più … di** and **meno … di** compare two people or things on one quality, and go before a noun, a pronoun or a number:
-- *Marco è più alto **di** Luca.* · *Roma è più grande **di** Firenze.*
-- *Sono meno stanco **di** te.* · *Costa più **di** cento euro.*
+- *Marco è più alto **di** Luca.*; *Roma è più grande **di** Firenze.*
+- *Sono meno stanco **di** te.*; *Costa più **di** cento euro.*
 - *Di* fuses with the article: *più alto **del** fratello.*
 
 **Più … che** is used instead when the comparison is **not** between two nouns: two adjectives, two verbs, two adverbs, two phrases with a preposition, or two quantities:
@@ -20015,10 +20062,10 @@ Il *si* cambia con il soggetto:
 - *Fa più caldo a Roma **che** a Milano.* (two prepositional phrases)
 - *Mangio più verdura **che** carne.* (two quantities)
 
-**As … as:** *(tanto) … quanto* or *(così) … come*: *È alto quanto me.* · *È alto come suo padre.*
+**As … as:** *(tanto) … quanto* or *(così) … come*: *È alto quanto me.*; *È alto come suo padre.*
 
 **The relative superlative**: *the most* (is the article + *più* + adjective, and *of / in* is **di**:)
-- *È il ragazzo più alto **della** classe.* · *Roma è la città più bella **d'**Italia.*
+- *È il ragazzo più alto **della** classe.*; *Roma è la città più bella **d'**Italia.*
 - Often followed by the congiuntivo: *il film più bello che io abbia mai visto.*
 
 **The absolute superlative**: *very, extremely* (adds **-issimo** to the adjective, which then agrees like any other:)
@@ -20036,12 +20083,12 @@ Il *si* cambia con il soggetto:
 | grande | maggiore (più grande) | massimo (grandissimo) |
 | piccolo | minore (più piccolo) | minimo (piccolissimo) |
 
-And the adverbs: *bene → **meglio***, *male → **peggio***. *Migliore* describes a noun, *meglio* describes an action: *Questo vino è **migliore**.* · *Canti **meglio** di me.*
+And the adverbs: *bene → **meglio***, *male → **peggio***. *Migliore* describes a noun, *meglio* describes an action: *Questo vino è **migliore**.*; *Canti **meglio** di me.*
 
 Never *più meglio*: *meglio* already means *more well*.`,
       it: `**Più … di** e **meno … di** confrontano due persone o cose rispetto a una qualità, e si usano davanti a un nome, un pronome o un numero:
-- *Marco è più alto **di** Luca.* · *Roma è più grande **di** Firenze.*
-- *Sono meno stanco **di** te.* · *Costa più **di** cento euro.*
+- *Marco è più alto **di** Luca.*; *Roma è più grande **di** Firenze.*
+- *Sono meno stanco **di** te.*; *Costa più **di** cento euro.*
 - *Di* si unisce all'articolo: *più alto **del** fratello.*
 
 **Più … che** si usa invece quando il confronto **non** è tra due nomi: due aggettivi, due verbi, due avverbi, due espressioni con preposizione, o due quantità:
@@ -20050,10 +20097,10 @@ Never *più meglio*: *meglio* already means *more well*.`,
 - *Fa più caldo a Roma **che** a Milano.* (due complementi)
 - *Mangio più verdura **che** carne.* (due quantità)
 
-**Uguaglianza:** *(tanto) … quanto* o *(così) … come*: *È alto quanto me.* · *È alto come suo padre.*
+**Uguaglianza:** *(tanto) … quanto* o *(così) … come*: *È alto quanto me.*; *È alto come suo padre.*
 
 **Il superlativo relativo** è articolo + *più* + aggettivo, con **di**:
-- *È il ragazzo più alto **della** classe.* · *Roma è la città più bella **d'**Italia.*
+- *È il ragazzo più alto **della** classe.*; *Roma è la città più bella **d'**Italia.*
 - Spesso seguito dal congiuntivo: *il film più bello che io abbia mai visto.*
 
 **Il superlativo assoluto** aggiunge **-issimo** all'aggettivo, che poi si accorda normalmente:
@@ -20071,7 +20118,7 @@ Never *più meglio*: *meglio* already means *more well*.`,
 | grande | maggiore (più grande) | massimo (grandissimo) |
 | piccolo | minore (più piccolo) | minimo (piccolissimo) |
 
-E gli avverbi: *bene → **meglio***, *male → **peggio***. *Migliore* accompagna un nome, *meglio* un'azione: *Questo vino è **migliore**.* · *Canti **meglio** di me.*
+E gli avverbi: *bene → **meglio***, *male → **peggio***. *Migliore* accompagna un nome, *meglio* un'azione: *Questo vino è **migliore**.*; *Canti **meglio** di me.*
 
 Mai *più meglio*: *meglio* è già un comparativo.`,
     },
@@ -20090,7 +20137,7 @@ Mai *più meglio*: *meglio* è già un comparativo.`,
 - *Ti conosco **da** sempre.* (I've known you forever)
 - *Da quanto tempo aspetti? Aspetto **da** mezz'ora.* (How long have you been waiting?)
 
-The same idea with ***è / sono … che***: *Sono due anni che studio italiano.* · *È un'ora che ti aspetto.*
+The same idea with ***è / sono … che***: *Sono due anni che studio italiano.*; *È un'ora che ti aspetto.*
 
 The mistake to avoid is copying the English tense: *ho studiato italiano da due anni* does not say *I have been studying*. Keep the present.
 
@@ -20103,7 +20150,7 @@ The mistake to avoid is copying the English tense: *ho studiato italiano da due 
 - *Per* can often be dropped: *Ho dormito otto ore.*
 
 **Fa**: *ago*. It goes **after** the length of time:
-- *Sono arrivato due anni **fa**.* · *L'ho visto poco **fa**.*
+- *Sono arrivato due anni **fa**.*; *L'ho visto poco **fa**.*
 
 **Tra / fra**: *in* (from now): *Parto **tra** due giorni.* (I'm leaving in two days)`,
       it: `**Da + presente**: qualcosa che è cominciato nel passato e **continua ancora**. L'inglese usa il present perfect; l'italiano il presente.
@@ -20113,7 +20160,7 @@ The mistake to avoid is copying the English tense: *ho studiato italiano da due 
 - *Ti conosco **da** sempre.*
 - *Da quanto tempo aspetti? Aspetto **da** mezz'ora.*
 
-La stessa idea con ***è / sono … che***: *Sono due anni che studio italiano.* · *È un'ora che ti aspetto.*
+La stessa idea con ***è / sono … che***: *Sono due anni che studio italiano.*; *È un'ora che ti aspetto.*
 
 L'errore da evitare è copiare il tempo inglese: *ho studiato italiano da due anni* non vuol dire che lo studi ancora. Resta al presente.
 
@@ -20126,7 +20173,7 @@ L'errore da evitare è copiare il tempo inglese: *ho studiato italiano da due an
 - Spesso *per* si può omettere: *Ho dormito otto ore.*
 
 **Fa**: si mette **dopo** l'indicazione di tempo:
-- *Sono arrivato due anni **fa**.* · *L'ho visto poco **fa**.*
+- *Sono arrivato due anni **fa**.*; *L'ho visto poco **fa**.*
 
 **Tra / fra**: a partire da adesso: *Parto **tra** due giorni.*`,
     },
@@ -20141,12 +20188,12 @@ L'errore da evitare è copiare il tempo inglese: *ho studiato italiano da due an
     title: { it: 'Doppie, accenti e apostrofo', en: 'Double consonants and written accents' },
     body: {
       en: `**Double consonants** are written double because they are **said** long: the sound is held, or the mouth stops for a beat before it. They change meaning, so they are worth the effort:
-- *caro* (dear) · *carro* (cart)
-- *sete* (thirst) · *sette* (seven)
-- *nono* (ninth) · *nonno* (grandfather)
-- *capello* (a hair) · *cappello* (a hat)
-- *pena* (pity) · *penna* (pen)
-- *note* (notes) · *notte* (night)
+- *caro* (dear); *carro* (cart)
+- *sete* (thirst); *sette* (seven)
+- *nono* (ninth); *nonno* (grandfather)
+- *capello* (a hair); *cappello* (a hat)
+- *pena* (pity); *penna* (pen)
+- *note* (notes); *notte* (night)
 
 Say *anno* (year) with a firmly held *n*, especially in *Buon anno!* A single *n* turns it into a word you'd rather not say.
 
@@ -20159,7 +20206,7 @@ Say *anno* (year) with a firmly held *n*, especially in *Buon anno!* A single *n
 | --- | --- |
 | **è**: is | **e**: and |
 | **dà**: gives | **da**: from |
-| **là, lì**: there | **la**: the, her · **li**: them |
+| **là, lì**: there | **la**: the, her; **li**: them |
 | **sì**: yes | **si**: oneself, one |
 | **né**: nor | **ne**: of it |
 | **sé**: oneself | **se**: if |
@@ -20175,12 +20222,12 @@ The capital is ***È***, not *E'*.
 
 Stress inside a word is never written in normal spelling: *telefono, parlano, macchina* are all stressed on the first syllable without a mark. Dictionaries mark it to separate pairs like *àncora* (anchor) and *ancóra* (still).`,
       it: `**Le doppie** si scrivono doppie perché si **pronunciano** lunghe: il suono si tiene, o la bocca si ferma un attimo prima di pronunciarlo. Cambiano il significato, quindi meritano attenzione:
-- *caro* · *carro*
-- *sete* · *sette*
-- *nono* · *nonno*
-- *capello* · *cappello*
-- *pena* · *penna*
-- *note* · *notte*
+- *caro*; *carro*
+- *sete*; *sette*
+- *nono*; *nonno*
+- *capello*; *cappello*
+- *pena*; *penna*
+- *note*; *notte*
 
 *Anno* va pronunciato con una *n* ben tenuta, soprattutto in *Buon anno!*: con una *n* sola diventa un'altra parola.
 
@@ -20193,7 +20240,7 @@ Stress inside a word is never written in normal spelling: *telefono, parlano, ma
 | --- | --- |
 | **è**: verbo | **e**: congiunzione |
 | **dà**: verbo | **da**: preposizione |
-| **là, lì**: avverbi | **la**: articolo, pronome · **li**: pronome |
+| **là, lì**: avverbi | **la**: articolo, pronome; **li**: pronome |
 | **sì**: affermazione | **si**: pronome |
 | **né**: congiunzione negativa | **ne**: pronome |
 | **sé**: pronome tonico | **se**: congiunzione |
@@ -26808,6 +26855,266 @@ const SMALL_TALK = [
 
 });
 
+__define("public/js/lib/markdown.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "renderMarkdown", { enumerable: true, get: () => renderMarkdown });
+/**
+ * A small markdown renderer that builds DOM nodes directly — nothing ever
+ * reaches innerHTML, so model output cannot inject markup.
+ *
+ * Blocks: fenced code, ATX headings, blockquotes, unordered and ordered lists,
+ * tables, paragraphs. Inline: **bold**, *italic*, `code`, [text](url).
+ *
+ * Tables earn their place: the grammar notes are half endings, and a table of
+ * them collapsed into a paragraph — which is what happened before this
+ * understood them — is unreadable in exactly the place a reader needs it most.
+ */
+
+const INLINE = /(\*\*[^*]+\*\*|\*[^*\n]+\*|_[^_\n]+_|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
+
+function inline(text, parent) {
+  for (const part of String(text).split(INLINE)) {
+    if (!part) continue;
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      parent.appendChild(node('strong', part.slice(2, -2)));
+    } else if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      parent.appendChild(node('code', part.slice(1, -1)));
+    } else if ((part.startsWith('*') && part.endsWith('*') && part.length > 2)
+      || (part.startsWith('_') && part.endsWith('_') && part.length > 2)) {
+      parent.appendChild(node('em', part.slice(1, -1)));
+    } else {
+      const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+      if (link && /^(https?:|\/)/.test(link[2])) {
+        const anchor = node('a', link[1]);
+        anchor.href = link[2];
+        anchor.target = '_blank';
+        anchor.rel = 'noopener noreferrer';
+        parent.appendChild(anchor);
+      } else {
+        parent.appendChild(document.createTextNode(part));
+      }
+    }
+  }
+  return parent;
+}
+
+function node(tag, text) {
+  const element = document.createElement(tag);
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function renderMarkdown(source, target) {
+  while (target.firstChild) target.removeChild(target.firstChild);
+
+  const lines = String(source ?? '').split('\n');
+  let index = 0;
+  let list = null;
+
+  const closeList = () => { list = null; };
+
+  while (index < lines.length) {
+    const line = lines[index];
+
+    if (line.trimStart().startsWith('```')) {
+      closeList();
+      const fence = node('pre');
+      const code = node('code');
+      index += 1;
+      const buffer = [];
+      while (index < lines.length && !lines[index].trimStart().startsWith('```')) {
+        buffer.push(lines[index]);
+        index += 1;
+      }
+      index += 1; // closing fence (or end of the stream so far)
+      code.textContent = buffer.join('\n');
+      fence.appendChild(code);
+      target.appendChild(fence);
+      continue;
+    }
+
+    const heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    if (heading) {
+      closeList();
+      target.appendChild(inline(heading[2], node(`h${Math.min(heading[1].length + 2, 6)}`)));
+      index += 1;
+      continue;
+    }
+
+    const quote = /^>\s?(.*)$/.exec(line);
+    if (quote) {
+      closeList();
+      target.appendChild(inline(quote[1], node('blockquote')));
+      index += 1;
+      continue;
+    }
+
+    // | case | sg. | pl. |
+    // | --- | --- | --- |
+    // A table is a header row followed by a row of dashes; without the second
+    // it is just a line with pipes in it and stays a paragraph.
+    if (line.trim().startsWith('|') && /^\s*\|[\s:|-]*-[\s:|-]*\|\s*$/.test(lines[index + 1] ?? '')) {
+      closeList();
+      const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
+
+      const table = node('table');
+      table.className = 'md-table';
+      const head = node('thead');
+      const headRow = node('tr');
+      for (const cell of cells(line)) headRow.appendChild(inline(cell, node('th')));
+      head.appendChild(headRow);
+      table.appendChild(head);
+
+      index += 2;
+      const body = node('tbody');
+      while (index < lines.length && lines[index].trim().startsWith('|')) {
+        const row = node('tr');
+        for (const cell of cells(lines[index])) row.appendChild(inline(cell, node('td')));
+        body.appendChild(row);
+        index += 1;
+      }
+      table.appendChild(body);
+
+      // Wrapped so a wide table scrolls inside itself rather than pushing the
+      // page sideways — the same wrapper the conjugation tables use.
+      const wrap = node('div');
+      wrap.className = 'tablewrap';
+      wrap.appendChild(table);
+      target.appendChild(wrap);
+      continue;
+    }
+
+    const bullet = /^\s*[-*+]\s+(.*)$/.exec(line);
+    const ordered = /^\s*(\d+)[.)]\s+(.*)$/.exec(line);
+    if (bullet || ordered) {
+      const wanted = bullet ? 'ul' : 'ol';
+      if (!list || list.tagName.toLowerCase() !== wanted) {
+        list = node(wanted);
+        // "4. …" starts a list at 4, as it does in any other markdown.
+        if (ordered && ordered[1] !== '1') list.setAttribute('start', ordered[1]);
+        target.appendChild(list);
+      }
+      list.appendChild(inline(bullet ? bullet[1] : ordered[2], node('li')));
+      index += 1;
+      continue;
+    }
+
+    if (!line.trim()) {
+      closeList();
+      index += 1;
+      continue;
+    }
+
+    closeList();
+    const paragraph = node('p');
+    const buffer = [];
+    while (index < lines.length && lines[index].trim()
+      && !/^(#{1,6}\s|>|\s*[-*+]\s|\s*\d+[.)]\s)/.test(lines[index])
+      && !lines[index].trim().startsWith('|')
+      && !lines[index].trimStart().startsWith('```')) {
+      buffer.push(lines[index]);
+      index += 1;
+    }
+    inline(buffer.join(' '), paragraph);
+    target.appendChild(paragraph);
+  }
+
+  return target;
+}
+
+});
+
+__define("public/js/lib/chat-session.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "subscribe", { enumerable: true, get: () => subscribe });
+  Object.defineProperty(exports, "getState", { enumerable: true, get: () => getState });
+  Object.defineProperty(exports, "isBusy", { enumerable: true, get: () => isBusy });
+  Object.defineProperty(exports, "reset", { enumerable: true, get: () => reset });
+  Object.defineProperty(exports, "ask", { enumerable: true, get: () => ask });
+/**
+ * The conversation, held outside the view.
+ *
+ * The chat page is mounted and torn down by the router, so anything owned by
+ * the view dies when you switch page, change language or flip the theme. The
+ * transcript lives here instead, so it is still on screen when you come back.
+ *
+ * Every answer comes from the grounded tutor (lib/tutor.js): the conjugator,
+ * the dictionary, the translator and the grammar notes. There is no language
+ * model behind it any more. A question the tutor cannot ground is answered
+ * with the ways it *could* be asked instead, rather than handed to something
+ * that would guess.
+ */
+
+const __import1 = __require("public/js/lib/tutor.js"); const { answer: askTutor } = __import1;
+const __import2 = __require("public/js/lib/i18n.js"); const { lang } = __import2;
+
+const state = {
+  messages: [],  // { role, content, blocks? } — the visible transcript
+  busy: false,   // a lookup (dictionary, translator) is in flight
+  context: null, // what the last answer was about, for "give other definitions"
+};
+
+const listeners = new Set();
+
+/** @param {(state: object) => void} listener */
+function subscribe(listener) {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+function emit() {
+  for (const listener of listeners) listener(state);
+}
+
+function getState() {
+  return state;
+}
+
+function isBusy() {
+  return state.busy;
+}
+
+function reset() {
+  state.messages = [];
+  state.busy = false;
+  state.context = null;
+  emit();
+}
+
+// The conversation is about one language. A Spanish transcript left on screen
+// in French would show answers the new tutor could not have given.
+window.addEventListener('studychange', reset);
+
+/**
+ * Ask a question. Resolves when the answer is on screen; the caller does not
+ * have to stay mounted for that to happen.
+ */
+async function ask(text) {
+  if (state.busy) return;
+
+  state.messages.push({ role: 'user', content: text });
+  state.busy = true;
+  emit();
+
+  let blocks;
+  try {
+    // Answers follow the site's language, since that is the language the
+    
+    const result = await askTutor(text, { language: lang(), force: true, context: state.context });
+    ({ blocks } = result);
+    
+    if (result.confident) state.context = result.context ?? null;
+  } catch (error) {
+    blocks = [{ type: 'md', text: String(error.message) }];
+  }
+
+  state.messages.push({ role: 'assistant', blocks });
+  state.busy = false;
+  emit();
+}
+
+});
+
 __define("public/js/views/tilde.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderTilde", { enumerable: true, get: () => renderTilde });
@@ -26819,22 +27126,8 @@ const __import5 = __require("public/js/lib/study.js"); const { page } = __import
 const __import6 = __require("public/js/lib/conjugator.js"); const { PERSON_LABELS } = __import6;
 const __import7 = __require("public/js/lib/tilde.js"); const { MAX_GUESSES, answerFor, check, currentStreak, emptyStats, keyStates, letters, lexicon, nextMidnight, puzzleNumber, record, score, shareText } = __import7;
 
-/**
- * Tilde, the daily word game — on the Spanish side only (the router offers it
- * nowhere else). The rules are lib/tilde.js; this is the board, the keyboard
- * and what is kept between visits.
- *
- * The words are two generated modules (scripts/build-tilde.mjs), a few hundred
- * kilobytes between them, so they are imported here, when the page opens, and
- * not with the rest of the site. The Apps Script build, which has no files to
- * fetch, carries them inline and hands them over the same way.
- *
- * What is kept is the day's guesses and whether the hint was used: for this
- * browser session while the game is going, and on the device once it is over,
- * with the stats. Nothing leaves it: there is no server behind
- * the game, so it plays the same on the Node server, on GitHub Pages and on
- * Apps Script. Storage that is blocked costs only the memory of it.
- */
+
+
 
 const STORE = 'profegpt:tilde';
 
@@ -26845,22 +27138,19 @@ const KEY_ROWS = [
   ['enter', ...'zxcvbnm', 'delete'],
 ];
 
-/**
- * Typing an accent on a keyboard that has none: the vowel, then the mark.
- * a then ' gives á, u then " gives ü, n then ~ gives ñ. A Spanish keyboard or a
- * Mac's dead keys send the accented letter itself, which needs nothing here.
- */
+
+
 const ACUTE = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' };
 const MARKS = { "'": ACUTE, '´': ACUTE, '"': { u: 'ü' }, '¨': { u: 'ü' }, '~': { n: 'ñ' } };
 
-/** The imperative has persons the tense tables do not: usted and ustedes alone. */
+ 
 const IMPERATIVE_PERSONS = { tu: 'tú', usted: 'usted', ustedes: 'ustedes' };
 
-/** How long a row takes to turn over, so the result waits for the last tile. */
+ 
 const FLIP_STEP = 70;
 const FLIP_TIME = 220;
 
-// A game in progress lives only as long as the browser session, so on a shared
+
 
 
 function readStore(storage) {
@@ -27181,20 +27471,30 @@ function play(root, { answers, lex }) {
   
 
   
+  
+  const drawn = (d) => icon(d, { size: 20 });
   const help = el('button', {
-    class: 'tilde__help', type: 'button', 'aria-label': t('tilde.colours'), title: t('tilde.colours'),
+    class: 'tilde__tool tilde__help', type: 'button', 'aria-label': t('tilde.colours'), title: t('tilde.colours'),
     onclick: () => info.showModal(),
-  }, '?');
+  }, drawn('M8 8.5a4 4 0 1 1 5.7 3.6c-1.1.5-1.7 1.4-1.7 2.6v.8M12 19.5v.1'));
+  const closeStats = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, '×');
+  const statsDialog = el('dialog', { class: 'tilde__info tilde__statsdlg', 'aria-label': t('tilde.stats') }, closeStats, statsBox);
+  closeStats.addEventListener('click', () => statsDialog.close());
+  statsDialog.addEventListener('click', (event) => { if (event.target === statsDialog) statsDialog.close(); });
+  const statsButton = el('button', {
+    class: 'tilde__tool tilde__statsbtn', type: 'button', 'aria-label': t('tilde.stats'), title: t('tilde.stats'),
+    onclick: () => statsDialog.showModal(),
+  }, drawn('M3 21h18M4 21v-7h5v7M9.5 21V7h5v14M15 21V11h5v10'));
   
   const left = el('aside', { class: 'tilde__side' },
     el('h2', { class: 'tilde__name' }, 'tilde'),
     el('p', { class: 'tilde__meta' }, t('tilde.number', { n: number })),
     reopen);
-  const right = el('aside', { class: 'tilde__side' }, statsBox);
+  const right = el('aside', { class: 'tilde__side', 'aria-hidden': 'true' });
 
   root.append(
     el('div', { class: 'tilde__layout' }, left, el('div', { class: 'tilde__play' }, board, message, keyboard), right),
-    info, ending, help);
+    info, ending, statsDialog, help, statsButton);
 
   state.guesses.forEach((guess, r) => paintRow(r, guess));
   paintTyping();
