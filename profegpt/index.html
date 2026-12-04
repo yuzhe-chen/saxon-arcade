@@ -1702,6 +1702,29 @@ table.conj thead tr:last-child th { border-bottom: 2px solid var(--line); }
  
 .btn { text-transform: lowercase; }
 
+ 
+.tilde__info-close {
+   
+  position: absolute; top: calc(var(--sp-6) - 4px); right: calc(var(--sp-6) - 4px); width: 24px; height: 24px; margin: 0; padding: 0;
+  display: block; border: 0; border-radius: 0; background: none; color: var(--muted); cursor: pointer;
+}
+.tilde__info-close svg { display: block; width: 24px; height: 24px; }
+.tilde__info-close:hover { background: none; border: 0; color: var(--brand); }
+.tilde__info .tilde__card-title, .tilde__end > :nth-child(2) { padding-right: calc(16px + var(--sp-4)); }
+ 
+.tilde__example { padding: 0; border: 0; border-radius: 0; background: none; }
+.tilde__verdict, .tilde__verdict--lost { color: var(--brand); }
+.tilde__label, .tilde__english, .tilde__blank, .tilde__numbers dt, .tilde__bar { color: var(--muted); }
+.tilde__numbers dd, .tilde__count { color: var(--text); }
+.tilde__dist { grid-template-columns: repeat(6, auto); justify-content: start; column-gap: var(--sp-5); }
+.tilde__bar { gap: var(--sp-2); font-size: var(--t-small); }
+.tilde__bar > span:first-child { width: auto; }
+.tilde__bar.is-today .tilde__count { color: var(--brand); }
+ 
+.tilde__end:focus, .tilde__info:focus { outline: none; }
+.tilde__end .tilde__result { padding: 0; border: 0; border-radius: 0; background: none; }
+.tilde__info::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
+
 </style>
   <script>
     
@@ -2565,6 +2588,8 @@ const ICONS = {
     { d: 'M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19Zm-1.25 4.6h2.5v2.5h-2.5Zm0 4.1h2.5v6.7h-2.5Z', fill: true, evenodd: true },
   ],
   
+  
+  close: 'M5 5l14 14M19 5L5 19',
   backspace: 'M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4-6 4-6Zm3.5 3.5 5 5m0-5-5 5',
 
   
@@ -27387,17 +27412,21 @@ function play(root, { answers, lex }) {
 
 
   
+  
+  const show = (popup) => { popup.showModal(); popup.focus({ preventScroll: true }); };
+
+  
 
   
   const ending = el('dialog', { class: 'tilde__end', 'aria-label': t('tilde.title') });
   ending.addEventListener('click', (event) => { if (event.target === ending) ending.close(); });
-  const reopen = el('button', { class: 'btn tilde__reopen', type: 'button', hidden: true, onclick: () => ending.showModal() }, t('tilde.result'));
+  const reopen = el('button', { class: 'btn tilde__reopen', type: 'button', hidden: true, onclick: () => show(ending) }, t('tilde.result'));
   function finish({ open = true } = {}) {
-    const close = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close'), onclick: () => ending.close() }, '×');
+    const close = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close'), onclick: () => ending.close() }, icon(ICONS.close, { size: 24 }));
     ending.replaceChildren(close, result());
     reopen.hidden = false;
     paintStats();
-    if (open && !ending.open) { count('g'); ending.showModal(); }
+    if (open && !ending.open) { count('g'); show(ending); }
   }
 
   function result() {
@@ -27439,7 +27468,6 @@ function play(root, { answers, lex }) {
 
   function paintStats() {
     const rate = stats.played ? Math.round((stats.won / stats.played) * 100) : 0;
-    const most = Math.max(1, ...stats.dist);
     const today = over() && won() && stats.last === number ? state.guesses.length : 0;
     statsBox.replaceChildren(
       el('h2', { class: 'tilde__card-title' }, t('tilde.stats')),
@@ -27450,11 +27478,11 @@ function play(root, { answers, lex }) {
       el('div', { class: 'tilde__dist' },
         ...stats.dist.map((count, i) => el('div', { class: `tilde__bar${today === i + 1 ? ' is-today' : ''}` },
           el('span', {}, String(i + 1)),
-          el('span', { class: 'tilde__fill', style: { width: `${Math.max(8, (count / most) * 100)}%` } }, String(count))))));
+          el('span', { class: 'tilde__count' }, String(count))))));
   }
 
   const sample = (letter, kind) => el('span', { class: `tile tile--sample tile--${kind}`, 'aria-hidden': 'true' }, letter);
-  const closeInfo = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, '×');
+  const closeInfo = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, icon(ICONS.close, { size: 24 }));
   const info = el('dialog', { class: 'tilde__info', 'aria-labelledby': 'tilde-info-title' },
     closeInfo,
     el('h2', { class: 'tilde__card-title', id: 'tilde-info-title' }, t('tilde.colours')),
@@ -27475,15 +27503,17 @@ function play(root, { answers, lex }) {
   const drawn = (d) => icon(d, { size: 20 });
   const help = el('button', {
     class: 'tilde__tool tilde__help', type: 'button', 'aria-label': t('tilde.colours'), title: t('tilde.colours'),
-    onclick: () => info.showModal(),
+    onclick: () => show(info),
   }, drawn('M8 8.5a4 4 0 1 1 5.7 3.6c-1.1.5-1.7 1.4-1.7 2.6v.8M12 19.5v.1'));
-  const closeStats = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, '×');
+  const closeStats = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, icon(ICONS.close, { size: 24 }));
   const statsDialog = el('dialog', { class: 'tilde__info tilde__statsdlg', 'aria-label': t('tilde.stats') }, closeStats, statsBox);
   closeStats.addEventListener('click', () => statsDialog.close());
+  
+  for (const popup of [ending, info, statsDialog]) popup.setAttribute('tabindex', '-1');
   statsDialog.addEventListener('click', (event) => { if (event.target === statsDialog) statsDialog.close(); });
   const statsButton = el('button', {
     class: 'tilde__tool tilde__statsbtn', type: 'button', 'aria-label': t('tilde.stats'), title: t('tilde.stats'),
-    onclick: () => statsDialog.showModal(),
+    onclick: () => show(statsDialog),
   }, drawn('M3 21h18M4 21v-7h5v7M9.5 21V7h5v14M15 21V11h5v10'));
   
   const left = el('aside', { class: 'tilde__side' },
