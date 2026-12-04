@@ -1777,6 +1777,13 @@ html.is-tilde .nav__settings { justify-self: start; }
 html.is-tilde .settings { min-width: 0; }
 .settings__choices { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 
+ 
+html.is-tilde .nav { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 22%, transparent) transparent; }
+html.is-tilde .nav::-webkit-scrollbar { width: 8px; }
+html.is-tilde .nav::-webkit-scrollbar-track { background: transparent; }
+html.is-tilde .nav::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text) 22%, transparent); border-radius: var(--radius-xs); border: 2px solid transparent; background-clip: padding-box; }
+html.is-tilde .nav::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--text) 40%, transparent); }
+
 </style>
   <script>
     
@@ -2288,7 +2295,9 @@ function scrollToHash(hash) {
   return true;
 }
 
-async function navigate() {
+
+
+async function navigate({ redraw = false } = {}) {
   const route = match();
   const { hash } = window.location;
 
@@ -2306,7 +2315,7 @@ async function navigate() {
     main.dataset.page = route.home ? 'home' : route.nav;
     
     document.documentElement.classList.toggle('is-tilde', route.nav === 'tilde');
-    closeDrawer();
+    if (!redraw) closeDrawer();
     document.title = route.home || route.path === '/'
       ? t('meta.home')
       : `Profe: ${t(`nav.${NAV_KEYS[route.nav]}`)}`;
@@ -2433,7 +2442,7 @@ window.addEventListener('langchange', () => {
   paintChrome();
   if (onHome) return;
   currentKey = null;
-  navigate();
+  navigate({ redraw: true });
 });
 
 
@@ -7057,7 +7066,7 @@ function renderConjugator(main) {
     const button = el('button', {
       type: 'button',
       role: 'tab',
-      onclick: () => { searchInput.value = ''; clear(suggestions); show(value, mode); },
+      onclick: () => { searchInput.value = ''; clear(suggestions); show(value, mode, { typed: false }); },
     }, className(mode, 'tab'));
     tabs.appendChild(button);
     return [mode, button];
@@ -7137,7 +7146,8 @@ function renderConjugator(main) {
 
   
 
-  async function show(rawVerb, mode = null) {
+  
+  async function show(rawVerb, mode = null, { typed = true } = {}) {
     const result = conjugate(rawVerb);
     if (!result.ok) {
       clear(results);
@@ -7158,7 +7168,8 @@ function renderConjugator(main) {
     const url = new URL(window.location.href);
     url.searchParams.set('v', result.verb);
     history.replaceState(history.state, '', url.pathname + url.search);
-    remember('verb', result.verb);
+    
+    remember('verb', { verb: result.verb, mode: mode ?? null, typed });
 
     
     state.request += 1;
@@ -7174,13 +7185,20 @@ function renderConjugator(main) {
   }
 
   
-  const requested = new URLSearchParams(window.location.search).get('v') || recall('verb');
-  if (requested) {
-    searchInput.value = requested;
-    count('c');
-    show(requested);
+  
+  
+  const raw = recall('verb');
+  const kept = typeof raw === 'string' ? { verb: raw, mode: null, typed: true } : raw && typeof raw.verb === 'string' ? raw : null;
+  const fromAddress = new URLSearchParams(window.location.search).get('v');
+  if (fromAddress) {
+    const chosen = kept && !kept.typed && kept.verb === fromAddress;
+    if (!chosen) { searchInput.value = fromAddress; count('c'); }
+    show(fromAddress, chosen ? kept.mode : null, { typed: !chosen });
+  } else if (kept) {
+    if (kept.typed) searchInput.value = kept.verb;
+    show(kept.verb, kept.mode, { typed: kept.typed });
   } else {
-    show(firstValue, firstMode);
+    show(firstValue, firstMode, { typed: false });
   }
 
   return () => {
@@ -14824,7 +14842,7 @@ function renderDictionary(main) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    search(input.value);
+    search(input.value, { typed: true });
   });
 
   main.append(el('div', { class: 'page shell' },
@@ -14834,16 +14852,18 @@ function renderDictionary(main) {
     el('div', { class: 'dict__results' }, results),
   ));
 
-  async function search(rawWord) {
+  
+  async function search(rawWord, { typed = false } = {}) {
     const word = String(rawWord || '').trim();
     if (!word) return;
-    input.value = word;
+    
+    input.value = typed ? word : '';
 
     const url = new URL(window.location.href);
     url.searchParams.set('q', word);
     history.replaceState(history.state, '', url.pathname + url.search);
 
-    remember('word', word);
+    remember('word', { word, typed });
 
     const ticket = (state.request += 1);
     
@@ -14872,8 +14892,13 @@ function renderDictionary(main) {
 
 
   
-  const initial = new URLSearchParams(window.location.search).get('q') || recall('word');
-  if (initial) search(initial);
+  
+  const raw = recall('word');
+  const kept = typeof raw === 'string' ? { word: raw, typed: true } : raw && typeof raw.word === 'string' ? raw : null;
+  const fromAddress = new URLSearchParams(window.location.search).get('q');
+  const initial = fromAddress || kept?.word;
+  const typedBefore = !!(kept && kept.typed && kept.word === initial);
+  if (initial) search(initial, { typed: typedBefore });
   else input.focus({ preventScroll: true });
 
   return null;
