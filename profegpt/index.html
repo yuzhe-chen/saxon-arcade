@@ -1205,8 +1205,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .tilde__verdict--lost { color: var(--text-dim); }
 .tilde__answer { margin: 0 0 var(--sp-2); font-family: var(--display); font-weight: 700; font-size: var(--t-h1); line-height: 1.05; letter-spacing: -0.02em; color: var(--heading); }
 .tilde__what { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); font-size: var(--t-small); color: var(--text); }
-.tilde__what strong { color: var(--brand-dark); }
-:root[data-theme="dark"] .tilde__what strong { color: var(--brand-light); }
+.tilde__what strong { color: var(--brand); }
 .tilde__gloss { color: var(--text-dim); }
 .tilde__gloss::before { content: ''; }
 .tilde__example { margin-top: var(--sp-4); }
@@ -1547,7 +1546,7 @@ html.is-tilde .drawer-toggle {
 html.is-tilde .drawer-toggle:hover { border-color: var(--brand); color: var(--brand); }
 html.is-tilde .nav {
   position: fixed; z-index: 70; top: 0; bottom: 0; left: 0; width: min(300px, 86vw); overflow-y: auto;
-  border-bottom: 0; border-right: 2px solid var(--line); transform: translateX(-102%); transition: transform 0.2s ease;
+  border-bottom: 0; border-right: 2px solid var(--line); transform: translateX(-102%);
 }
 html.is-tilde.menu-open .nav { transform: none; }
 html.is-tilde .nav__inner { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--sp-6); max-width: none; min-height: 100%; padding: var(--sp-6) var(--sp-5); }
@@ -1783,6 +1782,9 @@ html.is-tilde .nav::-webkit-scrollbar { width: 8px; }
 html.is-tilde .nav::-webkit-scrollbar-track { background: transparent; }
 html.is-tilde .nav::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text) 22%, transparent); border-radius: var(--radius-xs); border: 2px solid transparent; background-clip: padding-box; }
 html.is-tilde .nav::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--text) 40%, transparent); }
+
+ 
+html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
 
 </style>
   <script>
@@ -2416,20 +2418,30 @@ window.addEventListener('popstate', () => { goingBack = false; navigate(); });
 document.addEventListener('keydown', onLinkKey);
 
 
+
+
+let drawerMoveTimer = 0;
+function moveDrawer(open) {
+  const html = document.documentElement;
+  if (html.classList.contains('menu-open') === open) return;
+  html.classList.add('drawer-moving');
+  void html.offsetWidth; 
+  html.classList.toggle('menu-open', open);
+  document.querySelector('.drawer-toggle')?.setAttribute('aria-expanded', String(open));
+  clearTimeout(drawerMoveTimer);
+  drawerMoveTimer = setTimeout(() => html.classList.remove('drawer-moving'), 400);
+}
+ 
 function closeDrawer() {
-  document.documentElement.classList.remove('menu-open');
+  document.documentElement.classList.remove('menu-open', 'drawer-moving');
   document.querySelector('.drawer-toggle')?.setAttribute('aria-expanded', 'false');
 }
 const drawerButton = document.querySelector('.drawer-toggle');
-drawerButton?.addEventListener('click', () => {
-  const open = !document.documentElement.classList.contains('menu-open');
-  document.documentElement.classList.toggle('menu-open', open);
-  drawerButton.setAttribute('aria-expanded', String(open));
-});
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeDrawer(); });
+drawerButton?.addEventListener('click', () => moveDrawer(!document.documentElement.classList.contains('menu-open')));
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') moveDrawer(false); });
 document.addEventListener('click', (event) => {
   if (!document.documentElement.classList.contains('menu-open')) return;
-  if (!event.target.closest('#nav, .drawer-toggle, .settings')) closeDrawer();
+  if (!event.target.closest('#nav, .drawer-toggle, .settings')) moveDrawer(false);
 });
 hideAddresses(document);
 visit();
