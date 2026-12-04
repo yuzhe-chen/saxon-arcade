@@ -286,8 +286,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
   margin: 0 0 10px;
   font-size: 15px;
   font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
   color: var(--text-faint);
 }
 
@@ -301,7 +299,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
   font-size: clamp(34px, 5vw, 52px);
   line-height: 1;
   letter-spacing: -0.03em;
-  text-transform: lowercase;
   color: var(--heading);
 }
 
@@ -352,8 +349,6 @@ button, input, textarea, select { font: inherit; color: inherit; }
   color: var(--text-faint);
   font-size: 15px;
   font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 .nav__links a:hover,
@@ -406,8 +401,6 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
   margin: 0 0 10px;
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 1px;
-  text-transform: uppercase;
   color: var(--text-faint);
 }
 .settings__title--rule { margin-top: 18px; padding-top: 16px; border-top: 2px solid var(--line); }
@@ -448,8 +441,6 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
   font-family: var(--sans);
   font-weight: 800;
   font-size: 15px;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -466,14 +457,9 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 
  
 
-.wotd-row { padding-top: 56px; }
+.wotd-row { padding-top: 32px; padding-bottom: 48px; }
 .wotd {
   position: relative;
-  padding: 22px 24px 24px;
-  border: 2px solid var(--line);
-  border-bottom-width: 4px;
-  border-radius: var(--radius);
-  background: var(--panel);
 }
 .wotd__label { margin: 0 0 6px; font-size: 13px; font-weight: 800; color: var(--text-faint); }
 .wotd__language { color: var(--brand); }
@@ -486,7 +472,6 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 
  
 .home__word { margin-top: 28px; max-width: 470px; }
-.wotd-gallery__stage .wotd { padding: 18px 20px 20px; }
 .wotd-gallery__stage .wotd__word { font-size: clamp(26px, 3vw, 34px); }
 .wotd-gallery__stage .wotd__gloss { font-size: 16px; }
 .wotd--enter { animation: wotd-enter 0.35s ease-out both; }
@@ -525,7 +510,6 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
   font-size: clamp(56px, 8.4vw, 92px);
   line-height: 0.92;
   letter-spacing: -0.035em;
-  text-transform: lowercase;
   color: var(--brand);
   margin-bottom: 32px;
 }
@@ -559,17 +543,15 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 14px 18px 18px;
-  border: 2px solid var(--line);
-  border-bottom-width: 4px;
-  border-radius: var(--radius);
-  background: var(--panel);
+  padding: 0;
+  border: 0;
+  background: none;
   color: var(--text);
   text-align: left;
   cursor: pointer;
 }
-.langbox:hover { background: var(--panel-soft); }
-.langbox:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
+.langbox:hover .langbox__name { color: var(--brand); }
+
 .langbox__art { display: block; width: 100%; height: auto; aspect-ratio: 560 / 480; margin-bottom: 8px; }
  
 .langbox__pic { position: relative; }
@@ -601,19 +583,17 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
   .is-building .langbox__landmark, .is-building .langbox__crane, .is-building .langbox__beam,
   .is-building .langbox__cable, .is-building .langbox__food { animation: none; }
 }
-.langbox__code { font-size: 13px; font-weight: 800; letter-spacing: 1px; color: var(--text-faint); }
 .langbox__name { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; color: var(--text); }
 .langbox__english { font-size: 15px; color: var(--text-dim); }
 
  
-.langbox.is-active { border-color: var(--brand-light); background: var(--brand-wash); }
+.langbox.is-active .langbox__name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .langbox.is-active .langbox__name { color: var(--brand-dark); }
-.langbox.is-active .langbox__code { color: var(--brand-dark); }
 
  
-.langbox--soon { cursor: default; border-style: dashed; border-bottom-width: 2px; background: transparent; }
-.langbox--soon:hover { background: transparent; }
-.langbox--soon:active { transform: none; border-bottom-width: 2px; margin-bottom: 0; }
+.langbox--soon { cursor: default; }
+.langbox--soon:hover .langbox__name { color: var(--text-faint); }
+
 .langbox--soon .langbox__art { object-fit: contain; padding: 14% 28%; }
 .langbox--soon .langbox__name { color: var(--text-faint); }
 .langbox--soon .langbox__english { color: var(--text-faint); }
@@ -623,8 +603,8 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 
  
 
-.translator { padding-top: 80px; padding-bottom: 80px; }
-.translator__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
+.translator { padding-top: 48px; padding-bottom: 32px; }
+.translator__head { display: flex; align-items: flex-end; justify-content: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 28px; }
 .translator__head .eyebrow { display: none; }
 .translator__head p { margin-top: 16px; color: var(--text-dim); max-width: 520px; }
 
@@ -642,7 +622,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 }
 .pane:focus-within { border-color: var(--brand-light); }
 .pane__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px 10px 18px; border-bottom: 2px solid var(--line); }
-.pane__lang { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; color: var(--text-dim); }
+.pane__lang { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 14px; color: var(--text-dim); }
 .pane__body { flex: 1; display: flex; }
 .pane textarea {
   flex: 1;
@@ -691,7 +671,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 
  
 
-.finder { padding: 88px 0; }
+.finder { padding: 16px 0 32px; }
 .finder__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 .finder .eyebrow { display: none; }
 .finder__lead { margin-top: 16px; color: var(--text-dim); max-width: 440px; }
@@ -764,21 +744,9 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 .page { position: relative; padding-top: 64px; padding-bottom: 104px; }
 
  
-main[data-page] .page::before {
-  content: "";
-  position: absolute;
-  top: 48px;
-  right: clamp(20px, 4vw, 48px);
-  width: 132px;
-  height: 132px;
-  background: no-repeat center / contain;
-  pointer-events: none;
-}
-main[data-page="conjugacion"] .page::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTUgMzggNjYpIj48cmVjdCB4PSIxNyIgeT0iMjEiIHdpZHRoPSI0MiIgaGVpZ2h0PSI1NiIgcng9IjkiIGZpbGw9IiNFQTJCMkIiLz48cmVjdCB4PSIxNyIgeT0iMTYiIHdpZHRoPSI0MiIgaGVpZ2h0PSI1NiIgcng9IjkiIGZpbGw9IiNGRjRCNEIiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTIgNDYgNjYpIj48cmVjdCB4PSIyNSIgeT0iMjEiIHdpZHRoPSI0MiIgaGVpZ2h0PSI1NiIgcng9IjkiIGZpbGw9IiNDRDc5MDAiLz48cmVjdCB4PSIyNSIgeT0iMTYiIHdpZHRoPSI0MiIgaGVpZ2h0PSI1NiIgcng9IjkiIGZpbGw9IiNGRjk2MDAiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTIgNTQgNjYpIj48cmVjdCB4PSIzMyIgeT0iMjEiIHdpZHRoPSI0MiIgaGVpZ2h0PSI1NiIgcng9IjkiIGZpbGw9IiNFNUE0MDAiLz48cmVjdCB4PSIzMyIgeT0iMTYiIHdpZHRoPSI0MiIgaGVpZ2h0PSI1NiIgcng9IjkiIGZpbGw9IiNGRkM4MDAiLz48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoMTIgNTQgNjYpIj48cmVjdCB4PSI0MSIgeT0iMzMiIHdpZHRoPSIyNiIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjRkZGRkZGIi8+PHJlY3QgeD0iNDEiIHk9IjQxLjUiIHdpZHRoPSIxOCIgaGVpZ2h0PSI1IiByeD0iMi41IiBmaWxsPSIjRTVBNDAwIi8+PHJlY3QgeD0iNDEiIHk9IjUwIiB3aWR0aD0iMjQiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0U1QTQwMCIvPjxyZWN0IHg9IjQxIiB5PSI1OC41IiB3aWR0aD0iMTQiIGhlaWdodD0iNSIgcng9IjIuNSIgZmlsbD0iI0U1QTQwMCIvPjwvZz48L3N2Zz4K"); }
-main[data-page="diccionario"] .page::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTAgNDggNTApIj48cmVjdCB4PSIyNiIgeT0iMTgiIHdpZHRoPSI1NCIgaGVpZ2h0PSI3MCIgcng9IjgiIGZpbGw9IiNBRkFGQUYiLz48cmVjdCB4PSIyNCIgeT0iMTUiIHdpZHRoPSI1NCIgaGVpZ2h0PSI2OSIgcng9IjgiIGZpbGw9IiNGRkZGRkYiLz48cmVjdCB4PSI3MSIgeT0iMjYiIHdpZHRoPSI2IiBoZWlnaHQ9IjIuMiIgcng9IjEuMSIgZmlsbD0iI0U1RTVFNSIvPjxyZWN0IHg9IjcxIiB5PSIzOSIgd2lkdGg9IjYiIGhlaWdodD0iMi4yIiByeD0iMS4xIiBmaWxsPSIjRTVFNUU1Ii8+PHJlY3QgeD0iNzEiIHk9IjUyIiB3aWR0aD0iNiIgaGVpZ2h0PSIyLjIiIHJ4PSIxLjEiIGZpbGw9IiNFNUU1RTUiLz48cmVjdCB4PSI3MSIgeT0iNjUiIHdpZHRoPSI2IiBoZWlnaHQ9IjIuMiIgcng9IjEuMSIgZmlsbD0iI0U1RTVFNSIvPjxyZWN0IHg9IjMwIiB5PSI4MS41IiB3aWR0aD0iMzgiIGhlaWdodD0iMi4yIiByeD0iMS4xIiBmaWxsPSIjRTVFNUU1Ii8+PHJlY3QgeD0iMjAiIHk9IjEyIiB3aWR0aD0iNTQiIGhlaWdodD0iNjYiIHJ4PSI4IiBmaWxsPSIjMUNCMEY2Ii8+PHJlY3QgeD0iMjAiIHk9IjEyIiB3aWR0aD0iMTIiIGhlaWdodD0iNjYiIHJ4PSI2IiBmaWxsPSIjMTg5OUQ2Ii8+PHJlY3QgeD0iMjgiIHk9IjEyIiB3aWR0aD0iNCIgaGVpZ2h0PSI2NiIgZmlsbD0iIzE4OTlENiIvPjxyZWN0IHg9IjM5IiB5PSIyNiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjE4IiByeD0iNSIgZmlsbD0iI0ZGRkZGRiIvPjxyZWN0IHg9IjQ0IiB5PSIzMSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjMuNCIgcng9IjEuNyIgZmlsbD0iIzFDQjBGNiIvPjxyZWN0IHg9IjQ0IiB5PSIzNyIgd2lkdGg9IjEyIiBoZWlnaHQ9IjMuNCIgcng9IjEuNyIgZmlsbD0iIzFDQjBGNiIvPjxwYXRoIGQ9Ik01NiA3Nkw2NCA3Nkw2NCA5MVE2NCA5MiA2My4zIDkxLjNMNjAuNyA4OC43UTYwIDg4IDU5LjMgODguN0w1Ni43IDkxLjNRNTYgOTIgNTYgOTFaIiBmaWxsPSIjRkY0QjRCIi8+PC9nPjwvc3ZnPgo="); }
-main[data-page="tilde"] .page::before { background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2Ij48cmVjdCB4PSI3IiB5PSI4LjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjYiIGZpbGw9IiM3Nzc3NzciLz48cmVjdCB4PSI3IiB5PSI1LjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjYiIGZpbGw9IiNBRkFGQUYiLz48cmVjdCB4PSIzNiIgeT0iOC41IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjNzc3Nzc3Ii8+PHJlY3QgeD0iMzYiIHk9IjUuNSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iI0FGQUZBRiIvPjxyZWN0IHg9IjY1IiB5PSI4LjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjYiIGZpbGw9IiM3Nzc3NzciLz48cmVjdCB4PSI2NSIgeT0iNS41IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjQUZBRkFGIi8+PHJlY3QgeD0iNyIgeT0iMzcuNSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iIzU4QTcwMCIvPjxyZWN0IHg9IjciIHk9IjM0LjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjYiIGZpbGw9IiM1OENDMDIiLz48cmVjdCB4PSIzNiIgeT0iMzcuNSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iIzE4OTlENiIvPjxyZWN0IHg9IjM2IiB5PSIzNC41IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjMUNCMEY2Ii8+PHJlY3QgeD0iNjUiIHk9IjM3LjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjYiIGZpbGw9IiNFNUE0MDAiLz48cmVjdCB4PSI2NSIgeT0iMzQuNSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iI0ZGQzgwMCIvPjxyZWN0IHg9IjciIHk9IjY2LjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjYiIGZpbGw9IiM1OEE3MDAiLz48cmVjdCB4PSI3IiB5PSI2My41IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjNThDQzAyIi8+PHJlY3QgeD0iMzYiIHk9IjY2LjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjYiIGZpbGw9IiM1OEE3MDAiLz48cmVjdCB4PSIzNiIgeT0iNjMuNSIgd2lkdGg9IjI0IiBoZWlnaHQ9IjI0IiByeD0iNiIgZmlsbD0iIzU4Q0MwMiIvPjxyZWN0IHg9IjY1IiB5PSI2Ni41IiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHJ4PSI2IiBmaWxsPSIjNThBNzAwIi8+PHJlY3QgeD0iNjUiIHk9IjYzLjUiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgcng9IjYiIGZpbGw9IiM1OENDMDIiLz48cGF0aCBkPSJNNDEuOCA0Ny4yTDQyLjYgNDYuNEw0My40IDQ1LjhMNDQuMyA0NS42TDQ1LjIgNDUuNkw0Ni4xIDQ1LjhMNDcuMSA0Ni4xTDQ4IDQ2LjVMNDguOSA0Ni45TDQ5LjkgNDcuMkw1MC44IDQ3LjRMNTEuNyA0Ny40TDUyLjYgNDcuMkw1My40IDQ2LjZMNTQuMiA0NS44TDU1IDQ0LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo="); }
 
-.page__head { margin-bottom: 36px; padding-right: 150px; }
+.page__head { margin-bottom: 24px; }
+.tilde__art { display: block; width: 72px; height: 72px; margin: 0 auto; }
 .page__head .eyebrow { display: none; }
 .page__head p { margin-top: 18px; max-width: 530px; font-size: 18px; color: var(--text-dim); }
  
@@ -871,7 +839,7 @@ input[type="checkbox"]:checked {
 input[type="checkbox"]:active { transform: translateY(2px); border-bottom-width: 2px; }
 
 .wordlist { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 14px; font-size: 14px; color: var(--text-dim); }
-.wordlist > span:first-child { font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-faint); }
+.wordlist > span:first-child { font-size: 13px; font-weight: 800; color: var(--text-faint); }
 
  
 .chip {
@@ -902,18 +870,15 @@ a.chip:hover { color: var(--brand-dark); }
   justify-content: space-between;
   gap: 24px;
   margin-bottom: 32px;
-  padding: 24px;
-  border: 2px solid var(--line);
-  border-bottom-width: 4px;
-  border-radius: var(--radius);
-  background: var(--panel);
+  padding: 0 0 24px;
+  border-bottom: 2px solid var(--line);
 }
 .verbcard h2 { font-family: var(--display); font-weight: 700; font-size: clamp(34px, 4.5vw, 46px); letter-spacing: -0.02em; color: var(--text); }
 .verbcard__gloss { margin-top: 4px; color: var(--text-dim); font-size: 17px; }
 .verbcard__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .verbcard__forms { display: grid; gap: 6px; min-width: 260px; }
 .verbcard__forms > div { display: flex; justify-content: space-between; gap: 18px; padding: 8px 12px; border-radius: 10px; background: var(--panel-soft); font-size: 15px; }
-.verbcard__forms > div span:first-child { color: var(--text-faint); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+.verbcard__forms > div span:first-child { color: var(--text-faint); font-size: 13px; font-weight: 800; }
 .verbcard__forms > div span:last-child { font-weight: 800; }
 
 .mood { margin-bottom: 36px; }
@@ -923,7 +888,6 @@ a.chip:hover { color: var(--brand-dark); }
   font-weight: 700;
   font-size: 30px;
   letter-spacing: -0.02em;
-  text-transform: lowercase;
   color: var(--heading);
 }
 
@@ -951,8 +915,6 @@ table.conj thead th {
   background: var(--panel-soft);
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
   color: var(--text-dim);
 }
 table.conj tbody th {
@@ -977,13 +939,13 @@ table.conj td.is-empty { color: var(--text-faint); }
   table.conj tbody th { border-right: 0; border-bottom: 2px solid var(--line); background: var(--panel-soft); }
    
   table.conj td { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 12px; border-bottom: 0; padding: 8px 14px; text-align: right; overflow-wrap: anywhere; }
-  table.conj td::before { content: attr(data-label); color: var(--text-faint); font-weight: 800; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; text-align: left; }
+  table.conj td::before { content: attr(data-label); color: var(--text-faint); font-weight: 800; font-size: 13px; text-align: left; }
   table.conj tbody tr:hover td { background: none; }
 }
 @media (max-width: 420px) {
   table.conj { font-size: 15px; }
   table.conj td { padding: 8px 10px; gap: 8px; }
-  table.conj td::before { font-size: 12px; letter-spacing: 0.3px; }
+  table.conj td::before { font-size: 12px; }
 }
 .mark-irregular td.is-irregular { color: var(--red); font-weight: 900; }
 
@@ -991,7 +953,7 @@ table.conj td.is-empty { color: var(--text-faint); }
 table.md-table { border-collapse: collapse; width: 100%; font-size: 15px; }
 table.md-table th, table.md-table td { padding: 8px 14px; text-align: left; border-bottom: 2px solid var(--line); vertical-align: top; }
 table.md-table tr:last-child td { border-bottom: 0; }
-table.md-table thead th { background: var(--panel-soft); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-dim); white-space: nowrap; }
+table.md-table thead th { background: var(--panel-soft); font-size: 13px; font-weight: 800; color: var(--text-dim); white-space: nowrap; }
 table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowrap; }
 .msg__body .tablewrap { margin: 8px 0 14px; }
 
@@ -1025,7 +987,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .speak--failed { color: var(--gold-dark); border-color: var(--gold); }
 
 .usage { margin: 8px 0 28px; }
-.usage__item { margin-bottom: 8px; padding: 12px 16px; border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--panel); }
+.usage__item { margin-bottom: 12px; }
 .usage__item p { font-size: 16px; font-weight: 700; }
 .usage__item p + p { margin-top: 4px; color: var(--text-dim); font-size: 15px; font-weight: 600; }
 .usage__credit { margin: 6px 0 0; font-size: 13px; color: var(--text-faint); }
@@ -1065,7 +1027,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 
 .chat { position: relative; display: flex; flex-direction: column; max-width: 820px; margin: 0 auto; min-height: calc(100svh - var(--nav-h) - 260px); }
 .chat__log { flex: 1; padding: 0 0 20px; }
-.chat__greeting h3 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5vw, 44px); letter-spacing: -0.02em; text-transform: lowercase; color: var(--heading); }
+.chat__greeting h3 { font-family: var(--display); font-weight: 700; font-size: clamp(32px, 5vw, 44px); letter-spacing: -0.02em; color: var(--heading); }
 .chat__greeting .starters { justify-content: center; }
 .chat__art { display: block; width: 112px; height: 112px; margin: 0 auto 14px; }
 
@@ -1102,7 +1064,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .msg__body code { padding: 2px 6px; border-radius: 6px; background: var(--panel-soft); font-family: var(--mono); font-size: 14px; }
 .msg__body pre { margin: 0 0 10px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--panel-soft); overflow-x: auto; }
 .msg__body pre code { padding: 0; background: none; }
-.msg__body h1, .msg__body h2, .msg__body h3 { margin: 14px 0 8px; font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; text-transform: lowercase; color: var(--heading); }
+.msg__body h1, .msg__body h2, .msg__body h3 { margin: 14px 0 8px; font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; color: var(--heading); }
 .msg__body strong { font-weight: 900; }
 .msg__body blockquote { margin: 0 0 10px; padding-left: 12px; border-left: 4px solid var(--line); color: var(--text-dim); }
 
@@ -1174,7 +1136,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 
 .tilde__play { display: flex; flex-direction: column; align-items: center; gap: 16px; min-width: 0; }
 .tilde__bar-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: calc(var(--size) * 68px); min-height: 36px; }
-.tilde__meta { display: flex; gap: 14px; font-size: 13px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--text-faint); }
+.tilde__meta { display: flex; gap: 14px; font-size: 13px; font-weight: 800; color: var(--text-faint); }
 .tilde__meta span + span { margin-left: 14px; }
 .tilde__tools { display: flex; gap: 8px; }
 .tilde__help { gap: 6px; }
@@ -1258,7 +1220,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 }
 .key:hover { background: var(--panel-soft); }
 .key:active { transform: translateY(2px); border-bottom-width: 2px; margin-bottom: 2px; }
-.key--wide { flex: 1.6 1 0; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; display: grid; place-items: center; }
+.key--wide { flex: 1.6 1 0; font-size: 12px; display: grid; place-items: center; }
 .key--correct, .key--accent, .key--present, .key--absent { color: #fff; }
 .key--correct, .key--correct:hover { background: var(--green); border-color: var(--green-dark); }
 .key--accent, .key--accent:hover { background: var(--blue); border-color: var(--blue-dark); }
@@ -1307,16 +1269,11 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 
  
 .tilde__card {
-  padding: 20px 22px 22px;
-  border: 2px solid var(--line);
-  border-bottom-width: 4px;
-  border-radius: var(--radius);
-  background: var(--panel);
-  font-size: 15px;
-  line-height: 1.5;
+  padding: 24px 0 0;
+  border-top: 2px solid var(--line);
 }
 .tilde__card p + p, .tilde__card ul + p, .tilde__card p + ul { margin-top: 10px; }
-.tilde__card-title { margin-bottom: 12px; font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; text-transform: lowercase; color: var(--heading); }
+.tilde__card-title { margin-bottom: 12px; font-family: var(--display); font-weight: 700; font-size: 24px; letter-spacing: -0.02em; color: var(--heading); }
 .tilde__legend { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .tilde__info {
   width: min(420px, calc(100vw - 32px));
@@ -1395,7 +1352,6 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
   .trio { grid-template-columns: minmax(0, 1fr); }
   .swap { justify-self: center; }
   .swap svg { transform: none; }
-  main[data-page] .page::before { width: 84px; height: 84px; top: 40px; }
   .page__head { padding-right: 96px; }
 }
 
@@ -1415,7 +1371,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
     scrollbar-width: none;
   }
   .nav__links::-webkit-scrollbar { display: none; }
-  .nav__links a { font-size: 12.5px; letter-spacing: 0.3px; }
+  .nav__links a { font-size: 12.5px; }
    
   html[data-study="es"]:not(.is-home) .nav__links { gap: 4px; }
   html[data-study="es"]:not(.is-home) .nav__links a { font-size: 11.5px; letter-spacing: 0; }
@@ -1429,7 +1385,6 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
   .nav__wordmark { font-size: 26px; }
   .nav__logo { width: 34px; height: 34px; }
   .langgrid { gap: 10px; }
-  .langbox { padding: 10px 12px 14px; }
   .langbox__name { font-size: 21px; }
   .langbox__english { font-size: 13px; }
     .home__enter { flex: 1 1 100%; }
@@ -1437,7 +1392,6 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
   .hero__cta .btn { flex: 1 1 100%; }
   .verbcard__forms { min-width: 100%; }
   .page { padding-top: 40px; }
-  main[data-page] .page::before { width: 64px; height: 64px; top: 30px; }
   .page__head { padding-right: 72px; }
   .msg__who { width: 32px; height: 32px; font-size: 11px; }
   .settings { width: min(300px, calc(100vw - 32px)); }
@@ -1450,6 +1404,9 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .credits__item a { color: var(--text); }
 .credits__language { color: var(--text-faint); }
 .footer__credits { color: var(--text-dim); }
+
+ 
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 </style>
   <script>
@@ -2046,10 +2003,8 @@ const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
 const __import2 = __require("public/js/lib/art.js"); const { art } = __import2;
 const __import3 = __require("public/js/lib/i18n.js"); const { t } = __import3;
 const __import4 = __require("public/js/lib/study.js"); const { DEFAULT_STUDY, page, setStudyLang, studyLang } = __import4;
-const __import5 = __require("public/js/views/word-of-day.js"); const { wordGallery } = __import5;
 
  
-const PRIORITY = ['es', 'fr', 'de'];
 
 
 
@@ -2067,7 +2022,6 @@ function renderHome(main) {
   
   setStudyLang(DEFAULT_STUDY);
 
-  const lead = el('p', { class: 'home__lead' });
   const choose = el('span', {});
   const enterLabel = el('span', {});
   const soonTitle = el('span', { class: 'langbox__name' });
@@ -2090,7 +2044,6 @@ function renderHome(main) {
       ondblclick: () => go(),
     },
     picture(language.code),
-    el('span', { class: 'langbox__code' }, language.code.toUpperCase()),
     el('span', { class: 'langbox__name' }, language.name),
     el('span', { class: 'langbox__english' }, language.english));
     return box;
@@ -2100,7 +2053,6 @@ function renderHome(main) {
   const soon = el('div', { class: 'langbox langbox--soon', 'aria-disabled': 'true' },
     art('soon', { className: 'langbox__art' }),
     
-    el('span', { class: 'langbox__code', 'aria-hidden': 'true' }, '\u00a0'),
     soonTitle,
     soonBody);
 
@@ -2112,37 +2064,20 @@ function renderHome(main) {
 
   
   
-  
-  const names = Object.fromEntries(LANGUAGES.map((language) => [language.code, language.name]));
-  let gallery = wordGallery(PRIORITY, { names });
-  const galleryHolder = el('div', { class: 'home__word' }, gallery.element);
-
-  const hero = el('section', { class: 'hero shell' },
-    el('div', { class: 'hero__copy' },
-      el('h1', { class: 'hero__title' }, 'profe'),
-      lead,
-      galleryHolder),
-    el('div', { class: 'hero__art' }, spinningGlobe()));
-
   const section = el('section', { class: 'home shell', id: 'idiomas' },
-    el('h2', { class: 'section__title', id: 'home-choose' }, choose),
+    el('h1', { class: 'section__title', id: 'home-choose' }, choose),
     grid,
     el('div', { class: 'home__go' }, enter));
 
-  main.append(hero, el('hr', { class: 'rule' }), section);
+  main.append(section);
 
    
   function paint() {
-    lead.textContent = t('home.lead');
     choose.textContent = t('home.choose');
     enterLabel.textContent = t('home.enter');
     soonTitle.textContent = t('home.soon');
     soonBody.textContent = t('home.soonBody');
     document.title = t('home.title');
-    
-    gallery.stop();
-    gallery = wordGallery(PRIORITY, { names });
-    galleryHolder.replaceChildren(gallery.element);
 
     for (const box of boxes) {
       const on = box.dataset.code === studyLang();
@@ -2213,7 +2148,6 @@ function renderHome(main) {
   document.addEventListener('keydown', onKey);
   window.addEventListener('langchange', paint);
   return () => {
-    gallery.stop();
     for (const timer of timers.values()) clearTimeout(timer);
     document.removeEventListener('keydown', onKey);
     window.removeEventListener('langchange', paint);
@@ -2279,43 +2213,6 @@ function picture(code) {
   return box;
 }
 
-/*
- * The home picture, with the globe's sphere drawn again on top of it for a
- * moment: the same sea, land and clouds as mascot.svg, twice side by side,
- * slid one width east and then taken away, so the globe turns once and
- * stops exactly as drawn. Every time the home page is drawn: on opening the
- * site, and on coming back to it. The land leans 22 degrees with the axle
- * (TILT in scripts/draw-art.py), and the slide runs along that lean, the way a
- * globe turns about its axis.
- */
-const LAND = [
-  [-93.4, -134.9, 81.3, 79.6, 39.8], [-134.9, -86.5, 79.6, 86.5, 41.5], [32.9, -86.5, 60.5, 50.2, 25.1],
-  [57.1, -126.3, 84.8, 69.2, 34.6], [-6.9, -27.7, 119.4, 81.3, 40.6], [36.3, 15.6, 69.2, 74.4, 34.6],
-  [-138.4, 17.3, 93.4, 83, 41.5],
-];
-const CLOUDS = [
-  [-31.1, -106.4, 53.6, 33.7, 16.9], [-115.9, -83.9, 70.9, 33.7, 16.9], [-77, -61.4, 54.5, 33.7, 16.9],
-  [79.6, 28.5, 55.4, 33.7, 16.9], [13.8, 74.4, 76.1, 32.9, 16.4],
-];
-const rects = (list, fill) => list.map(([x, y, w, h, r]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`).join('');
-
-function spinningGlobe() {
-  const wrap = el('span', { class: 'hero__globe' }, art('mascot'));
-  if (reducedMotion()) return wrap;
-  const face = rects(LAND, '#78C800') + rects(CLOUDS, '#CCEFFF');
-  wrap.insertAdjacentHTML('beforeend', `<svg class="hero__spin" viewBox="0 0 560 480" aria-hidden="true">
-    <clipPath id="hero-spin-clip"><circle r="128"/></clipPath>
-    <g transform="translate(272 206) scale(0.92)" clip-path="url(#hero-spin-clip)">
-      <rect x="-130" y="-130" width="260" height="260" fill="#92E4FF"/>
-      <g transform="rotate(22)"><g class="hero__spin-face">${face}<g transform="translate(-260 0)">${face}</g></g></g>
-    </g>
-  </svg>`);
-  const overlay = wrap.lastElementChild;
-  overlay.addEventListener('animationend', () => overlay.remove(), { once: true });
-  // A safety net, in case the animation never runs (a background tab).
-  setTimeout(() => overlay.remove(), 3000);
-  return wrap;
-}
 
 });
 
@@ -2330,8 +2227,8 @@ __define("public/js/lib/dom.js", function (exports) {
   Object.defineProperty(exports, "fold", { enumerable: true, get: () => fold });
   Object.defineProperty(exports, "postJson", { enumerable: true, get: () => postJson });
   Object.defineProperty(exports, "getJson", { enumerable: true, get: () => getJson });
-
-
+/** Tiny DOM helpers. Everything builds real nodes, so no string interpolation
+ *  ever reaches innerHTML with untrusted content. */
 
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -2362,10 +2259,16 @@ function clear(node) {
   return node;
 }
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
+// Written without a double slash: Apps Script can cut served script text at one.
+const SVG_NS = 'http:' + '/' + '/www.w3.org/2000/svg';
 
-
-
+/**
+ * Build an icon from the sprite table below.
+ *
+ * A shape is either a path string (stroked) or a list of parts, each of which
+ * may be filled or stroked at its own weight — filled bodies read far better
+ * than outlines at 16px, which is the size these run at in the header.
+ */
 function icon(shape, { size = 18, fill = false, width = 2.2 } = {}) {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
@@ -2402,9 +2305,9 @@ const ICONS = {
   copy: 'M9 9h10v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9Zm-2 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2',
   send: 'M4 12 21 4l-8 17-2-7-7-2Z',
 
-  
-  
-  
+  // The cone is filled and the waves are stroked, for the same reason the
+  // padlock is: an all-outline speaker is mush at 16px. Two waves rather than
+  // three — the third crowds the box at this size and reads as noise.
   speaker: [
     { d: 'M4 9.3h3.3L12 5.3v13.4L7.3 14.7H4z', fill: true },
     { d: 'M15.4 9.4a3.6 3.6 0 0 1 0 5.2', width: 2 },
@@ -2412,7 +2315,7 @@ const ICONS = {
   ],
   down: 'M12 5v14m0 0-6-6m6 6 6-6',
 
-  
+  // Tilde's hint: a filled bulb over a stroked base, for the same reason as
   
   bulb: [
     { d: 'M12 2.6a6.5 6.5 0 0 0-4 11.6c.8.7 1.3 1.5 1.3 2.5v.4h5.4v-.4c0-1 .5-1.8 1.3-2.5A6.5 6.5 0 0 0 12 2.6z', fill: true },
@@ -4204,6 +4107,463 @@ function setStudyLang(next) {
 
 });
 
+__define("public/js/views/translator.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "renderTranslatorPage", { enumerable: true, get: () => renderTranslatorPage });
+const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, postJson } = __import1;
+const __import2 = __require("public/js/lib/i18n.js"); const { pick, t } = __import2;
+const __import3 = __require("public/js/lib/study.js"); const { page, studyLang } = __import3;
+const __import4 = __require("public/js/lib/translator-state.js"); const { acceptsAnswer, initialDirection, requestBody, swapPanes } = __import4;
+const __import5 = __require("public/js/views/word-of-day.js"); const { wordCard } = __import5;
+
+
+
+const LANGUAGES = (study) => ({
+  [study]: {
+    label: t('translator.studyName'),
+    placeholder: 'translator.placeholderStudy',
+    out: 'translator.outStudy',
+  },
+  en: {
+    label: t('translator.englishName'),
+    placeholder: 'translator.placeholderEn',
+    out: 'translator.outEn',
+  },
+});
+
+const MAX_CHARS = 500;
+
+
+
+function renderTranslatorPage(main) {
+  const translator = el('section', { class: 'translator shell', id: 'traductor' });
+  buildTranslator(translator);
+
+  const finder = buildFinder();
+
+  
+  const word = el('section', { class: 'wotd-row shell' }, wordCard(studyLang()));
+
+  main.append(translator, finder, word);
+}
+
+ 
+function openDictionary(word) {
+  const query = String(word || '').trim();
+  if (!query) return;
+  history.pushState({}, '', `${page('/diccionario')}?q=${encodeURIComponent(query)}`);
+  window.dispatchEvent(new PopStateEvent('popstate'));
+}
+
+
+
+function buildFinder() {
+  const input = el('input', {
+    type: 'search',
+    name: 'q',
+    placeholder: t('finder.samples').split(',')[0],
+    autocomplete: 'off',
+    spellcheck: false,
+    'aria-label': t('finder.label'),
+  });
+
+  const form = el('form', { class: 'finder__form' },
+    input,
+    el('button', { class: 'btn btn--primary', type: 'submit' }, t('finder.button')));
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    openDictionary(input.value);
+  });
+
+  const hints = el('div', { class: 'finder__hints' },
+    el('span', {}, t('finder.tryWith')),
+    ...t('finder.samples').split(',').map((word) =>
+      el('button', { type: 'button', onclick: () => openDictionary(word) }, word)));
+  fitOnOneLine(hints);
+
+  return el('section', { class: 'finder', id: 'buscador' },
+    el('div', { class: 'shell' },
+      el('div', { class: 'finder__grid' },
+        el('h2', { class: 'sr-only' }, t('finder.title')),
+        el('div', {},
+          form,
+          hints))));
+}
+
+
+
+function fitOnOneLine(row) {
+  const fit = () => {
+    const items = [...row.children];
+    for (const item of items) item.hidden = false;
+    const top = items[0]?.offsetTop ?? 0;
+    for (const item of items) if (item.offsetTop > top + 4) item.hidden = true;
+  };
+  new ResizeObserver(fit).observe(row);
+}
+
+function buildTranslator(root) {
+  
+  const study = studyLang();
+  
+  
+  const state = { ...initialDirection(study), pending: null, shown: null };
+  const direction = () => ({ from: state.from, to: state.to });
+
+  const input = el('textarea', { spellcheck: false, maxLength: MAX_CHARS, 'aria-label': t('translator.sourceLabel') });
+
+  const output = el('div', {
+    class: 'pane__out',
+    'aria-live': 'polite',
+    'data-placeholder': t('translator.outStudy'),
+  });
+
+  const sourceLang = el('span', {});
+  const targetLang = el('span', {});
+  const counter = el('span', {}, `0 / ${MAX_CHARS}`);
+  const status = el('span', {}, t('translator.ready'));
+  const engine = el('span', {}, '');
+
+  
+
+  let clip = null;
+  let clipText = '';
+  const listen = el('button', {
+    class: 'speak speak--sm',
+    type: 'button',
+    title: t('translator.listen'),
+    'aria-label': t('translator.listen'),
+  }, icon(ICONS.speaker, { size: 15 }));
+
+  listen.addEventListener('click', async () => {
+    const text = output.textContent.trim();
+    if (!text || listen.classList.contains('is-loading')) return;
+    if (clip && clipText === text) { clip.currentTime = 0; clip.play().catch(() => {}); return; }
+
+    listen.classList.add('is-loading');
+    listen.classList.remove('speak--failed');
+    try {
+      const english = state.to === 'en' ? '&lang=en' : '';
+      const response = await fetch(`/api/speak?text=${encodeURIComponent(text)}&study=${study}${english}`);
+      if (!response.ok) {
+        if (response.status === 503) { listen.remove(); return; }
+        const failure = await response.json().catch(() => ({}));
+        listen.classList.add('speak--failed');
+        listen.title = failure.spent ? t('dictionary.speakSpent') : t('dictionary.speakFailed');
+        return;
+      }
+      clip = new Audio(URL.createObjectURL(await response.blob()));
+      clipText = text;
+      await clip.play().catch(() => {});
+    } catch {
+      listen.classList.add('speak--failed');
+      listen.title = t('dictionary.speakFailed');
+    } finally {
+      listen.classList.remove('is-loading');
+    }
+  });
+
+   
+  function paintListen() {
+    const text = output.textContent.trim();
+    listen.disabled = !text || text.length > 200;
+    listen.title = t('translator.listen');
+    listen.classList.remove('speak--failed');
+  }
+  
+  
+  new MutationObserver(paintListen).observe(output, { childList: true, characterData: true, subtree: true });
+  paintListen();
+
+  const copy = el('button', { class: 'btn btn--sm', type: 'button', title: t('translator.copy') },
+    icon(ICONS.copy, { size: 13 }), t('translator.copy'));
+
+  copy.addEventListener('click', async () => {
+    if (!output.textContent.trim()) return;
+    try {
+      await navigator.clipboard.writeText(output.textContent);
+      copy.lastChild.textContent = t('translator.copied');
+      setTimeout(() => { copy.lastChild.textContent = t('translator.copy'); }, 1400);
+    } catch {
+      copy.lastChild.textContent = t('translator.copyFailed');
+      setTimeout(() => { copy.lastChild.textContent = t('translator.copy'); }, 1400);
+    }
+  });
+
+  const swap = el('button', {
+    class: 'swap',
+    type: 'button',
+    title: t('translator.swapTitle'),
+    'aria-label': t('translator.swap'),
+  }, icon(ICONS.swap, { size: 18 }));
+
+  const sourcePane = el('div', { class: 'pane pane--source' },
+    el('div', { class: 'pane__bar' },
+      el('span', { class: 'pane__lang' }, sourceLang),
+      el('button', { class: 'btn btn--sm', type: 'button', onclick: () => { input.value = ''; sync(); } }, t('translator.clear'))),
+    el('div', { class: 'pane__body' }, input),
+    el('div', { class: 'pane__foot' }, counter, status));
+
+  const notes = el('div', { class: 'idioms' });
+
+  const targetPane = el('div', { class: 'pane' },
+    el('div', { class: 'pane__bar' },
+      el('span', { class: 'pane__lang' }, targetLang),
+      el('span', { class: 'pane__tools' }, listen, copy)),
+    el('div', { class: 'pane__body' }, output),
+    notes,
+    el('div', { class: 'pane__foot' }, engine, el('span', {})));
+
+   
+  function paintNotes(list) {
+    clear(notes);
+    for (const note of list || []) {
+      notes.appendChild(el('div', { class: 'idioms__item' },
+        el('p', { class: 'idioms__pair' },
+          el('span', {}, note.source),
+          el('span', { class: 'idioms__arrow' }, ' = '),
+          el('b', {}, note.target)),
+        el('p', { class: 'idioms__meaning' }, pick(note.meaning))));
+    }
+  }
+
+  root.append(
+    el('div', { class: 'translator__head' },
+      el('h2', { class: 'sr-only' }, t('translator.title')),
+      el('button', { class: 'btn btn--primary', type: 'button', onclick: () => translate(true) }, t('translator.button'))),
+    el('div', { class: 'trio' }, sourcePane, swap, targetPane),
+  );
+
+  
+
+  function paintLanguages() {
+    const languages = LANGUAGES(study);
+    const source = languages[state.from];
+    const target = languages[state.to];
+    sourceLang.textContent = source.label;
+    targetLang.textContent = target.label;
+    input.placeholder = t(source.placeholder);
+    output.dataset.placeholder = t(target.out);
+  }
+
+   
+  function clearAnswer() {
+    clear(output);
+    clear(notes);
+    engine.textContent = '';
+    state.shown = null;
+  }
+
+  function sync() {
+    counter.textContent = `${input.value.length} / ${MAX_CHARS}`;
+    if (!input.value.trim()) {
+      // Nothing to translate, so nothing still on its way may land here either.
+      scheduleTranslate.cancel();
+      state.pending?.abort();
+      clearAnswer();
+      status.textContent = t('translator.ready');
+      return;
+    }
+    scheduleTranslate();
+  }
+
+  async function translate(force = false) {
+    const text = input.value.trim();
+    if (!text) return;
+
+    state.pending?.abort();
+    const controller = new AbortController();
+    state.pending = controller;
+
+    
+    
+    const request = requestBody(text, direction(), study);
+
+    clear(status);
+    status.append(el('span', { class: 'spinner' }), ` ${t('translator.working')}`);
+
+    try {
+      const data = await postJson('/api/translate', request, { signal: controller.signal });
+      if (controller.signal.aborted) return;
+      
+      if (!acceptsAnswer(request, { text: input.value, direction: direction() }, data)) return;
+      output.textContent = data.translation || '';
+      state.shown = data.translation ? { text, from: request.from, to: request.to } : null;
+      paintNotes(data.notes);
+      engine.textContent = data.engine ? t('translator.engine', { engine: data.engine }) : '';
+      status.textContent = force ? t('translator.done') : t('translator.ready');
+    } catch (error) {
+      if (controller.signal.aborted || error.name === 'AbortError') return;
+      clear(status);
+      
+
+      clearAnswer();
+      if (error.data?.unavailable) {
+        
+        
+        notes.appendChild(el('p', { class: 'translator__down' },
+          el('b', {}, t('translator.unavailableTitle')),
+          ` ${t('translator.unavailable')}`));
+        status.textContent = t('translator.ready');
+        return;
+      }
+      status.append(el('span', { class: 'error' }, error.message));
+    } finally {
+      if (state.pending === controller) state.pending = null;
+    }
+  }
+
+  
+
+  const scheduleTranslate = debounce(() => translate(), 900);
+
+  swap.addEventListener('click', () => {
+    scheduleTranslate.cancel();
+    state.pending?.abort();
+
+    
+    
+    
+    const next = swapPanes({
+      direction: direction(),
+      input: input.value,
+      output: output.textContent,
+      shown: state.shown,
+    });
+    state.from = next.direction.from;
+    state.to = next.direction.to;
+    state.shown = next.shown;
+    input.value = next.input;
+    output.textContent = next.output;
+    if (!next.shown) { clear(notes); engine.textContent = ''; }
+
+    paintLanguages();
+    counter.textContent = `${input.value.length} / ${MAX_CHARS}`;
+
+    swap.classList.toggle('is-turning');
+    input.focus();
+
+    if (input.value.trim()) translate();
+    else { clearAnswer(); status.textContent = t('translator.ready'); }
+  });
+
+  input.addEventListener('input', sync);
+  input.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
+      event.preventDefault();
+      scheduleTranslate.cancel();
+      translate(true);
+    }
+  });
+
+  paintLanguages();
+  sync();
+}
+
+});
+
+__define("public/js/lib/translator-state.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "initialDirection", { enumerable: true, get: () => initialDirection });
+  Object.defineProperty(exports, "swapDirection", { enumerable: true, get: () => swapDirection });
+  Object.defineProperty(exports, "requestBody", { enumerable: true, get: () => requestBody });
+  Object.defineProperty(exports, "isCurrent", { enumerable: true, get: () => isCurrent });
+  Object.defineProperty(exports, "acceptsAnswer", { enumerable: true, get: () => acceptsAnswer });
+  Object.defineProperty(exports, "swapPanes", { enumerable: true, get: () => swapPanes });
+/**
+ * Which way the translator is going, kept in one place.
+ *
+ * The page has two panes, a source and a target, and a button between them
+ * that flips them. Everything that names a language (the pane labels, the
+ * request sent to /api/translate, the check made on its answer, the swap) reads
+ * the same `{ from, to }` pair from here, so the labels can never say
+ * ENGLISH → FRENCH while the request goes the other way.
+ *
+ * The translator never guesses the source language. "hi", "no" and "pain"
+ * are words in more than one language, and an engine left to detect them
+ * will sometimes pick the wrong one. The source is always the source pane's
+ * language and the target always the target pane's, and both are sent.
+ *
+ * Plain functions with no DOM, so test/translator-state.test.js can check
+ * them in Node.
+ */
+
+/** The pair the page opens on: English into the language the side is about. */
+function initialDirection(study) {
+  return { from: 'en', to: study };
+}
+
+/** The same two languages, the other way round. */
+function swapDirection(direction) {
+  return { from: direction.to, to: direction.from };
+}
+
+/** What is sent for one translation: both ends, never left to be guessed. */
+function requestBody(text, direction, study) {
+  return { text, from: direction.from, to: direction.to, study };
+}
+
+/**
+ * Whether what the target pane shows is the translation of what the source
+ * pane holds now, in the direction the labels show now. `shown` is what the
+ * last applied answer was for.
+ */
+function isCurrent(shown, text, direction) {
+  return Boolean(shown)
+    && shown.text === String(text).trim()
+    && shown.from === direction.from
+    && shown.to === direction.to;
+}
+
+/**
+ * Whether an answer may go in the target pane.
+ *
+ * It has to be for the request the page is waiting on (the same text, the same
+ * direction as the panes show now) and, where the server says which way it
+ * went, that has to be the way it was asked. An answer for anything else is
+ * dropped rather than shown under the wrong label.
+ */
+function acceptsAnswer(request, current, data) {
+  if (!request || !current || !data) return false;
+  if (request.from !== current.direction.from || request.to !== current.direction.to) return false;
+  if (request.text !== String(current.text).trim()) return false;
+  if (data.from !== undefined && data.from !== request.from) return false;
+  if (data.to !== undefined && data.to !== request.to) return false;
+  return true;
+}
+
+/**
+ * The swap button.
+ *
+ * When the target pane holds the translation of what is in the source pane,
+ * the two trade places, so the translation becomes the new text to translate.
+ * When it does not (the text was edited since, the answer has not come back,
+ * or the last request failed), there is no pair to trade: carrying the old
+ * output across would put text from one language under the other language's
+ * label. Then only the languages turn round; the text stays in the source
+ * pane and is translated afresh from the new source language.
+ *
+ * @returns {{ direction, input: string, output: string, shown: object|null }}
+ */
+function swapPanes({ direction, input, output, shown }) {
+  const next = swapDirection(direction);
+  const paired = String(output || '').trim() !== '' && isCurrent(shown, input, direction);
+  if (paired) {
+    return {
+      direction: next,
+      input: output,
+      output: input,
+      // The old source text is a fair rendering of the old translation, and a
+      // fresh request in the new direction follows at once anyway.
+      shown: { text: String(output).trim(), from: next.from, to: next.to },
+    };
+  }
+  return { direction: next, input, output: '', shown: null };
+}
+
+});
+
 __define("public/js/views/word-of-day.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "wordCard", { enumerable: true, get: () => wordCard });
@@ -4213,8 +4573,19 @@ const __import2 = __require("public/js/lib/i18n.js"); const { lang, t } = __impo
 const __import3 = __require("public/js/lib/study.js"); const { page } = __import3;
 const __import4 = __require("public/js/lib/word-of-day.js"); const { nextMidnight, wordOfDay } = __import4;
 
-
-
+/**
+ * The word of the day, as a card.
+ *
+ * Every language's front page shows its own, between the hero and the
+ * translator; the home page shows the three priority languages' words in turn
+ * (see gallery below). The Spanish card alone carries a button that tells the
+ * story behind the word: where it came from, what is hidden inside it. The
+ * other languages' words were chosen for having one, but the card leaves it
+ * to the reader to find.
+ *
+ * The gloss follows the interface language where it can: English when the
+ * chrome is English, otherwise the word's own language.
+ */
 function wordCard(language, { label = null } = {}) {
   const entry = wordOfDay(language);
   if (!entry) return el('div', {});
@@ -4255,8 +4626,14 @@ function wordCard(language, { label = null } = {}) {
   return card;
 }
 
-
-
+/**
+ * The home page's gallery: the words of the day of the priority languages,
+ * one at a time, turning every few seconds, with a chip per language to pick
+ * one by hand. Picking a chip stops the turning; so does resting the mouse on
+ * the card, and so does a reader who asked for reduced motion.
+ *
+ * Returns the element and a teardown that stops the timers.
+ */
 function wordGallery(languages, { names = {} } = {}) {
   const stage = el('div', { class: 'wotd-gallery__stage', 'aria-live': 'polite' });
   const chips = languages.map((code, index) => el('button', {
@@ -4293,7 +4670,7 @@ function wordGallery(languages, { names = {} } = {}) {
 
   show(0);
   timer = setTimeout(tick, 6000);
-  
+  // A tab left open past midnight gets the new words without a reload.
   midnight = setTimeout(() => { current = -1; show(0); }, Math.max(1000, nextMidnight() - Date.now() + 1000));
 
   return {
@@ -4310,14 +4687,23 @@ __define("public/js/lib/word-of-day.js", function (exports) {
   Object.defineProperty(exports, "nextMidnight", { enumerable: true, get: () => nextMidnight });
   Object.defineProperty(exports, "wordOfDay", { enumerable: true, get: () => wordOfDay });
   Object.defineProperty(exports, "WORDS", { enumerable: true, get: () => WORDS });
-
-
+/**
+ * The word of the day, one per language, drawn from data/words.js.
+ *
+ * The day turns at midnight in New York, where the site's readers are, not at
+ * midnight wherever a browser happens to be, so everyone in a class sees the
+ * same word. The pick is a function of the date alone: no storage, no server,
+ * and the same word on every copy of the site.
+ *
+ * It walks the list in a scrambled order rather than at random, so no word
+ * comes twice before every word has had its day.
+ */
 
 const __import1 = __require("public/js/data/words.js"); const { WORDS } = __import1;
 
 const ZONE = 'America/New_York';
 
- 
+/** The date in New York as a day number, the same on every machine. */
 function dayNumber(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit' })
     .formatToParts(now);
@@ -4325,13 +4711,13 @@ function dayNumber(now = new Date()) {
   return Math.floor(Date.UTC(get('year'), get('month') - 1, get('day')) / 86400000);
 }
 
- 
+/** When the day next turns in New York, as a timestamp, for a timer. */
 function nextMidnight(now = new Date()) {
   const start = new Date(now.getTime());
   for (let step = 0; step < 60; step += 1) {
     start.setTime(start.getTime() + 30 * 60000);
     if (dayNumber(start) !== dayNumber(now)) {
-      
+      // Back off to the half hour, then find the minute.
       let at = start.getTime() - 30 * 60000;
       while (dayNumber(new Date(at)) === dayNumber(now)) at += 60000;
       return at;
@@ -4340,8 +4726,11 @@ function nextMidnight(now = new Date()) {
   return now.getTime() + 86400000;
 }
 
-
-
+/**
+ * The n-th word in a scrambled walk of the list: a step coprime with the
+ * length visits every word before repeating, and a per-language offset keeps
+ * the six lists from turning in step.
+ */
 function wordOfDay(language, day = dayNumber()) {
   const list = WORDS[language] ?? [];
   if (!list.length) return null;
@@ -4362,8 +4751,19 @@ function gcd(a, b) {
 __define("public/js/data/words.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "WORDS", { enumerable: true, get: () => WORDS });
-
-
+/**
+ * The words of the day.
+ *
+ * One list per language, hand-picked: words a learner enjoys meeting, each
+ * with something behind it, a borrowing, a picture inside the word, a bit of
+ * history. The site's dictionary gives the senses; this is the list a word is
+ * drawn from, one a day (lib/word-of-day.js).
+ *
+ * Every entry has the word and a short gloss in both the language and English.
+ * The Spanish entries also carry the story, in both languages, because the
+ * home page tells it for the Spanish word; the other languages' words were
+ * chosen for having a story, but the site does not tell it.
+ */
 
 const WORDS = {
   es: [
@@ -5688,502 +6088,6 @@ const WORDS = {
 
 });
 
-__define("public/js/views/translator.js", function (exports) {
-'use strict';
-  Object.defineProperty(exports, "renderTranslatorPage", { enumerable: true, get: () => renderTranslatorPage });
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, postJson } = __import1;
-const __import2 = __require("public/js/lib/art.js"); const { art } = __import2;
-const __import3 = __require("public/js/lib/i18n.js"); const { pick, t } = __import3;
-const __import4 = __require("public/js/lib/study.js"); const { page, studyLang } = __import4;
-const __import5 = __require("public/js/lib/translator-state.js"); const { acceptsAnswer, initialDirection, requestBody, swapPanes } = __import5;
-const __import6 = __require("public/js/views/word-of-day.js"); const { wordCard } = __import6;
-
-
-
-const LANGUAGES = (study) => ({
-  [study]: {
-    label: t('translator.studyName'),
-    placeholder: 'translator.placeholderStudy',
-    out: 'translator.outStudy',
-  },
-  en: {
-    label: t('translator.englishName'),
-    placeholder: 'translator.placeholderEn',
-    out: 'translator.outEn',
-  },
-});
-
-const MAX_CHARS = 500;
-
-
-
-function renderTranslatorPage(main) {
-  
-  
-  const hero = el('section', { class: 'hero shell' },
-    el('div', { class: 'hero__copy' },
-      el('h1', { class: 'hero__title' },
-        el('span', {}, 'profe'),
-        el('span', {}, t('translator.studyName'))),
-      el('p', { class: 'hero__sub' }, t('hero.sub')),
-      el('div', { class: 'hero__cta' },
-        el('a', { class: 'btn btn--primary', href: `${page()}#traductor`, 'data-link': '' }, t('hero.ctaTranslate')),
-        el('a', { class: 'btn', href: page('/chat'), 'data-link': '' }, t('hero.ctaChat')))),
-    el('div', { class: 'hero__art' }, art(studyLang())));
-
-  const translator = el('section', { class: 'translator shell', id: 'traductor' });
-  buildTranslator(translator);
-
-  const finder = buildFinder();
-
-  
-  
-  const tilde = studyLang() === 'es';
-  const features = el('section', { class: 'features shell' },
-    el('div', { class: `features__grid${tilde ? ' features__grid--four' : ''}` },
-      feature('conjugator', page('/conjugacion'), t('features.conjugation'), t('features.conjugationBody')),
-      feature('dictionary', page('/diccionario'), t('features.dictionary'), t('features.dictionaryBody')),
-      feature('chat', page('/chat'), t('features.chat'), t('features.chatBody')),
-      tilde ? feature('tilde', page('/tilde'), t('features.tilde'), t('features.tildeBody')) : null));
-
-  
-  const word = el('section', { class: 'wotd-row shell' }, wordCard(studyLang()));
-
-  main.append(hero, el('hr', { class: 'rule' }), word, translator, finder, features);
-}
-
- 
-function feature(picture, href, title, body) {
-  return el('a', { class: 'feature', href, 'data-link': '' },
-    art(picture, { className: 'feature__art' }),
-    el('div', {},
-      el('h3', {}, title),
-      el('p', {}, body)));
-}
-
- 
-function openDictionary(word) {
-  const query = String(word || '').trim();
-  if (!query) return;
-  history.pushState({}, '', `${page('/diccionario')}?q=${encodeURIComponent(query)}`);
-  window.dispatchEvent(new PopStateEvent('popstate'));
-}
-
-
-
-function buildFinder() {
-  const input = el('input', {
-    type: 'search',
-    name: 'q',
-    placeholder: t('finder.samples').split(',')[0],
-    autocomplete: 'off',
-    spellcheck: false,
-    'aria-label': t('finder.label'),
-  });
-
-  const form = el('form', { class: 'finder__form' },
-    input,
-    el('button', { class: 'btn btn--primary', type: 'submit' }, t('finder.button')));
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    openDictionary(input.value);
-  });
-
-  const hints = el('div', { class: 'finder__hints' },
-    el('span', {}, t('finder.tryWith')),
-    ...t('finder.samples').split(',').map((word) =>
-      el('button', { type: 'button', onclick: () => openDictionary(word) }, word)));
-  fitOnOneLine(hints);
-
-  return el('section', { class: 'finder', id: 'buscador' },
-    el('div', { class: 'shell' },
-      el('div', { class: 'finder__grid' },
-        el('div', {},
-          el('p', { class: 'eyebrow' }, t('finder.eyebrow')),
-          el('h2', {}, t('finder.title')),
-          el('p', { class: 'finder__lead' }, t('finder.lead'))),
-        el('div', {},
-          form,
-          hints))));
-}
-
-
-
-function fitOnOneLine(row) {
-  const fit = () => {
-    const items = [...row.children];
-    for (const item of items) item.hidden = false;
-    const top = items[0]?.offsetTop ?? 0;
-    for (const item of items) if (item.offsetTop > top + 4) item.hidden = true;
-  };
-  new ResizeObserver(fit).observe(row);
-}
-
-function buildTranslator(root) {
-  
-  const study = studyLang();
-  
-  
-  const state = { ...initialDirection(study), pending: null, shown: null };
-  const direction = () => ({ from: state.from, to: state.to });
-
-  const input = el('textarea', { spellcheck: false, maxLength: MAX_CHARS, 'aria-label': t('translator.sourceLabel') });
-
-  const output = el('div', {
-    class: 'pane__out',
-    'aria-live': 'polite',
-    'data-placeholder': t('translator.outStudy'),
-  });
-
-  const sourceLang = el('span', {});
-  const targetLang = el('span', {});
-  const counter = el('span', {}, `0 / ${MAX_CHARS}`);
-  const status = el('span', {}, t('translator.ready'));
-  const engine = el('span', {}, '');
-
-  
-
-  let clip = null;
-  let clipText = '';
-  const listen = el('button', {
-    class: 'speak speak--sm',
-    type: 'button',
-    title: t('translator.listen'),
-    'aria-label': t('translator.listen'),
-  }, icon(ICONS.speaker, { size: 15 }));
-
-  listen.addEventListener('click', async () => {
-    const text = output.textContent.trim();
-    if (!text || listen.classList.contains('is-loading')) return;
-    if (clip && clipText === text) { clip.currentTime = 0; clip.play().catch(() => {}); return; }
-
-    listen.classList.add('is-loading');
-    listen.classList.remove('speak--failed');
-    try {
-      const english = state.to === 'en' ? '&lang=en' : '';
-      const response = await fetch(`/api/speak?text=${encodeURIComponent(text)}&study=${study}${english}`);
-      if (!response.ok) {
-        if (response.status === 503) { listen.remove(); return; }
-        const failure = await response.json().catch(() => ({}));
-        listen.classList.add('speak--failed');
-        listen.title = failure.spent ? t('dictionary.speakSpent') : t('dictionary.speakFailed');
-        return;
-      }
-      clip = new Audio(URL.createObjectURL(await response.blob()));
-      clipText = text;
-      await clip.play().catch(() => {});
-    } catch {
-      listen.classList.add('speak--failed');
-      listen.title = t('dictionary.speakFailed');
-    } finally {
-      listen.classList.remove('is-loading');
-    }
-  });
-
-   
-  function paintListen() {
-    const text = output.textContent.trim();
-    listen.disabled = !text || text.length > 200;
-    listen.title = t('translator.listen');
-    listen.classList.remove('speak--failed');
-  }
-  
-  
-  new MutationObserver(paintListen).observe(output, { childList: true, characterData: true, subtree: true });
-  paintListen();
-
-  const copy = el('button', { class: 'btn btn--sm', type: 'button', title: t('translator.copy') },
-    icon(ICONS.copy, { size: 13 }), t('translator.copy'));
-
-  copy.addEventListener('click', async () => {
-    if (!output.textContent.trim()) return;
-    try {
-      await navigator.clipboard.writeText(output.textContent);
-      copy.lastChild.textContent = t('translator.copied');
-      setTimeout(() => { copy.lastChild.textContent = t('translator.copy'); }, 1400);
-    } catch {
-      copy.lastChild.textContent = t('translator.copyFailed');
-      setTimeout(() => { copy.lastChild.textContent = t('translator.copy'); }, 1400);
-    }
-  });
-
-  const swap = el('button', {
-    class: 'swap',
-    type: 'button',
-    title: t('translator.swapTitle'),
-    'aria-label': t('translator.swap'),
-  }, icon(ICONS.swap, { size: 18 }));
-
-  const sourcePane = el('div', { class: 'pane pane--source' },
-    el('div', { class: 'pane__bar' },
-      el('span', { class: 'pane__lang' }, sourceLang),
-      el('button', { class: 'btn btn--sm', type: 'button', onclick: () => { input.value = ''; sync(); } }, t('translator.clear'))),
-    el('div', { class: 'pane__body' }, input),
-    el('div', { class: 'pane__foot' }, counter, status));
-
-  const notes = el('div', { class: 'idioms' });
-
-  const targetPane = el('div', { class: 'pane' },
-    el('div', { class: 'pane__bar' },
-      el('span', { class: 'pane__lang' }, targetLang),
-      el('span', { class: 'pane__tools' }, listen, copy)),
-    el('div', { class: 'pane__body' }, output),
-    notes,
-    el('div', { class: 'pane__foot' }, engine, el('span', {})));
-
-   
-  function paintNotes(list) {
-    clear(notes);
-    for (const note of list || []) {
-      notes.appendChild(el('div', { class: 'idioms__item' },
-        el('p', { class: 'idioms__pair' },
-          el('span', {}, note.source),
-          el('span', { class: 'idioms__arrow' }, ' = '),
-          el('b', {}, note.target)),
-        el('p', { class: 'idioms__meaning' }, pick(note.meaning))));
-    }
-  }
-
-  root.append(
-    el('div', { class: 'translator__head' },
-      el('div', {},
-        el('p', { class: 'eyebrow' }, t('translator.eyebrow')),
-        el('h2', {}, t('translator.title')),
-        el('p', {}, t('translator.lead'))),
-      el('button', { class: 'btn btn--primary', type: 'button', onclick: () => translate(true) }, t('translator.button'))),
-    el('div', { class: 'trio' }, sourcePane, swap, targetPane),
-  );
-
-  
-
-  function paintLanguages() {
-    const languages = LANGUAGES(study);
-    const source = languages[state.from];
-    const target = languages[state.to];
-    sourceLang.textContent = source.label;
-    targetLang.textContent = target.label;
-    input.placeholder = t(source.placeholder);
-    output.dataset.placeholder = t(target.out);
-  }
-
-   
-  function clearAnswer() {
-    clear(output);
-    clear(notes);
-    engine.textContent = '';
-    state.shown = null;
-  }
-
-  function sync() {
-    counter.textContent = `${input.value.length} / ${MAX_CHARS}`;
-    if (!input.value.trim()) {
-      // Nothing to translate, so nothing still on its way may land here either.
-      scheduleTranslate.cancel();
-      state.pending?.abort();
-      clearAnswer();
-      status.textContent = t('translator.ready');
-      return;
-    }
-    scheduleTranslate();
-  }
-
-  async function translate(force = false) {
-    const text = input.value.trim();
-    if (!text) return;
-
-    state.pending?.abort();
-    const controller = new AbortController();
-    state.pending = controller;
-
-    
-    
-    const request = requestBody(text, direction(), study);
-
-    clear(status);
-    status.append(el('span', { class: 'spinner' }), ` ${t('translator.working')}`);
-
-    try {
-      const data = await postJson('/api/translate', request, { signal: controller.signal });
-      if (controller.signal.aborted) return;
-      
-      if (!acceptsAnswer(request, { text: input.value, direction: direction() }, data)) return;
-      output.textContent = data.translation || '';
-      state.shown = data.translation ? { text, from: request.from, to: request.to } : null;
-      paintNotes(data.notes);
-      engine.textContent = data.engine ? t('translator.engine', { engine: data.engine }) : '';
-      status.textContent = force ? t('translator.done') : t('translator.ready');
-    } catch (error) {
-      if (controller.signal.aborted || error.name === 'AbortError') return;
-      clear(status);
-      
-
-      clearAnswer();
-      if (error.data?.unavailable) {
-        
-        
-        notes.appendChild(el('p', { class: 'translator__down' },
-          el('b', {}, t('translator.unavailableTitle')),
-          ` ${t('translator.unavailable')}`));
-        status.textContent = t('translator.ready');
-        return;
-      }
-      status.append(el('span', { class: 'error' }, error.message));
-    } finally {
-      if (state.pending === controller) state.pending = null;
-    }
-  }
-
-  
-
-  const scheduleTranslate = debounce(() => translate(), 900);
-
-  swap.addEventListener('click', () => {
-    scheduleTranslate.cancel();
-    state.pending?.abort();
-
-    
-    
-    
-    const next = swapPanes({
-      direction: direction(),
-      input: input.value,
-      output: output.textContent,
-      shown: state.shown,
-    });
-    state.from = next.direction.from;
-    state.to = next.direction.to;
-    state.shown = next.shown;
-    input.value = next.input;
-    output.textContent = next.output;
-    if (!next.shown) { clear(notes); engine.textContent = ''; }
-
-    paintLanguages();
-    counter.textContent = `${input.value.length} / ${MAX_CHARS}`;
-
-    swap.classList.toggle('is-turning');
-    input.focus();
-
-    if (input.value.trim()) translate();
-    else { clearAnswer(); status.textContent = t('translator.ready'); }
-  });
-
-  input.addEventListener('input', sync);
-  input.addEventListener('keydown', (event) => {
-    if ((event.metaKey || event.ctrlKey) && event.key === 'Enter') {
-      event.preventDefault();
-      scheduleTranslate.cancel();
-      translate(true);
-    }
-  });
-
-  paintLanguages();
-  sync();
-}
-
-});
-
-__define("public/js/lib/translator-state.js", function (exports) {
-'use strict';
-  Object.defineProperty(exports, "initialDirection", { enumerable: true, get: () => initialDirection });
-  Object.defineProperty(exports, "swapDirection", { enumerable: true, get: () => swapDirection });
-  Object.defineProperty(exports, "requestBody", { enumerable: true, get: () => requestBody });
-  Object.defineProperty(exports, "isCurrent", { enumerable: true, get: () => isCurrent });
-  Object.defineProperty(exports, "acceptsAnswer", { enumerable: true, get: () => acceptsAnswer });
-  Object.defineProperty(exports, "swapPanes", { enumerable: true, get: () => swapPanes });
-/**
- * Which way the translator is going, kept in one place.
- *
- * The page has two panes, a source and a target, and a button between them
- * that flips them. Everything that names a language (the pane labels, the
- * request sent to /api/translate, the check made on its answer, the swap) reads
- * the same `{ from, to }` pair from here, so the labels can never say
- * ENGLISH → FRENCH while the request goes the other way.
- *
- * The translator never guesses the source language. "hi", "no" and "pain"
- * are words in more than one language, and an engine left to detect them
- * will sometimes pick the wrong one. The source is always the source pane's
- * language and the target always the target pane's, and both are sent.
- *
- * Plain functions with no DOM, so test/translator-state.test.js can check
- * them in Node.
- */
-
-/** The pair the page opens on: English into the language the side is about. */
-function initialDirection(study) {
-  return { from: 'en', to: study };
-}
-
-/** The same two languages, the other way round. */
-function swapDirection(direction) {
-  return { from: direction.to, to: direction.from };
-}
-
-/** What is sent for one translation: both ends, never left to be guessed. */
-function requestBody(text, direction, study) {
-  return { text, from: direction.from, to: direction.to, study };
-}
-
-/**
- * Whether what the target pane shows is the translation of what the source
- * pane holds now, in the direction the labels show now. `shown` is what the
- * last applied answer was for.
- */
-function isCurrent(shown, text, direction) {
-  return Boolean(shown)
-    && shown.text === String(text).trim()
-    && shown.from === direction.from
-    && shown.to === direction.to;
-}
-
-/**
- * Whether an answer may go in the target pane.
- *
- * It has to be for the request the page is waiting on (the same text, the same
- * direction as the panes show now) and, where the server says which way it
- * went, that has to be the way it was asked. An answer for anything else is
- * dropped rather than shown under the wrong label.
- */
-function acceptsAnswer(request, current, data) {
-  if (!request || !current || !data) return false;
-  if (request.from !== current.direction.from || request.to !== current.direction.to) return false;
-  if (request.text !== String(current.text).trim()) return false;
-  if (data.from !== undefined && data.from !== request.from) return false;
-  if (data.to !== undefined && data.to !== request.to) return false;
-  return true;
-}
-
-/**
- * The swap button.
- *
- * When the target pane holds the translation of what is in the source pane,
- * the two trade places, so the translation becomes the new text to translate.
- * When it does not (the text was edited since, the answer has not come back,
- * or the last request failed), there is no pair to trade: carrying the old
- * output across would put text from one language under the other language's
- * label. Then only the languages turn round; the text stays in the source
- * pane and is translated afresh from the new source language.
- *
- * @returns {{ direction, input: string, output: string, shown: object|null }}
- */
-function swapPanes({ direction, input, output, shown }) {
-  const next = swapDirection(direction);
-  const paired = String(output || '').trim() !== '' && isCurrent(shown, input, direction);
-  if (paired) {
-    return {
-      direction: next,
-      input: output,
-      output: input,
-      // The old source text is a fair rendering of the old translation, and a
-      // fresh request in the new direction follows at once anyway.
-      shown: { text: String(output).trim(), from: next.from, to: next.to },
-    };
-  }
-  return { direction: next, input, output: '', shown: null };
-}
-
-});
-
 __define("public/js/views/conjugator.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "ENGINES", { enumerable: true, get: () => ENGINES });
@@ -6539,9 +6443,7 @@ function renderConjugator(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('p', { class: 'eyebrow' }, t('conjugator.eyebrow')),
-      el('h1', {}, t('conjugator.title')),
-      el('p', {}, t('conjugator.lead'))),
+      el('h1', { class: 'sr-only' }, t('conjugator.title'))),
     el('div', { class: 'toolbar' },
       tabs,
       el('div', { class: 'search' },
@@ -14345,9 +14247,7 @@ function renderDictionary(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('p', { class: 'eyebrow' }, t('dictionary.eyebrow')),
-      el('h1', {}, t('dictionary.title')),
-      el('p', {}, t('dictionary.lead'))),
+      el('h1', { class: 'sr-only' }, t('dictionary.title'))),
     form,
     el('div', { style: { marginTop: '34px' } }, results),
   ));
@@ -14579,9 +14479,8 @@ __define("public/js/views/chat.js", function (exports) {
   Object.defineProperty(exports, "renderChat", { enumerable: true, get: () => renderChat });
 const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear } = __import1;
 const __import2 = __require("public/js/lib/markdown.js"); const { renderMarkdown } = __import2;
-const __import3 = __require("public/js/lib/art.js"); const { art } = __import3;
-const __import4 = __require("public/js/lib/i18n.js"); const { t } = __import4;
-const __import5 = __require("public/js/lib/chat-session.js"); const { ask, getState, isBusy, subscribe } = __import5;
+const __import3 = __require("public/js/lib/i18n.js"); const { t } = __import3;
+const __import4 = __require("public/js/lib/chat-session.js"); const { ask, getState, isBusy, subscribe } = __import4;
 
 /**
  * The chat page is a pure view over lib/chat-session.js. It owns no
@@ -14596,8 +14495,7 @@ function renderChat(main) {
     icon(ICONS.send, { size: 16, fill: true }));
 
   const composer = el('form', { class: 'composer' }, input, send);
-  const hint = el('p', { class: 'composer__hint' }, t('chat.groundedOnly'));
-  const chat = el('div', { class: 'chat' }, log, composer, hint);
+  const chat = el('div', { class: 'chat' }, log, composer);
   main.append(el('div', { class: 'page shell' }, chat));
 
   // --- painting ------------------------------------------------------------
@@ -14646,9 +14544,7 @@ function renderChat(main) {
 
   function greeting() {
     return el('div', { class: 'empty chat__greeting' },
-      art('chat', { className: 'chat__art' }),
-      el('h3', {}, t('chat.title')),
-      el('p', {}, t('chat.lead')),
+      el('h2', { class: 'sr-only' }, t('chat.title')),
       el('div', { class: 'starters', style: { justifyContent: 'center' } },
         ...t('chat.starters').split('|').map((starter) => el('button', {
           type: 'button',
@@ -26582,10 +26478,11 @@ __define("public/js/views/tilde.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderTilde", { enumerable: true, get: () => renderTilde });
 const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear } = __import1;
-const __import2 = __require("public/js/lib/i18n.js"); const { t } = __import2;
-const __import3 = __require("public/js/lib/study.js"); const { page } = __import3;
-const __import4 = __require("public/js/lib/conjugator.js"); const { PERSON_LABELS } = __import4;
-const __import5 = __require("public/js/lib/tilde.js"); const { MAX_GUESSES, answerFor, check, currentStreak, emptyStats, keyStates, letters, lexicon, maskEnglish, nextMidnight, puzzleNumber, record, score, shareText } = __import5;
+const __import2 = __require("public/js/lib/art.js"); const { art } = __import2;
+const __import3 = __require("public/js/lib/i18n.js"); const { t } = __import3;
+const __import4 = __require("public/js/lib/study.js"); const { page } = __import4;
+const __import5 = __require("public/js/lib/conjugator.js"); const { PERSON_LABELS } = __import5;
+const __import6 = __require("public/js/lib/tilde.js"); const { MAX_GUESSES, answerFor, check, currentStreak, emptyStats, keyStates, letters, lexicon, maskEnglish, nextMidnight, puzzleNumber, record, score, shareText } = __import6;
 
 /**
  * Tilde, the daily word game — on the Spanish side only (the router offers it
@@ -26656,9 +26553,8 @@ function renderTilde(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('p', { class: 'eyebrow' }, t('tilde.title')),
-      el('h1', {}, t('tilde.title')),
-      el('p', {}, t('tilde.lead'))),
+      el('h1', { class: 'sr-only' }, t('tilde.title')),
+      art('tilde', { className: 'tilde__art' })),
     root));
 
   let game = null;
@@ -28493,8 +28389,7 @@ function item({ language, name, url, licence }) {
 function renderCredits(main) {
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', {}, t('credits.title')),
-      el('p', {}, t('credits.lead'))),
+      el('h1', {}, t('credits.title'))),
     ...LINKS.map((group) => el('section', { class: 'credits__group' },
       el('h2', { class: 'mood__title' }, t(group.head)),
       el('ul', { class: 'credits__list' }, ...group.items.map(item)))),
