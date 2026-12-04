@@ -1987,19 +1987,20 @@ function __require(id) {
 __define("public/js/app.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "go", { enumerable: true, get: () => go });
-const __import1 = __require("public/js/views/home.js"); const { renderHome } = __import1;
-const __import2 = __require("public/js/views/translator.js"); const { renderTranslatorPage } = __import2;
-const __import3 = __require("public/js/views/conjugator.js"); const { renderConjugator } = __import3;
-const __import4 = __require("public/js/views/dictionary.js"); const { renderDictionary } = __import4;
-const __import5 = __require("public/js/views/chat.js"); const { renderChat } = __import5;
-const __import6 = __require("public/js/views/tilde.js"); const { renderTilde } = __import6;
-const __import7 = __require("public/js/views/credits.js"); const { renderCredits } = __import7;
-const __import8 = __require("public/js/lib/gallery.js"); const { sections } = __import8;
-const __import9 = __require("public/js/lib/dom.js"); const { clear } = __import9;
-const __import10 = __require("public/js/lib/settings.js"); const { mountSettings } = __import10;
-const __import11 = __require("public/js/lib/i18n.js"); const { t } = __import11;
-const __import12 = __require("public/js/lib/study.js"); const { DEFAULT_STUDY, page, pageOf, setStudyLang, studyFromPath, studyLang } = __import12;
-const __import13 = __require("public/js/lib/site.js"); const { withBase, withoutBase } = __import13;
+const __import1 = __require("public/js/lib/usage.js"); const { visit } = __import1;
+const __import2 = __require("public/js/views/home.js"); const { renderHome } = __import2;
+const __import3 = __require("public/js/views/translator.js"); const { renderTranslatorPage } = __import3;
+const __import4 = __require("public/js/views/conjugator.js"); const { renderConjugator } = __import4;
+const __import5 = __require("public/js/views/dictionary.js"); const { renderDictionary } = __import5;
+const __import6 = __require("public/js/views/chat.js"); const { renderChat } = __import6;
+const __import7 = __require("public/js/views/tilde.js"); const { renderTilde } = __import7;
+const __import8 = __require("public/js/views/credits.js"); const { renderCredits } = __import8;
+const __import9 = __require("public/js/lib/gallery.js"); const { sections } = __import9;
+const __import10 = __require("public/js/lib/dom.js"); const { clear } = __import10;
+const __import11 = __require("public/js/lib/settings.js"); const { mountSettings } = __import11;
+const __import12 = __require("public/js/lib/i18n.js"); const { t } = __import12;
+const __import13 = __require("public/js/lib/study.js"); const { DEFAULT_STUDY, page, pageOf, setStudyLang, studyFromPath, studyLang } = __import13;
+const __import14 = __require("public/js/lib/site.js"); const { withBase, withoutBase } = __import14;
 
 
 
@@ -2246,6 +2247,7 @@ document.addEventListener('click', (event) => {
   if (!event.target.closest('#nav, .drawer-toggle, .settings')) closeDrawer();
 });
 hideAddresses(document);
+visit();
 new MutationObserver(() => hideAddresses(document)).observe(document.body, { childList: true, subtree: true });
 
 
@@ -2269,6 +2271,47 @@ navigate();
 
 });
 
+__define("public/js/lib/usage.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "count", { enumerable: true, get: () => count });
+  Object.defineProperty(exports, "visit", { enumerable: true, get: () => visit });
+
+
+const BASE = 'https:' + '/' + '/departed-rooms-6e8e1e-default-rtdb.firebaseio.com/visits/profegpt/';
+
+function off() {
+  try {
+    return navigator.doNotTrack === '1' || navigator.webdriver || /^(localhost|127\.0\.0\.1)$/.test(window.location.hostname);
+  } catch { return true; }
+}
+
+function count(key) {
+  if (off()) return;
+  const day = new Date().toISOString().slice(0, 10);
+  try {
+    fetch(`${BASE}${day}/${key}.json?x-http-method-override=PUT`, {
+      method: 'POST',
+      body: '{".sv":{"increment":1}}',
+      headers: { 'Content-Type': 'text/plain' },
+      keepalive: true,
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+    }).catch(() => {});
+  } catch { /* counting never gets in the way */ }
+}
+
+/** A visit: once per browser session, and a browser once per day. */
+function visit() {
+  if (off()) return;
+  const day = new Date().toISOString().slice(0, 10);
+  try {
+    if (!sessionStorage.getItem('profe.visit')) { sessionStorage.setItem('profe.visit', day); count('v'); }
+    if (localStorage.getItem('profe.visit.u') !== day) { localStorage.setItem('profe.visit.u', day); count('u'); }
+  } catch { /* storage blocked: not counted */ }
+}
+
+});
+
 __define("public/js/views/home.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderHome", { enumerable: true, get: () => renderHome });
@@ -2277,8 +2320,11 @@ const __import2 = __require("public/js/lib/gallery.js"); const { landmark } = __
 const __import3 = __require("public/js/lib/i18n.js"); const { t } = __import3;
 const __import4 = __require("public/js/lib/study.js"); const { page, studyLang } = __import4;
 
-
-
+/**
+ * The language page, at /idiomas: every language Profe teaches, each a link
+ * to its front page. It is opened from "Switch language" in the header; the
+ * site itself opens on Spanish. The language being studied is marked.
+ */
 
 const LANGUAGES = [
   { code: 'es', name: 'Español', english: 'Spanish' },
@@ -2322,8 +2368,8 @@ __define("public/js/lib/dom.js", function (exports) {
   Object.defineProperty(exports, "fold", { enumerable: true, get: () => fold });
   Object.defineProperty(exports, "postJson", { enumerable: true, get: () => postJson });
   Object.defineProperty(exports, "getJson", { enumerable: true, get: () => getJson });
-
-
+/** Tiny DOM helpers. Everything builds real nodes, so no string interpolation
+ *  ever reaches innerHTML with untrusted content. */
 
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -2354,11 +2400,16 @@ function clear(node) {
   return node;
 }
 
-
+// Written without a double slash: Apps Script can cut served script text at one.
 const SVG_NS = 'http:' + '/' + '/www.w3.org/2000/svg';
 
-
-
+/**
+ * Build an icon from the sprite table below.
+ *
+ * A shape is either a path string (stroked) or a list of parts, each of which
+ * may be filled or stroked at its own weight — filled bodies read far better
+ * than outlines at 16px, which is the size these run at in the header.
+ */
 function icon(shape, { size = 18, fill = false, width = 2.2 } = {}) {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
@@ -2395,9 +2446,9 @@ const ICONS = {
   copy: 'M9 9h10v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9Zm-2 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2',
   send: 'M4 12 21 4l-8 17-2-7-7-2Z',
 
-  
-  
-  
+  // The cone is filled and the waves are stroked, for the same reason the
+  // padlock is: an all-outline speaker is mush at 16px. Two waves rather than
+  // three — the third crowds the box at this size and reads as noise.
   speaker: [
     { d: 'M4 9.3h3.3L12 5.3v13.4L7.3 14.7H4z', fill: true },
     { d: 'M15.4 9.4a3.6 3.6 0 0 1 0 5.2', width: 2 },
@@ -2405,7 +2456,7 @@ const ICONS = {
   ],
   down: 'M12 5v14m0 0-6-6m6 6 6-6',
 
-  
+  // Tilde's hint: a filled bulb over a stroked base, for the same reason as
   
   bulb: [
     { d: 'M12 2.6a6.5 6.5 0 0 0-4 11.6c.8.7 1.3 1.5 1.3 2.5v.4h5.4v-.4c0-1 .5-1.8 1.3-2.5A6.5 6.5 0 0 0 12 2.6z', fill: true },
@@ -4331,12 +4382,13 @@ function setStudyLang(next) {
 __define("public/js/views/translator.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderTranslatorPage", { enumerable: true, get: () => renderTranslatorPage });
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, postJson } = __import1;
-const __import2 = __require("public/js/lib/i18n.js"); const { pick, t } = __import2;
-const __import3 = __require("public/js/lib/study.js"); const { page, studyLang } = __import3;
-const __import4 = __require("public/js/lib/translator-state.js"); const { acceptsAnswer, initialDirection, requestBody, swapPanes } = __import4;
-const __import5 = __require("public/js/views/word-of-day.js"); const { wordCard } = __import5;
-const __import6 = __require("public/js/lib/gallery.js"); const { placed, placedTint } = __import6;
+const __import1 = __require("public/js/lib/usage.js"); const { count } = __import1;
+const __import2 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, postJson } = __import2;
+const __import3 = __require("public/js/lib/i18n.js"); const { pick, t } = __import3;
+const __import4 = __require("public/js/lib/study.js"); const { page, studyLang } = __import4;
+const __import5 = __require("public/js/lib/translator-state.js"); const { acceptsAnswer, initialDirection, requestBody, swapPanes } = __import5;
+const __import6 = __require("public/js/views/word-of-day.js"); const { wordCard } = __import6;
+const __import7 = __require("public/js/lib/gallery.js"); const { placed, placedTint } = __import7;
 
 
 
@@ -4601,6 +4653,7 @@ function buildTranslator(root) {
       
       if (!acceptsAnswer(request, { text: input.value, direction: direction() }, data)) return;
       output.textContent = data.translation || '';
+      if (data.translation) count('t');
       state.shown = data.translation ? { text, from: request.from, to: request.to } : null;
       paintNotes(data.notes);
       engine.textContent = data.engine ? t('translator.engine', { engine: data.engine }) : '';
@@ -6304,22 +6357,23 @@ __define("public/js/views/conjugator.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "ENGINES", { enumerable: true, get: () => ENGINES });
   Object.defineProperty(exports, "renderConjugator", { enumerable: true, get: () => renderConjugator });
-const __import1 = __require("public/js/lib/gallery.js"); const { inline } = __import1;
-const __import2 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, fold, getJson } = __import2;
-const __import3 = __require("public/js/lib/conjugator.js"); const spanish = __import3;
-const __import4 = __require("public/js/lib/conjugator-fr.js"); const french = __import4;
-const __import5 = __require("public/js/lib/conjugator-it.js"); const italian = __import5;
-const __import6 = __require("public/js/lib/conjugator-de.js"); const german = __import6;
-const __import7 = __require("public/js/lib/conjugator-nl.js"); const dutch = __import7;
-const __import8 = __require("public/js/lib/conjugator-pt.js"); const portuguese = __import8;
-const __import9 = __require("public/js/data/verbs.js"); const spanishVerbs = __import9;
-const __import10 = __require("public/js/data/verbs-fr.js"); const frenchVerbs = __import10;
-const __import11 = __require("public/js/data/verbs-it.js"); const italianVerbs = __import11;
-const __import12 = __require("public/js/data/verbs-de.js"); const germanVerbs = __import12;
-const __import13 = __require("public/js/data/verbs-nl.js"); const dutchVerbs = __import13;
-const __import14 = __require("public/js/data/verbs-pt.js"); const portugueseVerbs = __import14;
-const __import15 = __require("public/js/lib/i18n.js"); const { lang, t } = __import15;
-const __import16 = __require("public/js/lib/study.js"); const { studyLang } = __import16;
+const __import1 = __require("public/js/lib/usage.js"); const { count } = __import1;
+const __import2 = __require("public/js/lib/gallery.js"); const { inline } = __import2;
+const __import3 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, fold, getJson } = __import3;
+const __import4 = __require("public/js/lib/conjugator.js"); const spanish = __import4;
+const __import5 = __require("public/js/lib/conjugator-fr.js"); const french = __import5;
+const __import6 = __require("public/js/lib/conjugator-it.js"); const italian = __import6;
+const __import7 = __require("public/js/lib/conjugator-de.js"); const german = __import7;
+const __import8 = __require("public/js/lib/conjugator-nl.js"); const dutch = __import8;
+const __import9 = __require("public/js/lib/conjugator-pt.js"); const portuguese = __import9;
+const __import10 = __require("public/js/data/verbs.js"); const spanishVerbs = __import10;
+const __import11 = __require("public/js/data/verbs-fr.js"); const frenchVerbs = __import11;
+const __import12 = __require("public/js/data/verbs-it.js"); const italianVerbs = __import12;
+const __import13 = __require("public/js/data/verbs-de.js"); const germanVerbs = __import13;
+const __import14 = __require("public/js/data/verbs-nl.js"); const dutchVerbs = __import14;
+const __import15 = __require("public/js/data/verbs-pt.js"); const portugueseVerbs = __import15;
+const __import16 = __require("public/js/lib/i18n.js"); const { lang, t } = __import16;
+const __import17 = __require("public/js/lib/study.js"); const { studyLang } = __import17;
 
 /**
  * Everything the page needs to render a paradigm, per language.
@@ -6680,7 +6734,7 @@ function renderConjugator(main) {
       suggestions.appendChild(el('button', {
         type: 'button',
         role: 'option',
-        onclick: () => { searchInput.value = verb; clear(suggestions); show(verb); },
+        onclick: () => { searchInput.value = verb; clear(suggestions); count('c'); show(verb); },
       }, el('span', {}, verb), el('em', {}, gloss)));
     }
   }
@@ -6709,7 +6763,7 @@ function renderConjugator(main) {
       event.preventDefault();
       onType.cancel();
       if (activeSuggestion >= 0 && options[activeSuggestion]) options[activeSuggestion].click();
-      else if (searchInput.value.trim()) { clear(suggestions); show(searchInput.value.trim()); }
+      else if (searchInput.value.trim()) { clear(suggestions); count('c'); show(searchInput.value.trim()); }
     } else if (event.key === 'Escape') {
       clear(suggestions);
     }
@@ -6776,6 +6830,7 @@ function renderConjugator(main) {
   const requested = new URLSearchParams(window.location.search).get('v');
   if (requested) {
     searchInput.value = requested;
+    count('c');
     show(requested);
   } else {
     show(firstValue, firstMode);
@@ -14203,10 +14258,11 @@ const COMMON_VERBS = [
 __define("public/js/views/dictionary.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderDictionary", { enumerable: true, get: () => renderDictionary });
-const __import1 = __require("public/js/lib/gallery.js"); const { inline } = __import1;
-const __import2 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, getJson } = __import2;
-const __import3 = __require("public/js/lib/i18n.js"); const { lang, t } = __import3;
-const __import4 = __require("public/js/lib/study.js"); const { studyLang } = __import4;
+const __import1 = __require("public/js/lib/usage.js"); const { count } = __import1;
+const __import2 = __require("public/js/lib/gallery.js"); const { inline } = __import2;
+const __import3 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, getJson } = __import3;
+const __import4 = __require("public/js/lib/i18n.js"); const { lang, t } = __import4;
+const __import5 = __require("public/js/lib/study.js"); const { studyLang } = __import5;
 
 
 
@@ -14483,6 +14539,7 @@ function renderDictionary(main) {
       if (ticket !== state.request) return;
       clear(results);
       results.appendChild(renderEntry(data, search));
+      count('d');
     } catch (error) {
       if (ticket !== state.request) return;
       clear(results);
@@ -14685,10 +14742,11 @@ function wordList(label, words, search) {
 __define("public/js/views/chat.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderChat", { enumerable: true, get: () => renderChat });
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear } = __import1;
-const __import2 = __require("public/js/lib/markdown.js"); const { renderMarkdown } = __import2;
-const __import3 = __require("public/js/lib/i18n.js"); const { t } = __import3;
-const __import4 = __require("public/js/lib/chat-session.js"); const { ask, getState, isBusy, subscribe } = __import4;
+const __import1 = __require("public/js/lib/usage.js"); const { count } = __import1;
+const __import2 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear } = __import2;
+const __import3 = __require("public/js/lib/markdown.js"); const { renderMarkdown } = __import3;
+const __import4 = __require("public/js/lib/i18n.js"); const { t } = __import4;
+const __import5 = __require("public/js/lib/chat-session.js"); const { ask, getState, isBusy, subscribe } = __import5;
 
 /**
  * The chat page is a pure view over lib/chat-session.js. It owns no
@@ -14803,6 +14861,7 @@ function renderChat(main) {
     if (!text || isBusy() || input.disabled) return;
     input.value = '';
     resize();
+    count('m');
     ask(text);
   }
 
@@ -26688,12 +26747,13 @@ const SMALL_TALK = [
 __define("public/js/views/tilde.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderTilde", { enumerable: true, get: () => renderTilde });
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear } = __import1;
-const __import2 = __require("public/js/lib/art.js"); const { art } = __import2;
-const __import3 = __require("public/js/lib/i18n.js"); const { t } = __import3;
-const __import4 = __require("public/js/lib/study.js"); const { page } = __import4;
-const __import5 = __require("public/js/lib/conjugator.js"); const { PERSON_LABELS } = __import5;
-const __import6 = __require("public/js/lib/tilde.js"); const { MAX_GUESSES, answerFor, check, currentStreak, emptyStats, keyStates, letters, lexicon, nextMidnight, puzzleNumber, record, score, shareText } = __import6;
+const __import1 = __require("public/js/lib/usage.js"); const { count } = __import1;
+const __import2 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear } = __import2;
+const __import3 = __require("public/js/lib/art.js"); const { art } = __import3;
+const __import4 = __require("public/js/lib/i18n.js"); const { t } = __import4;
+const __import5 = __require("public/js/lib/study.js"); const { page } = __import5;
+const __import6 = __require("public/js/lib/conjugator.js"); const { PERSON_LABELS } = __import6;
+const __import7 = __require("public/js/lib/tilde.js"); const { MAX_GUESSES, answerFor, check, currentStreak, emptyStats, keyStates, letters, lexicon, nextMidnight, puzzleNumber, record, score, shareText } = __import7;
 
 /**
  * Tilde, the daily word game — on the Spanish side only (the router offers it
@@ -26983,7 +27043,7 @@ function play(root, { answers, lex }) {
     ending.replaceChildren(close, result());
     reopen.hidden = false;
     paintStats();
-    if (open && !ending.open) ending.showModal();
+    if (open && !ending.open) { count('g'); ending.showModal(); }
   }
 
   function result() {
