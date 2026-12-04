@@ -1724,6 +1724,16 @@ table.conj thead tr:last-child th { border-bottom: 2px solid var(--line); }
 .tilde__end:focus, .tilde__info:focus { outline: none; }
 .tilde__end .tilde__result { padding: 0; border: 0; border-radius: 0; background: none; }
 .tilde__info::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
+ 
+.nav__switch { color: var(--text-faint); }
+.nav__switch:hover, .nav__switch.is-active { color: var(--text-dim); }
+
+ 
+button svg, a svg, .key svg { display: block; flex: none; }
+ 
+.tilde__numbers { grid-template-columns: repeat(4, max-content); justify-content: start; column-gap: var(--sp-6); row-gap: var(--sp-4); text-align: left; }
+.tilde__numbers dt { white-space: nowrap; }
+@media (max-width: 480px) { .tilde__numbers { grid-template-columns: repeat(2, max-content); column-gap: var(--sp-7); } }
 
 </style>
   <script>
@@ -1762,7 +1772,7 @@ table.conj thead tr:last-child th { border-bottom: 2px solid var(--line); }
   <a class="skip-link" href="#main">Saltar al contenido</a>
 
   
-  <button class="drawer-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button class="drawer-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menú"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></button>
   <header class="nav" id="nav">
     <div class="nav__inner shell">
       <a class="nav__brand" href="/es" data-link aria-label="profe">
@@ -2388,6 +2398,39 @@ paintChrome();
 
 navigate();
 
+
+
+
+
+let snapQueued = false;
+function snapIcons() {
+  snapQueued = false;
+  for (const button of document.querySelectorAll('button, a')) {
+    if (!button.querySelector(':scope > svg') || button.textContent.trim()) continue;
+    if (!button.dataset.snap) {
+      if (getComputedStyle(button).position !== 'static') continue; 
+      button.dataset.snap = '1';
+      button.style.position = 'relative';
+    }
+    button.style.left = '0px';
+    button.style.top = '0px';
+    
+    
+    const box = button.querySelector(':scope > svg').getBoundingClientRect();
+    if (!box.width) continue;
+    const dx = Math.round(box.left) - box.left;
+    const dy = Math.round(box.top) - box.top;
+    button.style.left = `${dx.toFixed(3)}px`;
+    button.style.top = `${dy.toFixed(3)}px`;
+  }
+}
+const queueSnap = () => { if (!snapQueued) { snapQueued = true; requestAnimationFrame(snapIcons); } };
+new MutationObserver(queueSnap).observe(document.body, { childList: true, subtree: true });
+window.addEventListener('resize', queueSnap);
+document.fonts?.ready.then(queueSnap);
+document.addEventListener('transitionend', queueSnap);
+queueSnap();
+
 });
 
 __define("public/js/lib/usage.js", function (exports) {
@@ -2530,9 +2573,27 @@ const SVG_NS = 'http:' + '/' + '/www.w3.org/2000/svg';
  * than outlines at 16px, which is the size these run at in the header.
  */
 // Every drawn icon on the site is a 2px line on a 24px grid (DESIGN.md).
-function icon(shape, { size = 18, fill = false, width = 2 } = {}) {
+/**
+ * Where each icon's drawing sits in its 24px box: the box round its filled parts and the box round the centre lines
+ * of its stroked parts (measured with getBBox). icon() centres the ink, not the nominal box, so every icon sits
+ * exactly in the middle of its button at any size.
+ */
+const BOXES = {"swap":{"fill":null,"stroke":[3.5,4,20.5,20]},"search":{"fill":null,"stroke":[3,3,21,21]},"copy":{"fill":null,"stroke":[3,3,19,21]},"send":{"fill":null,"stroke":[4,4,21,21]},"speaker":{"fill":[4,5.3,12,18.7],"stroke":[15.4,7,20.119,17]},"down":{"fill":null,"stroke":[6,5,18,19]},"bulb":{"fill":[5.53,2.6,18.47,17.1],"stroke":[9.6,20.4,14.4,20.4]},"info":{"fill":[2.5,2.5,21.5,21.5],"stroke":null},"close":{"fill":null,"stroke":[5,5,19,19]},"podium":{"fill":null,"stroke":[3,6,21,18]},"help":{"fill":null,"stroke":[8,4.479,16,19.6]},"backspace":{"fill":null,"stroke":[5,6,21,18]},"lock":{"fill":[4.6,10.2,19.4,20.8],"stroke":[8.4,4,15.6,10.2]},"unlock":{"fill":[4.6,10.2,19.4,20.8],"stroke":[8.4,4.038,15.3,10.2]},"sun":{"fill":[7.598,7.6,16.4,16.4],"stroke":[2.3,2.3,21.7,21.7]},"moon":{"fill":[3.083,3.5,20.5,20.917],"stroke":null},"gear":{"fill":null,"stroke":[2.64,2.64,21.36,21.36]}};
+
+function centred(shape, size) {
+  const name = Object.keys(ICONS).find((key) => ICONS[key] === shape);
+  const box = name && BOXES[name];
+  if (!box) return '0 0 24 24';
+  const half = 24 / size; 
+  const parts = [box.fill, box.stroke && [box.stroke[0] - half, box.stroke[1] - half, box.stroke[2] + half, box.stroke[3] + half]].filter(Boolean);
+  const x = (Math.min(...parts.map((b) => b[0])) + Math.max(...parts.map((b) => b[2]))) / 2;
+  const y = (Math.min(...parts.map((b) => b[1])) + Math.max(...parts.map((b) => b[3]))) / 2;
+  return `${+(x - 12).toFixed(3)} ${+(y - 12).toFixed(3)} 24 24`;
+}
+
+function icon(shape, { size = 18, fill = false } = {}) {
   const svg = document.createElementNS(SVG_NS, 'svg');
-  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('viewBox', centred(shape, size));
   svg.setAttribute('width', size);
   svg.setAttribute('height', size);
   svg.setAttribute('stroke-linecap', 'round');
@@ -2550,7 +2611,9 @@ function icon(shape, { size = 18, fill = false, width = 2 } = {}) {
     } else {
       node.setAttribute('fill', 'none');
       node.setAttribute('stroke', 'currentColor');
-      node.setAttribute('stroke-width', String(part.width ?? width));
+      
+      node.setAttribute('stroke-width', '2');
+      node.setAttribute('vector-effect', 'non-scaling-stroke');
     }
     svg.appendChild(node);
   }
@@ -2566,9 +2629,9 @@ const ICONS = {
   copy: 'M9 9h10v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9Zm-2 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v2',
   send: 'M4 12 21 4l-8 17-2-7-7-2Z',
 
-  // The cone is filled and the waves are stroked, for the same reason the
-  // padlock is: an all-outline speaker is mush at 16px. Two waves rather than
-  // three — the third crowds the box at this size and reads as noise.
+  
+  
+  
   speaker: [
     { d: 'M4 9.3h3.3L12 5.3v13.4L7.3 14.7H4z', fill: true },
     { d: 'M15.4 9.4a3.6 3.6 0 0 1 0 5.2', width: 2 },
@@ -2576,7 +2639,7 @@ const ICONS = {
   ],
   down: 'M12 5v14m0 0-6-6m6 6 6-6',
 
-  // Tilde's hint: a filled bulb over a stroked base, for the same reason as
+  
   
   bulb: [
     { d: 'M12 2.6a6.5 6.5 0 0 0-4 11.6c.8.7 1.3 1.5 1.3 2.5v.4h5.4v-.4c0-1 .5-1.8 1.3-2.5A6.5 6.5 0 0 0 12 2.6z', fill: true },
@@ -2590,6 +2653,10 @@ const ICONS = {
   
   
   close: 'M5 5l14 14M19 5L5 19',
+  
+  
+  podium: 'M3 18V9h6V6h6v6h6v6ZM9 9v9M15 12v6',
+  help: 'M8 8.5a4 4 0 1 1 5.7 3.6c-1.1.5-1.7 1.4-1.7 2.6v.8M12 19.5v.1',
   backspace: 'M9 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9l-4-6 4-6Zm3.5 3.5 5 5m0-5-5 5',
 
   
@@ -2613,11 +2680,7 @@ const ICONS = {
   moon: [{ d: 'M20.5 14.6A8.9 8.9 0 0 1 9.4 3.5a8.9 8.9 0 1 0 11.1 11.1z', fill: true }],
 
   
-  
-  gear: [{
-    d: 'M10.3 2.5h3.4l.5 2.6 1.6.7 2.2-1.5 2.4 2.4-1.5 2.2.7 1.6 2.6.5v3.4l-2.6.5-.7 1.6 1.5 2.2-2.4 2.4-2.2-1.5-1.6.7-.5 2.6h-3.4l-.5-2.6-1.6-.7-2.2 1.5-2.4-2.4 1.5-2.2-.7-1.6-2.6-.5v-3.4l2.6-.5.7-1.6-1.5-2.2 2.4-2.4 2.2 1.5 1.6-.7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-    width: 1.8,
-  }],
+  gear: 'M10.07 5.27L10.35 2.64L13.65 2.64L13.93 5.27A7 7 0 0 1 15.39 5.88L17.45 4.22L19.78 6.55L18.12 8.61A7 7 0 0 1 18.73 10.07L21.36 10.35L21.36 13.65L18.73 13.93A7 7 0 0 1 18.12 15.39L19.78 17.45L17.45 19.78L15.39 18.12A7 7 0 0 1 13.93 18.73L13.65 21.36L10.35 21.36L10.07 18.73A7 7 0 0 1 8.61 18.12L6.55 19.78L4.22 17.45L5.88 15.39A7 7 0 0 1 5.27 13.93L2.64 13.65L2.64 10.35L5.27 10.07A7 7 0 0 1 5.88 8.61L4.22 6.55L6.55 4.22L8.61 5.88A7 7 0 0 1 10.07 5.27ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
 };
 
 function debounce(fn, wait) {
@@ -4625,7 +4688,7 @@ function buildTranslator(root) {
     type: 'button',
     title: t('translator.listen'),
     'aria-label': t('translator.listen'),
-  }, icon(ICONS.speaker, { size: 15 }));
+  }, icon(ICONS.speaker, { size: 16 }));
 
   listen.addEventListener('click', async () => {
     const text = output.textContent.trim();
@@ -4668,7 +4731,7 @@ function buildTranslator(root) {
   paintListen();
 
   const copy = el('button', { class: 'btn btn--sm', type: 'button', title: t('translator.copy') },
-    icon(ICONS.copy, { size: 13 }), t('translator.copy'));
+    icon(ICONS.copy, { size: 14 }), t('translator.copy'));
 
   copy.addEventListener('click', async () => {
     if (!output.textContent.trim()) return;
@@ -6561,14 +6624,14 @@ const ENGINES = {
       ['conjugator.compoundGer', 'gerundioCompuesto'],
     ],
     stemChangeLabels: {
-      'e:ie': 'e/ie',
-      'o:ue': 'o/ue',
-      'e:i': 'e/i',
-      'u:ue': 'u/ue',
-      'i:ie': 'i/ie',
-      'o:hue': 'o/hue',
-      'i:í': 'i/í',
-      'u:ú': 'u/ú',
+      'e:ie': 'e → ie',
+      'o:ue': 'o → ue',
+      'e:i': 'e → i',
+      'u:ue': 'u → ue',
+      'i:ie': 'i → ie',
+      'o:hue': 'o → hue',
+      'i:í': 'i → í',
+      'u:ú': 'u → ú',
       uir: 'inserta y',
     },
     // The RAE publishes its own tables; the local ones are merged under them.
@@ -6610,9 +6673,9 @@ const ENGINES = {
       ['conjugator.compoundGer', 'participeCompose'],
     ],
     stemChangeLabels: {
-      'e→è': 'e/è',
-      'é→è': 'é/è',
-      'y→i': 'y/i',
+      'e→è': 'e → è',
+      'é→è': 'é → è',
+      'y→i': 'y → i',
       double: 'consonne doublée',
     },
     // There is no French authority with an API to merge in — see
@@ -6657,7 +6720,7 @@ const ENGINES = {
       ['conjugator.compoundGer', 'gerundioPassato'],
     ],
     // The only stem change Italian has is the -isc- infix; spelling changes
-    // (c/ch, gi/g) come from the engine already worded for display.
+    // (c → ch, gi → g) come from the engine already worded for display.
     stemChangeLabels: { isc: '-isc-' },
     // As for French, there is no authority with an API, so the engine is the table.
     authoritative: false,
@@ -6837,7 +6900,7 @@ function renderConjugator(main) {
     el('div', { class: 'toolbar' },
       tabs,
       el('div', { class: 'search' },
-        el('div', { class: 'search__field' }, icon(ICONS.search, { size: 15 }), searchInput),
+        el('div', { class: 'search__field' }, icon(ICONS.search, { size: 16 }), searchInput),
         suggestions)),
     results,
   ));
@@ -7565,18 +7628,15 @@ function conjugate(input, options = {}) {
     flags: {
       irregular: Boolean(verb.base),
       stemChange: verb.stemChange,
-      ortho: verb.ortho ? `${verb.ortho.from}/${verb.ortho.to}` : null,
+      ortho: verb.ortho ? `${verb.ortho.from} → ${verb.ortho.to}` : null,
       derivedFrom: verb.prefix ? verb.base : null,
     },
     table,
   };
 }
 
-/**
- * Cells where a table differs from the naive regular conjugation — i.e. the
- * forms a learner has to remember. Pass a table to check the one actually on
- * screen (which may carry RAE's forms rather than ours).
- */
+
+
 function irregularCells(infinitive, table = null) {
   const shown = table ?? conjugate(infinitive).table;
   const plain = conjugate(infinitive, { plain: true });
@@ -7612,19 +7672,10 @@ __define("public/js/data/verbs.js", function (exports) {
   Object.defineProperty(exports, "PREFIXABLE", { enumerable: true, get: () => PREFIXABLE });
   Object.defineProperty(exports, "MODEL_VERBS", { enumerable: true, get: () => MODEL_VERBS });
   Object.defineProperty(exports, "COMMON_VERBS", { enumerable: true, get: () => COMMON_VERBS });
-/**
- * Verb data for the local conjugation engine.
- *
- * Three kinds of information live here:
- *   STEM_CHANGES  — verbs whose stressed stem vowel shifts (pensar → pienso).
- *   IRREGULARS    — verbs that need explicit forms or irregular stems.
- *   COMMON_VERBS  — the search index for the conjugator page.
- *
- * Orthographic changes (-car → -qué, -ger → -jo, -eer → -eyó …) are rules, not
- * data, and live in lib/conjugator.js.
- */
 
-/** vowel shift applied to the stressed stem: 'e:ie' | 'o:ue' | 'e:i' | 'u:ue' | 'i:ie' | 'o:hue' | 'i:í' | 'u:ú' | 'uir' */
+
+
+ 
 const STEM_CHANGES = {};
 
 function addStemChange(type, verbs) {
@@ -7638,7 +7689,7 @@ addStemChange('e:ie', [
   'manifestar', 'merendar', 'negar', 'nevar', 'pensar', 'perder', 'plegar', 'quebrar', 'recomendar',
   'regar', 'remendar', 'reventar', 'segar', 'sembrar', 'sentar', 'sosegar', 'temblar', 'tender',
   'tropezar', 'verter',
-  // -ir verbs: these also take the weak e→i change (sentir → sintió, sintiendo)
+  
   'advertir', 'arrepentir', 'consentir', 'convertir', 'diferir', 'digerir', 'discernir', 'divertir',
   'herir', 'hervir', 'invertir', 'mentir', 'preferir', 'presentir', 'referir', 'sentir', 'sugerir',
 ]);
@@ -7649,7 +7700,7 @@ addStemChange('o:ue', [
   'envolver', 'esforzar', 'forzar', 'llover', 'morder', 'mostrar', 'mover', 'poblar', 'probar', 'recordar',
   'renovar', 'resolver', 'revolver', 'rogar', 'soler', 'soltar', 'sonar', 'soñar', 'torcer', 'tostar',
   'volar', 'volcar', 'volver',
-  // -ir verbs: weak o→u (dormir → durmió, durmiendo)
+  
   'dormir', 'morir', 'podrir',
 ]);
 
@@ -7663,7 +7714,7 @@ addStemChange('u:ue', ['jugar']);
 addStemChange('i:ie', ['adquirir', 'inquirir']);
 addStemChange('o:hue', ['oler']);
 
-// Accent shift rather than a vowel change: enviar → envío, continuar → continúo.
+
 addStemChange('i:í', [
   'ampliar', 'confiar', 'criar', 'desviar', 'enviar', 'espiar', 'esquiar', 'fiar', 'guiar', 'liar',
   'prohibir', 'resfriar', 'rociar', 'vaciar', 'variar',
@@ -7673,25 +7724,14 @@ addStemChange('u:ú', [
   'insinuar', 'perpetuar', 'reunir', 'situar',
 ]);
 
-// -uir verbs insert a y before o/e/a: construir → construyo, construya, construyendo.
+
 addStemChange('uir', [
   'atribuir', 'concluir', 'constituir', 'construir', 'contribuir', 'destruir', 'disminuir', 'distribuir',
   'excluir', 'huir', 'incluir', 'influir', 'instruir', 'intuir', 'obstruir', 'restituir', 'sustituir',
 ]);
 
-/**
- * Explicit irregularities. Every field is optional:
- *   presente        full six-person present indicative
- *   presenteYo      irregular yo only; the rest is built from the stem
- *   presenteSubj    full present subjunctive (otherwise derived from presenteYo)
- *   imperfecto      full imperfect indicative (only ser, ir, ver)
- *   preterito       full preterite
- *   preteritoStem   strong preterite stem (tuv- → tuve, tuviste, …)
- *   preteritoOverrides  per-person patches on top of the generated preterite
- *   futuroStem      irregular future/conditional stem (tendr- → tendré, tendría)
- *   participio / gerundio / imperativoTu
- *   defectivo       persons that do not exist (weather verbs)
- */
+
+
 const IRREGULARS = {
   ser: {
     presente: ['soy', 'eres', 'es', 'somos', 'sois', 'son'],
@@ -7792,7 +7832,7 @@ const IRREGULARS = {
   caer: { presenteYo: 'caigo' },
   oír: {
     presente: ['oigo', 'oyes', 'oye', 'oímos', 'oís', 'oyen'],
-    presenteYo: 'oigo', // also seeds the subjunctive stem: oiga, oigamos
+    presenteYo: 'oigo', 
     imperativoTu: 'oye',
   },
   andar: { preteritoStem: 'anduv' },
@@ -7862,25 +7902,22 @@ const IRREGULARS = {
   helar: { stemChange: 'e:ie', defectivo: ['yo', 'tu', 'nosotros', 'vosotros'] },
 };
 
-/**
- * Bases whose irregularity is inherited by prefixed derivatives
- * (obtener, componer, deshacer, describir …). Deliberately excludes ser, ir,
- * estar, haber and dar, whose "derivatives" are unrelated verbs.
- */
+
+
 const PREFIXABLE = [
   'tener', 'poner', 'venir', 'hacer', 'decir', 'traer', 'salir', 'valer', 'caer', 'poder',
   'querer', 'saber', 'caber', 'volver', 'escribir', 'cubrir', 'abrir', 'seguir', 'sentir', 'dormir',
   'morir', 'pedir', 'vestir', 'reír',
 ];
 
-/** Model verbs shown on the conjugator's -ar / -er / -ir tabs. */
+ 
 const MODEL_VERBS = {
   ar: { verb: 'hablar', gloss: 'to speak' },
   er: { verb: 'comer', gloss: 'to eat' },
   ir: { verb: 'vivir', gloss: 'to live' },
 };
 
-/** Search index: [infinitive, English gloss]. */
+ 
 const COMMON_VERBS = [
   ['abrir', 'to open'], ['acabar', 'to finish'], ['aceptar', 'to accept'], ['acercar', 'to bring closer'],
   ['acompañar', 'to accompany'], ['aconsejar', 'to advise'], ['acordar', 'to agree'], ['acostar', 'to put to bed'],
@@ -7981,41 +8018,15 @@ __define("public/js/lib/conjugator-fr.js", function (exports) {
   Object.defineProperty(exports, "classify", { enumerable: true, get: () => classify });
   Object.defineProperty(exports, "conjugate", { enumerable: true, get: () => conjugate });
   Object.defineProperty(exports, "irregularCells", { enumerable: true, get: () => irregularCells });
-/**
- * French conjugation engine.
- *
- * The counterpart to lib/conjugator.js, built the same way — rules first, data
- * only where rules run out — but French divides its work differently:
- *
- *   1. regular endings for the three groups: -er, -ir (with the -iss- infix)
- *      and -re, plus the -oir verbs, which are irregular to a verb.
- *   2. spelling changes that only preserve pronunciation
- *      (commencer → commençons, manger → mangeons, payer → paie)
- *   3. the mute-e stem changes: lever → lève, appeler → appelle,
- *      acheter → achète, préférer → préfère
- *   4. explicit irregular forms and stems, inherited by prefixed derivatives
- *      (prendre → comprendre, couvrir → découvrir)
- *
- * Two things have no Spanish equivalent and shape the code:
- *
- *   The auxiliary. Compound tenses take avoir or être, and the être ones agree
- *   with their subject, so the participle is not one string but two.
- *
- *   The stem splits in two rather than shifting. French changes the stem before
- *   a *mute* ending — je, tu, il, ils of the present and subjunctive — and
- *   leaves it alone before nous and vous, where the ending is heard. Every
- *   verb therefore carries a strong stem and a weak one, and most verbs have
- *   the same string in both.
- */
+
+
 
 const __import1 = __require("public/js/data/verbs-fr.js"); const { ETRE_VERBS, IRREGULARS, PREFIXABLE, SHORT_IR, SPELLING_EXCEPTIONS, UIRE_SHORT_PARTICIPLE } = __import1;
 
 const PERSONS = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
 
-/**
- * French verb forms do not stand alone the way Spanish ones do — *parle* is
- * both je and il — so the pronoun is part of the label rather than optional.
- */
+
+
 const PERSON_LABELS = {
   je: "je/j'",
   tu: 'tu',
@@ -8027,7 +8038,7 @@ const PERSON_LABELS = {
 
 const IMPERATIVE_PERSONS = ['tu', 'nous', 'vous'];
 
-/** How this table is laid out, so the views and the tutor can stay generic. */
+ 
 const SHAPE = {
   moods: ['indicatif', 'subjonctif'],
   imperative: 'imperatif',
@@ -8038,12 +8049,12 @@ const SHAPE = {
 const VOWELS = 'aeiouâàéèêëîïôûùü';
 const CIRCUMFLEX = { a: 'â', e: 'ê', i: 'î', o: 'ô', u: 'û' };
 
-// --- endings ---------------------------------------------------------------
+
 
 const PRESENT = {
   er: ['e', 'es', 'e', 'ons', 'ez', 'ent'],
   ir: ['is', 'is', 'it', 'issons', 'issez', 'issent'],
-  re: ['s', 's', null, 'ons', 'ez', 'ent'],   // the 3sg is worked out below
+  re: ['s', 's', null, 'ons', 'ez', 'ent'],   
   shortIr: ['s', 's', 't', 'ons', 'ez', 'ent'],
 };
 
@@ -8053,7 +8064,7 @@ const CONDITIONNEL = IMPARFAIT;
 const SUBJONCTIF = ['e', 'es', 'e', 'ions', 'iez', 'ent'];
 const SUBJ_IMPARFAIT = ['sse', 'sses', null, 'ssions', 'ssiez', 'ssent'];
 
-/** Passé simple, by the vowel that carries it. */
+ 
 const PASSE_SIMPLE = {
   er: ['ai', 'as', 'a', 'âmes', 'âtes', 'èrent'],
   i: ['is', 'is', 'it', 'îmes', 'îtes', 'irent'],
@@ -8086,13 +8097,13 @@ const AUX = {
   },
 };
 
-// --- small helpers ---------------------------------------------------------
+
 
 function normalizeVerb(input) {
   return String(input ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
-/** Strip a reflexive pronoun: "se lever" and "s'appeler" are both pronominal. */
+ 
 function stripPronoun(verb) {
   const match = /^(?:se\s+|s['’]\s*)(.+)$/.exec(verb);
   return match ? { verb: match[1], pronominal: true } : { verb, pronominal: false };
@@ -8104,10 +8115,8 @@ function row(forms) {
 
 const startsWithVowel = (word) => /^[aeiouâàéèêëîïôûùüh]/i.test(word || '');
 
-/**
- * A c or a g only keeps its soft sound before e and i, so it has to be written
- * differently before the a and o of an ending: nous commençons, nous mangeons.
- */
+
+
 function soften(stem, ending, kind) {
   if (!kind || !/^[aâoô]/.test(ending)) return stem;
   if (kind === 'c') return `${stem.slice(0, -1)}ç`;
@@ -8119,45 +8128,38 @@ function join(stem, ending, kind) {
   return soften(stem, ending, kind) + ending;
 }
 
-/** Put a circumflex on the last plain vowel — how the passé simple builds its subjunctive. */
+ 
 function circumflexLastVowel(word) {
   for (let i = word.length - 1; i >= 0; i -= 1) {
     const replacement = CIRCUMFLEX[word[i]];
     if (replacement) return word.slice(0, i) + replacement + word.slice(i + 1);
-    // A vowel that already carries a diacritic is left alone: il haït, il crût.
+    
     if (VOWELS.includes(word[i])) return word;
   }
   return word;
 }
 
-// --- analysis --------------------------------------------------------------
 
-/** Split an infinitive into stem + group, or null if it is not one. */
+
+ 
 function classify(infinitive) {
   if (/oir$/.test(infinitive)) return { stem: infinitive.slice(0, -3), ending: 'oir' };
   if (/re$/.test(infinitive)) return { stem: infinitive.slice(0, -2), ending: 're' };
   if (/er$/.test(infinitive)) return { stem: infinitive.slice(0, -2), ending: 'er' };
-  // haïr keeps its tréma, so the group is not spelled with a plain i.
+  
   if (/[iï]r$/.test(infinitive)) return { stem: infinitive.slice(0, -2), ending: 'ir' };
   return null;
 }
 
-/** The sound-preserving softening a stem needs, if any. */
+ 
 function softeningKind(infinitive) {
   if (/cer$/.test(infinitive)) return 'c';
   if (/ger$/.test(infinitive)) return 'g';
   return null;
 }
 
-/**
- * How an -er verb's stem changes before a mute ending.
- *
- * Order matters. -eler and -eter are checked first because their stems also
- * satisfy the plainer e_er shape — *appeler* would otherwise come out
- * *j'apèle*. Consonant clusters separate the two vowel rules: a single
- * consonant after e (lever → lève) but one or two after é (régler → règle),
- * which is why *rester* stays *je reste*.
- */
+
+
 function stemChange(infinitive, stem) {
   if (/(?:eler|eter)$/.test(infinitive) && !SPELLING_EXCEPTIONS.has(infinitive)) {
     return { strong: stem + stem.at(-1), weak: stem, futureFrom: 'strong', kind: 'double' };
@@ -8173,7 +8175,7 @@ function stemChange(infinitive, stem) {
     return {
       strong: `${stem.slice(0, -1 - accented[1].length)}è${accented[1]}`,
       weak: stem,
-      // Traditional spelling keeps the é right through the future: je préférerai.
+      
       futureFrom: 'weak',
       kind: 'é→è',
     };
@@ -8181,7 +8183,7 @@ function stemChange(infinitive, stem) {
   return null;
 }
 
-/** Look up explicit irregularity, following prefixed derivatives to their base. */
+ 
 function findIrregular(verb) {
   if (IRREGULARS[verb]) return { data: IRREGULARS[verb], prefix: '', base: verb };
 
@@ -8196,14 +8198,14 @@ function findIrregular(verb) {
   return best?.data ? best : null;
 }
 
-/** French prefixes never move an accent, so a derivative is the prefix plus the form. */
+ 
 function withPrefix(value, prefix) {
   if (!prefix || value == null) return value;
   if (Array.isArray(value)) return value.map((item) => (item == null ? null : prefix + item));
   return prefix + value;
 }
 
-// --- the verb --------------------------------------------------------------
+
 
 class FrenchVerb {
   constructor(infinitive, { plain = false } = {}) {
@@ -8219,19 +8221,19 @@ class FrenchVerb {
     this.base = found?.base ?? null;
 
     this.shortIr = this.class === 'ir' && SHORT_IR.has(infinitive);
-    // conduire, traduire, construire, cuire … one pattern, so a rule rather
-    // than a dozen entries. The s that appears before a sounded ending is the
-    // whole of it: je conduis, nous conduisons, j'ai conduit.
+    
+    
+    
     this.uire = !this.base && /uire$/.test(infinitive) ? infinitive.slice(0, -2) : null;
     this.change = this.class === 'er' && !this.irr.present ? stemChange(infinitive, parts.stem) : null;
   }
 
-  /** The stem before a mute ending: je, tu, il, ils of the present and subjunctive. */
+   
   get strongStem() {
     return this.change?.strong ?? this.stem;
   }
 
-  /** The stem before an ending that is heard: nous, vous, and the imperfect. */
+   
   get weakStem() {
     return this.change?.weak ?? this.stem;
   }
@@ -8247,7 +8249,7 @@ class FrenchVerb {
       });
     }
     if (this.shortIr) {
-      // The singular drops the last consonant of the stem: partir → je pars.
+      
       const short = this.stem.slice(0, -1);
       return PRESENT.shortIr.map((ending, index) =>
         (index < 3 ? short : this.stem) + ending);
@@ -8258,22 +8260,22 @@ class FrenchVerb {
     }
     if (this.class === 'ir') return PRESENT.ir.map((ending) => this.stem + ending);
     if (this.class === 're') {
-      // A stem already ending in d or t carries the third person on its own:
-      // il vend, but il rompt.
+      
+      
       const third = /[dt]$/.test(this.stem) ? this.stem : `${this.stem}t`;
       return PRESENT.re.map((ending, index) => (index === 2 ? third : this.stem + ending));
     }
-    // -oir has no productive pattern; anything reaching here is a gap in the data.
+    
     return PRESENT.re.map((ending, index) => (index === 2 ? `${this.stem}t` : this.stem + (ending ?? '')));
   }
 
-  /** Almost always the nous-present minus its ending — which is why être is the exception. */
+   
   imparfaitStem() {
     if (this.irr.imparfaitStem) return this.prefix + this.irr.imparfaitStem;
     const nous = this.present()[3];
     if (nous?.endsWith('ons')) {
       const stem = nous.slice(0, -3);
-      // Undo the softening: it belongs to the ending, and -ions does not take it.
+      
       if (this.soften === 'g' && stem.endsWith('e')) return stem.slice(0, -1);
       if (this.soften === 'c' && stem.endsWith('ç')) return `${stem.slice(0, -1)}c`;
       return stem;
@@ -8304,7 +8306,7 @@ class FrenchVerb {
     return PASSE_SIMPLE.i.map((ending) => this.stem + ending);
   }
 
-  /** [strong, weak] — the subjunctive splits its stem exactly as the present does. */
+   
   subjonctifStems() {
     if (this.irr.subjonctifStem) {
       const stem = this.prefix + this.irr.subjonctifStem;
@@ -8324,11 +8326,8 @@ class FrenchVerb {
       join([0, 1, 2, 5].includes(index) ? strong : weak, ending, this.soften));
   }
 
-  /**
-   * Built from the passé simple, which is the only place it comes from: take
-   * the second person singular without its s, and the third from the third
-   * person with a circumflex.
-   */
+  
+
   subjonctifImparfait() {
     const ps = this.passeSimple();
     if (!ps[1] || !ps[2]) return [null, null, ps[2] ? circumflexLastVowel(ps[2]) : null, null, null, null];
@@ -8362,13 +8361,10 @@ class FrenchVerb {
   }
 }
 
-// --- agreement -------------------------------------------------------------
 
-/**
- * A participle after être agrees with its subject, so the table cannot print
- * one string. The bracketed endings are how a French table writes it: *je suis
- * allé(e)*, *nous sommes allé(e)s*.
- */
+
+
+
 function agree(participle, plural) {
   const feminine = participle.endsWith('e') ? participle : `${participle}(e)`;
   if (!plural) return feminine;
@@ -8395,12 +8391,10 @@ function blankDefective(table, persons) {
   }
 }
 
-// --- the paradigm ----------------------------------------------------------
 
-/**
- * Build the full paradigm for a verb.
- * @returns {{ok: boolean, verb?: string, table?: object, error?: string}}
- */
+
+
+
 function conjugate(input, { plain = false } = {}) {
   const raw = normalizeVerb(input);
   if (!raw) return { ok: false, error: 'empty' };
@@ -8438,8 +8432,8 @@ function conjugate(input, { plain = false } = {}) {
     plusQueParfait: row(compound(aux.subjImparfait, participePasse, agreeing)),
   };
 
-  // The tu imperative loses the s it only had before a written vowel:
-  // tu parles but parle, tu ouvres but ouvre. -ir and -re verbs keep theirs.
+  
+  
   const explicit = verb.irr.imperatif ? withPrefix(verb.irr.imperatif, verb.prefix) : null;
   const tuForm = explicit
     ? explicit[0]
@@ -8500,7 +8494,7 @@ function conjugate(input, { plain = false } = {}) {
     flags: {
       irregular: Boolean(verb.base),
       stemChange: verb.change?.kind ?? null,
-      ortho: verb.soften ? (verb.soften === 'c' ? 'c/ç' : 'g/ge') : null,
+      ortho: verb.soften ? (verb.soften === 'c' ? 'c → ç' : 'g → ge') : null,
       derivedFrom: verb.prefix ? verb.base : null,
       auxiliary: auxName,
       group: verb.class === 'er' ? 1 : (verb.class === 'ir' && !verb.shortIr && !verb.base) ? 2 : 3,
@@ -8509,10 +8503,8 @@ function conjugate(input, { plain = false } = {}) {
   };
 }
 
-/**
- * Cells where a table differs from the naive regular conjugation — the forms a
- * learner actually has to remember.
- */
+
+
 function irregularCells(infinitive, table = null) {
   const shown = table ?? conjugate(infinitive).table;
   const plain = conjugate(infinitive, { plain: true });
@@ -8551,49 +8543,26 @@ __define("public/js/data/verbs-fr.js", function (exports) {
   Object.defineProperty(exports, "UIRE_SHORT_PARTICIPLE", { enumerable: true, get: () => UIRE_SHORT_PARTICIPLE });
   Object.defineProperty(exports, "ETRE_VERBS", { enumerable: true, get: () => ETRE_VERBS });
   Object.defineProperty(exports, "COMMON_VERBS", { enumerable: true, get: () => COMMON_VERBS });
-/**
- * Verb data for the French conjugation engine.
- *
- * The Spanish file next to this one splits its knowledge into stem changes,
- * irregulars and a search index. French divides differently, so this one holds:
- *
- *   SPELLING_EXCEPTIONS — the -eler / -eter verbs that take è rather than a
- *                         doubled consonant (acheter → achète, not achette).
- *   SHORT_IR            — -ir verbs of the partir family, which drop the last
- *                         stem consonant in the singular (partir → je pars).
- *   IRREGULARS          — explicit forms and stems.
- *   PREFIXABLE          — bases whose irregularity is inherited by derivatives.
- *   ETRE_VERBS          — the verbs whose compound tenses take être.
- *   COMMON_VERBS        — the search index for the conjugator page.
- *
- * Everything a rule can produce — the three regular patterns, -cer/-ger/-yer,
- * e_er and é_er — lives in lib/conjugator-fr.js instead.
- */
 
-/** Model verbs on the conjugator's three tabs. */
+
+
+ 
 const MODEL_VERBS = {
   er: { verb: 'parler', gloss: 'to speak' },
   ir: { verb: 'finir', gloss: 'to finish' },
   re: { verb: 'vendre', gloss: 'to sell' },
 };
 
-/**
- * -eler and -eter verbs that lengthen the vowel with a grave accent instead of
- * doubling the consonant. The doubling pattern (appeler → j'appelle) is the
- * default, so only the exceptions are listed.
- */
+
+
 const SPELLING_EXCEPTIONS = new Set([
   'acheter', 'racheter', 'crocheter', 'fureter', 'haleter',
   'celer', 'déceler', 'receler', 'ciseler', 'démanteler', 'écarteler', 'geler',
   'dégeler', 'congeler', 'surgeler', 'marteler', 'modeler', 'peler', 'harceler',
 ]);
 
-/**
- * -ir verbs conjugated like *partir* rather than like *finir*: no -iss- infix,
- * and the singular drops the final consonant of the stem (part- → je pars).
- * A closed list, because the two families are told apart by history rather
- * than by spelling — *finir* and *sentir* look identical from the outside.
- */
+
+
 const SHORT_IR = new Set([
   'partir', 'repartir', 'départir',
   'sortir', 'ressortir',
@@ -8604,21 +8573,8 @@ const SHORT_IR = new Set([
   'se repentir',
 ]);
 
-/**
- * Explicit irregularity. Every field is optional; anything absent is generated.
- *
- *   present          full six-person present indicative
- *   imparfaitStem    stem for the imperfect (default: nous-present minus -ons)
- *   futurStem        stem for the future and conditional (default: infinitive)
- *   passeSimple      full passé simple
- *   passeSimpleStem  stem plus a type: 'i' (finis), 'u' (fus), 'in' (vins)
- *   subjonctif       full present subjunctive
- *   subjonctifStem   one stem for all six persons
- *   participePasse / participePresent
- *   imperatif        [tu, nous, vous] when it is not the present indicative
- *   aux              'être' when the compound tenses do not take avoir
- *   defective        persons that do not exist (weather and modal verbs)
- */
+
+
 const IRREGULARS = {
   être: {
     present: ['suis', 'es', 'est', 'sommes', 'êtes', 'sont'],
@@ -8702,7 +8658,7 @@ const IRREGULARS = {
     subjonctif: ['voie', 'voies', 'voie', 'voyions', 'voyiez', 'voient'],
     participePasse: 'vu',
   },
-  // Same stem as voir everywhere except the future, which is regular.
+  
   prévoir: {
     present: ['prévois', 'prévois', 'prévoit', 'prévoyons', 'prévoyez', 'prévoient'],
     futurStem: 'prévoir',
@@ -8879,7 +8835,7 @@ const IRREGULARS = {
     participePasse: 'mort',
     aux: 'être',
   },
-  // The -vrir / -frir family conjugates its present like an -er verb.
+  
   ouvrir: {
     present: ['ouvre', 'ouvres', 'ouvre', 'ouvrons', 'ouvrez', 'ouvrent'],
     passeSimpleStem: 'ouvr', passeSimpleType: 'i',
@@ -8911,8 +8867,8 @@ const IRREGULARS = {
     subjonctifStem: 'cueill',
     participePasse: 'cueilli',
   },
-  // The base of acquérir, conquérir and requérir — none of which is a word on
-  // its own any more, but all of which conjugate as prefixings of it.
+  
+  
   quérir: {
     present: ['quiers', 'quiers', 'quiert', 'quérons', 'quérez', 'quièrent'],
     futurStem: 'querr',
@@ -8962,9 +8918,9 @@ const IRREGULARS = {
     subjonctifStem: 'moul',
     participePasse: 'moulu',
   },
-  // recevoir, apercevoir, décevoir, concevoir and percevoir are all this one
-  // base with a prefix on it. Spelled out separately, percevoir would have
-  // fallen through to *voir* and come back as *je percevois*.
+  
+  
+  
   cevoir: {
     present: ['çois', 'çois', 'çoit', 'cevons', 'cevez', 'çoivent'],
     futurStem: 'cevr',
@@ -8986,8 +8942,8 @@ const IRREGULARS = {
     subjonctif: ['meuve', 'meuves', 'meuve', 'mouvions', 'mouviez', 'meuvent'],
     participePasse: 'mû',
   },
-  // The circumflex on *mû* marks a contraction that its prefixed forms lost:
-  // ému and promu are spelled plainly.
+  
+  
   émouvoir: {
     present: ['émeus', 'émeus', 'émeut', 'émouvons', 'émouvez', 'émeuvent'],
     futurStem: 'émouvr',
@@ -9015,7 +8971,7 @@ const IRREGULARS = {
     subjonctif: ['envoie', 'envoies', 'envoie', 'envoyions', 'envoyiez', 'envoient'],
     participePasse: 'envoyé',
   },
-  // Impersonal: only the third person singular exists.
+  
   falloir: {
     present: [null, null, 'faut', null, null, null],
     futurStem: 'faudr',
@@ -9038,13 +8994,8 @@ const IRREGULARS = {
   },
 };
 
-/**
- * Bases whose irregularity is inherited by prefixed derivatives, so *reprendre*
- * comes free from *prendre* and *découvrir* from *couvrir*. Longest first, so
- * *entreprendre* matches *prendre* and not the shorter *prendre* inside another
- * candidate. French prefixes never move an accent, so a derivative is simply
- * the prefix stuck onto every form.
- */
+
+
 const PREFIXABLE = [
   'prendre', 'mettre', 'venir', 'tenir', 'dire', 'faire', 'écrire',
   'lire', 'voir', 'courir', 'ouvrir', 'couvrir', 'offrir', 'souffrir', 'battre', 'rompre',
@@ -9055,21 +9006,12 @@ const PREFIXABLE = [
   'vaincre', 'cevoir',
 ];
 
-/**
- * The -uire family: conduire, traduire, construire, cuire and the rest all run
- * on one pattern, so they are a rule rather than twelve near-identical entries.
- * A handful end in -ui rather than -uit.
- */
+
+
 const UIRE_SHORT_PARTICIPLE = new Set(['nuire', 'entrenuire', 'luire', 'reluire']);
 
-/**
- * Verbs whose compound tenses take *être*, plus every pronominal verb.
- *
- * Several of these take *avoir* when used transitively — *j'ai sorti la
- * poubelle* against *je suis sorti* — which is a lesson in itself rather than
- * something a table can show, so the table gives the intransitive reading and
- * the grammar note covers the rest.
- */
+
+
 const ETRE_VERBS = new Set([
   'aller', 'arriver', 'entrer', 'rentrer', 'monter', 'remonter', 'descendre', 'redescendre',
   'tomber', 'retomber', 'rester', 'passer', 'naître', 'renaître', 'mourir', 'décéder',
@@ -9077,7 +9019,7 @@ const ETRE_VERBS = new Set([
   'survenir', 'intervenir', 'retourner', 'apparaître', 'demeurer',
 ]);
 
-/** Search index: [infinitive, English gloss]. */
+ 
 const COMMON_VERBS = [
   ['être', 'to be'],
   ['avoir', 'to have'],
@@ -9326,49 +9268,14 @@ __define("public/js/lib/conjugator-it.js", function (exports) {
   Object.defineProperty(exports, "classify", { enumerable: true, get: () => classify });
   Object.defineProperty(exports, "conjugate", { enumerable: true, get: () => conjugate });
   Object.defineProperty(exports, "irregularCells", { enumerable: true, get: () => irregularCells });
-/**
- * Italian conjugation engine.
- *
- * The third of its kind after lib/conjugator.js and lib/conjugator-fr.js, and
- * built the same way — rules first, data only where rules run out:
- *
- *   1. regular endings for the three conjugations, -are, -ere and -ire, with
- *      the -isc- infix for the capire family
- *   2. spelling that only preserves the sound (cercare → cerchi,
- *      mangiare → mangi, studiare → studi but inviare → invii)
- *   3. the contracted infinitives, which are regular from the longer form they
- *      were cut down from (tradurre ← traducere, porre ← ponere)
- *   4. explicit irregular forms and stems, inherited by prefixed derivatives
- *      (tenere → ottenere, fare → rifare)
- *
- * Three things shape the code beyond what the other two engines needed:
- *
- *   Two infinitives. A contracted verb shows one infinitive and conjugates from
- *   another: *fare* builds facevo, facendo and facessi on *facere*. The verb
- *   therefore carries a "full" infinitive beside the one it is cited by, and
- *   everything outside the present, the future and the participle runs on it.
- *
- *   The 1-3-3 passato remoto. An irregular passato remoto is irregular in
- *   exactly three persons — io, lui, loro (presi, prese, presero) — while
- *   tu, noi and voi stay regular (prendesti, prendemmo, prendeste). So the data
- *   records one strong stem and the engine fills in the rest.
- *
- *   Reflexive pronouns. Spanish and French can leave them out of a table and
- *   nobody minds; an Italian reflexive is learned *as* "mi alzo", and its
- *   compound tenses change auxiliary, so the pronouns are part of the forms.
- *
- * The conditional is a mood of its own in Italian grammar. It lives inside
- * `indicativo` here, as the tenses `condizionale` and `condizionalePassato`,
- * the same way French files its conditionnel under the indicatif: the
- * conjugator page draws two moods of two tables each, and a third mood with a
- * single row in each table would only be a gap in the layout.
- */
+
+
 
 const __import1 = __require("public/js/data/verbs-it.js"); const { ESSERE_VERBS, IRREGULARS, ISC_VERBS, NOT_DERIVED, PREFIXABLE, STRESSED_IARE } = __import1;
 
 const PERSONS = ['io', 'tu', 'lui', 'noi', 'voi', 'loro'];
 
-/** The third person is also the polite "you", so lei is named with lui. */
+ 
 const PERSON_LABELS = {
   io: 'io',
   tu: 'tu',
@@ -9378,13 +9285,11 @@ const PERSON_LABELS = {
   loro: 'loro',
 };
 
-/**
- * Italian commands a polite *lei* as well as tu, noi and voi — borrowed from
- * the subjunctive, but learned as part of the imperative.
- */
+
+
 const IMPERATIVE_PERSONS = ['tu', 'lei', 'noi', 'voi'];
 
-/** How this table is laid out, so the views and the tutor can stay generic. */
+ 
 const SHAPE = {
   moods: ['indicativo', 'congiuntivo'],
   imperative: 'imperativo',
@@ -9395,18 +9300,15 @@ const SHAPE = {
 const REFLEXIVE = ['mi', 'ti', 'si', 'ci', 'vi', 'si'];
 const GRAVE = { a: 'à', e: 'è', i: 'ì', o: 'ò', u: 'ù' };
 
-/**
- * The three infinitives that were shortened without changing how the verb
- * conjugates. Every verb ending this way is one of these families, so they are
- * a rule, not a list.
- */
+
+
 const CONTRACTED = [
   ['durre', 'ducere'],
   ['porre', 'ponere'],
   ['trarre', 'traere'],
 ];
 
-// --- endings ---------------------------------------------------------------
+
 
 const PRESENTE = {
   a: ['o', 'i', 'a', 'iamo', 'ate', 'ano'],
@@ -9460,25 +9362,22 @@ const AUX = {
   },
 };
 
-// --- small helpers ---------------------------------------------------------
+
 
 function normalizeVerb(input) {
   return String(input ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
-/**
- * Strip the reflexive -si: alzarsi → alzare, porsi → porre, tradursi →
- * tradurre. The pronoun is welded to the infinitive in Italian, so it comes
- * off the end rather than the front as in French.
- */
+
+
 function stripPronoun(verb) {
   const match = /^(.+r)si$/.exec(verb);
   if (!match) return { verb, pronominal: false };
   const stem = match[1];
-  // The contracted families lost a whole syllable, not just the final e.
-  // -dursi and -porsi can only be -durre and -porre, but -trarsi is just as
-  // often an -are verb (mostrarsi, incontrarsi), so trarre is only assumed
-  // after one of its own prefixes.
+  
+  
+  
+  
   const contracted = /(?:dur|por)$/.test(stem)
     || (stem.endsWith('trar') && TRARRE_PREFIXES.has(stem.slice(0, -4)));
   return { verb: contracted ? `${stem}re` : `${stem}e`, pronominal: true };
@@ -9486,7 +9385,7 @@ function stripPronoun(verb) {
 
 const TRARRE_PREFIXES = new Set(['', 'at', 'as', 'con', 'de', 'dis', 'es', 'pro', 'ri', 'sot', 'sottos']);
 
-/** The citation form of a reflexive: alzare → alzarsi, porre → porsi. */
+ 
 function reflexiveInfinitive(infinitive) {
   return /rre$/.test(infinitive) ? `${infinitive.slice(0, -2)}si` : `${infinitive.slice(0, -1)}si`;
 }
@@ -9495,21 +9394,8 @@ function row(forms) {
   return Object.fromEntries(PERSONS.map((person, index) => [person, forms[index] ?? null]));
 }
 
-/**
- * The spelling an -are stem needs before an ending, so that the sound of the
- * stem does not change with it.
- *
- *   'h'  cercare, pagare: c and g go soft before e and i, so an h keeps them
- *        hard — cerchi, paghiamo, cercherò.
- *   'ci' mangiare, cominciare, lasciare: the i is only there to soften the
- *        consonant before a and o, and e and i do that on their own —
- *        mangi, mangiamo, mangerò.
- *   'i'  studiare, sbagliare: an unstressed i merges into an ending that
- *        starts with i — studi, studiamo, studino — but stays before e
- *        (studierò).
- *   'í'  inviare, sciare: the i is stressed and a vowel in its own right, so
- *        it survives everywhere except where -iamo/-iate would double it.
- */
+
+
 function respell(stem, ending, kind) {
   if (stem == null || ending == null) return null;
   if (kind === 'h' && /^[ei]/.test(ending)) return `${stem}h${ending}`;
@@ -9519,10 +9405,8 @@ function respell(stem, ending, kind) {
   return stem + ending;
 }
 
-/**
- * A prefix can make a stressed monosyllable into the last syllable of a longer
- * word, and Italian writes that stress: fa → rifà, sto → sottostò.
- */
+
+
 function withPrefix(value, prefix) {
   if (!prefix || value == null) return value;
   if (Array.isArray(value)) return value.map((item) => withPrefix(item, prefix));
@@ -9532,15 +9416,10 @@ function withPrefix(value, prefix) {
   return prefix + accented;
 }
 
-// --- analysis --------------------------------------------------------------
 
-/**
- * Split an infinitive into stem + conjugation, or null if it is not one.
- *
- * `ending` is the conjugation the verb is cited under; `full` is the
- * infinitive it actually conjugates from, which differs only for the
- * contracted families.
- */
+
+
+
 function classify(infinitive) {
   if (!/^[a-zàèéìòù]+$/.test(infinitive || '')) return null;
   for (const [short, long] of CONTRACTED) {
@@ -9564,13 +9443,13 @@ function spellingKind(full) {
 }
 
 const SPELLING_LABELS = {
-  h: (stem) => `${stem.at(-1)}/${stem.at(-1)}h`,
-  ci: (stem) => `${stem.slice(-2)}/${stem.at(-2)}`,
-  i: () => 'ii/i',
+  h: (stem) => `${stem.at(-1)} → ${stem.at(-1)}h`,
+  ci: (stem) => `${stem.slice(-2)} → ${stem.at(-2)}`,
+  i: () => 'ii → i',
   í: () => 'í tonica',
 };
 
-/** Look up explicit irregularity, following prefixed derivatives to their base. */
+ 
 function findIrregular(verb) {
   if (IRREGULARS[verb]) return { data: IRREGULARS[verb], prefix: '', base: verb };
   if (NOT_DERIVED.has(verb)) return null;
@@ -9586,7 +9465,7 @@ function findIrregular(verb) {
   return best;
 }
 
-// --- the verb --------------------------------------------------------------
+
 
 class ItalianVerb {
   constructor(infinitive, { plain = false } = {}) {
@@ -9599,7 +9478,7 @@ class ItalianVerb {
     this.prefix = found?.prefix ?? '';
     this.base = found?.base ?? null;
 
-    // Everything regular runs on the full infinitive: facere, traducere.
+    
     this.full = this.irr.full ? this.prefix + this.irr.full : parts.full;
     this.stem = this.full.slice(0, -3);
     this.theme = this.full.at(-3);
@@ -9608,7 +9487,7 @@ class ItalianVerb {
     this.spelling = spellingKind(this.full);
   }
 
-  /** The stem plus its theme vowel: parla-, crede-, dormi-, face-. */
+   
   get weak() {
     return this.stem + this.theme;
   }
@@ -9634,22 +9513,16 @@ class ItalianVerb {
     return REMOTO[this.theme].map((ending) => this.stem + ending);
   }
 
-  /**
-   * -are verbs weaken their a to e (parlerò); the others keep the infinitive
-   * and drop its final vowel (crederò, dormirò, and porrò, tradurrò for the
-   * contracted ones).
-   */
+  
+
   futuroStem() {
     if (this.irr.futuroStem) return this.prefix + this.irr.futuroStem;
     if (this.theme === 'a') return respell(this.stem, 'er', this.spelling);
     return this.infinitive.slice(0, -1);
   }
 
-  /**
-   * A verb with an irregular present builds its subjunctive on the first
-   * person: vengo → venga, faccio → faccia, esco → esca. noi and voi follow
-   * the present noi, which is why it is *veniamo, veniate* and not *vengiamo*.
-   */
+  
+
   congiuntivo() {
     if (this.irr.congiuntivo) return withPrefix(this.irr.congiuntivo, this.prefix);
     if (this.irr.presente) {
@@ -9667,10 +9540,8 @@ class ItalianVerb {
     return CONG_IMPERFETTO.map((ending) => stem + ending);
   }
 
-  /**
-   * -ere verbs whose stem ends in a soft c keep it soft with an i:
-   * conosciuto, piaciuto, taciuto.
-   */
+  
+
   participio() {
     if (this.irr.participio) return this.prefix + this.irr.participio;
     if (this.theme === 'a') return `${this.stem}ato`;
@@ -9690,24 +9561,18 @@ class ItalianVerb {
     return this.stem + (this.theme === 'a' ? 'ante' : 'ente');
   }
 
-  /**
-   * Looked up by the verb itself, never inherited from a base: a prefix
-   * changes the auxiliary often enough (venire/mantenere-style pairs) that
-   * derivatives are listed by name.
-   */
+  
+
   auxiliary(pronominal) {
     if (pronominal) return 'essere';
     return ESSERE_VERBS.has(this.infinitive) ? 'essere' : 'avere';
   }
 }
 
-// --- agreement -------------------------------------------------------------
 
-/**
- * After essere the participle agrees with its subject, so the table prints
- * both genders the way an Italian grammar does: *sono andato/a*, *siamo
- * andati/e*. Every Italian participle ends in -o, which keeps this simple.
- */
+
+
+
 function agree(participle, plural) {
   const stem = participle.slice(0, -1);
   return plural ? `${stem}i/e` : `${stem}o/a`;
@@ -9734,27 +9599,18 @@ function blankDefective(table, persons) {
   }
 }
 
-/**
- * An enclitic pronoun on a truncated imperative doubles its consonant:
- * fa' + ti → fatti, di' + mi → dimmi.
- */
+
+
 function enclitic(form, pronoun) {
   if (!form) return null;
   if (form.endsWith("'")) return form.slice(0, -1) + pronoun[0] + pronoun;
   return form + pronoun;
 }
 
-// --- the paradigm ----------------------------------------------------------
 
-/**
- * Build the full paradigm for a verb.
- *
- * A reflexive is reported under its citation form — `verb` is "alzarsi", with
- * the bare infinitive in `infinitive` — so that a link or a gloss lookup made
- * from the result comes back to the same reflexive table.
- *
- * @returns {{ok: boolean, verb?: string, table?: object, error?: string}}
- */
+
+
+
 function conjugate(input, { plain = false } = {}) {
   const raw = normalizeVerb(input);
   if (!raw) return { ok: false, error: 'empty' };
@@ -9799,9 +9655,9 @@ function conjugate(input, { plain = false } = {}) {
     trapassato: perfect(aux.congImperfetto),
   };
 
-  // tu: -are verbs take -a (parla), the rest borrow the present (credi,
-  // dormi, finisci). lei is the subjunctive; noi and voi are the present.
-  // A truncated form like fa' does not survive a prefix: rifare says rifai.
+  
+  
+  
   const explicit = verb.irr.imperativo;
   const fromData = (index) => {
     const form = explicit[index];
@@ -10633,11 +10489,11 @@ const CLASS_LABELS = {
 
  
 const STEM_CHANGE_LABELS = {
-  'e→i': 'e/i',
-  'e→ie': 'e/ie',
-  'a→ä': 'a/ä',
-  'au→äu': 'au/äu',
-  'o→ö': 'o/ö',
+  'e→i': 'e → i',
+  'e→ie': 'e → ie',
+  'a→ä': 'a → ä',
+  'au→äu': 'au → äu',
+  'o→ö': 'o → ö',
 };
 
 const VOWEL = /[aeiouäöüy]/;
@@ -10932,9 +10788,9 @@ class GermanVerb {
    
   ortho() {
     if (this.irr.praesens) return null;
-    if (this.kind === 'eln') return '-ele/-le';
+    if (this.kind === 'eln') return '-ele → -le';
     if (this.insert) return 'e-Einschub';
-    if (this.kind === 'en' && SIBILANT.test(this.stem)) return '-st/-t';
+    if (this.kind === 'en' && SIBILANT.test(this.stem)) return '-st → -t';
     return null;
   }
 }
@@ -12146,9 +12002,9 @@ function stemOf(root, names) {
   if (/([bcdfgklmnprstz])\1$/.test(raw)) {
     
     stem = raw.slice(0, -1);
-    ortho.push(`${raw.slice(-2)}/${raw.at(-1)}`);
+    ortho.push(`${raw.slice(-2)} → ${raw.at(-1)}`);
   } else {
-    // A single a, e, o or u before a single final consonant is long in the
+    
     
     
     
@@ -12167,18 +12023,18 @@ function stemOf(root, names) {
         
         const doubled = vowel === 'ë' ? (previous === 'i' ? 'ee' : 'ëe') : vowel + vowel;
         stem = head + doubled + consonant;
-        ortho.push(`${vowel}/${doubled}`);
+        ortho.push(`${vowel} → ${doubled}`);
       }
     }
   }
 
-  // v and z are not written at the end of a word.
+  
   if (stem.endsWith('v')) {
     stem = `${stem.slice(0, -1)}f`;
-    ortho.push('v/f');
+    ortho.push('v → f');
   } else if (stem.endsWith('z')) {
     stem = `${stem.slice(0, -1)}s`;
-    ortho.push('z/s');
+    ortho.push('z → s');
   }
 
   
@@ -13387,17 +13243,17 @@ const SHAPE = {
 
  
 const STEM_CHANGE_LABELS = {
-  'e→i': 'e/i',
-  'o→u': 'o/u',
-  'u→o': 'u/o',
-  'e→i:todas': 'e/i (agrido, agrides)',
-  'o→u:todas': 'o/u (pulo, pules)',
-  'e→ei': 'e/ei',
-  'i→ei': 'i/ei',
-  'i→í': 'i/í',
-  'u→ú': 'u/ú',
-  'u→ó': 'u/ó',
-  'a→ai': 'a/ai',
+  'e→i': 'e → i',
+  'o→u': 'o → u',
+  'u→o': 'u → o',
+  'e→i:todas': 'e → i (agrido, agrides)',
+  'o→u:todas': 'o → u (pulo, pules)',
+  'e→ei': 'e → ei',
+  'i→ei': 'i → ei',
+  'i→í': 'i → í',
+  'u→ú': 'u → ú',
+  'u→ó': 'u → ó',
+  'a→ai': 'a → ai',
 };
 
 
@@ -13736,8 +13592,8 @@ class PortugueseVerb {
 
   /** Shown on the card after the word "spelling". */
   spelling() {
-    if (this.ortho) return `${this.ortho.from}/${this.ortho.to}`;
-    return this.hiatus ? 'i/í' : null;
+    if (this.ortho) return `${this.ortho.from} → ${this.ortho.to}`;
+    return this.hiatus ? 'i → í' : null;
   }
 }
 
@@ -13745,7 +13601,7 @@ function compound(auxiliary, participle) {
   return row(auxiliary.map((form) => `${form} ${participle}`));
 }
 
- 
+/** Weather verbs have no first or second person, and nobody to command. */
 function blankDefective(table, persons) {
   if (!persons?.length) return;
   for (const mood of [...SHAPE.moods, 'infinitivo']) {
@@ -13758,7 +13614,7 @@ function blankDefective(table, persons) {
   }
 }
 
-
+// --- the paradigm ----------------------------------------------------------
 
 
 
@@ -14786,7 +14642,7 @@ function renderDictionary(main) {
 
   const form = el('form', { class: 'search' },
     el('div', { class: 'search__field' },
-      icon(ICONS.search, { size: 15 }),
+      icon(ICONS.search, { size: 16 }),
       input,
       el('button', { class: 'btn btn--primary btn--sm', type: 'submit' }, t('dictionary.button'))));
 
@@ -16041,8 +15897,8 @@ function describeFlags(result, language) {
   const parts = [];
   if (result.flags.stemChange) {
     parts.push(language === 'es'
-      ? `con cambio de raíz ${result.flags.stemChange.replace(':', '/')}`
-      : `with a ${result.flags.stemChange.replace(':', '/')} stem change`);
+      ? `con cambio de raíz ${result.flags.stemChange.replace(':', ' → ')}`
+      : `with a ${result.flags.stemChange.replace(':', ' → ')} stem change`);
   }
   if (result.flags.irregular) parts.push('irregular');
   if (result.flags.derivedFrom) {
@@ -27300,20 +27156,6 @@ function play(root, { answers, lex }) {
   const say = (...parts) => message.replaceChildren(...parts);
 
    
-  function offer(suggestions) {
-    const parts = [t('tilde.didYouMean'), ' '];
-    suggestions.slice(0, 3).forEach((word, i) => {
-      if (i) parts.push(` ${t('tilde.or')} `);
-      parts.push(el('button', {
-        class: 'tilde__suggestion',
-        type: 'button',
-        lang: 'es',
-        onclick: () => { state.typing = letters(word); paintTyping(); say(); },
-      }, word));
-    });
-    parts.push('?');
-    say(...parts);
-  }
 
   
 
@@ -27367,8 +27209,7 @@ function play(root, { answers, lex }) {
     const verdict = check(word, lex);
     if (!verdict.ok) {
       
-      if (verdict.suggestions.length) offer(verdict.suggestions);
-      else say(t('tilde.unknown', { word }));
+      say(t('tilde.unknown', { word }));
       return;
     }
     state.guesses.push(word);
@@ -27504,7 +27345,7 @@ function play(root, { answers, lex }) {
   const help = el('button', {
     class: 'tilde__tool tilde__help', type: 'button', 'aria-label': t('tilde.colours'), title: t('tilde.colours'),
     onclick: () => show(info),
-  }, drawn('M8 8.5a4 4 0 1 1 5.7 3.6c-1.1.5-1.7 1.4-1.7 2.6v.8M12 19.5v.1'));
+  }, drawn(ICONS.help));
   const closeStats = el('button', { class: 'tilde__info-close', type: 'button', 'aria-label': t('tilde.close') }, icon(ICONS.close, { size: 24 }));
   const statsDialog = el('dialog', { class: 'tilde__info tilde__statsdlg', 'aria-label': t('tilde.stats') }, closeStats, statsBox);
   closeStats.addEventListener('click', () => statsDialog.close());
@@ -27514,7 +27355,7 @@ function play(root, { answers, lex }) {
   const statsButton = el('button', {
     class: 'tilde__tool tilde__statsbtn', type: 'button', 'aria-label': t('tilde.stats'), title: t('tilde.stats'),
     onclick: () => show(statsDialog),
-  }, drawn('M3 21h18M4 21v-7h5v7M9.5 21V7h5v14M15 21V11h5v10'));
+  }, drawn(ICONS.podium));
   
   const left = el('aside', { class: 'tilde__side' },
     el('h2', { class: 'tilde__name' }, 'tilde'),
@@ -27852,24 +27693,7 @@ function lexicon(guesses) {
 
 function check(guess, lex) {
   const word = String(guess).toLowerCase().normalize('NFC');
-  if (lex.words.has(word)) return { ok: true, suggestions: [] };
-  let suggestions = lex.byPlain.get(plain(word)) ?? [];
-  if (!suggestions.length) {
-    suggestions = enyeVariants(plain(word)).flatMap((key) => lex.byPlain.get(key) ?? []);
-  }
-  return { ok: false, suggestions: [...suggestions].sort() };
-}
-
- 
-function enyeVariants(word) {
-  const at = [...word].flatMap((letter, i) => (letter === 'n' ? [i] : []));
-  const out = [];
-  for (let mask = 1; mask < 2 ** at.length; mask += 1) {
-    const chars = [...word];
-    at.forEach((i, bit) => { if (mask & (1 << bit)) chars[i] = 'ñ'; });
-    out.push(chars.join(''));
-  }
-  return out;
+  return { ok: lex.words.has(word) || lex.byPlain.has(plain(word)) };
 }
 
 
@@ -29241,6 +29065,10 @@ function mountSettings(holder) {
   function open() {
     panel = build();
     holder.appendChild(panel);
+    
+    
+    const bar = document.documentElement.classList.contains('is-tilde') ? null : button.closest('header, .site-header, .nav');
+    if (bar) panel.style.top = `${Math.round(bar.getBoundingClientRect().bottom - holder.getBoundingClientRect().top + 12)}px`;
     button.setAttribute('aria-expanded', 'true');
 
     
