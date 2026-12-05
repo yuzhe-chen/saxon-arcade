@@ -1704,8 +1704,7 @@ const PHOTOS = [
    195,
    135,
    87
-  ],
-  "focus": "50% 30%"
+  ]
  },
  {
   "name": "transport",
@@ -5263,6 +5262,15 @@ async function resolveLatinWord(input) {
   
   
   
+  
+  
+  const typedGenitive = parts[1].toLowerCase();
+  const sameGenitive = nouns.find((sense) => genitiveOf(sense).toLowerCase() === typedGenitive);
+  if (sameGenitive) return { ok: true, parts, kind: 'noun', gender: sameGenitive.gender || '' };
+  const pluralOf = /(?:arum|orum|um)$/.test(typedGenitive)
+    && senses.find((sense) => sense.category === 'noun' && (sense.parses ?? []).some((parse) => /^nominative plural/.test(parse)));
+  if (pluralOf) return { ok: true, parts, kind: 'noun', gender: pluralOf.gender || '' };
+
   if (noun) {
     const expected = genitiveOf(noun);
     if (expected && expected.toLowerCase() !== parts[1].toLowerCase()) {
