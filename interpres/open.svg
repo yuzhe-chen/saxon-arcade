@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml" width="100%" height="100%">
-<title>Interpres</title>
+<title>Canere</title>
+<h:link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8IS0tIENhbmVyZSdzIG1hcms6IHRoZSBDIG9mIHRoZSBuYW1lLCBvcGVuIHRvIHRoZSBlYXN0LCBhbmQgYSBzaGlwIHVuZGVyIHNhaWwgY29taW5nIG91dCBvZiBpdCBvbiBhIHN3ZWxsIC0tPgogIDxwYXRoIGQ9Ik00OSAxNC41QTI0IDI0IDAgMSAwIDU1IDQwIiBmaWxsPSJub25lIiBzdHJva2U9IiMwZjdjODAiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTM1IDE1LjVRNDYgMjQgNDkgMzVMMzUgMzVaIiBmaWxsPSIjMGI1ZjYyIi8+CiAgPHBhdGggZD0iTTMzIDIxUTI3IDI4IDI3IDM1TDMzIDM1WiIgZmlsbD0iIzBmN2M4MCIvPgogIDxwYXRoIGQ9Ik0yMiAzOFEzOCA0NCA1OSAzNVE1MiA0NyAzNyA0OFEyNyA0OCAyMiAzOFoiIGZpbGw9IiMwYjVmNjIiLz4KPC9zdmc+Cg=="/>
 <foreignObject x="0" y="0" width="100%" height="100%">
 <h:iframe id="f" style="border:0;width:100%;height:100%;display:block;background:#fff" allow="clipboard-write; fullscreen; autoplay"></h:iframe>
 </foreignObject>
