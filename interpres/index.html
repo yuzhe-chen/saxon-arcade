@@ -196,7 +196,7 @@
   --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: ui-monospace, 'SF Mono', Menlo, monospace;
 
-  --t-small: 15px; --t-body: 17px; --t-title: clamp(32px, 5vw, 48px);
+  --t-small: 15px; --t-body: 17px; --t-title: 32px;
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
   --r-sm: 10px; --r: 20px;
   --radius: var(--r); --radius-sm: var(--r-sm);
@@ -1031,22 +1031,6 @@ table.conj tbody tr:hover td { background: var(--shore); }
 .page__head p { display: none; }
 
  
-.lookup__stage { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
-.lookup__pic { grid-column: 4 / -1; grid-row: 1; width: 100%; height: clamp(260px, 34vw, 380px); object-fit: cover; border-radius: var(--r); display: block; }
-.lookup__panel {
-  grid-column: 1 / 8; grid-row: 1; position: relative; margin-top: var(--sp-6);
-  padding: var(--sp-5); border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--bg);
-}
-.lookup { padding-bottom: var(--sp-7); }
-.lookup .finder__form { max-width: none; }
-@media (max-width: 760px) {
-  .lookup__stage { display: block; }
-  .lookup__pic { height: 220px; }
-  .lookup__panel { margin: calc(-1 * var(--sp-6)) var(--sp-3) 0; padding: var(--sp-4); }
-  .lookup .finder__form { flex-direction: column; }
-}
-
- 
 .conj__pics { display: grid; grid-template-columns: 3fr 2fr; gap: var(--sp-4); align-items: start; margin: 0 0 var(--sp-6); }
 .conj__pic { width: 100%; height: 260px; object-fit: cover; border-radius: var(--r); display: block; }
 .conj__pics .conj__pic:last-child { margin-top: var(--sp-6); }
@@ -1144,8 +1128,6 @@ table.conj tbody tr:hover td { background: var(--shore); }
 .btn, .tabs > button, .tabmenu > button { min-height: 44px; }
 .search__field { height: 44px; min-height: 44px; padding: 0 0 0 var(--sp-3); gap: var(--sp-2); overflow: hidden; border-radius: var(--r-sm); background: var(--bg); }
 .search__field input { height: 100%; }
- 
-.search__field .btn { align-self: stretch; height: auto; min-height: 0; margin: -2px -2px -2px 0; padding: 0 var(--sp-5); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
 
  
 .toolbar { flex-direction: column; align-items: stretch; gap: var(--sp-3); }
@@ -1200,6 +1182,42 @@ table.conj tbody tr:hover td { background: var(--shore); }
   .tabs > button, .tabs > .tabmenu { flex: 1 1 auto; white-space: nowrap; }
   .footer__brand { width: auto; }
 }
+
+ 
+.lookup__row { display: flex; align-items: center; gap: var(--sp-6); margin-bottom: var(--sp-5); }
+.lookup__row .page__head { margin: 0; flex: none; }
+.lookup__row .finder { flex: 1; }
+.lookup__row .finder__form { display: flex; gap: 0; }
+.lookup__row .finder__form input { min-height: 44px; height: 44px; border-radius: var(--r-sm) 0 0 var(--r-sm); border-right: 0; }
+.lookup__row .finder__form .btn { min-height: 44px; height: 44px; border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.lookup__strip { height: 320px; }
+@media (max-width: 760px) {
+  .lookup__row { flex-direction: column; align-items: stretch; gap: var(--sp-4); }
+  .lookup__row .finder__form { flex-direction: row; }
+  .lookup__strip { height: 200px; }
+}
+ 
+.pics--frieze .pics__grid { gap: var(--sp-5); }
+
+ 
+.search--button { display: flex; align-items: stretch; gap: var(--sp-3); }
+.search--button .search__field { flex: 1; padding-right: var(--sp-3); }
+.search--button > .btn { flex: none; min-height: 44px; padding: 0 var(--sp-5); }
+.lookup__row .finder__form { gap: var(--sp-3); }
+.lookup__row .finder__form input { border-radius: var(--r-sm); border-right: 2px solid var(--line); }
+.lookup__row .finder__form input:focus { border-color: var(--sea); }
+.lookup__row .finder__form .btn { border-radius: var(--r-sm); padding: 0 var(--sp-5); }
+ 
+.nav__links a.is-active::after { content: none; }
+.strip[src*="canopus"] { object-position: 50% 45%; }
+
+ 
+.stagetile { display: flex; align-items: center; gap: var(--sp-4); }
+.stagetile > div { display: grid; gap: var(--sp-1); }
+.stagetile h3, .stagetile p { margin: 0; }
+ 
+table.conj tbody th, table.conj tbody th small { text-transform: lowercase; }
+.nav__wordmark { font-size: var(--t-title); }
 
 </style>
 </head>
@@ -1674,10 +1692,10 @@ const __import4 = __require("public/js/lib/memory.js"); const { remember, recall
 
 function renderHome(main) {
   main.append(el('section', { class: 'page shell lookup' },
-    el('div', { class: 'page__head' }, el('h1', {}, t('finder.title'))),
-    el('div', { class: 'lookup__stage' },
-      behind('lookup__pic'),
-      el('div', { class: 'lookup__panel' }, buildFinder()))));
+    el('div', { class: 'lookup__row' },
+      el('div', { class: 'page__head' }, el('h1', {}, t('finder.title'))),
+      buildFinder()),
+    behind('strip lookup__strip')));
 }
 
  
@@ -2654,13 +2672,28 @@ const PHOTOS = [
    135,
    169
   ]
+ },
+ {
+  "name": "canopus",
+  "caption": "The Canopus at Hadrian’s Villa, Tivoli",
+  "author": "Carole Raddato from FRANKFURT, Germany",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:The_Canopus,_Hadrian%27s_Villa,_Tivoli_(14759129338).jpg",
+  "width": 1600,
+  "height": 1060,
+  "color": [
+   95,
+   107,
+   79
+  ]
  }
 ];
 
 const PLAN = {
  "behind": "forum",
  "strips": {
-  "grammatica": ["merida", "jerash"],
+  "grammatica": ["merida", "jerash", "canopus"],
   "stadia": ["herculaneum", "arles"]
  },
  "inline": {
@@ -2955,11 +2988,8 @@ function renderConjugator(main) {
     const result = conjugate(withParts(rawVerb));
     if (!result.ok) {
       clear(results);
-      results.appendChild(el('div', { class: 'empty' },
-        el('h3', {}, t('conjugator.notAVerb')),
-        
-        
-        el('p', {}, result.error === 'needs-principal-parts' ? t('conjugator.needsParts') : result.error)));
+      
+      results.appendChild(el('div', { class: 'empty' }, el('h3', {}, t('conjugator.notAVerb'))));
       return;
     }
 
@@ -3838,11 +3868,12 @@ function renderDictionary(main) {
 
   const results = el('div', { class: 'panel__results' });
 
-  const form = el('form', { class: 'search' },
+  
+  const form = el('form', { class: 'search search--button' },
     el('div', { class: 'search__field' },
       icon(ICONS.search, { size: 15 }),
-      input,
-      el('button', { class: 'btn btn--primary btn--sm', type: 'submit' }, t('dictionary.button'))));
+      input),
+    el('button', { class: 'btn btn--primary', type: 'submit' }, t('dictionary.button')));
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -3920,7 +3951,7 @@ function buildStage(raw, lookUp) {
       el('p', { class: 'stagecard__setting' }, stage.setting),
       el('div', { class: 'verbcard__tags' },
         stage.book ? el('span', { class: 'chip chip--es' }, stage.book.label) : null,
-        el('span', { class: 'chip' }, t('stages.wordCount', { n: stage.words.length })))),
+        null)),
     wordColumns(stage.words.map(([latin, english]) => ({ latin, english })), lookUp));
 }
 
@@ -3959,8 +3990,8 @@ function wordTable(words, showStage, lookUp) {
 function renderMiss(word, error, search) {
   const suggestions = error.data?.suggestions || [];
   return el('div', { class: 'empty' },
-    el('h3', {}, t('dictionary.noResults')),
-    el('p', {}, error.message || `Whitaker’s Words does not know “${word}”.`),
+    
+    el('h3', {}, `${t('dictionary.noResults')} for “${word}”`),
     suggestions.length
       ? el('div', { class: 'wordlist', style: { justifyContent: 'center', marginTop: '18px' } },
         el('span', {}, t('dictionary.didYouMean')),
@@ -4985,11 +5016,12 @@ function renderDeclensions(main) {
     'aria-label': t('declension.searchLabel'),
   });
 
-  const form = el('form', { class: 'search' },
+  
+  const form = el('form', { class: 'search search--button' },
     el('div', { class: 'search__field' },
       icon(ICONS.search, { size: 15 }),
-      input,
-      el('button', { class: 'btn btn--primary btn--sm', type: 'submit' }, t('declension.button'))));
+      input),
+    el('button', { class: 'btn btn--primary', type: 'submit' }, t('declension.button')));
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -5018,7 +5050,7 @@ function renderDeclensions(main) {
         }
         closeMenus();
         
-        show(model.parts, model.gender);
+        show(model.parts, model.gender, kindOf(model));
       },
     }, label, model.variants
       ? el('span', { class: 'tabmenu__caret' }, icon(ICONS.caret, { size: 12 }))
@@ -5028,6 +5060,9 @@ function renderDeclensions(main) {
     tabs.appendChild(holder);
     tabButtons.push([model.parts, button, model]);
   }
+
+   
+  const kindOf = (model) => (ADJECTIVE_MODELS.includes(model) ? 'adjective' : 'noun');
 
   function closeMenus() {
     for (const menu of tabs.querySelectorAll('.tabmenu__list')) menu.remove();
@@ -5044,7 +5079,7 @@ function renderDeclensions(main) {
         role: 'menuitem',
         onclick: () => {
           closeMenus();
-          show(variant.parts, variant.gender);
+          show(variant.parts, variant.gender, kindOf(model));
         },
       }, t(variant.label),
       el('em', {}, variant.parts))));
@@ -5068,23 +5103,24 @@ function renderDeclensions(main) {
 
   
 
-  async function show(raw, knownGender = '') {
+  async function show(raw, knownGender = '', knownKind = '') {
     const ticket = (state.request += 1);
     
     
     
-    const resolved = await resolveLatinWord(raw);
+    const resolved = knownKind
+      ? { ok: true, parts: parseParts(raw), gender: knownGender, kind: knownKind }
+      : await resolveLatinWord(raw);
     if (ticket !== state.request) return;
 
     if (!resolved.ok) {
       clear(results);
+      
       results.appendChild(el('div', { class: 'empty' },
         el('h3', {}, t('declension.notANoun')),
-        el('p', {}, resolved.error === 'wrong-genitive'
-          ? t('declension.wrongGenitive', { lemma: resolved.lemma, expected: resolved.expected })
-          : resolved.error === 'unknown'
-            ? t('declension.unknown')
-            : t('declension.needsGenitive'))));
+        resolved.error === 'wrong-genitive'
+          ? el('p', {}, t('declension.wrongGenitive', { lemma: resolved.lemma, expected: resolved.expected }))
+          : null));
       return;
     }
 
@@ -5107,28 +5143,16 @@ function renderDeclensions(main) {
 
     clear(results);
     if (!result) {
-      results.appendChild(el('div', { class: 'empty' },
-        el('h3', {}, t('declension.notANoun')),
-        el('p', {}, t('declension.needsGenitive'))));
+      results.appendChild(el('div', { class: 'empty' }, el('h3', {}, t('declension.notANoun'))));
       return;
-    }
-
-    
-    
-    
-    
-    if (resolved.completed) {
-      results.appendChild(el('p', { class: 'notice' }, t(
-        resolved.completedFrom === 'genitive' ? 'declension.completedNominative' : 'declension.completed',
-        { parts: parts.join(', ') },
-      )));
     }
 
     results.appendChild(result.family ? adjectiveCard(result, parts) : nounCard(result, gender));
   }
 
-  const requested = new URLSearchParams(window.location.search).get('n');
-  show(requested || MODELS[0].parts, requested ? '' : MODELS[0].gender);
+  const requested = new URLSearchParams(window.location.search).get('n') || recall('decline');
+  if (requested) { if (requested === recall('decline')) input.value = requested; show(requested); }
+  else show(MODELS[0].parts, MODELS[0].gender, 'noun');
 
   return () => {
     document.removeEventListener('click', onOutsideTab);
@@ -5643,7 +5667,7 @@ function topicRows() {
     el('a', { class: 'topics__item', href: `/grammatica/${topic.slug}`, 'data-link': '' },
       el('span', { class: 'topics__name' }, topic.title.toLowerCase()),
       el('span', { class: 'topics__blurb' }, topic.blurb)),
-    i < TOPICS.length - 1 && between[i] ? between[i] : null,
+    between[i] || null, 
   ]).filter(Boolean);
 }
 
@@ -6940,8 +6964,7 @@ function books() {
               el('span', { class: 'stagetile__num' }, String(number)),
               el('div', {},
                 el('h3', {}, stage.title),
-                el('p', {}, stage.setting),
-                el('span', { class: 'stagetile__count' }, t('stages.wordCount', { n: stage.words.length }))));
+                el('p', {}, stage.setting)));
           }))), i < BOOKS.length - 1 && between[i] ? between[i] : null]).filter(Boolean);
 }
 
