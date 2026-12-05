@@ -225,14 +225,16 @@ button, input { font: inherit; color: inherit; }
 
  
  
+.tinted { --heading: color-mix(in srgb, var(--tint) 72%, var(--ink)); }
+ 
 .nav__wordmark, .page__head h1, .mood__title, .pics__title, .topics__name, .wotd__title {
   font-family: var(--display); font-weight: 400; font-size: var(--t-title); line-height: 1.1;
-  color: var(--sea); text-transform: lowercase;
+  color: var(--heading, var(--sea)); text-transform: lowercase;
 }
  
-.stagebook__title, .stagecard__title { font-family: var(--display); font-weight: 400; font-size: var(--t-title); line-height: 1.1; color: var(--sea); }
+.stagebook__title, .stagecard__title { font-family: var(--display); font-weight: 400; font-size: var(--t-title); line-height: 1.1; color: var(--heading, var(--sea)); }
  
-.grammar__title, .credits__title, .footer__brand { font-family: var(--display); font-weight: 400; font-size: var(--t-body); line-height: 1.3; color: var(--sea); text-transform: lowercase; }
+.grammar__title, .credits__title, .footer__brand { font-family: var(--display); font-weight: 400; font-size: var(--t-body); line-height: 1.3; color: var(--heading, var(--sea)); text-transform: lowercase; }
  
 .verbcard h2, .entry__head h2, .wotd__lemma { font-family: var(--display); font-weight: 400; font-size: var(--t-title); line-height: 1.1; color: var(--ink); }
 
@@ -270,8 +272,9 @@ button, input { font: inherit; color: inherit; }
 }
 .btn:hover { border-color: var(--sea); color: var(--sea); }
 .btn:disabled { opacity: 0.55; cursor: default; }
-.btn--primary { border-color: var(--sea); background: var(--sea); color: #fff; }
-.btn--primary:hover { border-color: var(--sea-deep); background: var(--sea-deep); color: #fff; }
+ 
+.btn--primary { border-color: var(--accent, var(--sea)); background: var(--accent, var(--sea)); color: #fff; }
+.btn--primary:hover { border-color: var(--accent-deep, var(--sea-deep)); background: var(--accent-deep, var(--sea-deep)); color: #fff; }
 
  
 .search { position: relative; width: 100%; }
@@ -471,7 +474,12 @@ table.conj--prose td { font-weight: 500; }
 .pics--harbour .pics__grid { grid-template-columns: 2fr 1fr; height: 340px; }
 
  
-.wotd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; margin-top: var(--sp-7); }
+ 
+.wotd {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: center; margin-top: var(--sp-7);
+  --accent: color-mix(in srgb, var(--tint, var(--sea)) 60%, var(--ink));
+  --accent-deep: color-mix(in srgb, var(--tint, var(--sea)) 48%, var(--ink));
+}
 .wotd__info { display: grid; align-content: start; justify-items: start; gap: var(--sp-4); }
 .wotd__title { margin-bottom: var(--sp-1); }
 .wotd__lemma:hover { color: var(--sea); }
@@ -1017,20 +1025,22 @@ __define("public/js/views/home.js", function (exports) {
   Object.defineProperty(exports, "renderHome", { enumerable: true, get: () => renderHome });
 const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
 const __import2 = __require("public/js/lib/i18n.js"); const { t } = __import2;
-const __import3 = __require("public/js/lib/gallery.js"); const { behind } = __import3;
-const __import4 = __require("public/js/lib/word-of-day.js"); const { wordCard } = __import4;
-const __import5 = __require("public/js/lib/memory.js"); const { remember, recall } = __import5;
+const __import3 = __require("public/js/lib/gallery.js"); const { behind, tint } = __import3;
+const __import4 = __require("public/js/data/photos.js"); const { PLAN } = __import4;
+const __import5 = __require("public/js/lib/word-of-day.js"); const { wordCard } = __import5;
+const __import6 = __require("public/js/lib/memory.js"); const { remember, recall } = __import6;
 
 
 
 function renderHome(main) {
-  main.append(el('section', { class: 'page shell lookup' },
+  
+  main.append(tint(el('section', { class: 'page shell lookup' },
     el('div', { class: 'lookup__row' },
       el('div', { class: 'page__head' }, el('h1', {}, t('finder.title'))),
       buildFinder()),
     behind('strip lookup__strip'),
     
-    wordCard()));
+    wordCard()), [PLAN.behind]));
 }
 
  
@@ -1230,10 +1240,27 @@ async function postJson(url, body, options = {}) {
   return data;
 }
 
+
+
+const answers = new Map();
+const kept = (url) => `canere:answer:${url}`;
+
 async function getJson(url, options = {}) {
+  const keep = !options.method || options.method === 'GET';
+  if (keep) {
+    if (answers.has(url)) return answers.get(url);
+    try {
+      const stored = sessionStorage.getItem(kept(url));
+      if (stored) { const data = JSON.parse(stored); answers.set(url, data); return data; }
+    } catch {   }
+  }
   const response = await fetch(url, options);
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw Object.assign(new Error(data.error || `Error ${response.status}`), { data });
+  if (keep) {
+    answers.set(url, data);
+    try { sessionStorage.setItem(kept(url), JSON.stringify(data)); } catch {   }
+  }
   return data;
 }
 
@@ -1596,6 +1623,7 @@ function tint(node, names) {
   if (!colors.length) return node;
   const mean = [0, 1, 2].map((i) => Math.round(colors.reduce((sum, c) => sum + c[i], 0) / colors.length));
   node.style.setProperty('--tint', `rgb(${mean.join(' ')})`);
+  node.classList.add('tinted');
   return node;
 }
 
@@ -2141,7 +2169,7 @@ __define("public/js/lib/word-of-day.js", function (exports) {
 const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
 const __import2 = __require("public/js/data/words-la.js"); const { WORDS } = __import2;
 const __import3 = __require("public/js/data/photos.js"); const { PLAN } = __import3;
-const __import4 = __require("public/js/lib/gallery.js"); const { picture } = __import4;
+const __import4 = __require("public/js/lib/gallery.js"); const { picture, tint } = __import4;
 
 
 
@@ -2159,14 +2187,15 @@ function wordCard() {
   const dictionary = `/diccionario?q=${encodeURIComponent(lemma)}`;
   const note = el('p', { class: 'wotd__note', id: 'wotd-note', hidden: true }, entry.note);
   const history = el('button', {
-    class: 'btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'wotd-note',
+    class: 'btn btn--primary', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'wotd-note',
     onclick: () => {
       note.hidden = !note.hidden;
       history.setAttribute('aria-expanded', String(!note.hidden));
       history.textContent = note.hidden ? 'history' : 'hide history';
     },
   }, 'history');
-  return el('section', { class: 'wotd', 'aria-labelledby': 'wotd-title' },
+  
+  return tint(el('section', { class: 'wotd', 'aria-labelledby': 'wotd-title' },
     el('div', { class: 'wotd__info' },
       el('h2', { class: 'wotd__title', id: 'wotd-title' }, 'word of the day'),
       el('a', { class: 'wotd__lemma', href: dictionary, 'data-link': '', lang: 'la' }, entry.word),
@@ -2179,7 +2208,7 @@ function wordCard() {
         history,
         el('a', { class: 'btn', href: dictionary, 'data-link': '' }, 'dictionary')),
       note),
-    picture(PLAN.word, { className: 'wotd__pic', sizes: '(max-width: 760px) 100vw, 40vw' }));
+    picture(PLAN.word, { className: 'wotd__pic', sizes: '(max-width: 760px) 100vw, 40vw' })), [PLAN.word]);
 }
 
 });
@@ -5049,7 +5078,11 @@ async function resolveLatinWord(input) {
   const senses = await readings(parts[0]);
   
   
-  const noun = senses.find((sense) => sense.category === 'noun' && nominativeMatches(sense, parts[0]));
+  
+  
+  const nouns = senses.filter((sense) => sense.category === 'noun' && nominativeMatches(sense, parts[0]));
+  const pluralGloss = (sense) => /\(pl\.\)/.test(String(sense.description ?? '').split(';')[0]);
+  const noun = nouns.find((sense) => !pluralGloss(sense)) ?? nouns[0];
   const adjective = senses.find((sense) => sense.category === 'adjective');
 
   
