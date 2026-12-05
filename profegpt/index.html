@@ -188,24 +188,24 @@
   --brand-light: #a4ceff;
   --brand-wash: #e6f1ff;
    
-  --blue: #1cb0f6;
-  --gold: #ffc800;
-  --gold-dark: #e5a400;
-  --gold-wash: #fff5d3;
-  --red: #ff4b4b;
-  --red-dark: #ea2b2b;
-  --red-wash: #ffdfe0;
-  --orange: #ff9600;
-  --purple: #ce82ff;
+  --blue: #1db1f5;
+  --gold: #fec901;
+  --gold-dark: #e4a501;
+  --gold-wash: #fef5d4;
+  --red: #fe4c4b;
+  --red-dark: #e92c2b;
+  --red-wash: #fedfe0;
+  --orange: #fe9701;
+  --purple: #cd83fe;
 
   --bg: #ffffff;
   --panel: #ffffff;
-  --panel-soft: #f7f7f7;
-  --line: #e5e5e5;
-  --line-hi: #d0d0d0;
-  --text: #4b4b4b;
-  --text-dim: #777777;
-  --text-faint: #afafaf;
+  --panel-soft: #f7f7f8;
+  --line: #e4e5e6;
+  --line-hi: #cfd0d1;
+  --text: #4a4b4c;
+  --text-dim: #767779;
+  --text-faint: #aeafb0;
   --heading: var(--brand);
   --on-accent: #ffffff;
   --scrim: rgba(255, 255, 255, 0.92);
@@ -236,14 +236,14 @@
 
  
 :root[data-theme="dark"] {
-  --bg: #131f24;
-  --panel: #131f24;
-  --panel-soft: #202f36;
-  --line: #37464f;
-  --line-hi: #52656d;
-  --text: #f1f7fb;
-  --text-dim: #a5b6bf;
-  --text-faint: #6f8691;
+  --bg: #131e25;
+  --panel: #131e25;
+  --panel-soft: #1f2f37;
+  --line: #36474f;
+  --line-hi: #52646e;
+  --text: #f1f6fa;
+  --text-dim: #a4b6c0;
+  --text-faint: #6e8692;
   --heading: var(--brand-mid);
   --brand-wash: #1c3150;
   --gold-wash: #3a3112;
@@ -1072,17 +1072,17 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 
  
 .tilde {
-  --green: #58cc02;
-  --green-dark: #58a700;
-  --blue: #1cb0f6;
-  --blue-dark: #1899d6;
-  --grey: #777777;
+  --green: #59cb03;
+  --green-dark: #59a601;
+  --blue: #1db1f5;
+  --blue-dark: #1999d5;
+  --grey: #767779;
   --grey-dark: #5b5b5b;
   display: block;
   max-width: 560px;
   margin: 0 auto;
 }
-:root[data-theme="dark"] .tilde { --grey: #52656d; --grey-dark: #3c4c53; }
+:root[data-theme="dark"] .tilde { --grey: #52646e; --grey-dark: #3c4b54; }
 .tilde__loading { color: var(--text-dim); }
 
 .tilde__play { display: flex; flex-direction: column; align-items: center; gap: var(--sp-4); min-width: 0; }
@@ -1238,7 +1238,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .tilde__dist { display: grid; gap: var(--sp-1); }
 .tilde__bar { display: flex; align-items: center; gap: var(--sp-2); font-size: var(--t-small); font-weight: 800; color: var(--text-dim); }
 .tilde__bar > span:first-child { width: 10px; }
-.tilde__fill { min-width: 26px; padding: 1px var(--sp-2); border-radius: var(--radius-xs); background: var(--grey, #777); color: #fff; text-align: right; }
+.tilde__fill { min-width: 26px; padding: 1px var(--sp-2); border-radius: var(--radius-xs); background: var(--grey, #767779); color: #fff; text-align: right; }
 .tilde__bar.is-today .tilde__fill { background: var(--green); }
 
 @media (max-width: 980px) {
@@ -1779,7 +1779,7 @@ html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
 
  
  
-.pane__report { padding: 0; border: 0; background: none; font: inherit; text-transform: lowercase; font-size: var(--t-small); color: var(--text-faint); cursor: pointer; }
+.pane__report { padding: 0; border: 0; background: none; font: inherit; text-transform: none; font-size: var(--t-small); color: var(--text-faint); cursor: pointer; }
 .pane__report:hover { color: var(--brand); }
 .pane__report[hidden] { display: none; }
 .msg__report { margin-top: var(--sp-3); }
@@ -4656,7 +4656,7 @@ const STRINGS = {
 
 
 const REPORT_EN = {
-  link: 'report',
+  link: 'Report',
   button: 'Report',
   title: 'Report this translation',
   chatTitle: 'Report a question Profe could not answer',
@@ -4671,12 +4671,12 @@ const REPORT_EN = {
   failed: 'The report could not be sent. Try again in a moment.',
 };
 const REPORT = {
-  es: { link: 'reportar', button: 'Reportar', title: 'Reportar esta traducción', chatTitle: 'Reportar una pregunta que Profe no supo responder', question: 'Tu pregunta', when: 'Fecha', site: 'Sitio', note: 'Nota (opcional)', notePlaceholder: '¿Qué respuesta esperabas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'No se pudo enviar el reporte. Inténtalo de nuevo en un momento.' },
-  fr: { link: 'signaler', button: 'Signaler', title: 'Signaler cette traduction', chatTitle: 'Signaler une question à laquelle Profe n’a pas su répondre', question: 'Ta question', when: 'Date', site: 'Site', note: 'Note (facultative)', notePlaceholder: 'Quelle réponse attendais-tu ?', send: 'Envoyer', cancel: 'Annuler', sent: 'Envoyé', failed: 'Le signalement n’a pas pu être envoyé. Réessaie dans un instant.' },
-  it: { link: 'segnala', button: 'Segnala', title: 'Segnala questa traduzione', chatTitle: 'Segnala una domanda a cui Profe non ha saputo rispondere', question: 'La tua domanda', when: 'Data', site: 'Sito', note: 'Nota (facoltativa)', notePlaceholder: 'Che risposta ti aspettavi?', send: 'Invia', cancel: 'Annulla', sent: 'Inviata', failed: 'Non è stato possibile inviare la segnalazione. Riprova tra un momento.' },
-  de: { link: 'melden', button: 'Melden', title: 'Diese Übersetzung melden', chatTitle: 'Eine Frage melden, die Profe nicht beantworten konnte', question: 'Deine Frage', when: 'Datum', site: 'Seite', note: 'Notiz (freiwillig)', notePlaceholder: 'Welche Antwort hast du erwartet?', send: 'Senden', cancel: 'Abbrechen', sent: 'Gesendet', failed: 'Die Meldung konnte nicht gesendet werden. Versuch es gleich noch einmal.' },
-  nl: { link: 'melden', button: 'Melden', title: 'Deze vertaling melden', chatTitle: 'Een vraag melden die Profe niet kon beantwoorden', question: 'Je vraag', when: 'Datum', site: 'Site', note: 'Notitie (optioneel)', notePlaceholder: 'Welk antwoord verwachtte je?', send: 'Versturen', cancel: 'Annuleren', sent: 'Verstuurd', failed: 'De melding kon niet worden verstuurd. Probeer het zo nog eens.' },
-  pt: { link: 'reportar', button: 'Reportar', title: 'Reportar esta tradução', chatTitle: 'Reportar uma pergunta que o Profe não soube responder', question: 'A tua pergunta', when: 'Data', site: 'Site', note: 'Nota (opcional)', notePlaceholder: 'Que resposta esperavas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'Não foi possível enviar o reporte. Tenta de novo daqui a pouco.' },
+  es: { link: 'Reportar', button: 'Reportar', title: 'Reportar esta traducción', chatTitle: 'Reportar una pregunta que Profe no supo responder', question: 'Tu pregunta', when: 'Fecha', site: 'Sitio', note: 'Nota (opcional)', notePlaceholder: '¿Qué respuesta esperabas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'No se pudo enviar el reporte. Inténtalo de nuevo en un momento.' },
+  fr: { link: 'Signaler', button: 'Signaler', title: 'Signaler cette traduction', chatTitle: 'Signaler une question à laquelle Profe n’a pas su répondre', question: 'Ta question', when: 'Date', site: 'Site', note: 'Note (facultative)', notePlaceholder: 'Quelle réponse attendais-tu ?', send: 'Envoyer', cancel: 'Annuler', sent: 'Envoyé', failed: 'Le signalement n’a pas pu être envoyé. Réessaie dans un instant.' },
+  it: { link: 'Segnala', button: 'Segnala', title: 'Segnala questa traduzione', chatTitle: 'Segnala una domanda a cui Profe non ha saputo rispondere', question: 'La tua domanda', when: 'Data', site: 'Sito', note: 'Nota (facoltativa)', notePlaceholder: 'Che risposta ti aspettavi?', send: 'Invia', cancel: 'Annulla', sent: 'Inviata', failed: 'Non è stato possibile inviare la segnalazione. Riprova tra un momento.' },
+  de: { link: 'Melden', button: 'Melden', title: 'Diese Übersetzung melden', chatTitle: 'Eine Frage melden, die Profe nicht beantworten konnte', question: 'Deine Frage', when: 'Datum', site: 'Seite', note: 'Notiz (freiwillig)', notePlaceholder: 'Welche Antwort hast du erwartet?', send: 'Senden', cancel: 'Abbrechen', sent: 'Gesendet', failed: 'Die Meldung konnte nicht gesendet werden. Versuch es gleich noch einmal.' },
+  nl: { link: 'Melden', button: 'Melden', title: 'Deze vertaling melden', chatTitle: 'Een vraag melden die Profe niet kon beantwoorden', question: 'Je vraag', when: 'Datum', site: 'Site', note: 'Notitie (optioneel)', notePlaceholder: 'Welk antwoord verwachtte je?', send: 'Versturen', cancel: 'Annuleren', sent: 'Verstuurd', failed: 'De melding kon niet worden verstuurd. Probeer het zo nog eens.' },
+  pt: { link: 'Reportar', button: 'Reportar', title: 'Reportar esta tradução', chatTitle: 'Reportar uma pergunta que o Profe não soube responder', question: 'A tua pergunta', when: 'Data', site: 'Site', note: 'Nota (opcional)', notePlaceholder: 'Que resposta esperavas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'Não foi possível enviar o reporte. Tenta de novo daqui a pouco.' },
 };
 for (const [code, table] of Object.entries(STRINGS)) {
   table.report = Object.fromEntries(Object.keys(REPORT_EN).map((key) => [key, { [code]: REPORT[code][key], en: REPORT_EN[key] }]));
@@ -15400,7 +15400,7 @@ function renderChat(main) {
   
 
   function reportButton(message) {
-    const button = el('button', { class: 'btn btn--sm msg__report', type: 'button', disabled: Boolean(message.reported) },
+    const button = el('button', { class: 'btn btn--sm btn--primary msg__report', type: 'button', disabled: Boolean(message.reported) },
       message.reported ? t('report.sent') : t('report.button'));
     button.addEventListener('click', async () => {
       const sent = await confirmReport({
