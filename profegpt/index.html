@@ -1775,6 +1775,41 @@ html.is-tilde .nav::-webkit-scrollbar-thumb:hover { background-color: color-mix(
  
 html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
 
+ 
+ 
+.pane__report { padding: 0; border: 0; background: none; font: inherit; text-transform: lowercase; font-size: var(--t-small); color: var(--text-faint); cursor: pointer; }
+.pane__report:hover { color: var(--brand); }
+.pane__report[hidden] { display: none; }
+.msg__report { margin-top: var(--sp-3); }
+.msg__report:disabled { cursor: default; }
+ 
+.report {
+  position: fixed; width: min(480px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow-y: auto;
+  padding: var(--sp-6); border: 2px solid var(--line); border-radius: var(--radius-sm); background: var(--panel); color: var(--text);
+}
+.report:focus { outline: none; }
+.report::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
+.report__close {
+  position: absolute; top: calc(var(--sp-6) - 4px); right: calc(var(--sp-6) - 4px); width: 24px; height: 24px;
+  margin: 0; padding: 0; border: 0; background: none; color: var(--text-faint); cursor: pointer;
+}
+.report__close svg { display: block; width: 24px; height: 24px; }
+.report__close:hover { color: var(--brand); }
+.report__title { margin: 0 0 var(--sp-5); padding-right: calc(16px + var(--sp-4)); font-family: var(--display); font-weight: 700; font-size: var(--t-body); line-height: 1.3; color: var(--heading); text-transform: lowercase; }
+.report__rows { display: grid; gap: var(--sp-4); margin: 0; }
+.report__row dt { font-size: var(--t-small); color: var(--text-faint); }
+.report__row dd { margin: var(--sp-1) 0 0; font-size: var(--t-body); line-height: 1.5; color: var(--text); white-space: pre-wrap; word-break: break-word; }
+.report__notelabel { display: grid; gap: var(--sp-1); margin-top: var(--sp-5); font-size: var(--t-small); color: var(--text-faint); }
+.report__note {
+  width: 100%; box-sizing: border-box; padding: var(--sp-3); border: 2px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--panel); color: var(--text); font: inherit; font-size: var(--t-body); font-weight: 600; line-height: 1.5; resize: vertical;
+}
+.report__note:focus { border-color: var(--brand); outline: none; }
+.report__note::placeholder { color: var(--text-faint); }
+.report__status { margin: var(--sp-4) 0 0; font-size: var(--t-small); color: var(--text); }
+.report__status:empty { display: none; }
+.report__actions { display: flex; gap: var(--sp-3); margin-top: var(--sp-5); }
+
 </style>
   <script>
     
@@ -4616,6 +4651,35 @@ const STRINGS = {
   es: SPANISH, fr: FRENCH, it: ITALIAN, de: GERMAN, nl: DUTCH, pt: PORTUGUESE,
 };
 
+
+
+const REPORT_EN = {
+  link: 'report',
+  button: 'Report',
+  title: 'Report this translation',
+  chatTitle: 'Report a question Profe could not answer',
+  question: 'Your question',
+  when: 'Date',
+  site: 'Site',
+  note: 'Note (optional)',
+  notePlaceholder: 'What answer did you expect?',
+  send: 'Send',
+  cancel: 'Cancel',
+  sent: 'Sent',
+  failed: 'The report could not be sent. Try again in a moment.',
+};
+const REPORT = {
+  es: { link: 'reportar', button: 'Reportar', title: 'Reportar esta traducción', chatTitle: 'Reportar una pregunta que Profe no supo responder', question: 'Tu pregunta', when: 'Fecha', site: 'Sitio', note: 'Nota (opcional)', notePlaceholder: '¿Qué respuesta esperabas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'No se pudo enviar el reporte. Inténtalo de nuevo en un momento.' },
+  fr: { link: 'signaler', button: 'Signaler', title: 'Signaler cette traduction', chatTitle: 'Signaler une question à laquelle Profe n’a pas su répondre', question: 'Ta question', when: 'Date', site: 'Site', note: 'Note (facultative)', notePlaceholder: 'Quelle réponse attendais-tu ?', send: 'Envoyer', cancel: 'Annuler', sent: 'Envoyé', failed: 'Le signalement n’a pas pu être envoyé. Réessaie dans un instant.' },
+  it: { link: 'segnala', button: 'Segnala', title: 'Segnala questa traduzione', chatTitle: 'Segnala una domanda a cui Profe non ha saputo rispondere', question: 'La tua domanda', when: 'Data', site: 'Sito', note: 'Nota (facoltativa)', notePlaceholder: 'Che risposta ti aspettavi?', send: 'Invia', cancel: 'Annulla', sent: 'Inviata', failed: 'Non è stato possibile inviare la segnalazione. Riprova tra un momento.' },
+  de: { link: 'melden', button: 'Melden', title: 'Diese Übersetzung melden', chatTitle: 'Eine Frage melden, die Profe nicht beantworten konnte', question: 'Deine Frage', when: 'Datum', site: 'Seite', note: 'Notiz (freiwillig)', notePlaceholder: 'Welche Antwort hast du erwartet?', send: 'Senden', cancel: 'Abbrechen', sent: 'Gesendet', failed: 'Die Meldung konnte nicht gesendet werden. Versuch es gleich noch einmal.' },
+  nl: { link: 'melden', button: 'Melden', title: 'Deze vertaling melden', chatTitle: 'Een vraag melden die Profe niet kon beantwoorden', question: 'Je vraag', when: 'Datum', site: 'Site', note: 'Notitie (optioneel)', notePlaceholder: 'Welk antwoord verwachtte je?', send: 'Versturen', cancel: 'Annuleren', sent: 'Verstuurd', failed: 'De melding kon niet worden verstuurd. Probeer het zo nog eens.' },
+  pt: { link: 'reportar', button: 'Reportar', title: 'Reportar esta tradução', chatTitle: 'Reportar uma pergunta que o Profe não soube responder', question: 'A tua pergunta', when: 'Data', site: 'Site', note: 'Nota (opcional)', notePlaceholder: 'Que resposta esperavas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'Não foi possível enviar o reporte. Tenta de novo daqui a pouco.' },
+};
+for (const [code, table] of Object.entries(STRINGS)) {
+  table.report = Object.fromEntries(Object.keys(REPORT_EN).map((key) => [key, { [code]: REPORT[code][key], en: REPORT_EN[key] }]));
+}
+
 });
 
 __define("public/js/lib/study.js", function (exports) {
@@ -4704,6 +4768,7 @@ const __import5 = __require("public/js/lib/study.js"); const { page, studyLang }
 const __import6 = __require("public/js/lib/translator-state.js"); const { acceptsAnswer, initialDirection, requestBody, swapPanes } = __import6;
 const __import7 = __require("public/js/views/word-of-day.js"); const { wordCard } = __import7;
 const __import8 = __require("public/js/lib/gallery.js"); const { placed, placedTint } = __import8;
+const __import9 = __require("public/js/lib/report.js"); const { confirmReport } = __import9;
 
 
 
@@ -4873,6 +4938,33 @@ function buildTranslator(root) {
     }
   });
 
+  
+
+  const report = el('button', { class: 'pane__report', type: 'button', hidden: true }, t('report.link'));
+  report.addEventListener('click', async () => {
+    const shown = state.shown;
+    const translation = output.textContent.trim();
+    if (!shown || !translation) return;
+    const languages = LANGUAGES(study);
+    const sent = await confirmReport({
+      title: t('report.title'),
+      rows: [
+        [languages[shown.from].label, shown.text, shown.from],
+        [languages[shown.to].label, translation, shown.to],
+        [t('report.when'), new Date().toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'long', timeStyle: 'short' })],
+        [t('report.site'), window.location.hostname],
+      ],
+      report: { kind: 'translation', study, from: shown.from, to: shown.to, text: shown.text, translation },
+    });
+    if (sent) {
+      report.textContent = t('report.sent');
+      setTimeout(() => { report.textContent = t('report.link'); }, 2400);
+    }
+  });
+  
+  new MutationObserver(() => { report.hidden = !output.textContent.trim(); })
+    .observe(output, { childList: true, characterData: true, subtree: true });
+
   const swap = el('button', {
     class: 'swap',
     type: 'button',
@@ -4895,7 +4987,7 @@ function buildTranslator(root) {
       el('span', { class: 'pane__tools' }, listen, copy)),
     el('div', { class: 'pane__body' }, output),
     notes,
-    el('div', { class: 'pane__foot' }, engine, el('span', {})));
+    el('div', { class: 'pane__foot' }, engine, report));
 
    
   function paintNotes(list) {
@@ -6720,6 +6812,114 @@ const WORDS = {
     { word: 'apetecer', gloss: { pt: 'ter vontade de', en: 'to feel like (something)' } },
   ],
 };
+
+});
+
+__define("public/js/lib/report.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "sendReport", { enumerable: true, get: () => sendReport });
+  Object.defineProperty(exports, "confirmReport", { enumerable: true, get: () => confirmReport });
+const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS } = __import1;
+const __import2 = __require("public/js/lib/i18n.js"); const { t } = __import2;
+
+/**
+ * Reports: a student flags a translation that looks wrong, or a question the tutor could not answer. They are read
+ * on profestats.web.app, in their own section behind the owner's pattern.
+ *
+ * What a report holds is what the student typed, so it is sealed here, in the browser, before it leaves: an ECDH key
+ * made for this one report and the owner's public key below agree an AES-GCM key, and only the sealed text is stored.
+ * The private half is kept on profestats, itself sealed with the pattern, so the stored reports (in Departed's Realtime
+ * Database, block "reports", whose rules accept a new report and never a change) say nothing to anyone else.
+ *
+ * Written without a double slash, which Apps Script cuts served script text at.
+ */
+const STORE = 'https:' + '/' + '/departed-rooms-6e8e1e-default-rtdb.firebaseio.com/reports/profegpt.json';
+const OWNER = { kty: 'EC', crv: 'P-256', x: 'S9pZi90k99dlpIvWcuuIcP19bqeABDgy4ij8mCw8eZE', y: 'ZYSrfd2a64Mh7dnPbECLjPBKAUFDehXzw0jIeZqthn8' };
+
+const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+
+async function seal(report) {
+  const { subtle } = crypto;
+  const owner = await subtle.importKey('jwk', OWNER, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const mine = await subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+  const key = await subtle.deriveKey({ name: 'ECDH', public: owner }, mine.privateKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const sealed = await subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(report)));
+  return { k: b64(await subtle.exportKey('raw', mine.publicKey)), i: b64(iv), c: b64(sealed) };
+}
+
+/** Send a report. Resolves when it is stored; throws when it could not be. */
+async function sendReport(report) {
+  const body = { ...(await seal({ ...report, at: new Date().toISOString(), site: window.location.hostname })), t: { '.sv': 'timestamp' } };
+  if (body.c.length > 16000) throw new Error('too long');
+  const response = await fetch(STORE, {
+    method: 'POST',
+    body: JSON.stringify(body),
+    headers: { 'Content-Type': 'text/plain' },
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+  });
+  if (!response.ok) throw new Error(String(response.status));
+}
+
+/**
+ * The popup a report is checked in before it goes: what will be sent, laid out as rows, an optional note, and send or
+ * cancel. `rows` is [label, text, lang?][]. Resolves true once sent, false when cancelled.
+ *
+ * It opens with the popup itself focused, never a button in it (no preselected button); the note box is not focused
+ * either, since writing a note is optional.
+ */
+function confirmReport({ title, rows, note = false, report }) {
+  return new Promise((resolve) => {
+    const close = el('button', { class: 'report__close', type: 'button', 'aria-label': t('report.cancel') }, icon(ICONS.close, { size: 24 }));
+    const noteBox = note ? el('textarea', { class: 'report__note', rows: 3, maxLength: 500, placeholder: t('report.notePlaceholder'), 'aria-label': t('report.note') }) : null;
+    const status = el('p', { class: 'report__status', 'aria-live': 'polite' });
+    const send = el('button', { class: 'btn btn--primary', type: 'button' }, t('report.send'));
+    const cancel = el('button', { class: 'btn', type: 'button' }, t('report.cancel'));
+
+    const popup = el('dialog', { class: 'report', tabindex: '-1', 'aria-labelledby': 'report-title' },
+      close,
+      el('h2', { class: 'report__title', id: 'report-title' }, title),
+      el('dl', { class: 'report__rows' },
+        ...rows.filter(([, text]) => text).map(([label, text, lang]) => el('div', { class: 'report__row' },
+          el('dt', {}, label),
+          el('dd', lang ? { lang } : {}, text)))),
+      noteBox ? el('label', { class: 'report__notelabel' }, el('span', {}, t('report.note')), noteBox) : null,
+      status,
+      el('div', { class: 'report__actions' }, send, cancel));
+
+    let done = false;
+    const finish = (sent) => {
+      if (done) return;
+      done = true;
+      popup.close();
+      popup.remove();
+      resolve(sent);
+    };
+    close.addEventListener('click', () => finish(false));
+    cancel.addEventListener('click', () => finish(false));
+    popup.addEventListener('cancel', (event) => { event.preventDefault(); finish(false); });
+    popup.addEventListener('click', (event) => { if (event.target === popup) finish(false); });
+
+    send.addEventListener('click', async () => {
+      send.disabled = true;
+      cancel.disabled = true;
+      status.textContent = '';
+      try {
+        await sendReport({ ...report, note: noteBox ? noteBox.value.trim() : '' });
+        finish(true);
+      } catch {
+        status.textContent = t('report.failed');
+        send.disabled = false;
+        cancel.disabled = false;
+      }
+    });
+
+    document.body.append(popup);
+    popup.showModal();
+    popup.focus({ preventScroll: true });
+  });
+}
 
 });
 
@@ -15100,6 +15300,7 @@ const __import4 = __require("public/js/lib/markdown.js"); const { renderMarkdown
 const __import5 = __require("public/js/lib/study.js"); const { studyLang } = __import5;
 const __import6 = __require("public/js/lib/i18n.js"); const { lang, t } = __import6;
 const __import7 = __require("public/js/lib/chat-session.js"); const { ask, getState, isBusy, subscribe } = __import7;
+const __import8 = __require("public/js/lib/report.js"); const { confirmReport } = __import8;
 
 
 
@@ -15188,9 +15389,35 @@ function renderChat(main) {
         continue;
       }
       paintBlocks(body, message.blocks ?? []);
+      if (message.outOfScope) body.appendChild(reportButton(message));
     }
 
     if (state.busy) bubble('bot').append(...working());
+  }
+
+  
+
+  function reportButton(message) {
+    const button = el('button', { class: 'btn btn--sm msg__report', type: 'button', disabled: Boolean(message.reported) },
+      message.reported ? t('report.sent') : t('report.button'));
+    button.addEventListener('click', async () => {
+      const sent = await confirmReport({
+        title: t('report.chatTitle'),
+        rows: [
+          [t('report.question'), message.question],
+          [t('report.when'), new Date().toLocaleString(document.documentElement.lang || undefined, { dateStyle: 'long', timeStyle: 'short' })],
+          [t('report.site'), window.location.hostname],
+        ],
+        note: true,
+        report: { kind: 'chat', study: studyLang(), language: lang(), question: message.question },
+      });
+      if (sent) {
+        message.reported = true;
+        button.textContent = t('report.sent');
+        button.disabled = true;
+      }
+    });
+    return button;
   }
 
   function resize() {
@@ -15981,6 +16208,7 @@ async function answer(question, { language = null, force = false, study = null, 
       { type: 'suggestions', items: suggestRephrasings(pack, text, folded, lang) },
     ],
     confident: false,
+    outOfScope: true,
     language: lang,
   };
 }
@@ -27189,18 +27417,21 @@ async function ask(text) {
   emit();
 
   let blocks;
+  let outOfScope = false;
   try {
     // Answers follow the site's language, since that is the language the
     
     const result = await askTutor(text, { language: lang(), force: true, context: state.context });
     ({ blocks } = result);
+    outOfScope = Boolean(result.outOfScope);
     
     if (result.confident) state.context = result.context ?? null;
   } catch (error) {
     blocks = [{ type: 'md', text: String(error.message) }];
   }
 
-  state.messages.push({ role: 'assistant', blocks });
+  
+  state.messages.push(outOfScope ? { role: 'assistant', blocks, outOfScope: true, question: text } : { role: 'assistant', blocks });
   state.busy = false;
   emit();
 }
