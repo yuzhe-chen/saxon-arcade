@@ -173,7 +173,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   
-  <link href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Figtree:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Young&#43;Serif&amp;family=Figtree:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
   <style>
  
 
@@ -192,9 +192,9 @@
   --line-hi: var(--line); --panel: var(--bg); --panel-soft: var(--shore);
   --accent: var(--sea);
 
-  --display: 'Marcellus', Georgia, serif;
+  --display: 'Young Serif', Georgia, serif;
   --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --mono: var(--sans);
 
   --t-small: 15px; --t-body: 17px; --t-title: 32px;
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
@@ -219,13 +219,13 @@ body {
   color: var(--text);
   font-family: var(--sans);
   font-size: var(--t-body);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4 { margin: 0; color: var(--text); font-weight: 800; line-height: 1.15; }
+h1, h2, h3, h4 { margin: 0; color: var(--text); font-weight: 700; line-height: 1.15; }
 p { margin: 0; }
 a { color: var(--blue); text-decoration: none; }
 a:hover { color: var(--blue-dark); }
@@ -239,14 +239,14 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .skip-link {
   position: absolute; left: 12px; top: -60px; z-index: 100;
-  background: var(--red); color: #fff; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-sm); font-weight: 800;
+  background: var(--red); color: #fff; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-sm); font-weight: 700;
 }
 .skip-link:focus { top: 12px; color: #fff; }
 
 .eyebrow {
   margin: 0 0 var(--sp-2);
   font-size: var(--t-small);
-  font-weight: 800;
+  font-weight: 700;
   
   text-transform: lowercase;
   color: var(--text-faint);
@@ -285,7 +285,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   height: 100%;
   color: var(--text-faint);
   font-size: var(--t-small);
-  font-weight: 800;
+  font-weight: 700;
   
   text-transform: lowercase;
   white-space: nowrap;
@@ -336,7 +336,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .menu__title {
   margin: 0 0 var(--sp-2);
   font-size: var(--t-small);
-  font-weight: 800;
+  font-weight: 700;
   
   text-transform: lowercase;
   color: var(--text-faint);
@@ -354,7 +354,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   background: var(--bg);
   color: var(--text-dim);
   font-size: var(--t-small);
-  font-weight: 800;
+  font-weight: 700;
   
   text-transform: lowercase;
 }
@@ -375,7 +375,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   background: #fff;
   color: var(--blue);
   font-family: var(--sans);
-  font-weight: 800;
+  font-weight: 700;
   font-size: var(--t-small);
   
   text-transform: lowercase;
@@ -529,7 +529,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   flex: 1; min-width: 0; border: 0; background: none; outline: none;
   height: 50px; font-size: var(--t-body); font-weight: 700; color: var(--text);
 }
-.search__field input::placeholder { color: var(--text-faint); font-weight: 600; }
+.search__field input::placeholder { color: var(--text-faint); font-weight: 500; }
 .search__field input::-webkit-search-cancel-button { display: none; }
 
 .suggest {
@@ -554,7 +554,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
   min-height: 42px; padding: 0 var(--sp-4);
   border: 2px solid var(--line);  border-radius: var(--r-sm);
   background: #fff; color: var(--text-dim);
-  font-weight: 800; font-size: var(--t-small);  text-transform: lowercase;
+  font-weight: 700; font-size: var(--t-small);  text-transform: lowercase;
   cursor: pointer;
 }
 .tabs > button:hover, .tabmenu > button:hover { color: var(--text); background: var(--panel-soft); }
@@ -594,7 +594,7 @@ input[type="checkbox"]:focus-visible { outline: 3px solid var(--blue); outline-o
   min-width: 220px; padding: var(--sp-2);
   display: flex; flex-direction: column; gap: 2px;
 }
-.tabmenu__title { margin: var(--sp-1) var(--sp-2) var(--sp-1); font-size: var(--t-small); font-weight: 800;  text-transform: lowercase; color: var(--text-faint); }
+.tabmenu__title { margin: var(--sp-1) var(--sp-2) var(--sp-1); font-size: var(--t-small); font-weight: 700;  text-transform: lowercase; color: var(--text-faint); }
 .tabmenu__list button {
   display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
   width: 100%; text-align: left; border: 0; border-radius: var(--r-sm); background: transparent;
@@ -614,7 +614,7 @@ input[type="checkbox"]:focus-visible { outline: 3px solid var(--blue); outline-o
   background: var(--panel-soft);
   color: var(--text-dim);
   font-size: var(--t-small);
-  font-weight: 800;
+  font-weight: 700;
 }
 a.chip { color: var(--blue); }
 a.chip:hover { background: var(--blue-wash); }
@@ -636,8 +636,8 @@ a.chip:hover { background: var(--blue-wash); }
   display: flex; justify-content: space-between; gap: var(--sp-4);
   padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); background: var(--panel-soft); font-size: var(--t-small);
 }
-.verbcard__forms > div span:first-child { color: var(--text-faint); font-size: var(--t-small); font-weight: 800; text-transform: lowercase;  }
-.verbcard__forms > div span:last-child { font-weight: 800; }
+.verbcard__forms > div span:first-child { color: var(--text-faint); font-size: var(--t-small); font-weight: 700; text-transform: lowercase;  }
+.verbcard__forms > div span:last-child { font-weight: 700; }
 
 .mood { margin-bottom: var(--sp-6); }
 .mood__title {
@@ -658,15 +658,15 @@ table.conj { border-collapse: collapse; width: 100%; table-layout: fixed; font-s
 table.conj th, table.conj td { padding: var(--sp-3) var(--sp-3); text-align: left; border-bottom: 2px solid var(--line); overflow-wrap: break-word; }
 table.conj tr:last-child th, table.conj tr:last-child td { border-bottom: 0; }
 table.conj thead th {
-  background: var(--panel-soft); font-weight: 800; font-size: var(--t-small);
+  background: var(--panel-soft); font-weight: 700; font-size: var(--t-small);
   text-transform: lowercase;  color: var(--text-faint);
 }
 table.conj tbody th {
   background: #fff;
-  font-weight: 800; font-size: var(--t-small); color: var(--text);
+  font-weight: 700; font-size: var(--t-small); color: var(--text);
   border-right: 2px solid var(--line);
 }
-table.conj tbody th small { display: block; font-weight: 600; font-size: var(--t-small); color: var(--text-faint); margin-top: 2px; }
+table.conj tbody th small { display: block; font-weight: 500; font-size: var(--t-small); color: var(--text-faint); margin-top: 2px; }
 table.conj tbody tr:hover td { background: var(--panel-soft); }
 table.conj td { font-weight: 700; }
 table.conj td.is-empty { color: var(--text-faint); }
@@ -688,7 +688,7 @@ table.conj td.is-empty { color: var(--text-faint); }
   }
   table.conj--persons td::before, table.conj--paradigm td::before {
     content: attr(data-label); text-align: left;
-    font-size: var(--t-small); font-weight: 800;  text-transform: lowercase; color: var(--text-faint);
+    font-size: var(--t-small); font-weight: 700;  text-transform: lowercase; color: var(--text-faint);
   }
   table.conj--persons tbody tr:hover td, table.conj--paradigm tbody tr:hover td { background: none; }
 }
@@ -696,11 +696,11 @@ table.conj td.is-empty { color: var(--text-faint); }
   table.conj { font-size: var(--t-small); }
   table.conj--persons td, table.conj--paradigm td { padding: var(--sp-2) var(--sp-2); gap: var(--sp-2); }
 }
-.mark-irregular td.is-irregular { color: var(--red); font-weight: 800; }
+.mark-irregular td.is-irregular { color: var(--red); font-weight: 700; }
 
  
 table.conj--words tbody th { border-right: 0; }
-table.conj--words td { white-space: normal; color: var(--text-dim); font-weight: 600; }
+table.conj--words td { white-space: normal; color: var(--text-dim); font-weight: 500; }
 
  
 
@@ -763,13 +763,13 @@ table.conj--words td { white-space: normal; color: var(--text-dim); font-weight:
 }
 .stagetile h3 { font-size: var(--t-body); }
 .stagetile p { margin-top: 2px; color: var(--text-dim); font-size: var(--t-small); }
-.stagetile__count { display: inline-block; margin-top: var(--sp-2); font-size: var(--t-small); font-weight: 800; color: var(--text-faint); text-transform: lowercase;  }
+.stagetile__count { display: inline-block; margin-top: var(--sp-2); font-size: var(--t-small); font-weight: 700; color: var(--text-faint); text-transform: lowercase;  }
 .stagecard h3 { font-family: var(--display); font-weight: 700; font-size: var(--t-body);  }
 .stagecard__setting { margin-top: var(--sp-1); color: var(--text-dim); font-size: var(--t-small); }
 
 .wordlink {
   padding: 0; border: 0; background: none; cursor: pointer;
-  color: var(--blue); font-weight: 800; font-size: var(--t-body); text-align: left;
+  color: var(--blue); font-weight: 700; font-size: var(--t-body); text-align: left;
 }
 .wordlink:hover { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -785,9 +785,9 @@ table.conj--words td { white-space: normal; color: var(--text-dim); font-weight:
 .sense__num {
   width: 30px; height: 30px; border-radius: 50%;
   display: grid; place-items: center;
-  background: var(--red); color: #fff; font-weight: 800; font-size: var(--t-small);
+  background: var(--red); color: #fff; font-weight: 700; font-size: var(--t-small);
 }
-.sense__headword { margin: 0 0 var(--sp-2); font-size: var(--t-body); font-weight: 800; }
+.sense__headword { margin: 0 0 var(--sp-2); font-size: var(--t-body); font-weight: 700; }
 .sense__tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-bottom: var(--sp-2); }
 .sense__def { font-size: var(--t-body); color: var(--text); }
 .sense__original { margin-top: var(--sp-1); font-size: var(--t-small); color: var(--text-faint); }
@@ -796,7 +796,7 @@ table.conj--words td { white-space: normal; color: var(--text-dim); font-weight:
 .sense__example p + p { color: var(--text-dim); margin-top: var(--sp-1); }
 
 .parses { margin-top: var(--sp-3); display: flex; flex-wrap: wrap; gap: var(--sp-1); align-items: baseline; }
-.parses__label { font-size: var(--t-small); font-weight: 800;  text-transform: lowercase; color: var(--text-faint); width: 100%; }
+.parses__label { font-size: var(--t-small); font-weight: 700;  text-transform: lowercase; color: var(--text-faint); width: 100%; }
 .parses__item { font-family: var(--mono); font-size: var(--t-small); color: var(--text-dim); background: var(--panel-soft); border-radius: var(--r-sm); padding: var(--sp-1) var(--sp-2); }
 
 .usage { margin: var(--sp-4) 0; }
@@ -814,7 +814,7 @@ table.conj--words td { white-space: normal; color: var(--text-dim); font-weight:
 
 .backlink {
   display: inline-flex; align-items: center; gap: var(--sp-1); margin-bottom: var(--sp-4);
-  font-size: var(--t-small); font-weight: 800;  text-transform: lowercase; color: var(--text-faint);
+  font-size: var(--t-small); font-weight: 700;  text-transform: lowercase; color: var(--text-faint);
 }
 .backlink::before {
   content: ''; width: 8px; height: 8px; margin-right: 2px;
@@ -832,7 +832,7 @@ table.conj--words td { white-space: normal; color: var(--text-dim); font-weight:
 .grammar__card em, .grammar__use em { color: var(--red-dark); font-style: italic; }
 .grammar__table { margin: var(--sp-3) 0; }
 table.conj--prose td, table.conj--prose tbody th { white-space: normal; vertical-align: top; }
-table.conj--prose td { font-weight: 600; }
+table.conj--prose td { font-weight: 500; }
 table.conj--prose tbody th { border-right: 0; }
 
 .grammar__casetags { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
@@ -847,18 +847,18 @@ table.conj--prose tbody th { border-right: 0; }
 .grammar__use h3 { font-size: var(--t-body); color: var(--text); }
 .grammar__what { margin-top: var(--sp-1); color: var(--text-dim); font-size: var(--t-body); }
 .grammar__example { margin-top: var(--sp-3); }
-.grammar__example p:first-child { font-weight: 800; color: var(--text); }
+.grammar__example p:first-child { font-weight: 700; color: var(--text); }
 .grammar__look { margin-top: var(--sp-3); font-size: var(--t-small); color: var(--text-dim); }
 .grammar__look span {
   display: block; margin-bottom: 2px;
-  font-size: var(--t-small); font-weight: 800;  text-transform: lowercase; color: var(--text-faint);
+  font-size: var(--t-small); font-weight: 700;  text-transform: lowercase; color: var(--text-faint);
 }
 
  
 
 .footer { border-top: 2px solid var(--line); padding: var(--sp-6) 0 var(--sp-7); }
 .footer__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-5); font-size: var(--t-small); color: var(--text-faint); }
-.footer__link { color: var(--text-faint); font-weight: 800; text-decoration: none; }
+.footer__link { color: var(--text-faint); font-weight: 700; text-decoration: none; }
 .footer__link:hover { color: var(--red); }
 .footer__brand { font-family: var(--display); font-weight: 700; font-size: var(--t-body); color: var(--red); margin-right: auto; }
 
@@ -914,7 +914,7 @@ table.conj--prose tbody th { border-right: 0; }
   table.conj--prose td:last-child { padding-bottom: var(--sp-3); }
   table.conj--prose td[data-label]::before {
     content: attr(data-label); display: block;
-    font-size: var(--t-small); font-weight: 800;  text-transform: lowercase; color: var(--text-faint);
+    font-size: var(--t-small); font-weight: 700;  text-transform: lowercase; color: var(--text-faint);
   }
   table.conj--prose td:empty { display: none; }
   .grammar__use { padding: var(--sp-4); }
@@ -952,7 +952,7 @@ a:hover { color: var(--sea-deep); }
 .nav__links { gap: var(--sp-5); }
 .nav__links a {
   position: relative; display: inline-flex; align-items: center; height: 100%;
-  font-size: var(--t-small); font-weight: 600; color: var(--dim); text-transform: lowercase;
+  font-size: var(--t-small); font-weight: 500; color: var(--dim); text-transform: lowercase;
 }
 .nav__links a:hover { color: var(--sea); }
 .nav__links a.is-active { color: var(--sea); }
@@ -963,12 +963,12 @@ a:hover { color: var(--sea-deep); }
 .menu__row { border: 2px solid transparent; border-radius: var(--r-sm); color: var(--ink); text-transform: lowercase; }
 .menu__row:hover { color: var(--sea); background: none; border-color: var(--line); }
 .menu__row.is-active { border-color: var(--sea); background: var(--bg); color: var(--sea); }
-.menu__title { font-size: var(--t-small); font-weight: 600; color: var(--dim); text-transform: lowercase; }
+.menu__title { font-size: var(--t-small); font-weight: 500; color: var(--dim); text-transform: lowercase; }
 
  
 .btn {
   min-height: 44px; padding: 0 var(--sp-4); border: 2px solid var(--line); border-radius: var(--r-sm);
-  background: var(--bg); color: var(--ink); font-size: var(--t-small); font-weight: 600; text-transform: lowercase;
+  background: var(--bg); color: var(--ink); font-size: var(--t-small); font-weight: 500; text-transform: lowercase;
 }
 .btn:hover { background: var(--bg); border-color: var(--sea); color: var(--sea); }
 .btn--primary { border-color: var(--sea); background: var(--sea); color: #fff; }
@@ -977,11 +977,11 @@ a:hover { color: var(--sea-deep); }
 .btn--lg { min-height: 48px; padding: 0 var(--sp-5); }
 .tabs > button, .tabmenu > button {
   border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--ink);
-  font-size: var(--t-small); font-weight: 600; text-transform: lowercase;
+  font-size: var(--t-small); font-weight: 500; text-transform: lowercase;
 }
 .tabs > button:hover, .tabmenu > button:hover { border-color: var(--sea); color: var(--sea); background: var(--bg); }
 .tabs > button.is-active, .tabmenu > button.is-active { border-color: var(--sea); background: var(--sea-wash); color: var(--sea); }
-.chip { border-radius: var(--r-sm); font-size: var(--t-small); font-weight: 600; background: var(--shore); color: var(--dim); }
+.chip { border-radius: var(--r-sm); font-size: var(--t-small); font-weight: 500; background: var(--shore); color: var(--dim); }
 .chip--es { background: var(--sea-wash); color: var(--sea); }
 .chip--warn { background: var(--shore); color: var(--dim); }
 a.chip { color: var(--sea); }
@@ -993,9 +993,9 @@ input[type="checkbox"]:checked { background-color: var(--sea); border-color: var
 .wordlist button, .finder__hints button { border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); }
 .finder__hints button:hover, .wordlist button:hover { border-color: var(--sea); color: var(--sea); }
 .tablewrap, .panel { border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--bg); }
-table.conj thead th { background: var(--shore); color: var(--dim); font-weight: 600; text-transform: lowercase; }
+table.conj thead th { background: var(--shore); color: var(--dim); font-weight: 500; text-transform: lowercase; }
 table.conj tbody tr:hover td { background: var(--shore); }
-.mark-irregular td.is-irregular { color: var(--sea); font-weight: 800; }
+.mark-irregular td.is-irregular { color: var(--sea); font-weight: 700; }
 .sense__example, .usage__item { background: var(--shore); border-radius: var(--r-sm); }
 .stagetile { border: 2px solid var(--line); border-radius: var(--r-sm); }
 .stagetile:hover { border-color: var(--sea); background: var(--bg); }
@@ -1078,7 +1078,7 @@ table.conj tbody tr:hover td { background: var(--shore); }
 .credits__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); }
 .credits__list a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .credits__list a:hover { color: var(--sea); text-decoration-color: var(--sea); }
-.footer__link { color: var(--dim); font-weight: 600; margin-left: auto; }
+.footer__link { color: var(--dim); font-weight: 500; margin-left: auto; }
 .footer__link:hover { color: var(--sea); }
 .footer__brand { margin-right: 0; }
 
@@ -1090,7 +1090,7 @@ table.conj tbody tr:hover td { background: var(--shore); }
 @media (prefers-reduced-motion: reduce) { .dots span { animation: none; } }
 
  
-.switch { text-transform: lowercase; color: var(--dim); font-weight: 600; font-size: var(--t-small); }
+.switch { text-transform: lowercase; color: var(--dim); font-weight: 500; font-size: var(--t-small); }
  
 .menu, .panel--dictionary, .suggest, .tabmenu__list { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
  
@@ -1218,6 +1218,31 @@ table.conj tbody tr:hover td { background: var(--shore); }
  
 table.conj tbody th, table.conj tbody th small { text-transform: lowercase; }
 .nav__wordmark { font-size: var(--t-title); }
+
+ 
+.page__head h1, .pics__title, .mood__title, .stagebook__title, .topics__name, .credits__title, .section__title, .nav__wordmark { color: var(--sea-deep); }
+
+ 
+.pics { background: color-mix(in srgb, var(--tint, var(--sea)) 16%, var(--bg)); }
+.pics__title, .tinted-head .page__head h1 { color: color-mix(in srgb, var(--tint, var(--sea)) 72%, var(--ink)); }
+
+ 
+.conj__strip { margin: 0 0 var(--sp-6); }
+
+ 
+body, input, textarea, select, button { font-weight: 500; }
+b, strong, th, .btn, .tabs > button, .tabmenu > button, .nav__links a, .chip, .verbcard__forms > div span:last-child,
+table.conj td, table.conj thead th, table.conj tbody th, .stagetile h3, .sense__headword, .entry__gloss, .stagetile__num,
+.usage__item p:first-child, .grammar__example p:first-child, .parses__label, .footer__link, .menu__row { font-weight: 700; }
+.search__field input, .finder__form input, .search__field input::placeholder, .finder__form input::placeholder,
+table.conj tbody th small, .verbcard__forms > div span:first-child, .stagetile p, .switch { font-weight: 500; }
+
+ 
+:root { --t-title: 40px; }
+ 
+.footer__by { font-weight: 500; }
+.parses__item { font-family: var(--sans); font-weight: 500; }
+.topics__name, .stagetile__num, .footer__brand, .nav__wordmark, .page__head h1, .pics__title, .mood__title, .verbcard h2, .entry__head h2, .credits__title, .stagebook__title, .harbour__place { font-weight: 400; }
 
 </style>
 </head>
@@ -1685,17 +1710,19 @@ __define("public/js/views/home.js", function (exports) {
   Object.defineProperty(exports, "renderHome", { enumerable: true, get: () => renderHome });
 const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
 const __import2 = __require("public/js/lib/i18n.js"); const { t } = __import2;
-const __import3 = __require("public/js/lib/gallery.js"); const { behind } = __import3;
-const __import4 = __require("public/js/lib/memory.js"); const { remember, recall } = __import4;
+const __import3 = __require("public/js/lib/gallery.js"); const { behind, tint } = __import3;
+const __import4 = __require("public/js/data/photos.js"); const { PLAN } = __import4;
+const __import5 = __require("public/js/lib/memory.js"); const { remember, recall } = __import5;
 
 
 
 function renderHome(main) {
-  main.append(el('section', { class: 'page shell lookup' },
+  
+  main.append(tint(el('section', { class: 'page shell lookup tinted-head' },
     el('div', { class: 'lookup__row' },
       el('div', { class: 'page__head' }, el('h1', {}, t('finder.title'))),
       buildFinder()),
-    behind('strip lookup__strip')));
+    behind('strip lookup__strip')), [PLAN.behind]));
 }
 
  
@@ -2299,93 +2326,123 @@ __define("public/js/data/photos.js", function (exports) {
 
 const PHOTOS = [
  {
-  "name": "troia",
-  "caption": "The walls of Troy at Hisarlik",
-  "author": "Jorge Láscar from Australia",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Legendary_walls_of_Troy_(8708672267).jpg",
-  "width": 1200,
-  "height": 797,
+  "name": "livia",
+  "caption": "The garden fresco of the Villa of Livia",
+  "author": "Gleb Simonov",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Villa_of_Livia_-_Garden_fresco_002.jpg",
+  "width": 1600,
+  "height": 612,
+  "color": [
+   107,
+   125,
+   129
+  ]
+ },
+ {
+  "name": "transport",
+  "caption": "Animals carried by ship, a mosaic in the Villa Romana del Casale",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Transport_d%27animaux_exotiques,_villa_de_Casale,_Piazza_Armerina,_Sicile,_Italie.jpg",
+  "width": 1600,
+  "height": 582,
+  "color": [
+   166,
+   126,
+   85
+  ]
+ },
+ {
+  "name": "alexander",
+  "caption": "The Alexander mosaic from the House of the Faun, Pompeii",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Alexander_the_Great_mosaic.jpg",
+  "width": 1600,
+  "height": 960,
+  "color": [
+   151,
+   124,
+   85
+  ]
+ },
+ {
+  "name": "canopus",
+  "caption": "The Canopus at Hadrian’s Villa, Tivoli",
+  "author": "Carole Raddato from FRANKFURT, Germany",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:The_Canopus,_Hadrian%27s_Villa,_Tivoli_(14759129338).jpg",
+  "width": 1600,
+  "height": 1060,
+  "color": [
+   130,
+   150,
+   88
+  ]
+ },
+ {
+  "name": "naples",
+  "caption": "The Bay of Naples and Vesuvius",
+  "author": "Vyacheslav Argenberg",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Naples,_Italy,_A_view_over_Bay_of_Naples,_Port_of_Naples_and_Mt._Vesuvius.jpg",
+  "width": 1600,
+  "height": 1067,
   "color": [
    144,
-   159,
-   178
+   168,
+   201
   ]
  },
  {
-  "name": "fretum",
-  "caption": "The Strait of Messina between Sicily and Italy",
-  "author": "Edd48",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Strait_of_Messina_from_Dinnammare.jpg",
-  "width": 1200,
+  "name": "arles",
+  "caption": "The amphitheatre at Arles",
+  "author": "PierreSelim",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Arles_-_2017-05-24_-_Roman_Amphitheatre_-_3804.jpg",
+  "width": 1600,
   "height": 900,
   "color": [
-   103,
-   148,
-   196
-  ]
- },
- {
-  "name": "carthago",
-  "caption": "The Antonine Baths of Carthage by the sea",
-  "author": "Institute for the Study of the Ancient World",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Antonine_Baths_at_Carthage.jpg",
-  "width": 1200,
-  "height": 900,
-  "color": [
-   133,
+   99,
    149,
-   159
+   220
   ]
  },
  {
-  "name": "sicilia",
-  "caption": "A beach on the Sicilian coast at Selinunte",
-  "author": "Dedda71",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Selinunte_spiaggia.jpg",
-  "width": 1200,
-  "height": 900,
+  "name": "ship",
+  "caption": "A mosaic of a Roman ship and the lighthouse of Alexandria",
+  "author": "Chappsnet",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Wall_mosaic_with_a_Roman_ship,_depicting_the_port_and_the_great_Pharos_(lighthouse)_of_Alexandria.jpg",
+  "width": 1080,
+  "height": 1187,
   "color": [
-   149,
-   164,
-   192
+   99,
+   87,
+   88
   ]
  },
  {
-  "name": "cumae",
-  "caption": "The cave of the Sibyl at Cumae",
-  "author": "AlexanderVanLoon",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Cumae_Cave_of_the_Sibyl_AvL.JPG",
-  "width": 1200,
-  "height": 795,
+  "name": "elephant",
+  "caption": "An elephant from the Great Hunt mosaic, Villa Romana del Casale",
+  "author": "José Luiz",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Elephant_-_Big_Game_Hunt_mosaic_-_Villa_Romana_del_Casale_-_Italy_2015.JPG",
+  "width": 1600,
+  "height": 1067,
   "color": [
-   128,
-   126,
-   113
-  ]
- },
- {
-  "name": "tiberis",
-  "caption": "The Tiber and the Ponte Sant’Angelo in Rome at dusk",
-  "author": "Jebulon",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Sant%27Angelo_bridge,_dusk,_Rome,_Italy.jpg",
-  "width": 1200,
-  "height": 604,
-  "color": [
-   79,
-   90,
-   94
+   141,
+   104,
+   67
   ]
  },
  {
@@ -2398,9 +2455,9 @@ const PHOTOS = [
   "width": 1200,
   "height": 710,
   "color": [
-   84,
-   96,
-   103
+   101,
+   138,
+   182
   ]
  },
  {
@@ -2419,21 +2476,6 @@ const PHOTOS = [
   ]
  },
  {
-  "name": "forum",
-  "caption": "The Roman Forum, Rome",
-  "author": "Nicholas Hartmann",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Roman_Forum_looking_East_panorama.jpg",
-  "width": 1200,
-  "height": 676,
-  "color": [
-   96,
-   111,
-   126
-  ]
- },
- {
   "name": "appia",
   "caption": "The Via Appia outside Rome",
   "author": "Livioandronico2013",
@@ -2443,9 +2485,39 @@ const PHOTOS = [
   "width": 1200,
   "height": 798,
   "color": [
-   119,
-   124,
-   109
+   129,
+   128,
+   85
+  ]
+ },
+ {
+  "name": "tiberis",
+  "caption": "The Tiber and the Ponte Sant’Angelo in Rome at dusk",
+  "author": "Jebulon",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Sant%27Angelo_bridge,_dusk,_Rome,_Italy.jpg",
+  "width": 1200,
+  "height": 604,
+  "color": [
+   133,
+   129,
+   128
+  ]
+ },
+ {
+  "name": "vettii",
+  "caption": "A red panel of a fresco in the House of the Vettii, Pompeii",
+  "author": "Yair Haklai",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Ancient_Roman_fresco_of_Bacchus_and_Aridana_in_the_House_of_the_Vettii_(Pompeii).jpg",
+  "width": 1184,
+  "height": 925,
+  "color": [
+   97,
+   36,
+   30
   ]
  },
  {
@@ -2458,24 +2530,9 @@ const PHOTOS = [
   "width": 1200,
   "height": 1857,
   "color": [
-   144,
-   134,
+   161,
+   143,
    122
-  ]
- },
- {
-  "name": "fountain",
-  "caption": "A street fountain, Pompeii",
-  "author": "Bernard Gagnon",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Fountain_in_Pompeii_01.jpg",
-  "width": 1200,
-  "height": 1612,
-  "color": [
-   167,
-   152,
-   132
   ]
  },
  {
@@ -2488,9 +2545,9 @@ const PHOTOS = [
   "width": 1200,
   "height": 800,
   "color": [
-   63,
-   75,
-   78
+   38,
+   83,
+   111
   ]
  },
  {
@@ -2503,39 +2560,9 @@ const PHOTOS = [
   "width": 1200,
   "height": 793,
   "color": [
-   144,
-   156,
-   183
-  ]
- },
- {
-  "name": "ostia",
-  "caption": "The theatre at Ostia",
-  "author": "Rabax63",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Theater_(Ostia_Antica).jpg",
-  "width": 1200,
-  "height": 800,
-  "color": [
-   103,
-   111,
-   113
-  ]
- },
- {
-  "name": "ship",
-  "caption": "A mosaic of a Roman ship and the lighthouse of Alexandria",
-  "author": "Chappsnet",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Wall_mosaic_with_a_Roman_ship,_depicting_the_port_and_the_great_Pharos_(lighthouse)_of_Alexandria.jpg",
-  "width": 1080,
-  "height": 1187,
-  "color": [
-   98,
-   89,
-   90
+   128,
+   158,
+   232
   ]
  },
  {
@@ -2548,9 +2575,9 @@ const PHOTOS = [
   "width": 1200,
   "height": 729,
   "color": [
-   128,
-   124,
-   113
+   130,
+   118,
+   85
   ]
  },
  {
@@ -2563,24 +2590,99 @@ const PHOTOS = [
   "width": 1200,
   "height": 843,
   "color": [
-   103,
-   96,
-   99
+   80,
+   84,
+   105
   ]
  },
  {
-  "name": "paestum",
-  "caption": "The second temple of Hera, Paestum",
-  "author": "Norbert Nagel",
+  "name": "nile",
+  "caption": "The Nile mosaic of Palestrina",
+  "author": "Unknown author",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mosa%C3%AFque_nilotique,_Praeneste,_Italie.jpg",
+  "width": 1413,
+  "height": 763,
+  "color": [
+   143,
+   128,
+   91
+  ]
+ },
+ {
+  "name": "fretum",
+  "caption": "The Strait of Messina between Sicily and Italy",
+  "author": "Edd48",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Strait_of_Messina_from_Dinnammare.jpg",
+  "width": 1200,
+  "height": 900,
+  "color": [
+   109,
+   175,
+   238
+  ]
+ },
+ {
+  "name": "sicilia",
+  "caption": "A beach on the Sicilian coast at Selinunte",
+  "author": "Dedda71",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Hera_temple_II_-_Paestum_-_Poseidonia_-_July_13th_2013_-_04.jpg",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Selinunte_spiaggia.jpg",
   "width": 1200,
-  "height": 736,
+  "height": 900,
   "color": [
+   136,
    161,
-   163,
-   156
+   216
+  ]
+ },
+ {
+  "name": "carthago",
+  "caption": "The Antonine Baths of Carthage by the sea",
+  "author": "Institute for the Study of the Ancient World",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Antonine_Baths_at_Carthage.jpg",
+  "width": 1200,
+  "height": 900,
+  "color": [
+   122,
+   169,
+   202
+  ]
+ },
+ {
+  "name": "virgil",
+  "caption": "Virgil between two Muses, a mosaic in the Bardo Museum, Tunis",
+  "author": "Boyd Dwyer",
+  "licence": "Public domain",
+  "licenceUrl": "",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Virgil_mosaic_in_the_Bardo_National_Museum_(Tunis)_(12241228546).jpg",
+  "width": 1600,
+  "height": 1630,
+  "color": [
+   142,
+   114,
+   93
+  ]
+ },
+ {
+  "name": "cumae",
+  "caption": "The cave of the Sibyl at Cumae",
+  "author": "AlexanderVanLoon",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Cumae_Cave_of_the_Sibyl_AvL.JPG",
+  "width": 1200,
+  "height": 795,
+  "color": [
+   131,
+   124,
+   93
   ]
  },
  {
@@ -2593,9 +2695,9 @@ const PHOTOS = [
   "width": 1200,
   "height": 1044,
   "color": [
-   136,
-   133,
-   120
+   146,
+   148,
+   134
   ]
  },
  {
@@ -2608,98 +2710,30 @@ const PHOTOS = [
   "width": 1200,
   "height": 801,
   "color": [
-   150,
    145,
-   77
-  ]
- },
- {
-  "name": "merida",
-  "caption": "The Roman theatre at Mérida",
-  "author": "Brane Blokar",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Roman_Theatre_Merida_2.jpg",
-  "width": 1600,
-  "height": 373,
-  "color": [
-   103,
-   108,
-   107
-  ]
- },
- {
-  "name": "jerash",
-  "caption": "The oval forum at Jerash",
-  "author": "لا روسا",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Jerash_Oval_Plaza_003.JPG",
-  "width": 1600,
-  "height": 1200,
-  "color": [
-   132,
-   156,
-   169
-  ]
- },
- {
-  "name": "herculaneum",
-  "caption": "Herculaneum",
-  "author": "Sarahhoa",
-  "licence": "CC BY-SA 2.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Herculaneum_panorama,_2016_(28975804595).jpg",
-  "width": 1600,
-  "height": 960,
-  "color": [
-   87,
-   88,
-   79
-  ]
- },
- {
-  "name": "arles",
-  "caption": "The amphitheatre at Arles",
-  "author": "PierreSelim",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/3.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Arles_-_2017-05-24_-_Roman_Amphitheatre_-_3804.jpg",
-  "width": 1600,
-  "height": 900,
-  "color": [
-   118,
-   135,
-   169
-  ]
- },
- {
-  "name": "canopus",
-  "caption": "The Canopus at Hadrian’s Villa, Tivoli",
-  "author": "Carole Raddato from FRANKFURT, Germany",
-  "licence": "CC BY-SA 2.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:The_Canopus,_Hadrian%27s_Villa,_Tivoli_(14759129338).jpg",
-  "width": 1600,
-  "height": 1060,
-  "color": [
-   95,
-   107,
-   79
+   134,
+   23
   ]
  }
 ];
 
 const PLAN = {
- "behind": "forum",
+ "behind": "livia",
  "strips": {
-  "grammatica": ["merida", "jerash", "canopus"],
-  "stadia": ["herculaneum", "arles"]
+  "grammatica": [
+   "transport",
+   "alexander",
+   "canopus"
+  ],
+  "stadia": [
+   "naples",
+   "arles"
+  ]
  },
  "inline": {
   "conjugacion": [
-   "ostia",
-   "ship"
+   "ship",
+   "elephant"
   ]
  },
  "pages": {
@@ -2720,8 +2754,8 @@ const PLAN = {
     "title": "pompeii",
     "layout": "columns",
     "photos": [
+     "vettii",
      "faun",
-     "fountain",
      "abbondanza",
      "vesuvius"
     ]
@@ -2734,7 +2768,7 @@ const PLAN = {
     "photos": [
      "pontdugard",
      "maison",
-     "paestum"
+     "nile"
     ]
    }
   ],
@@ -2743,9 +2777,9 @@ const PLAN = {
     "title": "mare nostrum",
     "layout": "trio",
     "photos": [
-     "carthago",
      "fretum",
-     "sicilia"
+     "sicilia",
+     "carthago"
     ]
    }
   ],
@@ -2754,7 +2788,7 @@ const PLAN = {
     "title": "aeneas",
     "layout": "duo",
     "photos": [
-     "troia",
+     "virgil",
      "cumae"
     ]
    }
@@ -3013,9 +3047,11 @@ function renderConjugator(main) {
     clear(results);
     const paradigm = tables(result, state.highlight, { irregularCells, PERSONS, PERSON_LABELS });
     
-    const firstMood = paradigm.querySelector('.mood');
-    const pics = inline('conjugacion', 'conj__pic');
-    if (firstMood && pics.length) firstMood.after(el('div', { class: 'conj__pics' }, ...pics));
+    
+    const moods = paradigm.querySelectorAll('.mood');
+    const [above, below] = inline('conjugacion', 'strip conj__strip');
+    if (moods[1] && above) moods[1].before(above);
+    if (moods[1] && below) moods[1].after(below);
     results.append(verbCard(result, glosses), paradigm);
   }
 
@@ -6998,7 +7034,7 @@ function renderCredits(main) {
     el('section', { class: 'credits__part' },
       el('h2', { class: 'credits__title' }, 'type'),
       el('ul', { class: 'credits__list' },
-        el('li', {}, 'Marcellus by Astigmatic and Figtree by Erik Kennedy, both under the SIL Open Font License.')))));
+        el('li', {}, 'Young Serif by Bastien Sozeau and Figtree by Erik Kennedy, both under the SIL Open Font License.')))));
 }
 
 });
