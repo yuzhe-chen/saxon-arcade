@@ -1121,6 +1121,86 @@ table.conj tbody tr:hover td { background: var(--shore); }
 .finder__form input { flex: 1; min-height: 48px; padding: 0 var(--sp-4); font-size: var(--t-body); }
 .finder__form .btn { min-height: 48px; }
 
+ 
+
+ 
+.nav__inner { justify-content: space-between; gap: var(--sp-5); }
+.nav__right { flex: none; gap: var(--sp-6); }
+.nav__links { gap: var(--sp-6); }
+.nav__wordmark { font-size: 32px; }
+@media (max-width: 760px) {
+  .nav__inner { flex-wrap: wrap; height: auto; min-height: 64px; row-gap: 0; padding-top: var(--sp-3); }
+  .nav__right { display: contents; }
+  .nav__links { order: 4; flex: 1 0 100%; justify-content: space-between; gap: var(--sp-2); height: auto; padding: var(--sp-3) 0; }
+  .nav__links a { height: auto; }
+  .nav__links a.is-active::after { bottom: -12px; }
+}
+
+ 
+.page { padding-top: var(--sp-7); }
+.page__head { margin-bottom: var(--sp-5); }
+
+ 
+.btn, .tabs > button, .tabmenu > button { min-height: 44px; }
+.search__field { height: 44px; min-height: 44px; padding: 0 0 0 var(--sp-3); gap: var(--sp-2); overflow: hidden; border-radius: var(--r-sm); background: var(--bg); }
+.search__field input { height: 100%; }
+ 
+.search__field .btn { align-self: stretch; height: auto; min-height: 0; margin: -2px -2px -2px 0; padding: 0 var(--sp-5); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+
+ 
+.toolbar { flex-direction: column; align-items: stretch; gap: var(--sp-3); }
+.toolbar .search, .search { max-width: none; width: 100%; flex: none; }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--sp-2); width: 100%; }
+.tabs > button, .tabs > .tabmenu { flex: 1 1 0; min-width: max-content; }
+.tabmenu > button { width: 100%; justify-content: center; }
+@media (max-width: 760px) { .tabs > button, .tabs > .tabmenu { flex: 1 1 40%; min-width: 0; } }
+
+ 
+.panel--dictionary { position: static; max-height: none; overflow: visible; padding: 0; border: 0; background: none; }
+.panel--dictionary .panel__results { margin-top: var(--sp-5); }
+
+ 
+.conj__pics { grid-template-columns: 1fr 1fr; align-items: stretch; }
+.conj__pics .conj__pic:last-child { margin-top: 0; }
+
+ 
+.pics--frieze .pics__grid { gap: var(--sp-4); border-radius: 0; overflow: visible; }
+.pics--frieze .pics__item, .pics--frieze .pics__item img { border-radius: var(--r); }
+ 
+.pics--trio .pics__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); height: 300px; }
+ 
+.pics--duo .pics__grid { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); height: 320px; }
+@media (max-width: 760px) {
+  .pics--trio .pics__grid { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: 200px; height: auto; }
+  .pics--duo .pics__grid { height: 200px; }
+}
+
+ 
+.strip { display: block; width: 100%; height: 200px; object-fit: cover; border-radius: var(--r); }
+.topics { border-top: 0; display: grid; gap: var(--sp-5); }
+.topics__item { align-items: center; padding: var(--sp-3) 0; border-bottom: 0; }
+.stagebook + .strip, .strip + .stagebook { margin-top: var(--sp-6); }
+.stagebook + .stagebook { margin-top: var(--sp-6); }
+@media (max-width: 760px) { .strip { height: 140px; } }
+
+ 
+.footer__inner { justify-content: space-between; }
+.footer__brand { font-size: var(--t-body); }
+.footer__by { font-family: var(--sans); font-size: var(--t-small); color: var(--dim); }
+.footer__link { margin-left: 0; }
+.tabs > button { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+ 
+.strip[src*="herculaneum"] { object-position: 50% 30%; }
+.strip[src*="arles"] { object-position: 50% 62%; }
+.strip[src*="jerash"] { object-position: 50% 62%; }
+ 
+@media (max-width: 760px) {
+  .nav__links { flex-wrap: wrap; justify-content: space-between; column-gap: var(--sp-4); row-gap: var(--sp-2); }
+  .nav__links a.is-active::after { bottom: -4px; }
+  .tabs > button, .tabs > .tabmenu { flex: 1 1 auto; white-space: nowrap; }
+  .footer__brand { width: auto; }
+}
+
 </style>
 </head>
 <body>
@@ -1129,7 +1209,6 @@ table.conj tbody tr:hover td { background: var(--shore); }
   <header class="nav" id="nav">
     <div class="nav__inner shell">
       <a class="nav__brand" href="/" data-link aria-label="Canere, home">
-        <img src="data:image/svg&#43;xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0Ij4KICA8IS0tIEEgUm9tYW4gc2hpcCB1bmRlciBhIHN0cmlwZWQgc3F1YXJlIHNhaWwsIG9uIHRoZSBzd2VsbCAtLT4KICA8cGF0aCBkPSJNMzIgNnYzMyIgc3Ryb2tlPSIjMGI1ZjYyIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xNSAxMi41UTMyIDguNSA0OSAxMi41TDQ2LjUgMzVRMzIgMzIgMTcuNSAzNVoiIGZpbGw9IiNlYWY2ZjUiIHN0cm9rZT0iIzBmN2M4MCIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8&#43;CiAgPHBhdGggZD0iTTI5LjUgMTAuNmg1djIyLjdoLTV6IiBmaWxsPSIjMWJhMGEzIi8&#43;CiAgPHBhdGggZD0iTTUgMzhoNTJsLTUuNSA5LjVRMzIgNTEuNSAxMS41IDQ3LjVaIiBmaWxsPSIjMGY3YzgwIiBzdHJva2U9IiMwZjdjODAiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik01NyAzOHE1LTUgMS0xMSIgc3Ryb2tlPSIjMGY3YzgwIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE3IiBjeT0iNDIuNSIgcj0iMS42IiBmaWxsPSIjZWFmNmY1Ii8&#43;PGNpcmNsZSBjeD0iMjUiIGN5PSI0MyIgcj0iMS42IiBmaWxsPSIjZWFmNmY1Ii8&#43;PGNpcmNsZSBjeD0iMzMiIGN5PSI0MyIgcj0iMS42IiBmaWxsPSIjZWFmNmY1Ii8&#43;PGNpcmNsZSBjeD0iNDEiIGN5PSI0MyIgcj0iMS42IiBmaWxsPSIjZWFmNmY1Ii8&#43;PGNpcmNsZSBjeD0iNDkiIGN5PSI0Mi41IiByPSIxLjYiIGZpbGw9IiNlYWY2ZjUiLz4KICA8cGF0aCBkPSJNNCA1Ni41cTUtNCAxMCAwdDEwIDAgMTAgMCAxMCAwIDEwIDAgMTAgMCIgc3Ryb2tlPSIjMWJhMGEzIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8L3N2Zz4K" alt="" width="40" height="40" />
         <span class="nav__wordmark">canere</span>
       </a>
 
@@ -1142,7 +1221,6 @@ table.conj tbody tr:hover td { background: var(--shore); }
           <a href="/grammatica" data-link data-nav="grammatica">Grammar</a>
           <a href="/stadia" data-link data-nav="stadia">Stages</a>
         </nav>
-        <div class="nav__end"></div>
       </div>
     </div>
   </header>
@@ -1151,9 +1229,8 @@ table.conj tbody tr:hover td { background: var(--shore); }
 
   <footer class="footer">
     <div class="shell footer__inner">
-      <span class="footer__brand">canere</span>
+      <span class="footer__brand">canere <span class="footer__by">by YC</span></span>
       <a class="footer__link" href="/creditos" data-link>credits</a>
-      <p class="footer__legal">By YC</p>
     </div>
   </footer>
 
@@ -1453,8 +1530,7 @@ const __import5 = __require("public/js/views/grammar.js"); const { renderGrammar
 const __import6 = __require("public/js/views/stages.js"); const { renderStages } = __import6;
 const __import7 = __require("public/js/views/credits.js"); const { renderCredits } = __import7;
 const __import8 = __require("public/js/lib/dom.js"); const { clear } = __import8;
-const __import9 = __require("public/js/lib/menu.js"); const { mountMenu } = __import9;
-const __import10 = __require("public/js/lib/gallery.js"); const { sections } = __import10;
+const __import9 = __require("public/js/lib/gallery.js"); const { sections } = __import9;
 
 const ROUTES = [
   { path: '/', nav: 'home', render: renderHome },
@@ -1578,7 +1654,6 @@ function go(to) {
   navigate();
 }
 
-mountMenu(document.getElementById('nav'));
 
 document.addEventListener('click', onClick);
 window.addEventListener('popstate', () => navigate());
@@ -2122,6 +2197,7 @@ __define("public/js/lib/gallery.js", function (exports) {
   Object.defineProperty(exports, "picture", { enumerable: true, get: () => picture });
   Object.defineProperty(exports, "tint", { enumerable: true, get: () => tint });
   Object.defineProperty(exports, "behind", { enumerable: true, get: () => behind });
+  Object.defineProperty(exports, "strips", { enumerable: true, get: () => strips });
   Object.defineProperty(exports, "inline", { enumerable: true, get: () => inline });
   Object.defineProperty(exports, "sections", { enumerable: true, get: () => sections });
   Object.defineProperty(exports, "credits", { enumerable: true, get: () => credits });
@@ -2169,6 +2245,11 @@ function tint(node, names) {
  
 function behind(className) {
   return picture(PLAN.behind, { className, sizes: '(max-width: 760px) 100vw, 66vw', eager: true });
+}
+
+ 
+function strips(page) {
+  return (PLAN.strips[page] || []).map((name) => picture(name, { className: 'strip', sizes: '(max-width: 760px) 100vw, 1200px' }));
 }
 
  
@@ -2513,11 +2594,75 @@ const PHOTOS = [
    145,
    77
   ]
+ },
+ {
+  "name": "merida",
+  "caption": "The Roman theatre at Mérida",
+  "author": "Brane Blokar",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Roman_Theatre_Merida_2.jpg",
+  "width": 1600,
+  "height": 373,
+  "color": [
+   103,
+   108,
+   107
+  ]
+ },
+ {
+  "name": "jerash",
+  "caption": "The oval forum at Jerash",
+  "author": "لا روسا",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Jerash_Oval_Plaza_003.JPG",
+  "width": 1600,
+  "height": 1200,
+  "color": [
+   132,
+   156,
+   169
+  ]
+ },
+ {
+  "name": "herculaneum",
+  "caption": "Herculaneum",
+  "author": "Sarahhoa",
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Herculaneum_panorama,_2016_(28975804595).jpg",
+  "width": 1600,
+  "height": 960,
+  "color": [
+   87,
+   88,
+   79
+  ]
+ },
+ {
+  "name": "arles",
+  "caption": "The amphitheatre at Arles",
+  "author": "PierreSelim",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Arles_-_2017-05-24_-_Roman_Amphitheatre_-_3804.jpg",
+  "width": 1600,
+  "height": 900,
+  "color": [
+   118,
+   135,
+   169
+  ]
  }
 ];
 
 const PLAN = {
  "behind": "forum",
+ "strips": {
+  "grammatica": ["merida", "jerash"],
+  "stadia": ["herculaneum", "arles"]
+ },
  "inline": {
   "conjugacion": [
    "ostia",
@@ -2563,7 +2708,7 @@ const PLAN = {
   "diccionario": [
    {
     "title": "mare nostrum",
-    "layout": "arch",
+    "layout": "trio",
     "photos": [
      "carthago",
      "fretum",
@@ -2574,7 +2719,7 @@ const PLAN = {
   "grammatica": [
    {
     "title": "aeneas",
-    "layout": "offset",
+    "layout": "duo",
     "photos": [
      "troia",
      "cumae"
@@ -2719,12 +2864,7 @@ function renderConjugator(main) {
     return [mode, button];
   });
 
-  const highlightToggle = el('input', { type: 'checkbox', checked: true });
-  highlightToggle.addEventListener('change', () => {
-    state.highlight = highlightToggle.checked;
-    results.querySelector('.conj-tables')?.classList.toggle('mark-irregular', state.highlight);
-  });
-
+  
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
       el('h1', {}, t('conjugator.title'))),
@@ -2732,8 +2872,7 @@ function renderConjugator(main) {
       tabs,
       el('div', { class: 'search' },
         el('div', { class: 'search__field' }, icon(ICONS.search, { size: 15 }), searchInput),
-        suggestions),
-      el('label', { class: 'switch' }, highlightToggle, t('conjugator.highlight'))),
+        suggestions)),
     results,
   ));
 
@@ -3754,12 +3893,8 @@ function renderDictionary(main) {
 
   
   const initial = params.get('q') || (stagePanel ? '' : recall('lookup'));
+  
   if (initial) { if (!params.get('q') || initial === recall('lookup')) input.value = initial; search(initial); }
-  else {
-    results.appendChild(el('div', { class: 'empty' },
-      el('h3', {}, t('dictionary.emptyTitle')),
-      el('p', {}, t('dictionary.emptyBody'))));
-  }
 }
 
  
@@ -4850,7 +4985,7 @@ function renderDeclensions(main) {
     'aria-label': t('declension.searchLabel'),
   });
 
-  const form = el('form', { class: 'search', style: { maxWidth: '620px' } },
+  const form = el('form', { class: 'search' },
     el('div', { class: 'search__field' },
       icon(ICONS.search, { size: 15 }),
       input,
@@ -5467,7 +5602,8 @@ __define("public/js/views/grammar.js", function (exports) {
 
 
 const __import1 = __require("public/js/lib/dom.js"); const { el, clear } = __import1;
-const __import2 = __require("public/js/data/grammar-la.js"); const { ADJECTIVES, PARTICIPLES, CASES } = __import2;
+const __import2 = __require("public/js/lib/gallery.js"); const { strips } = __import2;
+const __import3 = __require("public/js/data/grammar-la.js"); const { ADJECTIVES, PARTICIPLES, CASES } = __import3;
 
 const TOPICS = [
   {
@@ -5498,11 +5634,17 @@ function renderGrammar(main) {
     el('div', { class: 'page__head' },
       el('h1', {}, 'grammar')),
     
-    el('ul', { class: 'topics' },
-      ...TOPICS.map((topic) => el('li', {},
-        el('a', { class: 'topics__item', href: `/grammatica/${topic.slug}`, 'data-link': '' },
-          el('span', { class: 'topics__name' }, topic.title.toLowerCase()),
-          el('span', { class: 'topics__blurb' }, topic.blurb)))))));
+    el('div', { class: 'topics' }, ...topicRows())));
+}
+
+function topicRows() {
+  const between = strips('grammatica');
+  return TOPICS.flatMap((topic, i) => [
+    el('a', { class: 'topics__item', href: `/grammatica/${topic.slug}`, 'data-link': '' },
+      el('span', { class: 'topics__name' }, topic.title.toLowerCase()),
+      el('span', { class: 'topics__blurb' }, topic.blurb)),
+    i < TOPICS.length - 1 && between[i] ? between[i] : null,
+  ]).filter(Boolean);
 }
 
 
@@ -6775,13 +6917,20 @@ __define("public/js/views/stages.js", function (exports) {
 const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
 const __import2 = __require("public/js/data/stages-la.js"); const { BOOKS, STAGE_NUMBERS, STAGES } = __import2;
 const __import3 = __require("public/js/lib/i18n.js"); const { t } = __import3;
+const __import4 = __require("public/js/lib/gallery.js"); const { strips } = __import4;
 
 function renderStages(main) {
   document.title = 'Stages | Canere';
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
       el('h1', {}, 'stages')),
-    ...BOOKS.map((book) => el('section', { class: 'stagebook' },
+    ...books()));
+}
+
+ 
+function books() {
+  const between = strips('stadia');
+  return BOOKS.flatMap((book, i) => [el('section', { class: 'stagebook' },
       el('h2', { class: 'mood__title stagebook__title' }, `book ${book.number}`),
       el('div', { class: 'stagegrid' },
         ...STAGE_NUMBERS.filter((number) => number >= book.from && number <= book.to)
@@ -6793,7 +6942,7 @@ function renderStages(main) {
                 el('h3', {}, stage.title),
                 el('p', {}, stage.setting),
                 el('span', { class: 'stagetile__count' }, t('stages.wordCount', { n: stage.words.length }))));
-          }))))));
+          }))), i < BOOKS.length - 1 && between[i] ? between[i] : null]).filter(Boolean);
 }
 
 });
@@ -6827,112 +6976,6 @@ function renderCredits(main) {
       el('h2', { class: 'credits__title' }, 'type'),
       el('ul', { class: 'credits__list' },
         el('li', {}, 'Marcellus by Astigmatic and Figtree by Erik Kennedy, both under the SIL Open Font License.')))));
-}
-
-});
-
-__define("public/js/lib/menu.js", function (exports) {
-'use strict';
-  Object.defineProperty(exports, "mountMenu", { enumerable: true, get: () => mountMenu });
-
-
-
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS } = __import1;
-
-function mountMenu(nav) {
-  const inner = nav.querySelector('.nav__inner');
-  const brand = nav.querySelector('.nav__brand');
-  const right = nav.querySelector('.nav__right');
-  const links = [...nav.querySelectorAll('.nav__links a')];
-  const holder = nav.querySelector('.nav__end');
-
-  const button = el('button', {
-    class: 'nav__menu',
-    type: 'button',
-    'aria-label': 'Menu',
-    title: 'Menu',
-    'aria-haspopup': 'true',
-    'aria-expanded': 'false',
-  }, icon(ICONS.menu, { size: 20 }));
-  holder.replaceChildren(button);
-
-  let panel = null;
-
-  
-
-  function fit() {
-    for (const link of links) link.hidden = false;
-    const style = getComputedStyle(inner);
-    const gap = parseFloat(getComputedStyle(right).columnGap) || 0;
-    const linkGap = parseFloat(getComputedStyle(links[0].parentElement).columnGap) || 0;
-    const room = inner.clientWidth
-      - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight)
-      - brand.offsetWidth - (parseFloat(style.columnGap) || 0)
-      - holder.offsetWidth - gap;
-
-    let used = 0;
-    let full = false;
-    links.forEach((link, index) => {
-      const width = link.offsetWidth + (index ? linkGap : 0);
-      if (!full && used + width <= room) used += width;
-      else full = true;
-      link.hidden = full;
-    });
-    
-    holder.hidden = !full;
-    if (!full) close();
-  }
-
-  
-
-  function close() {
-    panel?.remove();
-    panel = null;
-    button.setAttribute('aria-expanded', 'false');
-    document.removeEventListener('pointerdown', onOutside, true);
-    document.removeEventListener('keydown', onKey);
-  }
-
-  const onOutside = (event) => { if (!holder.contains(event.target)) close(); };
-  
-  const onKey = (event) => { if (event.key === 'Escape') close(); };
-
-  function build() {
-    const folded = links.filter((link) => link.hidden);
-
-    const row = (href, text, lit) => el('a', {
-      class: `menu__row${lit ? ' is-active' : ''}`, href, 'data-link': '',
-    }, text);
-
-    
-    const pages = [
-      el('div', { class: 'menu__rows' },
-        ...folded.map((link) => row(link.getAttribute('href'), link.textContent, link.classList.contains('is-active')))),
-    ];
-
-    const menu = el('div', { class: 'menu', role: 'menu', 'aria-label': 'Menu' }, ...pages);
-    
-    menu.addEventListener('click', (event) => { if (event.target.closest('a')) close(); });
-    return menu;
-  }
-
-  function open() {
-    panel = build();
-    holder.appendChild(panel);
-    button.setAttribute('aria-expanded', 'true');
-    
-    setTimeout(() => {
-      document.addEventListener('pointerdown', onOutside, true);
-      document.addEventListener('keydown', onKey);
-    }, 0);
-  }
-
-  button.addEventListener('click', () => (panel ? close() : open()));
-  window.addEventListener('popstate', close);
-
-  fit();
-  new ResizeObserver(() => fit()).observe(inner);
-  document.fonts?.ready.then(fit);
 }
 
 });
