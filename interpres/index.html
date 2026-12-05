@@ -375,8 +375,10 @@ table.conj tbody th { font-size: var(--t-small); font-weight: 700; text-transfor
 table.conj tbody th small { display: block; margin-top: 2px; font-size: var(--t-small); font-weight: 500; color: var(--dim); }
 table.conj td { font-weight: 700; }
 table.conj td.is-empty { color: var(--dim); }
-table.conj tbody tr:hover td { background: var(--shore); }
-.mark-irregular td.is-irregular { color: var(--sea); }
+ 
+table.conj tbody tr:hover { background: var(--shore); }
+ 
+table.conj td.is-irregular { background: var(--sea-wash); color: var(--sea); }
 table.conj--words td { font-weight: 500; color: var(--dim); }
 table.conj--prose td, table.conj--prose tbody th { vertical-align: top; }
 table.conj--prose td { font-weight: 500; }
@@ -511,7 +513,6 @@ table.conj--prose td { font-weight: 500; }
     padding: var(--sp-2) var(--sp-3); border-bottom: 0; text-align: right; overflow-wrap: anywhere;
   }
   table.conj--persons td::before, table.conj--paradigm td::before { content: attr(data-label); text-align: left; font-size: var(--t-small); font-weight: 700; color: var(--dim); text-transform: lowercase; }
-  table.conj--persons tbody tr:hover td, table.conj--paradigm tbody tr:hover td { background: none; }
   .topics__item { grid-template-columns: 1fr; gap: var(--sp-1); }
 }
 @media (max-width: 760px) {
@@ -1399,7 +1400,6 @@ const LATIN = {
     tab: latine('coniugatio {ending}', '{ending} conjugation'),
     search: latine('Quaerere verbum', 'Search a verb'),
     searchLabel: latine('Quaerere verbum', 'Search for a verb'),
-    highlight: latine('Notare irregularia', 'Highlight irregulars'),
     notAVerb: latine('Hoc verbum non agnosco', "I don't recognise that verb"),
     indicative: latine('Indicativus', 'Indicative'),
     subjunctive: latine('Coniunctivus', 'Subjunctive'),
@@ -2322,7 +2322,7 @@ function renderConjugator(main) {
   const { glossKey, modelInput } = engine();
   const glosses = new Map(COMMON_VERBS.map(([key, gloss]) => [glossKey ? glossKey(key) : key, gloss]));
   const [firstMode] = Object.keys(MODEL_VERBS);
-  const state = { mode: firstMode, verb: MODEL_VERBS[firstMode].verb, highlight: true, request: 0 };
+  const state = { mode: firstMode, verb: MODEL_VERBS[firstMode].verb, request: 0 };
   const firstValue = engine().modelInput
     ? engine().modelInput(MODEL_VERBS[firstMode])
     : MODEL_VERBS[firstMode].verb;
@@ -2464,7 +2464,7 @@ function renderConjugator(main) {
 
   function paint(result) {
     clear(results);
-    const paradigm = tables(result, state.highlight, { irregularCells, PERSONS, PERSON_LABELS });
+    const paradigm = tables(result, { irregularCells, PERSONS, PERSON_LABELS });
     
     
     const moods = paradigm.querySelectorAll('.mood');
@@ -2515,20 +2515,21 @@ function verbCard(result, glosses) {
       el('p', { class: 'verbcard__gloss' }, result.definition || (gloss ? `“${gloss}”` : t('conjugator.fullTable'))),
       el('div', { class: 'verbcard__tags' }, tags)),
     el('div', { class: 'verbcard__forms' },
-      ...nonFinite.map(([label, key]) => formRow(t(label), forms[key] || ','))));
+      ...nonFinite.map(([label, key]) => formRow(t(label), forms[key] || '-'))));
 }
 
 function formRow(label, value) {
   return el('div', {}, el('span', {}, label), el('span', {}, value));
 }
 
-function tables(result, highlight, { irregularCells, PERSONS, PERSON_LABELS }) {
+ 
+function tables(result, { irregularCells, PERSONS, PERSON_LABELS }) {
   const {
     moods, indicativeSimple, indicativeCompound, subjunctiveSimple, subjunctiveCompound,
   } = engine();
 
-  const marks = irregularCells(result.verb, result.table);
-  const wrap = el('div', { class: `conj-tables${highlight ? ' mark-irregular' : ''}` });
+  const marks = irregularCells(result.principalParts, result.table);
+  const wrap = el('div', { class: 'conj-tables' });
   const columns = { PERSONS, PERSON_LABELS };
 
   wrap.append(
@@ -2576,7 +2577,7 @@ function tenseTable(tenses, rows, moodKey, marks, caption, { PERSONS, PERSON_LAB
       tr.appendChild(el('td', {
         class: [value ? '' : 'is-empty', marks.has(`${moodKey}.${key}.${person}`) ? 'is-irregular' : ''].filter(Boolean).join(' '),
         'data-label': PERSON_LABELS[person],
-      }, value || ','));
+      }, value || '-'));
     }
     body.appendChild(tr);
   }
@@ -2601,7 +2602,7 @@ function imperativeTable(imperative, marks) {
       tr.appendChild(el('td', {
         class: [value ? '' : 'is-empty', marks.has(`${moods.imperative}.${kind}.${person}`) ? 'is-irregular' : ''].filter(Boolean).join(' '),
         'data-label': labels[person],
-      }, value || ','));
+      }, value || '-'));
     }
     body.appendChild(tr);
   }
@@ -2673,9 +2674,11 @@ function row(forms) {
 const add = (stem, endings) => endings.map((ending) => (stem == null ? null : stem + ending));
 
  
+ 
+const ACTIVE_ENDING = [/(?:o|m)$/, /s$/, /t$/, /mus$/, /tis$/, /nt$/];
 const passiveOf = (activeForms, endings) => activeForms.map((form, index) => {
   if (!form) return null;
-  return form.replace(/(?:o|m)$/, '') + endings[index];
+  return form.replace(ACTIVE_ENDING[index], '') + endings[index];
 });
 
 
@@ -2699,10 +2702,12 @@ function classify(parts) {
 
   
   
-  if (infinitive.endsWith('ari')) return { conjugation: '1st', stem: infinitive.slice(0, -2), deponent: true };
-  if (infinitive.endsWith('eri')) return { conjugation: '2nd', stem: infinitive.slice(0, -2), deponent: true };
-  if (infinitive.endsWith('iri')) return { conjugation: '4th', stem: infinitive.slice(0, -2), deponent: true };
-  if (infinitive.endsWith('i') && first.endsWith('r')) {
+  
+  const passiveFirst = first.endsWith('r');
+  if (passiveFirst && infinitive.endsWith('ari')) return { conjugation: '1st', stem: infinitive.slice(0, -2), deponent: true };
+  if (passiveFirst && infinitive.endsWith('eri')) return { conjugation: '2nd', stem: infinitive.slice(0, -2), deponent: true };
+  if (passiveFirst && infinitive.endsWith('iri')) return { conjugation: '4th', stem: infinitive.slice(0, -2), deponent: true };
+  if (passiveFirst && infinitive.endsWith('i')) {
     const stem = infinitive.slice(0, -1);
     return { conjugation: /ior$/.test(first) ? '3rd-io' : '3rd', stem, deponent: true };
   }
@@ -2758,6 +2763,13 @@ const item = (value, prefix) => prefix + value;
 
 
 
+function thirdConjugationOf(first) {
+  if (/io$/.test(first)) return { conjugation: '3rd-io', stem: first.slice(0, -2) };
+  return { conjugation: '3rd', stem: first.replace(/(?:um|o)$/, '') };
+}
+
+
+
 
 
 function conjugate(input, { plain = false } = {}) {
@@ -2768,18 +2780,25 @@ function conjugate(input, { plain = false } = {}) {
   const lemma = parts[0];
   if (!lemma) return { ok: false, error: 'empty' };
 
-  const found = plain ? null : findIrregular(lemma);
+  
+  
+  const found = findIrregular(lemma);
   
   if (parts.length < 2 && found?.data?.parts) {
     parts = parseParts(found.data.parts).map((part, index) => (index === 0 ? lemma : found.prefix + part));
   }
   if (parts.length < 2) return { ok: false, error: 'needs-principal-parts' };
 
-  const shape = classify(parts);
-  if (!shape) return { ok: false, error: 'not-a-verb' };
+  const classified = classify(parts);
+  if (!classified) return { ok: false, error: 'not-a-verb' };
+  
+  
+  
+  const outside = classified.conjugation === 'irregular';
+  const shape = outside ? thirdConjugationOf(lemma) : classified;
 
-  const irr = found?.data ?? {};
-  const prefix = found?.prefix ?? '';
+  const irr = plain ? {} : (found?.data ?? {});
+  const prefix = plain ? '' : (found?.prefix ?? '');
   
   
   const deponent = DEPONENTS.has(lemma) || Boolean(irr.semiDeponent) || Boolean(shape.deponent)
@@ -2790,7 +2809,9 @@ function conjugate(input, { plain = false } = {}) {
   const passiveMeansActive = deponent && !irr.semiDeponent;
 
   const present = shape.stem;
-  const perfectStem = parts[2] ? parts[2].replace(/i$/, '') : null;
+  
+  
+  const perfectStem = parts[2] && /i$/.test(parts[2]) ? parts[2].slice(0, -1) : null;
   
   
   const supineStem = parts[3] ? parts[3].replace(/(?:us|um|a)$/, '') : (deponent && parts[2] ? parts[2].replace(/(?:us|um)$/, '') : null);
@@ -2864,8 +2885,14 @@ function conjugate(input, { plain = false } = {}) {
     return [`${present}or`, `${present}ris`, `${present}tur`, `${present}mur`, `${present}mini`, `${present}untur`];
   })());
 
-  const imperfectumPassivum = noPassive ? [] : add(imperfectStem, PASSIVE_R);
+  
+  const imperfectumPassivum = noPassive ? [] : (irr.imperfectum ? passiveOf(imperfectum, PASSIVE_R) : add(imperfectStem, PASSIVE_R));
   const futurumPassivum = noPassive ? [] : (() => {
+    if (irr.futurum && /bo$/.test(futurum[0])) {
+      const stem = futurum[0].slice(0, -2);
+      return [`${stem}bor`, `${stem}beris`, `${stem}bitur`, `${stem}bimur`, `${stem}bimini`, `${stem}buntur`];
+    }
+    if (irr.futurum) return passiveOf(futurum, PASSIVE_R);
     if (conj === '1st' || conj === '2nd') return [`${present}bor`, `${present}beris`, `${present}bitur`, `${present}bimur`, `${present}bimini`, `${present}buntur`];
     const stem = conj === '3rd-io' ? `${present}i` : present;
     return [`${stem}ar`, `${stem}eris`, `${stem}etur`, `${stem}emur`, `${stem}emini`, `${stem}entur`];
@@ -2931,14 +2958,14 @@ function conjugate(input, { plain = false } = {}) {
 
   const formae = {
     infinitivusPraesens: infinitive,
-    infinitivusPraesensPassivus: noPassive ? null : (third ? `${present}i` : `${infinitive.slice(0, -1)}i`),
+    infinitivusPraesensPassivus: noPassive ? null : (third && !outside ? `${present}i` : `${infinitive.slice(0, -1)}i`),
     infinitivusPerfectus: perfectStem ? `${perfectStem}isse` : (deponent && participle ? `${participle} esse` : null),
     infinitivusFuturus: supineStem ? `${supineStem}urus esse` : null,
     participiumPraesens: presentParticiple,
     participiumPerfectum: participle,
     participiumFuturum: unless('participiumFuturum', supineStem ? `${supineStem}urus` : null),
-    gerundivum: unless('gerundivum', present + ({ '1st': 'ndus', '2nd': 'ndus', '3rd': 'endus', '3rd-io': 'iendus', '4th': 'endus' }[conj] ?? 'ndus')),
-    gerundium: unless('gerundium', present + ({ '1st': 'ndum', '2nd': 'ndum', '3rd': 'endum', '3rd-io': 'iendum', '4th': 'endum' }[conj] ?? 'ndum')),
+    gerundivum: unless('gerundivum', irr.gerundivum ? prefix + irr.gerundivum : present + ({ '1st': 'ndus', '2nd': 'ndus', '3rd': 'endus', '3rd-io': 'iendus', '4th': 'endus' }[conj] ?? 'ndus')),
+    gerundium: unless('gerundium', irr.gerundium ? prefix + irr.gerundium : present + ({ '1st': 'ndum', '2nd': 'ndum', '3rd': 'endum', '3rd-io': 'iendum', '4th': 'endum' }[conj] ?? 'ndum')),
     supinum: supineStem ? `${supineStem}um` : null,
   };
 
@@ -2948,15 +2975,15 @@ function conjugate(input, { plain = false } = {}) {
     input: raw,
     parts,
     principalParts: parts.join(', '),
-    class: conj,
+    class: classified.conjugation,
     stem: present,
     source: 'local',
     deponent,
     flags: {
-      irregular: Boolean(found),
+      irregular: !plain && Boolean(found),
       derivedFrom: prefix ? found.base : null,
       deponent,
-      conjugation: conj,
+      conjugation: classified.conjugation,
       noPassive,
     },
     table: { formae, indicativus, coniunctivus, imperativus },
@@ -3048,6 +3075,9 @@ const IRREGULARS = {
     coniunctivusPraesens: ['eam', 'eas', 'eat', 'eamus', 'eatis', 'eant'],
     imperativus: ['i', 'ite'],
     participiumPraesens: 'iens',
+    
+    gerundium: 'eundum',
+    gerundivum: 'eundus',
   },
   fero: {
     parts: 'fero, ferre, tuli, latus',
@@ -3084,6 +3114,8 @@ const IRREGULARS = {
     coniunctivusPraesens: ['malim', 'malis', 'malit', 'malimus', 'malitis', 'malint'],
     coniunctivusImperfectum: ['mallem', 'malles', 'mallet', 'mallemus', 'malletis', 'mallent'],
     imperativus: [null, null],
+    
+    participiumPraesens: null,
     noPassive: true,
   },
   fio: {
@@ -3092,6 +3124,8 @@ const IRREGULARS = {
     semiDeponent: true,
     parts: 'fio, fieri, factus',
     praesens: ['fio', 'fis', 'fit', 'fimus', 'fitis', 'fiunt'],
+    imperfectum: ['fiebam', 'fiebas', 'fiebat', 'fiebamus', 'fiebatis', 'fiebant'],
+    futurum: ['fiam', 'fies', 'fiet', 'fiemus', 'fietis', 'fient'],
     coniunctivusPraesens: ['fiam', 'fias', 'fiat', 'fiamus', 'fiatis', 'fiant'],
     coniunctivusImperfectum: ['fierem', 'fieres', 'fieret', 'fieremus', 'fieretis', 'fierent'],
     imperativus: ['fi', 'fite'],
@@ -3538,7 +3572,7 @@ function renderSense(sense, example, exampleSource, search) {
       ? el('p', { class: 'sense__headword' }, sense.headword)
       : null,
     tags.length ? el('div', { class: 'sense__tags' }, tags) : null,
-    el('p', { class: 'sense__def' }, englishDef || sense.description || ','),
+    el('p', { class: 'sense__def' }, englishDef || sense.description || '-'),
     englishDef ? el('p', { class: 'sense__original' }, sense.description) : null,
     
     
@@ -4666,8 +4700,8 @@ function caseTable(table) {
 
   const body = el('tbody', {}, ...CASE_ORDER.map((name) => el('tr', {},
     el('th', { scope: 'row' }, caseLabel(name)),
-    el('td', { class: table.singular[name] ? '' : 'is-empty' }, table.singular[name] || ','),
-    el('td', { class: table.plural[name] ? '' : 'is-empty' }, table.plural[name] || ','))));
+    el('td', { class: table.singular[name] ? '' : 'is-empty' }, table.singular[name] || '-'),
+    el('td', { class: table.plural[name] ? '' : 'is-empty' }, table.plural[name] || '-'))));
 
   return el('div', { class: 'tablewrap' },
     el('table', { class: 'conj' }, el('thead', {}, head), body));
