@@ -1244,6 +1244,33 @@ table.conj tbody th small, .verbcard__forms > div span:first-child, .stagetile p
 .parses__item { font-family: var(--sans); font-weight: 500; }
 .topics__name, .stagetile__num, .footer__brand, .nav__wordmark, .page__head h1, .pics__title, .mood__title, .verbcard h2, .entry__head h2, .credits__title, .stagebook__title, .harbour__place { font-weight: 400; }
 
+ 
+.nav__wordmark { font-size: var(--t-body); }
+.search--button > .btn, .lookup .finder__form .btn { text-transform: uppercase; }
+ 
+.pics--columns .pics__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+@media (max-width: 760px) { .pics--columns .pics__grid { grid-auto-flow: column; grid-auto-rows: auto; height: 260px; } }
+.strip[src*="sycamore"] { object-position: 50% 45%; }
+
+ 
+.wotd { margin-top: var(--sp-7); }
+.wotd__title { margin: 0 0 var(--sp-5); font-family: var(--display); font-weight: 400; font-size: var(--t-title); line-height: 1.1; color: var(--sea-deep); text-transform: lowercase; }
+.wotd__grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--sp-6); align-items: start; }
+.wotd__lemma { display: inline-block; font-family: var(--display); font-weight: 400; font-size: var(--t-title); line-height: 1.1; color: var(--ink); }
+.wotd__lemma:hover { color: var(--sea); }
+.wotd__kind { margin: var(--sp-2) 0 0; font-size: var(--t-small); color: var(--dim); }
+.wotd__meaning { margin: var(--sp-2) 0 0; font-size: var(--t-body); font-weight: 700; color: var(--ink); }
+.wotd__line { margin: 0; }
+.wotd__quote { margin: 0; font-family: var(--display); font-weight: 400; font-size: var(--t-body); color: var(--sea-deep); }
+.wotd__english { margin: var(--sp-1) 0 0; color: var(--ink); }
+.wotd__source { margin: var(--sp-1) 0 0; font-size: var(--t-small); color: var(--faint); }
+.wotd__note { margin: var(--sp-3) 0 0; color: var(--dim); line-height: 1.6; }
+@media (max-width: 760px) {
+  .wotd__grid { grid-template-columns: 1fr; gap: var(--sp-4); }
+
+}
+.pics__item img[src*="baalbek"] { object-position: 50% 30%; }
+
 </style>
 </head>
 <body>
@@ -1712,7 +1739,8 @@ const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
 const __import2 = __require("public/js/lib/i18n.js"); const { t } = __import2;
 const __import3 = __require("public/js/lib/gallery.js"); const { behind, tint } = __import3;
 const __import4 = __require("public/js/data/photos.js"); const { PLAN } = __import4;
-const __import5 = __require("public/js/lib/memory.js"); const { remember, recall } = __import5;
+const __import5 = __require("public/js/lib/word-of-day.js"); const { wordCard } = __import5;
+const __import6 = __require("public/js/lib/memory.js"); const { remember, recall } = __import6;
 
 
 
@@ -1722,7 +1750,9 @@ function renderHome(main) {
     el('div', { class: 'lookup__row' },
       el('div', { class: 'page__head' }, el('h1', {}, t('finder.title'))),
       buildFinder()),
-    behind('strip lookup__strip')), [PLAN.behind]));
+    behind('strip lookup__strip'),
+    
+    wordCard()), [PLAN.behind]));
 }
 
  
@@ -2335,9 +2365,9 @@ const PHOTOS = [
   "width": 1600,
   "height": 612,
   "color": [
-   107,
-   125,
-   129
+   108,
+   133,
+   138
   ]
  },
  {
@@ -2350,8 +2380,8 @@ const PHOTOS = [
   "width": 1600,
   "height": 582,
   "color": [
-   166,
-   126,
+   176,
+   133,
    85
   ]
  },
@@ -2365,189 +2395,174 @@ const PHOTOS = [
   "width": 1600,
   "height": 960,
   "color": [
-   151,
-   124,
-   85
+   160,
+   131,
+   86
   ]
  },
  {
-  "name": "canopus",
-  "caption": "The Canopus at Hadrian’s Villa, Tivoli",
-  "author": "Carole Raddato from FRANKFURT, Germany",
-  "licence": "CC BY-SA 2.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:The_Canopus,_Hadrian%27s_Villa,_Tivoli_(14759129338).jpg",
-  "width": 1600,
-  "height": 1060,
-  "color": [
-   130,
-   150,
-   88
-  ]
- },
- {
-  "name": "naples",
-  "caption": "The Bay of Naples and Vesuvius",
-  "author": "Vyacheslav Argenberg",
-  "licence": "CC BY 4.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Naples,_Italy,_A_view_over_Bay_of_Naples,_Port_of_Naples_and_Mt._Vesuvius.jpg",
-  "width": 1600,
-  "height": 1067,
-  "color": [
-   144,
-   168,
-   201
-  ]
- },
- {
-  "name": "arles",
-  "caption": "The amphitheatre at Arles",
-  "author": "PierreSelim",
-  "licence": "CC BY 3.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/3.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Arles_-_2017-05-24_-_Roman_Amphitheatre_-_3804.jpg",
-  "width": 1600,
-  "height": 900,
-  "color": [
-   99,
-   149,
-   220
-  ]
- },
- {
-  "name": "ship",
-  "caption": "A mosaic of a Roman ship and the lighthouse of Alexandria",
-  "author": "Chappsnet",
+  "name": "forumwide",
+  "caption": "The Roman Forum, Rome",
+  "author": "Krzysztof Golik",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Wall_mosaic_with_a_Roman_ship,_depicting_the_port_and_the_great_Pharos_(lighthouse)_of_Alexandria.jpg",
-  "width": 1080,
-  "height": 1187,
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Forum_Romanum_(14).jpg",
+  "width": 1600,
+  "height": 308,
   "color": [
-   99,
-   87,
-   88
+   153,
+   179,
+   183
   ]
  },
  {
-  "name": "elephant",
-  "caption": "An elephant from the Great Hunt mosaic, Villa Romana del Casale",
-  "author": "José Luiz",
+  "name": "amalfipano",
+  "caption": "The Amalfi coast",
+  "author": "Mайкл Гиммельфарб",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Elephant_-_Big_Game_Hunt_mosaic_-_Villa_Romana_del_Casale_-_Italy_2015.JPG",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Amalfi_Coast,_Italy_Panoramic.jpg",
   "width": 1600,
-  "height": 1067,
+  "height": 547,
   "color": [
-   141,
-   104,
-   67
+   110,
+   156,
+   200
   ]
  },
  {
-  "name": "colosseum",
-  "caption": "The Colosseum and the Roman Forum, Rome",
+  "name": "pontpano",
+  "caption": "The Pont du Gard over the Gardon",
+  "author": "Benh LIEU SONG (Flickr)",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pont_du_Gard_BLS.jpg",
+  "width": 1600,
+  "height": 618,
+  "color": [
+   164,
+   135,
+   69
+  ]
+ },
+ {
+  "name": "forumpano",
+  "caption": "The Roman Forum from the Capitoline, Rome",
+  "author": "Wolfgang Moroder",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Foro_Romano_Musei_Capitolini_Roma.jpg",
+  "width": 1600,
+  "height": 657,
+  "color": [
+   95,
+   167,
+   226
+  ]
+ },
+ {
+  "name": "taorminapano",
+  "caption": "The ancient theatre of Taormina",
+  "author": "Berthold Werner",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Taormina_BW_2012-10-05_16-23-05_stitch.jpg",
+  "width": 1600,
+  "height": 688,
+  "color": [
+   145,
+   169,
+   198
+  ]
+ },
+ {
+  "name": "colosseumn",
+  "caption": "The Colosseum at dusk, Rome",
+  "author": "Diliff",
+  "licence": "CC BY-SA 2.5",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.5",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+  "width": 1600,
+  "height": 939,
+  "color": [
+   20,
+   79,
+   158
+  ]
+ },
+ {
+  "name": "pantheondome",
+  "caption": "The dome of the Pantheon from inside, Rome",
   "author": "Wilfredo Rodríguez (Wilfredor)",
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colosseum_of_Rome_and_Roman_forum.jpg",
-  "width": 1200,
-  "height": 710,
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pantheon_(Rome),_Dome_interior.jpg",
+  "width": 1600,
+  "height": 1369,
   "color": [
-   101,
-   138,
-   182
+   178,
+   154,
+   121
   ]
  },
  {
-  "name": "pantheon",
-  "caption": "The Pantheon, Rome",
-  "author": "Julian Lupyan",
+  "name": "castel",
+  "caption": "The Castel Sant’Angelo, Hadrian’s tomb, at dusk, Rome",
+  "author": "Jebulon",
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_the_Pantheon,_Rome,_Italy.jpg",
-  "width": 1200,
-  "height": 823,
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Castel_Sant%27Angelo_at_dusk,_Rome,_Italy.jpg",
+  "width": 1600,
+  "height": 1061,
   "color": [
-   150,
-   147,
+   54,
+   81,
+   123
+  ]
+ },
+ {
+  "name": "forumpines",
+  "caption": "The Roman Forum among the pines, Rome",
+  "author": "Wolfgang Moroder",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Foro_Romano_visto_dal_Vittoriano_Roma.jpg",
+  "width": 1600,
+  "height": 880,
+  "color": [
+   117,
+   132,
+   81
+  ]
+ },
+ {
+  "name": "necropolis",
+  "caption": "The tombs outside the Porta Nocera, Pompeii",
+  "author": "Ввласенко",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tombs_and_mausoleums_at_Necropolis_of_Porta_Nocera._Pompeii._Italy.jpg",
+  "width": 1600,
+  "height": 1063,
+  "color": [
+   118,
+   145,
    148
   ]
  },
  {
-  "name": "appia",
-  "caption": "The Via Appia outside Rome",
-  "author": "Livioandronico2013",
+  "name": "lararium",
+  "caption": "A painted shrine in the House of the Cryptoporticus, Pompeii",
+  "author": "Commonists",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Appian_Way.jpg",
-  "width": 1200,
-  "height": 798,
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Ancient_Roman_frescos_in_Casa_del_Criptoportico_(Pompeii).jpg",
+  "width": 1600,
+  "height": 1202,
   "color": [
-   129,
-   128,
-   85
-  ]
- },
- {
-  "name": "tiberis",
-  "caption": "The Tiber and the Ponte Sant’Angelo in Rome at dusk",
-  "author": "Jebulon",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Sant%27Angelo_bridge,_dusk,_Rome,_Italy.jpg",
-  "width": 1200,
-  "height": 604,
-  "color": [
-   133,
-   129,
-   128
-  ]
- },
- {
-  "name": "vettii",
-  "caption": "A red panel of a fresco in the House of the Vettii, Pompeii",
-  "author": "Yair Haklai",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Ancient_Roman_fresco_of_Bacchus_and_Aridana_in_the_House_of_the_Vettii_(Pompeii).jpg",
-  "width": 1184,
-  "height": 925,
-  "color": [
-   97,
-   36,
-   30
-  ]
- },
- {
-  "name": "faun",
-  "caption": "The colonnade of the House of the Faun, Pompeii",
-  "author": "Jebulon",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colonnade_house_faun_Pompeii.jpg",
-  "width": 1200,
-  "height": 1857,
-  "color": [
-   161,
-   143,
-   122
-  ]
- },
- {
-  "name": "abbondanza",
-  "caption": "The Via dell’Abbondanza, Pompeii",
-  "author": "Rabax63",
-  "licence": "CC BY-SA 4.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Via_dell%27Abbondanza_(Pompeii).jpg",
-  "width": 1200,
-  "height": 800,
-  "color": [
-   38,
-   83,
-   111
+   127,
+   115,
+   114
   ]
  },
  {
@@ -2560,9 +2575,9 @@ const PHOTOS = [
   "width": 1200,
   "height": 793,
   "color": [
-   128,
-   158,
-   232
+   117,
+   159,
+   248
   ]
  },
  {
@@ -2575,9 +2590,9 @@ const PHOTOS = [
   "width": 1200,
   "height": 729,
   "color": [
-   130,
-   118,
-   85
+   140,
+   128,
+   94
   ]
  },
  {
@@ -2590,69 +2605,69 @@ const PHOTOS = [
   "width": 1200,
   "height": 843,
   "color": [
-   80,
-   84,
-   105
+   75,
+   87,
+   113
   ]
  },
  {
-  "name": "nile",
-  "caption": "The Nile mosaic of Palestrina",
-  "author": "Unknown author",
-  "licence": "Public domain",
-  "licenceUrl": "",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mosa%C3%AFque_nilotique,_Praeneste,_Italie.jpg",
-  "width": 1413,
-  "height": 763,
+  "name": "baalbek",
+  "caption": "The Temple of Jupiter, Baalbek",
+  "author": "Eusebius",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Baalbek_-_temple_of_Jupiter.jpg",
+  "width": 1600,
+  "height": 2401,
   "color": [
-   143,
-   128,
-   91
+   134,
+   171,
+   212
   ]
  },
  {
-  "name": "fretum",
-  "caption": "The Strait of Messina between Sicily and Italy",
-  "author": "Edd48",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Strait_of_Messina_from_Dinnammare.jpg",
-  "width": 1200,
-  "height": 900,
-  "color": [
-   109,
-   175,
-   238
-  ]
- },
- {
-  "name": "sicilia",
-  "caption": "A beach on the Sicilian coast at Selinunte",
-  "author": "Dedda71",
+  "name": "capri",
+  "caption": "The Faraglioni of Capri",
+  "author": "Berthold Werner",
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Selinunte_spiaggia.jpg",
-  "width": 1200,
-  "height": 900,
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Capri_BW_2013-05-14_15-19-56_DxO.jpg",
+  "width": 1600,
+  "height": 865,
   "color": [
-   136,
-   161,
-   216
+   41,
+   109,
+   169
   ]
  },
  {
-  "name": "carthago",
-  "caption": "The Antonine Baths of Carthage by the sea",
-  "author": "Institute for the Study of the Ancient World",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Antonine_Baths_at_Carthage.jpg",
-  "width": 1200,
+  "name": "atrani",
+  "caption": "Atrani on the Amalfi coast",
+  "author": "Paolo Costa Baldi",
+  "licence": "CC BY 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Atrani_(Costiera_Amalfitana,_23-8-2011).jpg",
+  "width": 1600,
+  "height": 1063,
+  "color": [
+   119,
+   144,
+   157
+  ]
+ },
+ {
+  "name": "taorminasea",
+  "caption": "The theatre of Taormina above the sea",
+  "author": "Berthold Werner",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Taormina_BW_2025-04-27_10-26-20.jpg",
+  "width": 1600,
   "height": 900,
   "color": [
-   122,
-   169,
-   202
+   105,
+   168,
+   222
   ]
  },
  {
@@ -2665,24 +2680,24 @@ const PHOTOS = [
   "width": 1600,
   "height": 1630,
   "color": [
-   142,
-   114,
-   93
+   150,
+   121,
+   97
   ]
  },
  {
-  "name": "cumae",
-  "caption": "The cave of the Sibyl at Cumae",
-  "author": "AlexanderVanLoon",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Cumae_Cave_of_the_Sibyl_AvL.JPG",
-  "width": 1200,
-  "height": 795,
+  "name": "boatfresco",
+  "caption": "A fresco of a ship from Boscoreale, near Pompeii",
+  "author": "Jebulon",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Fresco_boat_Pompeii_Boscoreale.jpg",
+  "width": 1600,
+  "height": 2529,
   "color": [
-   131,
-   124,
-   93
+   142,
+   116,
+   62
   ]
  },
  {
@@ -2695,24 +2710,24 @@ const PHOTOS = [
   "width": 1200,
   "height": 1044,
   "color": [
-   146,
    148,
-   134
+   156,
+   143
   ]
  },
  {
-  "name": "hadrian",
-  "caption": "Hadrian’s Wall at Housesteads",
-  "author": "Benjamin Smith",
+  "name": "sycamore",
+  "caption": "The Sycamore Gap on Hadrian’s Wall",
+  "author": "Gordon Leggett",
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Hadrian%27s_Wall_on_Housesteads_Crags_-_06.jpg",
-  "width": 1200,
-  "height": 801,
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:2018-06-07_Sycamore_Gap_Tree_(Acer_pseudoplatanus),_next_to_Hadrian%E2%80%99s_Wall_UK.jpg",
+  "width": 1600,
+  "height": 862,
   "color": [
-   145,
-   134,
-   23
+   118,
+   166,
+   195
   ]
  }
 ];
@@ -2723,17 +2738,17 @@ const PLAN = {
   "grammatica": [
    "transport",
    "alexander",
-   "canopus"
+   "forumwide"
   ],
   "stadia": [
-   "naples",
-   "arles"
+   "amalfipano",
+   "pontpano"
   ]
  },
  "inline": {
   "conjugacion": [
-   "ship",
-   "elephant"
+   "forumpano",
+   "taorminapano"
   ]
  },
  "pages": {
@@ -2742,10 +2757,10 @@ const PLAN = {
     "title": "roma",
     "layout": "frieze",
     "photos": [
-     "colosseum",
-     "pantheon",
-     "appia",
-     "tiberis"
+     "colosseumn",
+     "pantheondome",
+     "castel",
+     "forumpines"
     ]
    }
   ],
@@ -2754,9 +2769,8 @@ const PLAN = {
     "title": "pompeii",
     "layout": "columns",
     "photos": [
-     "vettii",
-     "faun",
-     "abbondanza",
+     "necropolis",
+     "lararium",
      "vesuvius"
     ]
    }
@@ -2768,7 +2782,7 @@ const PLAN = {
     "photos": [
      "pontdugard",
      "maison",
-     "nile"
+     "baalbek"
     ]
    }
   ],
@@ -2777,9 +2791,9 @@ const PLAN = {
     "title": "mare nostrum",
     "layout": "trio",
     "photos": [
-     "fretum",
-     "sicilia",
-     "carthago"
+     "capri",
+     "atrani",
+     "taorminasea"
     ]
    }
   ],
@@ -2789,7 +2803,7 @@ const PLAN = {
     "layout": "duo",
     "photos": [
      "virgil",
-     "cumae"
+     "boatfresco"
     ]
    }
   ],
@@ -2799,12 +2813,90 @@ const PLAN = {
     "layout": "harbour",
     "photos": [
      "bath",
-     "hadrian"
+     "sycamore"
     ]
    }
   ]
  }
 };
+
+});
+
+__define("public/js/lib/word-of-day.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "wordOfDay", { enumerable: true, get: () => wordOfDay });
+  Object.defineProperty(exports, "wordCard", { enumerable: true, get: () => wordCard });
+const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
+const __import2 = __require("public/js/data/words-la.js"); const { WORDS } = __import2;
+
+
+
+function wordOfDay(now = new Date()) {
+  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+  const index = Math.round(Date.parse(`${day}T00:00:00Z`) / 864e5);
+  return WORDS[((index % WORDS.length) + WORDS.length) % WORDS.length];
+}
+
+ 
+function wordCard() {
+  const entry = wordOfDay();
+  const lemma = entry.word.split(',')[0].trim();
+  return el('section', { class: 'wotd', 'aria-labelledby': 'wotd-title' },
+    el('h2', { class: 'wotd__title', id: 'wotd-title' }, 'word of the day'),
+    el('div', { class: 'wotd__grid' },
+      el('div', { class: 'wotd__word' },
+        el('a', { class: 'wotd__lemma', href: `/diccionario?q=${encodeURIComponent(lemma)}`, 'data-link': '', lang: 'la' }, entry.word),
+        el('p', { class: 'wotd__kind' }, entry.kind),
+        el('p', { class: 'wotd__meaning' }, entry.meaning)),
+      el('figure', { class: 'wotd__line' },
+        el('blockquote', { class: 'wotd__quote', lang: 'la' }, entry.quote),
+        el('p', { class: 'wotd__english' }, entry.english),
+        el('figcaption', { class: 'wotd__source' }, entry.source),
+        el('p', { class: 'wotd__note' }, entry.note))));
+}
+
+});
+
+__define("public/js/data/words-la.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "WORDS", { enumerable: true, get: () => WORDS });
+
+
+const WORDS = [
+  { word: 'alea, aleae', kind: 'noun, feminine', meaning: 'a die, a game of chance', quote: 'Iacta alea est.', english: 'The die is cast.', source: 'Suetonius, Life of Julius Caesar 32', note: 'Caesar’s words in January 49 BC as he led his army across the Rubicon into Italy, breaking the law and starting the civil war that ended the Republic.' },
+  { word: 'arma, armorum', kind: 'noun, neuter plural', meaning: 'arms, weapons', quote: 'Arma virumque cano.', english: 'I sing of arms and the man.', source: 'Virgil, Aeneid 1.1', note: 'The first words of the Aeneid, the epic of Aeneas’s voyage from burning Troy to Italy, written for Augustus and read in Roman schools for centuries after.' },
+  { word: 'venio, venire, veni, ventum', kind: 'verb, 4th conjugation', meaning: 'to come', quote: 'Veni, vidi, vici.', english: 'I came, I saw, I conquered.', source: 'Suetonius, Life of Julius Caesar 37', note: 'Caesar’s whole report of his victory over Pharnaces at Zela in 47 BC, a war won in five days; it was carried on a placard in his triumph.' },
+  { word: 'hortus, horti', kind: 'noun, masculine', meaning: 'a garden', quote: 'Caecilius est in horto.', english: 'Caecilius is in the garden.', source: 'Cambridge Latin Course, Stage 1', note: 'Lucius Caecilius Iucundus was a real banker of Pompeii: his house still stands, and the wax tablets of his accounts were found in it.' },
+  { word: 'canis, canis', kind: 'noun, masculine or feminine', meaning: 'a dog', quote: 'Cave canem.', english: 'Beware of the dog.', source: 'Mosaic in the House of the Tragic Poet, Pompeii', note: 'Laid in the floor at the front door of a Pompeian house and buried by Vesuvius in AD 79; Caecilius’s dog in the course is Cerberus.' },
+  { word: 'carpo, carpere, carpsi, carptum', kind: 'verb, 3rd conjugation', meaning: 'to pluck, to seize', quote: 'Carpe diem, quam minimum credula postero.', english: 'Pluck the day, trusting as little as you can in tomorrow.', source: 'Horace, Odes 1.11', note: 'Horace pictures the day as fruit to be picked while it is ripe; the two words became one of the best-known phrases in any language.' },
+  { word: 'lacrima, lacrimae', kind: 'noun, feminine', meaning: 'a tear', quote: 'Sunt lacrimae rerum et mentem mortalia tangunt.', english: 'There are tears in things, and what is mortal touches the mind.', source: 'Virgil, Aeneid 1.462', note: 'Aeneas, shipwrecked at Carthage, finds the Trojan War painted on a temple wall and weeps at seeing his own story.' },
+  { word: 'tempus, temporis', kind: 'noun, neuter', meaning: 'time', quote: 'O tempora, o mores!', english: 'Oh, the times! Oh, the ways!', source: 'Cicero, Against Catiline 1.2', note: 'Cicero, consul in 63 BC, before the Senate with the conspirator Catiline sitting in front of him, appalled that he is still free.' },
+  { word: 'amor, amoris', kind: 'noun, masculine', meaning: 'love', quote: 'Omnia vincit Amor: et nos cedamus Amori.', english: 'Love conquers all: let us too give way to Love.', source: 'Virgil, Eclogues 10.69', note: 'The poet Gallus, dying of love in Virgil’s pastoral, gives up the fight; the first three words became a motto carved and stitched on everything from rings to Chaucer’s Prioress.' },
+  { word: 'odi, odisse', kind: 'verb, defective (perfect forms only)', meaning: 'to hate', quote: 'Odi et amo.', english: 'I hate and I love.', source: 'Catullus 85', note: 'The opening of a two-line poem about Catullus’s love for Lesbia; the whole poem has eight verbs and no adjectives.' },
+  { word: 'panis, panis', kind: 'noun, masculine', meaning: 'bread', quote: 'Panem et circenses.', english: 'Bread and circuses.', source: 'Juvenal, Satires 10.81', note: 'Juvenal’s complaint that the Roman people, who once gave out armies and offices, now want only two things: free grain and the races.' },
+  { word: 'custos, custodis', kind: 'noun, masculine', meaning: 'a guard', quote: 'Quis custodiet ipsos custodes?', english: 'Who will guard the guards themselves?', source: 'Juvenal, Satires 6', note: 'In Juvenal it is a husband setting guards on his wife; it has become the standing question about anyone given power over others.' },
+  { word: 'mens, mentis', kind: 'noun, feminine', meaning: 'the mind', quote: 'Orandum est ut sit mens sana in corpore sano.', english: 'You should pray for a sound mind in a sound body.', source: 'Juvenal, Satires 10.356', note: 'Juvenal’s answer to what is worth praying for, after a whole poem on the wishes that ruined the people who got them.' },
+  { word: 'timeo, timere, timui', kind: 'verb, 2nd conjugation', meaning: 'to fear', quote: 'Timeo Danaos et dona ferentes.', english: 'I fear the Greeks, even when they bring gifts.', source: 'Virgil, Aeneid 2.49', note: 'The priest Laocoön, warning the Trojans against the wooden horse; moments later sea serpents kill him and his sons.' },
+  { word: 'audeo, audere, ausus sum', kind: 'verb, 2nd conjugation, semi-deponent', meaning: 'to dare', quote: 'Audentes fortuna iuvat.', english: 'Fortune helps the daring.', source: 'Virgil, Aeneid 10.284', note: 'Turnus urging his men into battle against Aeneas’s Trojans. Pliny the Elder said much the same, “fortes fortuna iuvat”, as he sailed toward Vesuvius in AD 79 (Pliny the Younger, Letters 6.16).' },
+  { word: 'pax, pacis', kind: 'noun, feminine', meaning: 'peace', quote: 'Ubi solitudinem faciunt, pacem appellant.', english: 'Where they make a desert, they call it peace.', source: 'Tacitus, Agricola 30', note: 'Words Tacitus gives to Calgacus, a Caledonian chief facing Agricola’s legions in AD 83; Agricola, Tacitus’s father-in-law, is in Book III of the course.' },
+  { word: 'homo, hominis', kind: 'noun, masculine', meaning: 'a human being', quote: 'Homo sum: humani nil a me alienum puto.', english: 'I am human: nothing human is foreign to me.', source: 'Terence, The Self-Tormentor 77', note: 'In the play a nosy neighbour’s excuse for prying; it was taken up as a motto of human sympathy, and Terence himself, by tradition, had come to Rome as an enslaved boy from Africa.' },
+  { word: 'populus, populi', kind: 'noun, masculine', meaning: 'a people, the people', quote: 'Senatus Populusque Romanus', english: 'The Senate and the Roman People', source: 'SPQR, on Roman inscriptions and standards', note: 'The name of the Roman state, carved on arches and carried on standards; the city of Rome still puts the letters on its drain covers.' },
+  { word: 'dulcis, dulce', kind: 'adjective, 3rd declension', meaning: 'sweet', quote: 'Dulce et decorum est pro patria mori.', english: 'It is sweet and fitting to die for one’s country.', source: 'Horace, Odes 3.2.13', note: 'Horace’s line was carved on war memorials, and Wilfred Owen, writing from the trenches in 1917, called it the old lie.' },
+  { word: 'fames, famis', kind: 'noun, feminine', meaning: 'hunger', quote: 'Quid non mortalia pectora cogis, auri sacra fames?', english: 'To what do you not drive human hearts, accursed hunger for gold?', source: 'Virgil, Aeneid 3.56–57', note: 'Aeneas tells how a Trojan prince sent away for safekeeping was murdered by his host for the gold sent with him.' },
+  { word: 'labor, laboris', kind: 'noun, masculine', meaning: 'work, toil', quote: 'Labor omnia vicit improbus.', english: 'Relentless work conquered everything.', source: 'Virgil, Georgics 1.145–146', note: 'Virgil’s poem on farming says the gods made the land hard so that people would have to invent the arts to live on it.' },
+  { word: 'pars, partis', kind: 'noun, feminine', meaning: 'a part', quote: 'Gallia est omnis divisa in partes tres.', english: 'Gaul as a whole is divided into three parts.', source: 'Caesar, Gallic War 1.1', note: 'The first sentence of Caesar’s own account of his conquest of Gaul, written in the third person and read by beginners for two thousand years.' },
+  { word: 'ira, irae', kind: 'noun, feminine', meaning: 'anger', quote: 'Ira furor brevis est.', english: 'Anger is a short madness.', source: 'Horace, Epistles 1.2.62', note: 'Horace’s advice to a young friend: rule your temper, or it will rule you.' },
+  { word: 'pius, pia, pium', kind: 'adjective, 1st and 2nd declension', meaning: 'dutiful, devoted', quote: 'Sum pius Aeneas.', english: 'I am dutiful Aeneas.', source: 'Virgil, Aeneid 1.378', note: 'Pietas, duty to the gods, to family and to country, is Aeneas’s defining virtue: he carries his father out of burning Troy on his shoulders.' },
+  { word: 'moles, molis', kind: 'noun, feminine', meaning: 'a mass, a great effort', quote: 'Tantae molis erat Romanam condere gentem.', english: 'So great a task it was to found the Roman people.', source: 'Virgil, Aeneid 1.33', note: 'The line that closes the Aeneid’s opening: everything Aeneas suffers is the price of Rome.' },
+  { word: 'lupus, lupi', kind: 'noun, masculine', meaning: 'a wolf', quote: 'Lupus est homo homini.', english: 'Man is a wolf to man.', source: 'Plautus, The Comedy of Asses 495', note: 'In Plautus it is a merchant refusing credit to a stranger; the wolf was also Rome’s own animal, the she-wolf who fed Romulus and Remus.' },
+  { word: 'sapio, sapere, sapivi', kind: 'verb, 3rd conjugation', meaning: 'to be wise, to taste', quote: 'Sapere aude.', english: 'Dare to be wise.', source: 'Horace, Epistles 1.2.40', note: 'Kant made it the motto of the Enlightenment in 1784: have the courage to use your own understanding.' },
+  { word: 'valeo, valere, valui', kind: 'verb, 2nd conjugation', meaning: 'to be strong, to be well', quote: 'Atque in perpetuum, frater, ave atque vale.', english: 'And forever, brother, hail and farewell.', source: 'Catullus 101', note: 'Catullus at his brother’s grave near Troy, having travelled across the sea to say the last words over him.' },
+  { word: 'imperium, imperii', kind: 'noun, neuter', meaning: 'command, power, empire', quote: 'Imperium sine fine dedi.', english: 'I have given them empire without end.', source: 'Virgil, Aeneid 1.279', note: 'Jupiter’s promise to Venus about her son Aeneas’s descendants, the Romans; imperium is also the title of the course’s last stage.' },
+  { word: 'morior, mori, mortuus sum', kind: 'verb, deponent', meaning: 'to die', quote: 'Ave, imperator, morituri te salutant.', english: 'Hail, emperor, those who are about to die salute you.', source: 'Suetonius, Life of Claudius 21', note: 'Shouted by men about to fight a mock sea battle on the Fucine Lake in AD 52; it is the only ancient record of the words, and they were not said by gladiators in the arena.' },
+  { word: 'festino, festinare, festinavi', kind: 'verb, 1st conjugation', meaning: 'to hurry', quote: 'Festina lente.', english: 'Make haste slowly.', source: 'Augustus, in Suetonius, Life of Augustus 25', note: 'Augustus’s favourite saying (Suetonius gives it in Greek); a Renaissance printer, Aldus Manutius, took it as his mark with a dolphin and an anchor.' },
+  { word: 'astrum, astri', kind: 'noun, neuter', meaning: 'a star', quote: 'Sic itur ad astra.', english: 'This is the way to the stars.', source: 'Virgil, Aeneid 9.641', note: 'Apollo praising Aeneas’s young son Ascanius after his first kill in battle; it is now the motto of air forces and schools.' },
+  { word: 'desidero, desiderare', kind: 'verb, 1st conjugation', meaning: 'to long for, to want', quote: 'Igitur qui desiderat pacem, praeparet bellum.', english: 'So let whoever wants peace prepare for war.', source: 'Vegetius, Epitome of Military Science 3, preface', note: 'Vegetius wrote in the late empire, urging a return to the old discipline; the line was later shortened to “si vis pacem, para bellum”.' },
+];
 
 });
 
