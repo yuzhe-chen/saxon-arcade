@@ -934,7 +934,7 @@ a:hover { color: var(--sea-deep); }
 
  
 .page__head h1, .verbcard h2, .entry__head h2, .mood__title, .stagecard h3, .panel__head h2, .finder h2,
-.voyage__title, .section__title {
+.section__title {
   font-family: var(--display); font-weight: 400; color: var(--sea); line-height: 1.1;
 }
 .page__head h1 { font-size: var(--t-title); text-transform: lowercase; margin: 0; }
@@ -1007,66 +1007,6 @@ table.conj tbody tr:hover td { background: var(--shore); }
 .error { color: var(--ink); }
 
  
-.page { padding-top: var(--sp-6); padding-bottom: var(--sp-7); }
-.port { background: color-mix(in srgb, var(--tint, var(--sea)) 12%, var(--bg)); }
-.port__inner {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6);
-  align-items: stretch; padding-top: var(--sp-6); padding-bottom: var(--sp-6);
-}
-.port .page__head { max-width: none; margin: 0; padding: 0; align-self: center; }
-.port .page__head p { margin-top: var(--sp-3); font-size: var(--t-body); color: var(--ink); max-width: 560px; }
-.port .page__head .backlink { margin-bottom: var(--sp-3); }
-.harbour { display: grid; gap: var(--sp-2); margin: 0; }
- 
-.harbour img { width: 100%; height: 240px; object-fit: cover; border-radius: var(--r); display: block; }
-.harbour__caption { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-3); font-size: var(--t-small); }
-.harbour__place { font-family: var(--display); font-size: var(--t-body); color: var(--ink); }
-.harbour__book { color: var(--dim); }
-.harbour__credit { margin-left: auto; color: var(--faint); }
-.harbour__credit:hover { color: var(--sea); }
-@media (max-width: 860px) {
-  .port__inner { grid-template-columns: 1fr; gap: var(--sp-5); padding-top: var(--sp-5); padding-bottom: var(--sp-5); }
-  .harbour img { height: auto; aspect-ratio: 16 / 9; }
-  .harbour__credit { margin-left: 0; }
-}
-
- 
-.voyage { padding: var(--sp-7) 0; border-top: 2px solid var(--line); background: var(--bg); }
-.voyage__title { margin: 0 0 var(--sp-5); font-size: var(--t-title); text-transform: lowercase; }
-.voyage__route {
-  position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--sp-4);
-  margin: 0; padding: 0; list-style: none; container-type: inline-size; align-items: start;
-}
- 
-.voyage__route::before {
-   
-  content: ''; position: absolute; left: 0; right: 0; top: calc((100cqw - 5 * var(--sp-4)) / 6 * 0.375 - 1px); height: 2px;
-  background: repeating-linear-gradient(90deg, var(--sea) 0 8px, transparent 8px 16px); opacity: 0.5;
-}
-.voyage__stop { position: relative; display: grid; gap: var(--sp-1); color: var(--ink); }
-.voyage__stop img {
-  width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); display: block;
-  border: 2px solid var(--bg); outline: 2px solid transparent;
-}
-.voyage__stop:hover img { outline-color: var(--sea); }
-.voyage__stop.is-here img { outline-color: var(--sea); }
-.voyage__place { margin-top: var(--sp-2); font-family: var(--display); font-size: var(--t-body); color: var(--ink); }
-.voyage__book { font-size: var(--t-small); color: var(--dim); }
-.voyage__stop:hover .voyage__place, .voyage__stop.is-here .voyage__place { color: var(--sea); }
-.voyage__page { font-size: var(--t-small); font-weight: 600; color: var(--sea); text-transform: lowercase; }
-@media (max-width: 860px) {
-  .voyage__route { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--sp-5); }
-  .voyage__route::before { display: none; }
-}
-
- 
-.finder { padding: 0; }
-.finder__form { display: flex; gap: var(--sp-2); max-width: 640px; }
-.finder__form input { flex: 1; min-height: 48px; padding: 0 var(--sp-4); font-size: var(--t-body); }
-.finder__form .btn { min-height: 48px; }
-.finder__hints { margin-top: var(--sp-3); gap: var(--sp-2); font-size: var(--t-small); color: var(--dim); }
-
- 
 .footer { border-top: 2px solid var(--line); padding: var(--sp-5) 0; }
 .footer__inner { gap: var(--sp-2) var(--sp-5); font-size: var(--t-small); color: var(--dim); }
 .footer__brand { font-family: var(--display); font-weight: 400; font-size: var(--t-body); color: var(--sea); text-transform: lowercase; }
@@ -1083,6 +1023,97 @@ table.conj tbody tr:hover td { background: var(--shore); }
 
  
 .verbcard, .grammar__use, .grammar__card, .stagecard { border: 2px solid var(--line); border-radius: var(--r-sm); }
+
+ 
+
+ 
+.page__head { margin: 0 0 var(--sp-5); max-width: none; padding: 0; }
+.page__head p { display: none; }
+
+ 
+.lookup__stage { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; }
+.lookup__pic { grid-column: 4 / -1; grid-row: 1; width: 100%; height: clamp(260px, 34vw, 380px); object-fit: cover; border-radius: var(--r); display: block; }
+.lookup__panel {
+  grid-column: 1 / 8; grid-row: 1; position: relative; margin-top: var(--sp-6);
+  padding: var(--sp-5); border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--bg);
+}
+.lookup { padding-bottom: var(--sp-7); }
+.lookup .finder__form { max-width: none; }
+@media (max-width: 760px) {
+  .lookup__stage { display: block; }
+  .lookup__pic { height: 220px; }
+  .lookup__panel { margin: calc(-1 * var(--sp-6)) var(--sp-3) 0; padding: var(--sp-4); }
+  .lookup .finder__form { flex-direction: column; }
+}
+
+ 
+.conj__pics { display: grid; grid-template-columns: 3fr 2fr; gap: var(--sp-4); align-items: start; margin: 0 0 var(--sp-6); }
+.conj__pic { width: 100%; height: 260px; object-fit: cover; border-radius: var(--r); display: block; }
+.conj__pics .conj__pic:last-child { margin-top: var(--sp-6); }
+@media (max-width: 760px) { .conj__pics { grid-template-columns: 1fr 1fr; } .conj__pic { height: 160px; } }
+
+ 
+.pics { padding: var(--sp-7) 0; background: color-mix(in srgb, var(--tint, var(--sea)) 10%, var(--bg)); }
+.pics__title { margin: 0 0 var(--sp-5); font-family: var(--display); font-weight: 400; font-size: var(--t-title); line-height: 1.1; color: var(--sea); text-transform: lowercase; }
+.pics__item img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: var(--r); }
+.pics__grid { display: grid; gap: var(--sp-4); }
+ 
+.pics--frieze .pics__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; height: 300px; border-radius: var(--r); overflow: hidden; }
+.pics--frieze .pics__item img { border-radius: 0; }
+ 
+.pics--columns .pics__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); height: 440px; }
+ 
+.pics--lintel .pics__grid { grid-template-columns: 1fr 1fr; grid-template-rows: 280px 220px; }
+.pics--lintel .pics__item--1 { grid-column: 1 / -1; }
+ 
+.pics--arch .pics__grid { grid-template-columns: 1fr 1.3fr 1fr; align-items: end; }
+.pics--arch .pics__item { height: 260px; }
+.pics--arch .pics__item--2 { height: 380px; }
+ 
+.pics--offset .pics__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; }
+.pics--offset .pics__item--1 { grid-column: 1 / 8; grid-row: 1; height: 340px; }
+.pics--offset .pics__item--2 { grid-column: 6 / -1; grid-row: 1; height: 300px; margin-top: var(--sp-7); position: relative; }
+.pics--offset .pics__item--2 img { outline: 4px solid color-mix(in srgb, var(--tint, var(--sea)) 10%, var(--bg)); }
+ 
+.pics--harbour .pics__grid { grid-template-columns: 2fr 1fr; height: 340px; }
+@media (max-width: 760px) {
+  .pics--frieze .pics__grid { grid-template-columns: 1fr 1fr; height: auto; grid-auto-rows: 160px; }
+  .pics--columns .pics__grid { grid-template-columns: 1fr 1fr; height: auto; grid-auto-rows: 240px; }
+  .pics--lintel .pics__grid { grid-template-rows: 200px 150px; }
+  .pics--arch .pics__item { height: 150px; } .pics--arch .pics__item--2 { height: 220px; }
+  .pics--offset .pics__item--1 { height: 220px; grid-column: 1 / 10; } .pics--offset .pics__item--2 { height: 190px; grid-column: 5 / -1; }
+  .pics--harbour .pics__grid { height: 220px; }
+}
+
+ 
+.declresults { margin-top: var(--sp-5); }
+
+ 
+.credits__part + .credits__part { margin-top: var(--sp-6); }
+.credits__title { margin: 0 0 var(--sp-3); font-family: var(--display); font-weight: 400; font-size: var(--t-body); color: var(--sea); text-transform: lowercase; }
+.credits__list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--sp-2); }
+.credits__list a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.credits__list a:hover { color: var(--sea); text-decoration-color: var(--sea); }
+.footer__link { color: var(--dim); font-weight: 600; margin-left: auto; }
+.footer__link:hover { color: var(--sea); }
+.footer__brand { margin-right: 0; }
+
+ 
+.dots span { animation: dots 1.2s infinite both; }
+.dots span:nth-child(2) { animation-delay: 0.2s; }
+.dots span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes dots { 0%, 80%, 100% { opacity: 0.15; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dots span { animation: none; } }
+
+ 
+.switch { text-transform: lowercase; color: var(--dim); font-weight: 600; font-size: var(--t-small); }
+ 
+.menu, .panel--dictionary, .suggest, .tabmenu__list { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+ 
+.pics__item { min-height: 0; min-width: 0; overflow: hidden; border-radius: var(--r); }
+.pics--frieze .pics__item { border-radius: 0; }
+.pics--frieze .pics__grid, .pics--columns .pics__grid, .pics--harbour .pics__grid { grid-template-rows: minmax(0, 1fr); }
+@media (max-width: 760px) { .pics--frieze .pics__grid, .pics--columns .pics__grid { grid-template-rows: none; } }
 
 </style>
 </head>
@@ -1103,6 +1134,7 @@ table.conj tbody tr:hover td { background: var(--shore); }
           <a href="/declinationes" data-link data-nav="declinationes">Declensions</a>
           <a href="/diccionario" data-link data-nav="diccionario">Dictionary</a>
           <a href="/grammatica" data-link data-nav="grammatica">Grammar</a>
+          <a href="/stadia" data-link data-nav="stadia">Stages</a>
         </nav>
         <div class="nav__end"></div>
       </div>
@@ -1114,6 +1146,7 @@ table.conj tbody tr:hover td { background: var(--shore); }
   <footer class="footer">
     <div class="shell footer__inner">
       <span class="footer__brand">canere</span>
+      <a class="footer__link" href="/creditos" data-link>credits</a>
       <p class="footer__legal">By YC</p>
     </div>
   </footer>
@@ -1325,29 +1358,35 @@ table.conj tbody tr:hover td { background: var(--shore); }
   function showWebAppPopup() {
     if (document.querySelector('.webapp-popup')) return;
     const text = WEB_APP_TEXT.en;
+    
+    
     const style = document.createElement('style');
     style.textContent = '.webapp-popup{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;'
-      + 'padding:16px;background:rgba(0,0,0,.5)}'
-      + '.webapp-popup__card{width:100%;max-width:440px;padding:28px 24px 24px;border:2px solid var(--line);border-bottom-width:4px;'
-      + 'border-radius:var(--radius);background:var(--panel, #fff);color:var(--text);font-family:var(--sans);text-align:center}'
-      + '.webapp-popup__card h2{margin:0 0 10px;font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:-.02em;'
-      + 'line-height:1.15;color:var(--red);overflow-wrap:anywhere}'
-      + '.webapp-popup__card p{margin:0 0 22px;font-size:16px;line-height:1.5;color:var(--text-dim)}'
-      + '.webapp-popup__actions{display:flex;flex-direction:column;gap:10px}'
-      + '.webapp-popup__actions .btn{width:100%;white-space:normal;text-align:center;text-decoration:none}';
+      + 'padding:16px;background:color-mix(in srgb,var(--ink) 40%,transparent)}'
+      + '.webapp-popup__card{position:relative;width:100%;max-width:440px;padding:32px;border:2px solid var(--line);'
+      + 'border-radius:var(--r-sm);background:var(--bg);color:var(--ink);font-family:var(--sans);outline:none}'
+      + '.webapp-popup__card h2{margin:0 0 12px;padding-right:40px;font-family:var(--display);font-weight:400;font-size:var(--t-title);'
+      + 'line-height:1.1;color:var(--sea);text-transform:lowercase;overflow-wrap:anywhere}'
+      + '.webapp-popup__card p{margin:0 0 24px;font-size:var(--t-body);line-height:1.5;color:var(--dim)}'
+      + '.webapp-popup__x{position:absolute;top:28px;right:28px;width:24px;height:24px;padding:0;border:0;background:none;color:var(--faint);cursor:pointer}'
+      + '.webapp-popup__x:hover{color:var(--sea)}.webapp-popup__x svg{display:block}'
+      + '.webapp-popup__actions{display:flex;flex-wrap:wrap;gap:12px}'
+      + '.webapp-popup__actions .btn{text-decoration:none}';
     const popup = document.createElement('div');
     popup.className = 'webapp-popup';
-    popup.innerHTML = '<div class="webapp-popup__card" role="dialog" aria-modal="true" aria-labelledby="webapp-popup-title">'
+    popup.innerHTML = '<div class="webapp-popup__card" role="dialog" aria-modal="true" aria-labelledby="webapp-popup-title" tabindex="-1">'
+      + '<button type="button" class="webapp-popup__x" aria-label="Close"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'
       + '<h2 id="webapp-popup-title"></h2><p></p><div class="webapp-popup__actions">'
-      + '<a class="btn btn--primary btn--lg" target="_top" rel="noopener"></a>'
-      + '<button type="button" class="btn btn--lg"></button></div></div>';
+      + '<a class="btn btn--primary" target="_top" rel="noopener"></a>'
+      + '<button type="button" class="btn webapp-popup__stay"></button></div></div>';
     popup.querySelector('h2').textContent = text.title;
     popup.querySelector('p').textContent = text.body;
     const go = popup.querySelector('a');
     go.href = WEB_APP;
     go.textContent = text.go;
-    const stay = popup.querySelector('button');
+    const stay = popup.querySelector('.webapp-popup__stay');
     stay.textContent = text.stay;
+    popup.querySelector('.webapp-popup__x').addEventListener('click', () => close());
 
     function close() {
       try { sessionStorage.setItem(WEB_APP_SEEN, '1'); } catch {   }
@@ -1371,7 +1410,7 @@ table.conj tbody tr:hover td { background: var(--shore); }
     document.addEventListener('keydown', onKey, true);
     document.head.appendChild(style);
     document.body.appendChild(popup);
-    go.focus();
+    popup.querySelector('.webapp-popup__card').focus({ preventScroll: true });
   }
 
   if (/(^|\.)googleusercontent\.com$/.test(window.location.hostname) && !seenWebAppPopup()) {
@@ -1406,10 +1445,10 @@ const __import3 = __require("public/js/views/dictionary.js"); const { renderDict
 const __import4 = __require("public/js/views/declensions.js"); const { renderDeclensions } = __import4;
 const __import5 = __require("public/js/views/grammar.js"); const { renderGrammar, renderGrammarTopic } = __import5;
 const __import6 = __require("public/js/views/stages.js"); const { renderStages } = __import6;
-const __import7 = __require("public/js/lib/dom.js"); const { clear } = __import7;
-const __import8 = __require("public/js/lib/menu.js"); const { mountMenu } = __import8;
-const __import9 = __require("public/js/lib/voyage.js"); const { harbour, tint, voyage } = __import9;
-const __import10 = __require("public/js/lib/dom.js"); const { el } = __import10;
+const __import7 = __require("public/js/views/credits.js"); const { renderCredits } = __import7;
+const __import8 = __require("public/js/lib/dom.js"); const { clear } = __import8;
+const __import9 = __require("public/js/lib/menu.js"); const { mountMenu } = __import9;
+const __import10 = __require("public/js/lib/gallery.js"); const { sections } = __import10;
 
 const ROUTES = [
   { path: '/', nav: 'home', render: renderHome },
@@ -1417,6 +1456,7 @@ const ROUTES = [
   { path: '/declinationes', nav: 'declinationes', render: renderDeclensions },
   { path: '/diccionario', nav: 'diccionario', render: renderDictionary },
   { path: '/stadia', nav: 'stadia', render: renderStages },
+  { path: '/creditos', nav: 'creditos', render: renderCredits },
   { path: '/grammatica', nav: 'grammatica', render: renderGrammar },
   { path: '/grammatica/adiectiva', nav: 'grammatica', render: (main) => renderGrammarTopic(main, 'adiectiva') },
   { path: '/grammatica/participia', nav: 'grammatica', render: (main) => renderGrammarTopic(main, 'participia') },
@@ -1451,17 +1491,9 @@ function markActive(nav) {
   }
 }
 
-
-
+ 
 function dress(root, nav) {
-  const head = root.querySelector('.page__head');
-  if (head) {
-    const band = el('section', { class: 'port' }, el('div', { class: 'shell port__inner' }, head, harbour(nav)));
-    root.prepend(tint(band, nav));
-    
-    for (const page of root.querySelectorAll('.page')) if (!page.children.length) page.remove();
-  }
-  root.append(voyage(nav));
+  root.append(...sections(nav));
 }
 
 
@@ -1554,16 +1586,17 @@ __define("public/js/views/home.js", function (exports) {
   Object.defineProperty(exports, "renderHome", { enumerable: true, get: () => renderHome });
 const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
 const __import2 = __require("public/js/lib/i18n.js"); const { t } = __import2;
+const __import3 = __require("public/js/lib/gallery.js"); const { behind } = __import3;
+const __import4 = __require("public/js/lib/memory.js"); const { remember, recall } = __import4;
 
 
 
 function renderHome(main) {
-  const finder = buildFinder();
-  main.append(el('div', { class: 'page shell' },
-    el('div', { class: 'page__head' },
-      el('h1', {}, t('finder.title')),
-      el('p', {}, t('finder.lead')),
-      finder)));
+  main.append(el('section', { class: 'page shell lookup' },
+    el('div', { class: 'page__head' }, el('h1', {}, t('finder.title'))),
+    el('div', { class: 'lookup__stage' },
+      behind('lookup__pic'),
+      el('div', { class: 'lookup__panel' }, buildFinder()))));
 }
 
  
@@ -1580,7 +1613,7 @@ function buildFinder() {
   const input = el('input', {
     type: 'search',
     name: 'q',
-    placeholder: t('finder.samples').split(',')[0],
+    placeholder: t('finder.label'),
     autocomplete: 'off',
     spellcheck: false,
     'aria-label': t('finder.label'),
@@ -1592,15 +1625,11 @@ function buildFinder() {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (input.value.trim()) remember('lookup', input.value.trim());
     openDictionary(input.value);
   });
 
-  return el('div', { class: 'finder', id: 'buscador' },
-    form,
-    el('div', { class: 'finder__hints' },
-      el('span', {}, t('finder.tryWith')),
-      ...t('finder.samples').split(',').map((word) =>
-        el('button', { type: 'button', onclick: () => openDictionary(word) }, word))));
+  return el('div', { class: 'finder', id: 'buscador' }, form);
 }
 
 });
@@ -1612,6 +1641,7 @@ __define("public/js/lib/dom.js", function (exports) {
   Object.defineProperty(exports, "clear", { enumerable: true, get: () => clear });
   Object.defineProperty(exports, "icon", { enumerable: true, get: () => icon });
   Object.defineProperty(exports, "ICONS", { enumerable: true, get: () => ICONS });
+  Object.defineProperty(exports, "working", { enumerable: true, get: () => working });
   Object.defineProperty(exports, "debounce", { enumerable: true, get: () => debounce });
   Object.defineProperty(exports, "fold", { enumerable: true, get: () => fold });
   Object.defineProperty(exports, "postJson", { enumerable: true, get: () => postJson });
@@ -1652,7 +1682,7 @@ const SVG_NS = 'http://www.w3.org/2000/svg';
 
 
 
-function icon(shape, { size = 18, fill = false, width = 2.2 } = {}) {
+function icon(shape, { size = 18, fill = false, width = 2 } = {}) {
   const svg = document.createElementNS(SVG_NS, 'svg');
   svg.setAttribute('viewBox', '0 0 24 24');
   svg.setAttribute('width', size);
@@ -1702,7 +1732,7 @@ const ICONS = {
   
   
   flag: [
-    { d: 'M6 3.4v17.2', width: 2.2 },
+    { d: 'M6 3.4v17.2', width: 2 },
     { d: 'M7.6 4.2h11.2l-2.6 4 2.6 4H7.6z', fill: true },
   ],
 
@@ -1715,22 +1745,29 @@ const ICONS = {
   
   
   lock: [
-    { d: 'M8.4 10.2V7.6a3.6 3.6 0 0 1 7.2 0v2.6', width: 2.2 },
+    { d: 'M8.4 10.2V7.6a3.6 3.6 0 0 1 7.2 0v2.6', width: 2 },
     { d: 'M4.6 10.2h14.8v10.6H4.6zM12 13.6a1.5 1.5 0 0 0-.9 2.7v1.6h1.8v-1.6a1.5 1.5 0 0 0-.9-2.7z', fill: true },
   ],
   unlock: [
-    { d: 'M8.4 10.2V7.6a3.6 3.6 0 0 1 6.9-1.4', width: 2.2 },
+    { d: 'M8.4 10.2V7.6a3.6 3.6 0 0 1 6.9-1.4', width: 2 },
     { d: 'M4.6 10.2h14.8v10.6H4.6zM12 13.6a1.5 1.5 0 0 0-.9 2.7v1.6h1.8v-1.6a1.5 1.5 0 0 0-.9-2.7z', fill: true },
   ],
 
   
   sun: [
     { d: 'M12 7.6a4.4 4.4 0 1 0 0 8.8 4.4 4.4 0 0 0 0-8.8z', fill: true },
-    { d: SUN_RAYS, width: 2.2 },
+    { d: SUN_RAYS, width: 2 },
   ],
   
   moon: [{ d: 'M20.5 14.6A8.9 8.9 0 0 1 9.4 3.5a8.9 8.9 0 1 0 11.1 11.1z', fill: true }],
 };
+
+ 
+function working(text = '') {
+  const words = String(text).replace(/(?:…|\.\.\.)\s*$/, '');
+  const dots = el('span', { class: 'dots', 'aria-hidden': 'true' }, el('span', {}, '.'), el('span', {}, '.'), el('span', {}, '.'));
+  return words ? [words, dots] : [dots];
+}
 
 function debounce(fn, wait) {
   let timer;
@@ -1891,7 +1928,7 @@ const LATIN = {
     ),
     button: latine('Quaerere', 'Search'),
     tryWith: latine('Proba', 'Try'),
-    label: latine('Quaerere verbum in lexico', 'Search for a word in the dictionary'),
+    label: latine('Quaerere verbum in lexico', 'Type a Latin word, in any form'),
     samples: latine('canem,puellae,rexit,urbium,amavissent', 'canem,puellae,rexit,urbium,amavissent'),
   },
 
@@ -1921,7 +1958,7 @@ const LATIN = {
 
   conjugator: {
     eyebrow: latine('Coniugatio', 'Conjugation'),
-    title: latine('Coniugationes Latinae', 'Latin conjugations'),
+    title: latine('Coniugationes', 'Conjugations'),
     lead: latine(
       'Elige coniugationem, aut scribe verbum cum partibus principalibus. Sine eis verbum coniugari non potest.',
       'Pick a conjugation, or type a verb with its principal parts. A Latin verb cannot be conjugated without them.',
@@ -1958,7 +1995,7 @@ const LATIN = {
 
   declension: {
     eyebrow: latine('Declinatio', 'Declension'),
-    title: latine('Declinationes Latinae', 'Latin declensions'),
+    title: latine('Declinationes', 'Declensions'),
     lead: latine(
       'Scribe nomen cum genetivo, ut “rex, regis”, aut adiectivum cum omnibus formis. Genetivus declinationem et stirpem dat.',
       'Type a noun with its genitive, like “rex, regis”, or an adjective with all its forms. The genitive is what gives the declension and the stem.',
@@ -2054,7 +2091,7 @@ const LATIN = {
       'Proba canem, puellae, rexit, urbium: quamlibet formam, non solum verbum principale.',
       'Try canem, puellae, rexit, urbium. Any form works, not just the dictionary form.',
     ),
-    looking: latine('Lexicon consulens…', 'Looking it up…'),
+    looking: latine('lexicon consulens', 'looking it up'),
     noResults: latine('Nihil inventum', 'No results'),
     didYouMean: latine('Fortasse?', 'Did you mean?'),
     seeOnRae: latine('videre plenum lemma ↗', 'view the full entry'),
@@ -2073,14 +2110,514 @@ const STRINGS = LATIN;
 
 });
 
+__define("public/js/lib/gallery.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "photoUrl", { enumerable: true, get: () => photoUrl });
+  Object.defineProperty(exports, "picture", { enumerable: true, get: () => picture });
+  Object.defineProperty(exports, "tint", { enumerable: true, get: () => tint });
+  Object.defineProperty(exports, "behind", { enumerable: true, get: () => behind });
+  Object.defineProperty(exports, "inline", { enumerable: true, get: () => inline });
+  Object.defineProperty(exports, "sections", { enumerable: true, get: () => sections });
+  Object.defineProperty(exports, "credits", { enumerable: true, get: () => credits });
+const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
+const __import2 = __require("public/js/data/photos.js"); const { PHOTOS, PLAN } = __import2;
+
+
+
+const CDN = 'https:' + '/' + '/cdn.jsdelivr.net/gh/interpres-latin/interpres-latin.github.io@main/public/' + 'assets/photos/';
+const OWN = '/' + 'assets/photos/';
+const OWN_FILES = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/;
+
+const find = (name) => PHOTOS.find((photo) => photo.name === name) || null;
+
+function photoUrl(name, small = false) {
+  return (OWN_FILES.test(window.location.hostname) ? OWN : CDN) + `${name}${small ? '-600' : ''}.webp`;
+}
+
+ 
+function picture(name, { className = '', sizes = '(max-width: 760px) 100vw, 50vw', eager = false } = {}) {
+  const photo = find(name);
+  if (!photo) return null;
+  return el('img', {
+    class: className,
+    src: photoUrl(name, true),
+    srcset: `${photoUrl(name, true)} 600w, ${photoUrl(name)} 1200w`,
+    sizes,
+    alt: photo.caption,
+    width: photo.width,
+    height: photo.height,
+    loading: eager ? 'eager' : 'lazy',
+    decoding: 'async',
+  });
+}
+
+ 
+function tint(node, names) {
+  const colors = names.map((name) => find(name)?.color).filter(Boolean);
+  if (!colors.length) return node;
+  const mean = [0, 1, 2].map((i) => Math.round(colors.reduce((sum, c) => sum + c[i], 0) / colors.length));
+  node.style.setProperty('--tint', `rgb(${mean.join(' ')})`);
+  return node;
+}
+
+ 
+function behind(className) {
+  return picture(PLAN.behind, { className, sizes: '(max-width: 760px) 100vw, 66vw', eager: true });
+}
+
+ 
+function inline(page, className) {
+  return (PLAN.inline[page] || []).map((name) => picture(name, { className }));
+}
+
+ 
+function sections(page) {
+  return (PLAN.pages[page] || []).map((section) => tint(el('section', { class: `pics pics--${section.layout}`, 'aria-label': section.title },
+    el('div', { class: 'shell' },
+      el('h2', { class: 'pics__title', lang: 'la' }, section.title),
+      el('div', { class: 'pics__grid' },
+        ...section.photos.map((name, i) => el('div', { class: `pics__item pics__item--${i + 1}` },
+          picture(name, { sizes: section.layout === 'columns' ? '(max-width: 760px) 50vw, 25vw' : '(max-width: 760px) 100vw, 50vw' })))))),
+  section.photos));
+}
+
+ 
+const credits = () => PHOTOS;
+
+});
+
+__define("public/js/data/photos.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "PHOTOS", { enumerable: true, get: () => PHOTOS });
+  Object.defineProperty(exports, "PLAN", { enumerable: true, get: () => PLAN });
+
+
+const PHOTOS = [
+ {
+  "name": "troia",
+  "caption": "The walls of Troy at Hisarlik",
+  "author": "Jorge Láscar from Australia",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Legendary_walls_of_Troy_(8708672267).jpg",
+  "width": 1200,
+  "height": 797,
+  "color": [
+   144,
+   159,
+   178
+  ]
+ },
+ {
+  "name": "fretum",
+  "caption": "The Strait of Messina between Sicily and Italy",
+  "author": "Edd48",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Strait_of_Messina_from_Dinnammare.jpg",
+  "width": 1200,
+  "height": 900,
+  "color": [
+   103,
+   148,
+   196
+  ]
+ },
+ {
+  "name": "carthago",
+  "caption": "The Antonine Baths of Carthage by the sea",
+  "author": "Institute for the Study of the Ancient World",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Antonine_Baths_at_Carthage.jpg",
+  "width": 1200,
+  "height": 900,
+  "color": [
+   133,
+   149,
+   159
+  ]
+ },
+ {
+  "name": "sicilia",
+  "caption": "A beach on the Sicilian coast at Selinunte",
+  "author": "Dedda71",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Selinunte_spiaggia.jpg",
+  "width": 1200,
+  "height": 900,
+  "color": [
+   149,
+   164,
+   192
+  ]
+ },
+ {
+  "name": "cumae",
+  "caption": "The cave of the Sibyl at Cumae",
+  "author": "AlexanderVanLoon",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Cumae_Cave_of_the_Sibyl_AvL.JPG",
+  "width": 1200,
+  "height": 795,
+  "color": [
+   128,
+   126,
+   113
+  ]
+ },
+ {
+  "name": "tiberis",
+  "caption": "The Tiber and the Ponte Sant’Angelo in Rome at dusk",
+  "author": "Jebulon",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Sant%27Angelo_bridge,_dusk,_Rome,_Italy.jpg",
+  "width": 1200,
+  "height": 604,
+  "color": [
+   79,
+   90,
+   94
+  ]
+ },
+ {
+  "name": "colosseum",
+  "caption": "The Colosseum and the Roman Forum, Rome",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colosseum_of_Rome_and_Roman_forum.jpg",
+  "width": 1200,
+  "height": 710,
+  "color": [
+   84,
+   96,
+   103
+  ]
+ },
+ {
+  "name": "pantheon",
+  "caption": "The Pantheon, Rome",
+  "author": "Julian Lupyan",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Fa%C3%A7ade_of_the_Pantheon,_Rome,_Italy.jpg",
+  "width": 1200,
+  "height": 823,
+  "color": [
+   150,
+   147,
+   148
+  ]
+ },
+ {
+  "name": "forum",
+  "caption": "The Roman Forum, Rome",
+  "author": "Nicholas Hartmann",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Roman_Forum_looking_East_panorama.jpg",
+  "width": 1200,
+  "height": 676,
+  "color": [
+   96,
+   111,
+   126
+  ]
+ },
+ {
+  "name": "appia",
+  "caption": "The Via Appia outside Rome",
+  "author": "Livioandronico2013",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Appian_Way.jpg",
+  "width": 1200,
+  "height": 798,
+  "color": [
+   119,
+   124,
+   109
+  ]
+ },
+ {
+  "name": "faun",
+  "caption": "The colonnade of the House of the Faun, Pompeii",
+  "author": "Jebulon",
+  "licence": "CC0",
+  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colonnade_house_faun_Pompeii.jpg",
+  "width": 1200,
+  "height": 1857,
+  "color": [
+   144,
+   134,
+   122
+  ]
+ },
+ {
+  "name": "fountain",
+  "caption": "A street fountain, Pompeii",
+  "author": "Bernard Gagnon",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Fountain_in_Pompeii_01.jpg",
+  "width": 1200,
+  "height": 1612,
+  "color": [
+   167,
+   152,
+   132
+  ]
+ },
+ {
+  "name": "abbondanza",
+  "caption": "The Via dell’Abbondanza, Pompeii",
+  "author": "Rabax63",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Via_dell%27Abbondanza_(Pompeii).jpg",
+  "width": 1200,
+  "height": 800,
+  "color": [
+   63,
+   75,
+   78
+  ]
+ },
+ {
+  "name": "vesuvius",
+  "caption": "The Forum of Pompeii and Vesuvius",
+  "author": "Commonists",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Forum_(Pompeii)_and_the_Vesuvio.jpg",
+  "width": 1200,
+  "height": 793,
+  "color": [
+   144,
+   156,
+   183
+  ]
+ },
+ {
+  "name": "ostia",
+  "caption": "The theatre at Ostia",
+  "author": "Rabax63",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Theater_(Ostia_Antica).jpg",
+  "width": 1200,
+  "height": 800,
+  "color": [
+   103,
+   111,
+   113
+  ]
+ },
+ {
+  "name": "ship",
+  "caption": "A mosaic of a Roman ship and the lighthouse of Alexandria",
+  "author": "Chappsnet",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Wall_mosaic_with_a_Roman_ship,_depicting_the_port_and_the_great_Pharos_(lighthouse)_of_Alexandria.jpg",
+  "width": 1080,
+  "height": 1187,
+  "color": [
+   98,
+   89,
+   90
+  ]
+ },
+ {
+  "name": "pontdugard",
+  "caption": "The Pont du Gard",
+  "author": "Krzysztof Golik",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pont_du_Gard_(30).jpg",
+  "width": 1200,
+  "height": 729,
+  "color": [
+   128,
+   124,
+   113
+  ]
+ },
+ {
+  "name": "maison",
+  "caption": "The Maison Carrée, Nîmes",
+  "author": "Krzysztof Golik",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Maison_Carree_in_Nimes_(16).jpg",
+  "width": 1200,
+  "height": 843,
+  "color": [
+   103,
+   96,
+   99
+  ]
+ },
+ {
+  "name": "paestum",
+  "caption": "The second temple of Hera, Paestum",
+  "author": "Norbert Nagel",
+  "licence": "CC BY-SA 3.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Hera_temple_II_-_Paestum_-_Poseidonia_-_July_13th_2013_-_04.jpg",
+  "width": 1200,
+  "height": 736,
+  "color": [
+   161,
+   163,
+   156
+  ]
+ },
+ {
+  "name": "bath",
+  "caption": "The Roman Baths, Bath",
+  "author": "Diliff",
+  "licence": "CC BY 2.5",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.5",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Roman_Baths_in_Bath_Spa,_England_-_July_2006.jpg",
+  "width": 1200,
+  "height": 1044,
+  "color": [
+   136,
+   133,
+   120
+  ]
+ },
+ {
+  "name": "hadrian",
+  "caption": "Hadrian’s Wall at Housesteads",
+  "author": "Benjamin Smith",
+  "licence": "CC BY-SA 4.0",
+  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0",
+  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Hadrian%27s_Wall_on_Housesteads_Crags_-_06.jpg",
+  "width": 1200,
+  "height": 801,
+  "color": [
+   150,
+   145,
+   77
+  ]
+ }
+];
+
+const PLAN = {
+ "behind": "forum",
+ "inline": {
+  "conjugacion": [
+   "ostia",
+   "ship"
+  ]
+ },
+ "pages": {
+  "home": [
+   {
+    "title": "roma",
+    "layout": "frieze",
+    "photos": [
+     "colosseum",
+     "pantheon",
+     "appia",
+     "tiberis"
+    ]
+   }
+  ],
+  "conjugacion": [
+   {
+    "title": "pompeii",
+    "layout": "columns",
+    "photos": [
+     "faun",
+     "fountain",
+     "abbondanza",
+     "vesuvius"
+    ]
+   }
+  ],
+  "declinationes": [
+   {
+    "title": "provinciae",
+    "layout": "lintel",
+    "photos": [
+     "pontdugard",
+     "maison",
+     "paestum"
+    ]
+   }
+  ],
+  "diccionario": [
+   {
+    "title": "mare nostrum",
+    "layout": "arch",
+    "photos": [
+     "carthago",
+     "fretum",
+     "sicilia"
+    ]
+   }
+  ],
+  "grammatica": [
+   {
+    "title": "aeneas",
+    "layout": "offset",
+    "photos": [
+     "troia",
+     "cumae"
+    ]
+   }
+  ],
+  "stadia": [
+   {
+    "title": "britannia",
+    "layout": "harbour",
+    "photos": [
+     "bath",
+     "hadrian"
+    ]
+   }
+  ]
+ }
+};
+
+});
+
+__define("public/js/lib/memory.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "remember", { enumerable: true, get: () => remember });
+  Object.defineProperty(exports, "recall", { enumerable: true, get: () => recall });
+
+
+const key = (name) => `canere:memory:${name}`;
+
+function remember(name, value) {
+  try { sessionStorage.setItem(key(name), JSON.stringify(value)); } catch {   }
+}
+
+function recall(name) {
+  try { return JSON.parse(sessionStorage.getItem(key(name))); } catch { return null; }
+}
+
+});
+
 __define("public/js/views/conjugator.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "ENGINES", { enumerable: true, get: () => ENGINES });
   Object.defineProperty(exports, "renderConjugator", { enumerable: true, get: () => renderConjugator });
 const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, fold } = __import1;
-const __import2 = __require("public/js/lib/conjugator-la.js"); const latin = __import2;
-const __import3 = __require("public/js/data/verbs-la.js"); const latinVerbs = __import3;
-const __import4 = __require("public/js/lib/i18n.js"); const { lang, t } = __import4;
+const __import2 = __require("public/js/lib/memory.js"); const { remember, recall } = __import2;
+const __import3 = __require("public/js/lib/gallery.js"); const { inline } = __import3;
+const __import4 = __require("public/js/lib/conjugator-la.js"); const latin = __import4;
+const __import5 = __require("public/js/data/verbs-la.js"); const latinVerbs = __import5;
+const __import6 = __require("public/js/lib/i18n.js"); const { lang, t } = __import6;
 
 
 
@@ -2169,7 +2706,8 @@ function renderConjugator(main) {
     const button = el('button', {
       type: 'button',
       role: 'tab',
-      onclick: () => { searchInput.value = ''; clear(suggestions); show(value, mode); },
+      
+      onclick: () => { clear(suggestions); show(value, mode); },
     }, t('conjugator.tab', { ending: mode }));
     tabs.appendChild(button);
     return [mode, button];
@@ -2183,8 +2721,7 @@ function renderConjugator(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', {}, t('conjugator.title')),
-      el('p', {}, t('conjugator.lead'))),
+      el('h1', {}, t('conjugator.title'))),
     el('div', { class: 'toolbar' },
       tabs,
       el('div', { class: 'search' },
@@ -2214,7 +2751,7 @@ function renderConjugator(main) {
       suggestions.appendChild(el('button', {
         type: 'button',
         role: 'option',
-        onclick: () => { searchInput.value = verb; clear(suggestions); show(verb); },
+        onclick: () => { searchInput.value = verb; clear(suggestions); typed(verb); },
       }, el('span', {}, verb), el('em', {}, gloss)));
     }
   }
@@ -2243,7 +2780,7 @@ function renderConjugator(main) {
       event.preventDefault();
       onType.cancel();
       if (activeSuggestion >= 0 && options[activeSuggestion]) options[activeSuggestion].click();
-      else if (searchInput.value.trim()) { clear(suggestions); show(searchInput.value.trim()); }
+      else if (searchInput.value.trim()) { clear(suggestions); typed(searchInput.value.trim()); }
     } else if (event.key === 'Escape') {
       clear(suggestions);
     }
@@ -2256,8 +2793,21 @@ function renderConjugator(main) {
 
   
 
+   
+  function typed(verb) { remember('conjugate', verb); show(verb); }
+
+  
+
+  function withParts(raw) {
+    const text = String(raw).trim();
+    if (text.includes(',')) return text;
+    const needle = fold(text);
+    const hit = COMMON_VERBS.find(([parts]) => String(parts).split(',').slice(0, 2).some((part) => fold(part.trim()) === needle));
+    return hit ? hit[0] : text;
+  }
+
   async function show(rawVerb, mode = null) {
-    const result = conjugate(rawVerb);
+    const result = conjugate(withParts(rawVerb));
     if (!result.ok) {
       clear(results);
       results.appendChild(el('div', { class: 'empty' },
@@ -2286,13 +2836,16 @@ function renderConjugator(main) {
 
   function paint(result) {
     clear(results);
-    results.append(
-      verbCard(result, glosses),
-      tables(result, state.highlight, { irregularCells, PERSONS, PERSON_LABELS }),
-    );
+    const paradigm = tables(result, state.highlight, { irregularCells, PERSONS, PERSON_LABELS });
+    
+    const firstMood = paradigm.querySelector('.mood');
+    const pics = inline('conjugacion', 'conj__pic');
+    if (firstMood && pics.length) firstMood.after(el('div', { class: 'conj__pics' }, ...pics));
+    results.append(verbCard(result, glosses), paradigm);
   }
 
-  const requested = new URLSearchParams(window.location.search).get('v');
+  
+  const requested = new URLSearchParams(window.location.search).get('v') || recall('conjugate');
   if (requested) {
     searchInput.value = requested;
     show(requested);
@@ -2315,9 +2868,7 @@ function verbCard(result, glosses) {
 
   tags.push(el('span', { class: 'chip' }, t('conjugator.verbClass', { ending: result.class })));
   
-  if (result.principalParts) {
-    tags.push(el('span', { class: 'chip chip--es' }, result.principalParts));
-  }
+  
   if (result.deponent) tags.push(el('span', { class: 'chip chip--warn' }, t('conjugator.pronominal')));
   if (result.flags.irregular) tags.push(el('span', { class: 'chip chip--warn' }, t('conjugator.irregular')));
   if (result.flags.stemChange) {
@@ -3080,9 +3631,11 @@ const COMMON_VERBS = [
 __define("public/js/views/dictionary.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderDictionary", { enumerable: true, get: () => renderDictionary });
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, getJson } = __import1;
-const __import2 = __require("public/js/data/stages-la.js"); const { findStage } = __import2;
-const __import3 = __require("public/js/lib/i18n.js"); const { lang, t } = __import3;
+const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, getJson, working } = __import1;
+const __import2 = __require("public/js/lib/memory.js"); const { remember, recall } = __import2;
+const __import3 = __require("public/js/lib/gallery.js"); const { inline } = __import3;
+const __import4 = __require("public/js/data/stages-la.js"); const { findStage } = __import4;
+const __import5 = __require("public/js/lib/i18n.js"); const { lang, t } = __import5;
 
 
 
@@ -3148,14 +3701,12 @@ function renderDictionary(main) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    
+    if (input.value.trim()) remember('lookup', input.value.trim());
     search(input.value);
   });
 
   const dictionaryPanel = el('section', { class: 'panel panel--dictionary', id: 'lexicon' },
-    el('div', { class: 'panel__head' },
-      el('div', {},
-        el('h2', {}, t('finder.title')),
-        el('p', {}, t('dictionary.lead')))),
     form,
     results);
 
@@ -3168,25 +3719,20 @@ function renderDictionary(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', {}, t('dictionary.title')),
-      el('p', {}, t('dictionary.pageLead'))),
+      el('h1', {}, t('dictionary.title'))),
     stagePanel
       ? el('div', { class: 'columns columns--stacked' }, stagePanel, dictionaryPanel)
-      : el('div', { class: 'columns columns--single' }, dictionaryPanel),
-    el('p', { class: 'footnote' },
-      'Definitions from ',
-      el('a', { href: 'https://mk270.github.io/whitakers-words/', target: '_blank', rel: 'noopener' }, 'Whitaker’s Words'),
-      ' (public domain), looked up through the Alpheios morphology service.')));
+      : el('div', { class: 'columns columns--single' }, dictionaryPanel, ...inline('diccionario', 'dict__pic'))));
 
   async function search(rawWord) {
     const word = String(rawWord || '').trim();
     if (!word) return;
-    input.value = word;
     setQuery('q', word);
 
     const ticket = (state.request += 1);
     clear(results);
-    results.appendChild(el('div', { class: 'empty' }, el('p', {}, el('span', { class: 'spinner' }), ` ${t('dictionary.looking')}`)));
+    
+    results.appendChild(el('div', { class: 'empty' }, el('p', {}, ...working(t('dictionary.looking')))));
 
     try {
       const data = await getJson(`/api/dictionary?word=${encodeURIComponent(word)}&lang=${lang()}`);
@@ -3200,8 +3746,9 @@ function renderDictionary(main) {
     }
   }
 
-  const initial = params.get('q');
-  if (initial) search(initial);
+  
+  const initial = params.get('q') || (stagePanel ? '' : recall('lookup'));
+  if (initial) { if (!params.get('q') || initial === recall('lookup')) input.value = initial; search(initial); }
   else {
     results.appendChild(el('div', { class: 'empty' },
       el('h3', {}, t('dictionary.emptyTitle')),
@@ -3294,11 +3841,7 @@ function renderEntry(data, search) {
 
   
 
-  if (data.credit) {
-    wrap.appendChild(el('p', { class: 'usage__credit' },
-      el('a', { href: data.credit.url, target: '_blank', rel: 'noopener' }, data.credit.name),
-      `, ${data.credit.licence}`));
-  }
+  
 
   
   
@@ -3315,10 +3858,8 @@ function renderEntry(data, search) {
       el('h3', { class: 'mood__title' }, t('dictionary.inUse')),
       ...data.usage.sentences.map((sentence) => el('div', { class: 'usage__item' },
         el('p', {}, sentence.text),
-        sentence.en ? el('p', {}, sentence.en) : null)),
-      el('p', { class: 'usage__credit' },
-        el('a', { href: data.usage.credit.url, target: '_blank', rel: 'noopener' }, data.usage.credit.name),
-        `, ${data.usage.credit.licence}`)));
+        sentence.en ? el('p', {}, sentence.en) : null))));
+    
   }
 
   let senseIndex = 0;
@@ -4228,9 +4769,10 @@ __define("public/js/views/declensions.js", function (exports) {
 
 
 const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, getJson } = __import1;
-const __import2 = __require("public/js/lib/decliner-la.js"); const { CASE_ORDER, declineAdjective, declineNoun, parseParts } = __import2;
-const __import3 = __require("public/js/lib/latin-lookup.js"); const { resolveLatinWord } = __import3;
-const __import4 = __require("public/js/lib/i18n.js"); const { lang, t } = __import4;
+const __import2 = __require("public/js/lib/memory.js"); const { remember, recall } = __import2;
+const __import3 = __require("public/js/lib/decliner-la.js"); const { CASE_ORDER, declineAdjective, declineNoun, parseParts } = __import3;
+const __import4 = __require("public/js/lib/latin-lookup.js"); const { resolveLatinWord } = __import4;
+const __import5 = __require("public/js/lib/i18n.js"); const { lang, t } = __import5;
 
 
 
@@ -4310,6 +4852,7 @@ function renderDeclensions(main) {
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
+    if (input.value.trim()) remember('decline', input.value.trim());
     show(input.value);
   });
 
@@ -4333,11 +4876,11 @@ function renderDeclensions(main) {
           return;
         }
         closeMenus();
-        input.value = model.parts;
+        
         show(model.parts, model.gender);
       },
     }, label, model.variants
-      ? el('span', { class: 'tabmenu__caret' }, icon(ICONS.caret, { size: 12, width: 2.6 }))
+      ? el('span', { class: 'tabmenu__caret' }, icon(ICONS.caret, { size: 12 }))
       : null);
 
     holder.appendChild(button);
@@ -4360,7 +4903,6 @@ function renderDeclensions(main) {
         role: 'menuitem',
         onclick: () => {
           closeMenus();
-          input.value = variant.parts;
           show(variant.parts, variant.gender);
         },
       }, t(variant.label),
@@ -4376,14 +4918,9 @@ function renderDeclensions(main) {
 
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', {}, t('declension.title')),
-      el('p', {}, t('declension.lead'))),
+      el('h1', {}, t('declension.title'))),
     el('div', { class: 'toolbar' }, tabs, el('div', { class: 'search' }, form)),
-    el('div', { class: 'wordlist', style: { marginTop: '4px' } },
-      el('span', {}, t('finder.tryWith')),
-      ...SAMPLES.map((sample) =>
-        el('button', { type: 'button', onclick: () => { input.value = sample; show(sample); } }, sample))),
-    el('div', { style: { marginTop: '30px' } }, results),
+    el('div', { class: 'declresults' }, results),
   ));
 
   
@@ -4953,8 +5490,7 @@ function renderGrammar(main) {
   document.title = 'Grammar | Canere';
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', {}, 'grammar'),
-      el('p', {}, 'Reference sheets for adjectives, participles and the cases.')),
+      el('h1', {}, 'grammar')),
     
     el('ul', { class: 'topics' },
       ...TOPICS.map((topic) => el('li', {},
@@ -5003,8 +5539,7 @@ function renderGrammarTopic(main, slug) {
   main.append(el('div', { class: 'page shell' },
     el('a', { class: 'backlink', href: '/grammatica', 'data-link': '' }, 'Grammar'),
     el('div', { class: 'page__head' },
-      el('h1', {}, topic.title.toLowerCase()),
-      el('p', {}, topic.lead)),
+      el('h1', {}, topic.title.toLowerCase())),
     el('div', { class: 'toolbar' }, tabs),
     body));
 
@@ -6239,8 +6774,7 @@ function renderStages(main) {
   document.title = 'Stages | Canere';
   main.append(el('div', { class: 'page shell' },
     el('div', { class: 'page__head' },
-      el('h1', {}, 'stages'),
-      el('p', {}, t('stages.title'))),
+      el('h1', {}, 'stages')),
     ...BOOKS.map((book) => el('section', { class: 'stagebook' },
       el('h2', { class: 'mood__title stagebook__title' }, `book ${book.number}`),
       el('div', { class: 'stagegrid' },
@@ -6254,6 +6788,39 @@ function renderStages(main) {
                 el('p', {}, stage.setting),
                 el('span', { class: 'stagetile__count' }, t('stages.wordCount', { n: stage.words.length }))));
           }))))));
+}
+
+});
+
+__define("public/js/views/credits.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "renderCredits", { enumerable: true, get: () => renderCredits });
+const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
+const __import2 = __require("public/js/lib/gallery.js"); const { credits } = __import2;
+
+
+
+function renderCredits(main) {
+  document.title = 'Credits | Canere';
+  const link = (href, text) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
+  main.append(el('div', { class: 'page shell credits' },
+    el('div', { class: 'page__head' }, el('h1', {}, 'credits')),
+    el('section', { class: 'credits__part' },
+      el('h2', { class: 'credits__title' }, 'words'),
+      el('ul', { class: 'credits__list' },
+        el('li', {}, 'Definitions from ', link('https://mk270.github.io/whitakers-words/', 'Whitaker’s Words'), ' by William Whitaker, public domain, looked up through the ', link('https://alpheios.net/', 'Alpheios'), ' morphology service.'),
+        el('li', {}, 'Example sentences from ', link('https://tatoeba.org/', 'Tatoeba'), ', CC BY 2.0 FR.'),
+        el('li', {}, 'The stage word lists follow the Cambridge Latin Course; every word in them is checked against Whitaker’s Words.'))),
+    el('section', { class: 'credits__part' },
+      el('h2', { class: 'credits__title' }, 'photographs'),
+      el('ul', { class: 'credits__list' },
+        ...credits().map((photo) => el('li', {},
+          link(photo.source, photo.caption), `, ${photo.author}, `,
+          photo.licenceUrl ? link(photo.licenceUrl, photo.licence) : photo.licence, '.')))),
+    el('section', { class: 'credits__part' },
+      el('h2', { class: 'credits__title' }, 'type'),
+      el('ul', { class: 'credits__list' },
+        el('li', {}, 'Marcellus by Astigmatic and Figtree by Erik Kennedy, both under the SIL Open Font License.')))));
 }
 
 });
@@ -6280,7 +6847,7 @@ function mountMenu(nav) {
     title: 'Menu',
     'aria-haspopup': 'true',
     'aria-expanded': 'false',
-  }, icon(ICONS.menu, { size: 20, width: 2.6 }));
+  }, icon(ICONS.menu, { size: 20 }));
   holder.replaceChildren(button);
 
   let panel = null;
@@ -6305,6 +6872,9 @@ function mountMenu(nav) {
       else full = true;
       link.hidden = full;
     });
+    
+    holder.hidden = !full;
+    if (!full) close();
   }
 
   
@@ -6318,21 +6888,20 @@ function mountMenu(nav) {
   }
 
   const onOutside = (event) => { if (!holder.contains(event.target)) close(); };
-  const onKey = (event) => { if (event.key === 'Escape') { close(); button.focus(); } };
+  
+  const onKey = (event) => { if (event.key === 'Escape') close(); };
 
   function build() {
-    const here = window.location.pathname.replace(/\/+$/, '') || '/';
     const folded = links.filter((link) => link.hidden);
 
     const row = (href, text, lit) => el('a', {
       class: `menu__row${lit ? ' is-active' : ''}`, href, 'data-link': '',
     }, text);
 
+    
     const pages = [
-      el('p', { class: 'menu__title' }, 'Pages'),
       el('div', { class: 'menu__rows' },
-        ...folded.map((link) => row(link.getAttribute('href'), link.textContent, link.classList.contains('is-active'))),
-        row('/stadia', 'Stages', here === '/stadia')),
+        ...folded.map((link) => row(link.getAttribute('href'), link.textContent, link.classList.contains('is-active')))),
     ];
 
     const menu = el('div', { class: 'menu', role: 'menu', 'aria-label': 'Menu' }, ...pages);
@@ -6359,211 +6928,6 @@ function mountMenu(nav) {
   new ResizeObserver(() => fit()).observe(inner);
   document.fonts?.ready.then(fit);
 }
-
-});
-
-__define("public/js/lib/voyage.js", function (exports) {
-'use strict';
-  Object.defineProperty(exports, "photoUrl", { enumerable: true, get: () => photoUrl });
-  Object.defineProperty(exports, "harbour", { enumerable: true, get: () => harbour });
-  Object.defineProperty(exports, "tint", { enumerable: true, get: () => tint });
-  Object.defineProperty(exports, "voyage", { enumerable: true, get: () => voyage });
-const __import1 = __require("public/js/lib/dom.js"); const { el } = __import1;
-const __import2 = __require("public/js/data/photos.js"); const { STOPS } = __import2;
-const __import3 = __require("public/js/lib/i18n.js"); const { t } = __import3;
-
-
-
-const CDN = 'https:' + '/' + '/cdn.jsdelivr.net/gh/interpres-latin/interpres-latin.github.io@main/public/' + 'assets/photos/';
-const OWN = '/' + 'assets/photos/';
-const OWN_FILES = /(^|\.)github\.io$|^localhost$|^127\.0\.0\.1$/;
-
-const stopOf = (page) => STOPS.find((stop) => stop.page === page) || STOPS[0];
-
-function photoUrl(name, small = false) {
-  const file = `${name}${small ? '-600' : ''}.webp`;
-  return (OWN_FILES.test(window.location.hostname) ? OWN : CDN) + file;
-}
-
-function picture(stop, { sizes, eager = false } = {}) {
-  return el('img', {
-    src: photoUrl(stop.name, true),
-    srcset: `${photoUrl(stop.name, true)} 600w, ${photoUrl(stop.name)} 1200w`,
-    sizes,
-    alt: stop.alt,
-    width: stop.width,
-    height: stop.height,
-    loading: eager ? 'eager' : 'lazy',
-    decoding: 'async',
-  });
-}
-
- 
-function harbour(page) {
-  const stop = stopOf(page);
-  return el('figure', { class: 'harbour' },
-    picture(stop, { sizes: '(max-width: 860px) 100vw, 40vw', eager: true }),
-    el('figcaption', { class: 'harbour__caption' },
-      el('span', { class: 'harbour__place', lang: 'la' }, stop.place),
-      el('span', { class: 'harbour__book' }, t('voyage.book', { n: stop.book })),
-      el('a', { class: 'harbour__credit', href: stop.source, target: '_blank', rel: 'noopener' },
-        `${stop.author}, ${stop.licence}`)));
-}
-
- 
-function tint(node, page) {
-  node.style.setProperty('--tint', `rgb(${stopOf(page).color.join(' ')})`);
-  return node;
-}
-
- 
-function voyage(page) {
-  const stops = STOPS.map((stop) => el('li', {},
-    el('a', {
-      class: `voyage__stop${stop.page === page ? ' is-here' : ''}`,
-      href: stop.path,
-      'data-link': '',
-      'aria-current': stop.page === page ? 'page' : null,
-    },
-    picture(stop, { sizes: '200px' }),
-    el('span', { class: 'voyage__place', lang: 'la' }, stop.place),
-    el('span', { class: 'voyage__page' }, t(`voyage.${stop.page}`)),
-    el('span', { class: 'voyage__book' }, t('voyage.book', { n: stop.book })))));
-  return el('nav', { class: 'voyage', 'aria-label': t('voyage.title') },
-    el('div', { class: 'shell' },
-      el('h2', { class: 'voyage__title' }, t('voyage.title')),
-      el('ol', { class: 'voyage__route' }, ...stops)));
-}
-
-});
-
-__define("public/js/data/photos.js", function (exports) {
-'use strict';
-  Object.defineProperty(exports, "STOPS", { enumerable: true, get: () => STOPS });
-
-
-const STOPS = [
- {
-  "name": "troia",
-  "place": "Troia",
-  "book": "II",
-  "title": "Legendary walls of Troy (8708672267).jpg",
-  "author": "Jorge Láscar from Australia",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Legendary_walls_of_Troy_(8708672267).jpg",
-  "width": 1200,
-  "height": 797,
-  "color": [
-   144,
-   159,
-   178
-  ],
-  "page": "home",
-  "path": "/",
-  "alt": "The walls of Troy at Hisarlik"
- },
- {
-  "name": "fretum",
-  "place": "Fretum Siculum",
-  "book": "III",
-  "title": "Strait of Messina from Dinnammare.jpg",
-  "author": "Edd48",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Strait_of_Messina_from_Dinnammare.jpg",
-  "width": 1200,
-  "height": 900,
-  "color": [
-   103,
-   148,
-   196
-  ],
-  "page": "conjugacion",
-  "path": "/conjugacion",
-  "alt": "The Strait of Messina between Sicily and Italy"
- },
- {
-  "name": "carthago",
-  "place": "Carthago",
-  "book": "IV",
-  "title": "Antonine Baths at Carthage.jpg",
-  "author": "Institute for the Study of the Ancient World",
-  "licence": "CC BY 2.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Antonine_Baths_at_Carthage.jpg",
-  "width": 1200,
-  "height": 900,
-  "color": [
-   133,
-   149,
-   159
-  ],
-  "page": "declinationes",
-  "path": "/declinationes",
-  "alt": "The Antonine Baths of Carthage by the sea"
- },
- {
-  "name": "sicilia",
-  "place": "Sicilia",
-  "book": "V",
-  "title": "Selinunte spiaggia.jpg",
-  "author": "Dedda71",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Selinunte_spiaggia.jpg",
-  "width": 1200,
-  "height": 900,
-  "color": [
-   149,
-   164,
-   192
-  ],
-  "page": "diccionario",
-  "path": "/diccionario",
-  "alt": "A beach on the Sicilian coast at Selinunte"
- },
- {
-  "name": "cumae",
-  "place": "Cumae",
-  "book": "VI",
-  "title": "Cumae Cave of the Sibyl AvL.JPG",
-  "author": "AlexanderVanLoon",
-  "licence": "CC BY-SA 3.0",
-  "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Cumae_Cave_of_the_Sibyl_AvL.JPG",
-  "width": 1200,
-  "height": 795,
-  "color": [
-   128,
-   126,
-   113
-  ],
-  "page": "grammatica",
-  "path": "/grammatica",
-  "alt": "The cave of the Sibyl at Cumae"
- },
- {
-  "name": "tiberis",
-  "place": "Tiberis",
-  "book": "VIII",
-  "title": "Sant'Angelo bridge, dusk, Rome, Italy.jpg",
-  "author": "Jebulon",
-  "licence": "CC0",
-  "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https:/" + "/commons.wikimedia.org/wiki/File:Sant%27Angelo_bridge,_dusk,_Rome,_Italy.jpg",
-  "width": 1200,
-  "height": 604,
-  "color": [
-   79,
-   90,
-   94
-  ],
-  "page": "stadia",
-  "path": "/stadia",
-  "alt": "The Tiber and the Ponte Sant’Angelo in Rome at dusk"
- }
-];
 
 });
 
