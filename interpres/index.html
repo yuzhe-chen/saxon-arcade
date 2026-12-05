@@ -2655,7 +2655,7 @@ __define("public/js/lib/conjugator-la.js", function (exports) {
 
 
 
-const __import1 = __require("public/js/data/verbs-la.js"); const { DEPONENTS, IRREGULARS, PREFIXABLE } = __import1;
+const __import1 = __require("public/js/data/verbs-la.js"); const { COMPOUNDS, DEPONENTS, FUTURE_PARTICIPLES, IMPERSONAL_PASSIVE, IRREGULARS, NO_PASSIVE, PREFIXABLE, THIRD_PERSON_PASSIVE } = __import1;
 
 const PERSONS = ['s1', 's2', 's3', 'p1', 'p2', 'p3'];
 
@@ -2783,12 +2783,13 @@ function findIrregular(lemma) {
   return best;
 }
 
+ 
+const join = (prefix, form) => (prefix === 'pro' && /^[aeiou]/.test(form) ? `prod${form}` : prefix + form);
 const withPrefix = (value, prefix) => {
   if (!prefix || value == null) return value;
-  if (Array.isArray(value)) return value.map((item) => (item == null ? null : prefix + item));
-  return prefix + item(value, prefix);
+  if (Array.isArray(value)) return value.map((item) => (item == null ? null : join(prefix, item)));
+  return join(prefix, value);
 };
-const item = (value, prefix) => prefix + value;
 
 
 
@@ -2813,8 +2814,11 @@ function conjugate(input, { plain = false } = {}) {
   
   const found = findIrregular(lemma);
   
-  if (parts.length < 2 && found?.data?.parts) {
-    parts = parseParts(found.data.parts).map((part, index) => (index === 0 ? lemma : found.prefix + part));
+  
+  const own = COMPOUNDS[lemma] ?? {};
+  if (parts.length < 2 && own.parts) parts = parseParts(own.parts);
+  else if (parts.length < 2 && found?.data?.parts) {
+    parts = parseParts(found.data.parts).map((part, index) => (index === 0 ? lemma : join(found.prefix, part)));
   }
   if (parts.length < 2) return { ok: false, error: 'needs-principal-parts' };
 
@@ -2843,7 +2847,11 @@ function conjugate(input, { plain = false } = {}) {
   const perfectStem = parts[2] && /i$/.test(parts[2]) ? parts[2].slice(0, -1) : null;
   
   
-  const supineStem = parts[3] ? parts[3].replace(/(?:us|um|a)$/, '') : (deponent && parts[2] ? parts[2].replace(/(?:us|um)$/, '') : null);
+  
+  const futureFourth = /urus$/.test(parts[3] ?? '');
+  const supineStem = futureFourth ? null
+    : parts[3] ? parts[3].replace(/(?:us|um|a)$/, '') : (deponent && parts[2] ? parts[2].replace(/(?:us|um)$/, '') : null);
+  const futureParticiple = FUTURE_PARTICIPLES[lemma] ?? (futureFourth ? parts[3] : (supineStem ? `${supineStem}urus` : null));
 
   const conj = shape.conjugation;
   const io = conj === '3rd-io' || conj === '4th';
@@ -2894,17 +2902,28 @@ function conjugate(input, { plain = false } = {}) {
     ? withPrefix(irr.coniunctivusImperfectum, prefix)
     : add(activeInfinitive, ACTIVE_M);
 
-  const coniunctivusPraesensPassivum = irr.coniunctivusPraesens
-    ? passiveOf(withPrefix(irr.coniunctivusPraesens, prefix), PASSIVE_R)
-    : add(subjStem, PASSIVE_R);
-  const coniunctivusImperfectumPassivum = add(activeInfinitive, PASSIVE_R);
+  const coniunctivusPraesensPassivum = irr.coniunctivusPraesensPassivum ? withPrefix(irr.coniunctivusPraesensPassivum, prefix)
+    : irr.coniunctivusPraesens ? passiveOf(withPrefix(irr.coniunctivusPraesens, prefix), PASSIVE_R)
+      : add(subjStem, PASSIVE_R);
+  const coniunctivusImperfectumPassivum = irr.coniunctivusImperfectumPassivum
+    ? withPrefix(irr.coniunctivusImperfectumPassivum, prefix)
+    : add(activeInfinitive, PASSIVE_R);
 
   const coniunctivusPerfectum = perfectStem ? add(perfectStem, SUBJ_PERFECT) : [];
   const coniunctivusPlusquamperfectum = perfectStem ? add(perfectStem, SUBJ_PLUPERFECT) : [];
 
   
-  const noPassive = Boolean(irr.noPassive);
-  const participle = supineStem ? `${supineStem}us` : null;
+  const noPassive = Boolean(irr.noPassive) || NO_PASSIVE.has(lemma);
+  
+  
+  
+  const impersonal = IMPERSONAL_PASSIVE.has(lemma);
+  const thirdOnly = THIRD_PERSON_PASSIVE.has(lemma);
+  const personal = (forms) => (impersonal ? forms.map((form, index) => (index === 2 ? form : null))
+    : thirdOnly ? forms.map((form, index) => (index === 2 || index === 5 ? form : null)) : forms);
+  const participle = supineStem ? `${supineStem}${impersonal || thirdOnly ? 'um' : 'us'}` : null;
+  
+  const participlePlural = !participle || impersonal ? null : thirdOnly ? `${supineStem}a` : participle.replace(/us$/, 'i');
 
   const praesensPassivum = noPassive ? [] : (irr.praesensPassivum ? withPrefix(irr.praesensPassivum, prefix) : (() => {
     if (conj === '1st') return [`${present.slice(0, -1)}or`, `${present}ris`, `${present}tur`, `${present}mur`, `${present}mini`, `${present}ntur`];
@@ -2915,8 +2934,11 @@ function conjugate(input, { plain = false } = {}) {
   })());
 
   
-  const imperfectumPassivum = noPassive ? [] : (irr.imperfectum ? passiveOf(imperfectum, PASSIVE_R) : add(imperfectStem, PASSIVE_R));
+  
+  const imperfectumPassivum = noPassive ? [] : irr.imperfectumPassivum ? withPrefix(irr.imperfectumPassivum, prefix)
+    : (irr.imperfectum ? passiveOf(imperfectum, PASSIVE_R) : add(imperfectStem, PASSIVE_R));
   const futurumPassivum = noPassive ? [] : (() => {
+    if (irr.futurumPassivum) return withPrefix(irr.futurumPassivum, prefix);
     if (irr.futurum && /bo$/.test(futurum[0])) {
       const stem = futurum[0].slice(0, -2);
       return [`${stem}bor`, `${stem}beris`, `${stem}bitur`, `${stem}bimur`, `${stem}bimini`, `${stem}buntur`];
@@ -2930,7 +2952,7 @@ function conjugate(input, { plain = false } = {}) {
   
   
   const compound = (auxiliary) => (participle
-    ? auxiliary.map((aux) => `${participle} ${aux}`)
+    ? personal(auxiliary.map((aux, index) => `${index < 3 ? participle : participlePlural} ${aux}`))
     : []);
 
   const indicativus = {
@@ -2940,9 +2962,9 @@ function conjugate(input, { plain = false } = {}) {
     perfectum: row(deponent ? compound(SUM.praesens) : perfectum),
     plusquamperfectum: row(deponent ? compound(SUM.imperfectum) : plusquamperfectum),
     futurumExactum: row(deponent ? compound(SUM.futurum) : futurumExactum),
-    praesensPassivum: row(deponent ? [] : praesensPassivum),
-    imperfectumPassivum: row(deponent ? [] : imperfectumPassivum),
-    futurumPassivum: row(deponent ? [] : futurumPassivum),
+    praesensPassivum: row(deponent ? [] : personal(praesensPassivum)),
+    imperfectumPassivum: row(deponent ? [] : personal(imperfectumPassivum)),
+    futurumPassivum: row(deponent ? [] : personal(futurumPassivum)),
     perfectumPassivum: row(deponent || noPassive ? [] : compound(SUM.praesens)),
     plusquamperfectumPassivum: row(deponent || noPassive ? [] : compound(SUM.imperfectum)),
     futurumExactumPassivum: row(deponent || noPassive ? [] : compound(SUM.futurum)),
@@ -2953,8 +2975,8 @@ function conjugate(input, { plain = false } = {}) {
     imperfectum: row(passiveMeansActive ? coniunctivusImperfectumPassivum : coniunctivusImperfectum),
     perfectum: row(deponent ? compound(SUM.coniunctivusPraesens) : coniunctivusPerfectum),
     plusquamperfectum: row(deponent ? compound(SUM.coniunctivusImperfectum) : coniunctivusPlusquamperfectum),
-    praesensPassivum: row(deponent || noPassive ? [] : coniunctivusPraesensPassivum),
-    imperfectumPassivum: row(deponent || noPassive ? [] : coniunctivusImperfectumPassivum),
+    praesensPassivum: row(deponent || noPassive ? [] : personal(coniunctivusPraesensPassivum)),
+    imperfectumPassivum: row(deponent || noPassive ? [] : personal(coniunctivusImperfectumPassivum)),
     perfectumPassivum: row(deponent || noPassive ? [] : compound(SUM.coniunctivusPraesens)),
     plusquamperfectumPassivum: row(deponent || noPassive ? [] : compound(SUM.coniunctivusImperfectum)),
   };
@@ -2979,7 +3001,7 @@ function conjugate(input, { plain = false } = {}) {
 
   
   const presentParticiple = irr.participiumPraesens !== undefined
-    ? (irr.participiumPraesens === null ? null : prefix + irr.participiumPraesens)
+    ? (irr.participiumPraesens === null ? null : join(prefix, irr.participiumPraesens))
     : present + ({ '1st': 'ns', '2nd': 'ns', '3rd': 'ens', '3rd-io': 'iens', '4th': 'ens' }[conj] ?? 'ns');
 
   const missing = new Set(irr.without ?? []);
@@ -2989,14 +3011,17 @@ function conjugate(input, { plain = false } = {}) {
     infinitivusPraesens: infinitive,
     infinitivusPraesensPassivus: noPassive ? null : (third && !outside ? `${present}i` : `${infinitive.slice(0, -1)}i`),
     infinitivusPerfectus: perfectStem ? `${perfectStem}isse` : (deponent && participle ? `${participle} esse` : null),
-    infinitivusFuturus: supineStem ? `${supineStem}urus esse` : null,
+    infinitivusFuturus: futureParticiple && !missing.has('participiumFuturum') ? `${futureParticiple} esse` : null,
     participiumPraesens: presentParticiple,
     participiumPerfectum: participle,
-    participiumFuturum: unless('participiumFuturum', supineStem ? `${supineStem}urus` : null),
-    gerundivum: unless('gerundivum', irr.gerundivum ? prefix + irr.gerundivum : present + ({ '1st': 'ndus', '2nd': 'ndus', '3rd': 'endus', '3rd-io': 'iendus', '4th': 'endus' }[conj] ?? 'ndus')),
-    gerundium: unless('gerundium', irr.gerundium ? prefix + irr.gerundium : present + ({ '1st': 'ndum', '2nd': 'ndum', '3rd': 'endum', '3rd-io': 'iendum', '4th': 'endum' }[conj] ?? 'ndum')),
+    participiumFuturum: unless('participiumFuturum', futureParticiple),
+    gerundivum: unless('gerundivum', (irr.gerundivum ? join(prefix, irr.gerundivum) : present + ({ '1st': 'ndus', '2nd': 'ndus', '3rd': 'endus', '3rd-io': 'iendus', '4th': 'endus' }[conj] ?? 'ndus')).replace(/us$/, impersonal ? 'um' : 'us')),
+    gerundium: unless('gerundium', irr.gerundium ? join(prefix, irr.gerundium) : present + ({ '1st': 'ndum', '2nd': 'ndum', '3rd': 'endum', '3rd-io': 'iendum', '4th': 'endum' }[conj] ?? 'ndum')),
     supinum: supineStem ? `${supineStem}um` : null,
   };
+  
+  for (const [name, value] of Object.entries(irr.formae ?? {})) formae[name] = value === null ? null : join(prefix, value);
+  if (!plain) for (const [name, value] of Object.entries(own.formae ?? {})) formae[name] = value;
 
   return {
     ok: true,
@@ -3053,6 +3078,11 @@ __define("public/js/data/verbs-la.js", function (exports) {
   Object.defineProperty(exports, "MODEL_VERBS", { enumerable: true, get: () => MODEL_VERBS });
   Object.defineProperty(exports, "IRREGULARS", { enumerable: true, get: () => IRREGULARS });
   Object.defineProperty(exports, "PREFIXABLE", { enumerable: true, get: () => PREFIXABLE });
+  Object.defineProperty(exports, "COMPOUNDS", { enumerable: true, get: () => COMPOUNDS });
+  Object.defineProperty(exports, "IMPERSONAL_PASSIVE", { enumerable: true, get: () => IMPERSONAL_PASSIVE });
+  Object.defineProperty(exports, "THIRD_PERSON_PASSIVE", { enumerable: true, get: () => THIRD_PERSON_PASSIVE });
+  Object.defineProperty(exports, "NO_PASSIVE", { enumerable: true, get: () => NO_PASSIVE });
+  Object.defineProperty(exports, "FUTURE_PARTICIPLES", { enumerable: true, get: () => FUTURE_PARTICIPLES });
   Object.defineProperty(exports, "DEPONENTS", { enumerable: true, get: () => DEPONENTS });
   Object.defineProperty(exports, "COMMON_VERBS", { enumerable: true, get: () => COMMON_VERBS });
 
@@ -3102,6 +3132,9 @@ const IRREGULARS = {
     imperfectum: ['ibam', 'ibas', 'ibat', 'ibamus', 'ibatis', 'ibant'],
     futurum: ['ibo', 'ibis', 'ibit', 'ibimus', 'ibitis', 'ibunt'],
     coniunctivusPraesens: ['eam', 'eas', 'eat', 'eamus', 'eatis', 'eant'],
+    
+    
+    praesensPassivum: ['eor', 'iris', 'itur', 'imur', 'imini', 'euntur'],
     imperativus: ['i', 'ite'],
     participiumPraesens: 'iens',
     
@@ -3143,8 +3176,7 @@ const IRREGULARS = {
     coniunctivusPraesens: ['malim', 'malis', 'malit', 'malimus', 'malitis', 'malint'],
     coniunctivusImperfectum: ['mallem', 'malles', 'mallet', 'mallemus', 'malletis', 'mallent'],
     imperativus: [null, null],
-    
-    participiumPraesens: null,
+    participiumPraesens: 'malens',
     noPassive: true,
   },
   fio: {
@@ -3158,7 +3190,21 @@ const IRREGULARS = {
     coniunctivusPraesens: ['fiam', 'fias', 'fiat', 'fiamus', 'fiatis', 'fiant'],
     coniunctivusImperfectum: ['fierem', 'fieres', 'fieret', 'fieremus', 'fieretis', 'fierent'],
     imperativus: ['fi', 'fite'],
+    
+    formae: { infinitivusFuturus: 'factum iri' },
     noPassive: true,
+  },
+  facio: {
+    
+    
+    parts: 'facio, facere, feci, factus',
+    imperativus: ['fac', 'facite'],
+    praesensPassivum: ['fio', 'fis', 'fit', 'fimus', 'fitis', 'fiunt'],
+    imperfectumPassivum: ['fiebam', 'fiebas', 'fiebat', 'fiebamus', 'fiebatis', 'fiebant'],
+    futurumPassivum: ['fiam', 'fies', 'fiet', 'fiemus', 'fietis', 'fient'],
+    coniunctivusPraesensPassivum: ['fiam', 'fias', 'fiat', 'fiamus', 'fiatis', 'fiant'],
+    coniunctivusImperfectumPassivum: ['fierem', 'fieres', 'fieret', 'fieremus', 'fieretis', 'fierent'],
+    formae: { infinitivusPraesensPassivus: 'fieri' },
   },
   do: {
     
@@ -3171,6 +3217,39 @@ const IRREGULARS = {
 
  
 const PREFIXABLE = ['sum', 'eo', 'fero', 'volo', 'facio'];
+
+
+
+const COMPOUNDS = {
+  affero: { parts: 'affero, afferre, attuli, allatus' },
+  aufero: { parts: 'aufero, auferre, abstuli, ablatus' },
+  confero: { parts: 'confero, conferre, contuli, collatus' },
+  differo: { parts: 'differo, differre, distuli, dilatus' },
+  effero: { parts: 'effero, efferre, extuli, elatus' },
+  infero: { parts: 'infero, inferre, intuli, illatus' },
+  offero: { parts: 'offero, offerre, obtuli, oblatus' },
+  refero: { parts: 'refero, referre, rettuli, relatus' },
+  suffero: { parts: 'suffero, sufferre, sustuli, sublatus' },
+  absum: { parts: 'absum, abesse, afui, afuturus', formae: { participiumPraesens: 'absens' } },
+  adsum: { parts: 'adsum, adesse, adfui, adfuturus' },
+  praesum: { parts: 'praesum, praeesse, praefui, praefuturus', formae: { participiumPraesens: 'praesens' } },
+  prosum: { parts: 'prosum, prodesse, profui, profuturus' },
+};
+
+
+
+const IMPERSONAL_PASSIVE = new Set([
+  'eo', 'abeo', 'redeo', 'venio', 'advenio', 'dormio', 'sto', 'sedeo', 'cado', 'vivo',
+]);
+
+ 
+const THIRD_PERSON_PASSIVE = new Set(['laboro', 'respondeo']);
+
+ 
+const NO_PASSIVE = new Set(['placeo']);
+
+ 
+const FUTURE_PARTICIPLES = { morior: 'moriturus', orior: 'oriturus', nascor: 'nasciturus' };
 
 
 
@@ -3303,8 +3382,8 @@ const COMMON_VERBS = [
   ['adeo, adire, adii, aditus', 'to approach'],
   ['exeo, exire, exii, exitus', 'to go out'],
   ['redeo, redire, redii, reditus', 'to return, go back'],
-  ['adsum, adesse, adfui', 'to be present'],
-  ['absum, abesse, afui', 'to be absent'],
+  ['adsum, adesse, adfui, adfuturus', 'to be present'],
+  ['absum, abesse, afui, afuturus', 'to be absent'],
   ['refero, referre, rettuli, relatus', 'to bring back, report'],
   ['sequor, sequi, secutus', 'to follow (deponent)'],
   ['loquor, loqui, locutus', 'to speak (deponent)'],
@@ -4805,6 +4884,35 @@ const I_STEM = {
 
 const strip = (word) => String(word ?? '').trim().toLowerCase();
 
+
+
+const IRREGULAR_NOUNS = {
+  deus: { singular: { vocative: 'deus' } },
+  dea: { plural: { dative: 'deabus', ablative: 'deabus' } },
+  filia: { plural: { dative: 'filiabus', ablative: 'filiabus' } },
+  vis: {
+    singular: { accusative: 'vim', ablative: 'vi' },
+    plural: { nominative: 'vires', vocative: 'vires', accusative: 'vires', genitive: 'virium', dative: 'viribus', ablative: 'viribus' },
+  },
+};
+
+ 
+const NOT_I_STEMS = new Set(['canis', 'iuvenis', 'panis', 'vates', 'sedes']);
+
+
+
+function pluralOnly(nom, gen) {
+  if (nom.endsWith('ae') && gen === `${nom.slice(0, -2)}arum`) return { declension: 1, stem: nom.slice(0, -2), key: 1 };
+  if (nom.endsWith('i') && gen === `${nom.slice(0, -1)}orum`) return { declension: 2, stem: nom.slice(0, -1), key: 2 };
+  if (nom.endsWith('a') && gen === `${nom.slice(0, -1)}orum`) return { declension: 2, stem: nom.slice(0, -1), key: '2n' };
+  if (nom.endsWith('ia') && gen === `${nom.slice(0, -1)}um`) return { declension: 3, stem: nom.slice(0, -2), key: '3n', iStem: true };
+  if (nom.endsWith('es') && gen.endsWith('um')) {
+    const iStem = gen.endsWith('ium');
+    return { declension: 3, stem: gen.slice(0, iStem ? -3 : -2), key: 3, iStem };
+  }
+  return null;
+}
+
  
 function parseParts(input) {
   const cleaned = String(input ?? '').replace(/\((.*?)\)/g, ' $1 ').trim();
@@ -4823,7 +4931,9 @@ function classifyNoun(nominative, genitive, gender = '') {
 
   if (gen.endsWith('ae')) return { declension: 1, stem: gen.slice(0, -2), key: 1 };
 
-  if (gen.endsWith('ei') && gen.length > 2) return { declension: 5, stem: gen.slice(0, -2), key: 5 };
+  
+  
+  if (gen.endsWith('ei') && nom.endsWith('es')) return { declension: 5, stem: gen.slice(0, -2), key: 5 };
 
   
   
@@ -4834,14 +4944,21 @@ function classifyNoun(nominative, genitive, gender = '') {
 
   if (gen.endsWith('is')) {
     const stem = gen.slice(0, -2);
-    return { declension: 3, stem, key: neuter ? '3n' : 3, iStem: isIStem(nom, stem, gender) };
+    
+    const neuterByForm = !gender && (/us$/.test(nom) && /(?:or|er|ur)is$/.test(gen) || /men$/.test(nom) && /minis$/.test(gen)
+      || /ut$/.test(nom) && /itis$/.test(gen) || /e$/.test(nom) && gen === `${nom.slice(0, -1)}is`);
+    const asNeuter = neuter || neuterByForm;
+    return { declension: 3, stem, key: asNeuter ? '3n' : 3, iStem: isIStem(nom, stem, asNeuter ? 'neuter' : gender) };
   }
 
   if (gen.endsWith('i')) {
     const stem = gen.slice(0, -1);
-    return { declension: 2, stem, key: neuter ? '2n' : 2 };
+    
+    return { declension: 2, stem, key: neuter || nom.endsWith('um') ? '2n' : 2 };
   }
 
+  const plural = pluralOnly(nom, gen);
+  if (plural) return { ...plural, pluralOnly: true };
   return null;
 }
 
@@ -4851,8 +4968,10 @@ function isIStem(nominative, stem, gender = '') {
   const nom = strip(nominative);
   const syllables = (word) => (word.match(/[aeiouāēīōū]+/g) || []).length;
 
+  if (NOT_I_STEMS.has(nom)) return false;
   if (gender === 'neuter' && /(?:al|ar|e)$/.test(nom) && nom.length > 2) return true;
-  if (/[bcdfgklmnprstvxz]{2}$/.test(stem)) return true;
+  
+  if (/[sx]$/.test(nom) && /[bcdfgklmnprstvxz]{2}$/.test(stem)) return true;
   if (/(?:is|es)$/.test(nom) && syllables(nom) === syllables(`${stem}is`)) return true;
   return false;
 }
@@ -4874,7 +4993,8 @@ function declineNoun(nominative, genitive, gender = '') {
   if (!found) return { ok: false, error: 'not-a-noun' };
 
   const nom = strip(nominative);
-  const endings = endingsFor(found.key, found.iStem, gender);
+  const neuterNoun = gender === 'neuter' || found.key === '2n' || found.key === '3n' || found.key === '4n';
+  const endings = endingsFor(found.key, found.iStem, neuterNoun ? 'neuter' : gender);
   const table = {};
 
   for (const number of NUMBERS) {
@@ -4891,17 +5011,20 @@ function declineNoun(nominative, genitive, gender = '') {
       }
     }
   }
+  
+  if (found.pluralOnly) for (const name of CASES) table.singular[name] = null;
 
   
   
-  if (found.declension === 2 && gender !== 'neuter') {
-    if (nom.endsWith('er')) { table.singular.nominative = nom; table.singular.vocative = nom; }
+  if (found.declension === 2 && !neuterNoun && !found.pluralOnly) {
+    if (/(?:er|ir)$/.test(nom)) { table.singular.nominative = nom; table.singular.vocative = nom; }
     else if (nom.endsWith('ius')) table.singular.vocative = `${found.stem.slice(0, -1)}i`;
     else table.singular.nominative = nom;
   }
-  if (found.declension === 1 || found.declension === 4 || found.declension === 5) {
+  if ((found.declension === 1 || found.declension === 4 || found.declension === 5) && !found.pluralOnly) {
     table.singular.nominative = nom;
   }
+  for (const [number, cells] of Object.entries(IRREGULAR_NOUNS[nom] ?? {})) Object.assign(table[number], cells);
 
   return {
     ok: true,
@@ -4911,6 +5034,7 @@ function declineNoun(nominative, genitive, gender = '') {
     gender: gender || '',
     stem: found.stem,
     iStem: Boolean(found.iStem),
+    pluralOnly: Boolean(found.pluralOnly),
     table,
   };
 }
@@ -4918,6 +5042,13 @@ function declineNoun(nominative, genitive, gender = '') {
 
 
 
+
+ 
+const PRONOMINAL = new Set(['unus', 'solus', 'totus', 'nullus', 'ullus', 'alius', 'alter', 'uter', 'neuter']);
+
+
+
+const CONSONANT_ADJECTIVES = new Set(['vetus', 'dives', 'pauper', 'particeps', 'compos', 'superstes', 'sospes', 'caelebs', 'senex', 'iuvenis']);
 
 
 
@@ -4930,17 +5061,19 @@ function declineAdjective(parts) {
   
   if (second && /a$/.test(second) && (third ? /um$/.test(third) : false)) {
     const stem = second.slice(0, -1);
-    return {
-      ok: true,
-      lemma: first,
-      family: '1st/2nd',
-      stem,
-      table: {
-        masculine: declineNoun(first, `${stem}i`, 'masculine').table,
-        feminine: declineNoun(`${stem}a`, `${stem}ae`, 'feminine').table,
-        neuter: declineNoun(`${stem}um`, `${stem}i`, 'neuter').table,
-      },
+    const table = {
+      masculine: declineNoun(first, `${stem}i`, 'masculine').table,
+      feminine: declineNoun(`${stem}a`, `${stem}ae`, 'feminine').table,
+      neuter: declineNoun(third, `${stem}i`, 'neuter').table,
     };
+    
+    if (first.endsWith('ius')) table.masculine.singular.vocative = `${stem}e`;
+    
+    if (PRONOMINAL.has(first)) {
+      for (const gender of GENDERS) Object.assign(table[gender].singular, { genitive: `${stem}ius`, dative: `${stem}i` });
+      if (third === 'aliud') Object.assign(table.neuter.singular, { nominative: 'aliud', vocative: 'aliud', accusative: 'aliud' });
+    }
+    return { ok: true, lemma: first, family: '1st/2nd', stem, table };
   }
 
   
@@ -4954,8 +5087,10 @@ function declineAdjective(parts) {
     : genitiveQuoted ? second.slice(0, -2)
       : first.replace(/(?:is|s)$/, '');
 
-  const masculine = thirdAdjective(stem, first, false);
   const neuterNominative = third || (genitiveQuoted ? first : second) || `${stem}e`;
+  
+  const consonant = (/ior$/.test(first) && /ius$/.test(neuterNominative)) || CONSONANT_ADJECTIVES.has(first);
+  const masculine = thirdAdjective(stem, first, false, consonant);
 
   return {
     ok: true,
@@ -4965,15 +5100,24 @@ function declineAdjective(parts) {
     stem,
     table: {
       masculine,
-      feminine: third ? thirdAdjective(stem, second, false) : masculine,
-      neuter: thirdAdjective(stem, neuterNominative, true),
+      feminine: third ? thirdAdjective(stem, second, false, consonant) : masculine,
+      neuter: thirdAdjective(stem, neuterNominative, true, consonant),
     },
   };
 }
 
  
-function thirdAdjective(stem, nominative, neuter) {
+function thirdAdjective(stem, nominative, neuter, consonant = false) {
   const nom = strip(nominative);
+  if (consonant) {
+    return {
+      singular: { nominative: nom, vocative: nom, accusative: neuter ? nom : `${stem}em`, genitive: `${stem}is`, dative: `${stem}i`, ablative: `${stem}e` },
+      plural: {
+        nominative: neuter ? `${stem}a` : `${stem}es`, vocative: neuter ? `${stem}a` : `${stem}es`, accusative: neuter ? `${stem}a` : `${stem}es`,
+        genitive: `${stem}um`, dative: `${stem}ibus`, ablative: `${stem}ibus`,
+      },
+    };
+  }
   return {
     singular: {
       nominative: nom,
