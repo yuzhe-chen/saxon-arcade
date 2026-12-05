@@ -469,13 +469,18 @@ table.conj--prose td { font-weight: 500; }
 .pics--harbour .pics__grid { grid-template-columns: 2fr 1fr; height: 340px; }
 
  
-.wotd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: stretch; margin-top: var(--sp-7); }
-.wotd__info { display: grid; align-content: start; gap: var(--sp-3); }
-.wotd__title { margin-bottom: var(--sp-2); }
+.wotd { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; margin-top: var(--sp-7); }
+.wotd__info { display: grid; align-content: start; justify-items: start; gap: var(--sp-4); }
+.wotd__title { margin-bottom: var(--sp-1); }
 .wotd__lemma:hover { color: var(--sea); }
 .wotd__meaning, .wotd__quote { font-weight: 700; }
-.wotd__english, .wotd__note { line-height: 1.6; }
-.wotd__pic { display: block; width: 100%; height: 100%; min-height: 320px; object-fit: cover; border-radius: var(--r); }
+ 
+.wotd__line { display: grid; gap: var(--sp-1); }
+.wotd__source { color: var(--dim); }
+.wotd__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); }
+.wotd__note { line-height: 1.6; }
+ 
+.wotd__pic { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; border-radius: var(--r); }
 
  
 .credits__part + .credits__part { margin-top: var(--sp-6); }
@@ -524,7 +529,7 @@ table.conj--prose td { font-weight: 500; }
   .pics--duo .pics__grid { height: 200px; }
   .pics--harbour .pics__grid { height: 220px; }
   .wotd { grid-template-columns: 1fr; }
-  .wotd__pic { height: 280px; min-height: 0; }
+  .wotd__pic { aspect-ratio: auto; height: 240px; }
 }
  
 @media (max-width: 720px) {
@@ -2151,14 +2156,29 @@ function wordOfDay(now = new Date()) {
 function wordCard() {
   const entry = wordOfDay();
   const lemma = entry.word.split(',')[0].trim();
+  const dictionary = `/diccionario?q=${encodeURIComponent(lemma)}`;
+  const note = el('p', { class: 'wotd__note', id: 'wotd-note', hidden: true }, entry.note);
+  const history = el('button', {
+    class: 'btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'wotd-note',
+    onclick: () => {
+      note.hidden = !note.hidden;
+      history.setAttribute('aria-expanded', String(!note.hidden));
+      history.textContent = note.hidden ? 'history' : 'hide history';
+    },
+  }, 'history');
   return el('section', { class: 'wotd', 'aria-labelledby': 'wotd-title' },
     el('div', { class: 'wotd__info' },
       el('h2', { class: 'wotd__title', id: 'wotd-title' }, 'word of the day'),
-      el('a', { class: 'wotd__lemma', href: `/diccionario?q=${encodeURIComponent(lemma)}`, 'data-link': '', lang: 'la' }, entry.word),
+      el('a', { class: 'wotd__lemma', href: dictionary, 'data-link': '', lang: 'la' }, entry.word),
       el('p', { class: 'wotd__meaning' }, `${entry.meaning} (${entry.kind})`),
-      el('p', { class: 'wotd__quote', lang: 'la' }, entry.quote),
-      el('p', { class: 'wotd__english' }, `${entry.english} ${entry.source}.`),
-      el('p', { class: 'wotd__note' }, entry.note)),
+      el('div', { class: 'wotd__line' },
+        el('p', { class: 'wotd__quote', lang: 'la' }, entry.quote),
+        el('p', { class: 'wotd__english' }, entry.english),
+        el('p', { class: 'wotd__source' }, entry.source)),
+      el('div', { class: 'wotd__actions' },
+        history,
+        el('a', { class: 'btn', href: dictionary, 'data-link': '' }, 'dictionary')),
+      note),
     picture(PLAN.word, { className: 'wotd__pic', sizes: '(max-width: 760px) 100vw, 40vw' }));
 }
 
