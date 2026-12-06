@@ -3393,9 +3393,6 @@ const SPANISH = {
     looking: two('Consultando el diccionario…', 'Looking it up…'),
     noResults: two('Sin resultados', 'No results'),
     didYouMean: two('¿Quisiste decir?', 'Did you mean?'),
-    corrected: two('Buscando «{to}». «{from}» no lleva tilde.', 'Showing “{to}”. “{from}” is missing its accent.'),
-    correctedEne: two('Buscando «{to}». Se escribe con ñ.', 'Showing “{to}”. It is spelled with ñ.'),
-    correctedBoth: two('Buscando «{to}». Se escribe con ñ y con tilde.', 'Showing “{to}”. It is spelled with ñ and an accent.'),
     synonyms: two('Sinónimos', 'Synonyms'),
     antonyms: two('Antónimos', 'Antonyms'),
     locutions: two('Locuciones y expresiones', 'Phrases and expressions'),
@@ -3424,8 +3421,8 @@ const SPANISH = {
     failed: two('No pude responder: {error}', "I couldn't answer: {error}"),
     welcome: two('Hola. Puedo conjugar cualquier verbo, explicar palabras y aclarar dudas de gramática. Puedes empezar por una de estas preguntas.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: two(
-      'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué es «dijeron»|cómo se dice "I am tired" en español',
-      'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué es «dijeron»|cómo se dice "I am tired" en español',
+      'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué forma es dijeron|traduce al español: I am tired',
+      'ser y estar|conjuga tener en subjuntivo|qué significa sobremesa|qué forma es dijeron|traduce al español: I am tired',
     ),
   },
 
@@ -3462,7 +3459,7 @@ const SPANISH = {
     enter: two('envía', 'enter'),
     delete: two('Borra', 'Delete'),
     tooShort: two('A la palabra le faltan letras.', 'The word needs more letters.'),
-    unknown: two('«{word}» no está en la lista de palabras.', '“{word}” is not in the word list.'),
+    unknown: two('No está en la lista de palabras.', 'Not in the word list.'),
     didYouMean: two('¿Querías decir', 'Did you mean'),
     or: two('o', 'or'),
     hint: two('Pista', 'Hint'),
@@ -3705,7 +3702,6 @@ const FRENCH = {
     looking: deux('Consultation du dictionnaire…', 'Looking it up…'),
     noResults: deux('Aucun résultat', 'No results'),
     didYouMean: deux('Vouliez-vous dire ?', 'Did you mean?'),
-    corrected: deux('Résultat pour « {to} ». Il manque l’accent à « {from} ».', 'Showing “{to}”. “{from}” is missing its accent.'),
     synonyms: deux('Synonymes', 'Synonyms'),
     antonyms: deux('Antonymes', 'Antonyms'),
     locutions: deux('Locutions et expressions', 'Phrases and expressions'),
@@ -3736,8 +3732,8 @@ const FRENCH = {
     failed: deux('Je n’ai pas pu répondre : {error}', "I couldn't answer: {error}"),
     welcome: deux('Bonjour. Je peux conjuguer n’importe quel verbe, expliquer des mots et répondre aux questions de grammaire. Vous pouvez commencer par l’une de ces questions.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: deux(
-      'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|c’est quoi « vinrent »|comment dit-on "I am tired" en français',
-      'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|c’est quoi « vinrent »|comment dit-on "I am tired" en français',
+      'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|quelle forme est vinrent|traduis en français : I am tired',
+      'être et avoir|conjugue prendre au subjonctif|que veut dire flâner|quelle forme est vinrent|traduis en français : I am tired',
     ),
   },
 
@@ -3919,7 +3915,6 @@ const ITALIAN = {
     looking: due('Consulto il dizionario…', 'Looking it up…'),
     noResults: due('Nessun risultato', 'No results'),
     didYouMean: due('Forse cercavi?', 'Did you mean?'),
-    corrected: due('Risultati per «{to}». A «{from}» manca l’accento.', 'Showing “{to}”. “{from}” is missing its accent.'),
     synonyms: due('Sinonimi', 'Synonyms'),
     antonyms: due('Contrari', 'Antonyms'),
     locutions: due('Locuzioni ed espressioni', 'Phrases and expressions'),
@@ -3950,8 +3945,8 @@ const ITALIAN = {
     failed: due('Non sono riuscito a rispondere: {error}', "I couldn't answer: {error}"),
     welcome: due('Ciao. Posso coniugare qualsiasi verbo, spiegare parole e chiarire dubbi di grammatica. Puoi cominciare da una di queste domande.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: due(
-      'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è «andarono»|come si dice "I\'m tired" in italiano',
-      'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è «andarono»|come si dice "I\'m tired" in italiano',
+      'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è andarono|traduci in italiano: I\'m tired',
+      'essere e avere|coniuga andare al congiuntivo|cosa vuol dire magari|che forma è andarono|traduci in italiano: I\'m tired',
     ),
   },
 
@@ -4136,7 +4131,6 @@ const PORTUGUESE = {
     looking: dois('A consultar o dicionário…', 'Looking it up…'),
     noResults: dois('Sem resultados', 'No results'),
     didYouMean: dois('Querias dizer?', 'Did you mean?'),
-    corrected: dois('Resultados para «{to}». A «{from}» falta o acento.', 'Showing “{to}”. “{from}” is missing its accent.'),
     synonyms: dois('Sinónimos', 'Synonyms'),
     antonyms: dois('Antónimos', 'Antonyms'),
     locutions: dois('Locuções e expressões', 'Phrases and expressions'),
@@ -4165,8 +4159,8 @@ const PORTUGUESE = {
     failed: dois('Não consegui responder: {error}', "I couldn't answer: {error}"),
     welcome: dois('Olá. Posso conjugar qualquer verbo, explicar palavras e esclarecer dúvidas de gramática. Pode começar por uma destas perguntas.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: dois(
-      'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é «fizeram»|como se diz "I\'m tired" em português',
-      'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é «fizeram»|como se diz "I\'m tired" em português',
+      'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é fizeram|traduz para português: I\'m tired',
+      'ser e estar|conjuga fazer no conjuntivo|o que significa saudade|que forma é fizeram|traduz para português: I\'m tired',
     ),
   },
 
@@ -4351,7 +4345,6 @@ const GERMAN = {
     looking: zwei('Ich schlage nach…', 'Looking it up…'),
     noResults: zwei('Keine Treffer', 'No results'),
     didYouMean: zwei('Meintest du?', 'Did you mean?'),
-    corrected: zwei('Ergebnisse für „{to}“. Bei „{from}“ fehlt der Umlaut oder das ß.', 'Showing “{to}”. “{from}” is missing its umlaut or ß.'),
     synonyms: zwei('Synonyme', 'Synonyms'),
     antonyms: zwei('Gegenwörter', 'Antonyms'),
     locutions: zwei('Redewendungen und Ausdrücke', 'Phrases and expressions'),
@@ -4380,8 +4373,8 @@ const GERMAN = {
     failed: zwei('Ich konnte nicht antworten: {error}', "I couldn't answer: {error}"),
     welcome: zwei('Hallo. Ich kann jedes Verb konjugieren, Wörter erklären und Grammatikfragen beantworten. Du kannst mit einer dieser Fragen anfangen.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: zwei(
-      'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist „ging“|wie sagt man "I\'m tired" auf Deutsch',
-      'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist „ging“|wie sagt man "I\'m tired" auf Deutsch',
+      'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist ging|übersetze ins Deutsche: I\'m tired',
+      'sein und haben|konjugiere gehen im Konjunktiv|was bedeutet Fernweh|welche Form ist ging|übersetze ins Deutsche: I\'m tired',
     ),
   },
 
@@ -4566,7 +4559,6 @@ const DUTCH = {
     looking: twee('Even opzoeken…', 'Looking it up…'),
     noResults: twee('Geen resultaten', 'No results'),
     didYouMean: twee('Bedoelde je?', 'Did you mean?'),
-    corrected: twee('Resultaten voor «{to}». Bij «{from}» ontbreekt het accent.', 'Showing “{to}”. “{from}” is missing its accent.'),
     synonyms: twee('Synoniemen', 'Synonyms'),
     antonyms: twee('Antoniemen', 'Antonyms'),
     locutions: twee('Uitdrukkingen en zegswijzen', 'Phrases and expressions'),
@@ -4595,8 +4587,8 @@ const DUTCH = {
     failed: twee('Ik kon geen antwoord geven: {error}', "I couldn't answer: {error}"),
     welcome: twee('Hallo. Ik kan elk werkwoord vervoegen, woorden uitleggen en grammaticavragen beantwoorden. Je kunt met een van deze vragen beginnen.', 'Hello. I can conjugate any verb, explain words and clear up grammar questions. You can start with one of these.'),
     starters: twee(
-      'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is «ging»|hoe zeg je "I\'m tired" in het Nederlands',
-      'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is «ging»|hoe zeg je "I\'m tired" in het Nederlands',
+      'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is ging|vertaal naar het Nederlands: I\'m tired',
+      'de of het|vervoeg gaan in de verleden tijd|wat betekent gezellig|welke vorm is ging|vertaal naar het Nederlands: I\'m tired',
     ),
   },
 
@@ -7957,7 +7949,7 @@ function conjugate(input, options = {}) {
   const infinitive = pronominal ? raw.slice(0, -2) : raw;
 
   if (!classify(infinitive)) {
-    return { ok: false, error: `"${raw}" no parece un infinitivo. Prueba con algo terminado en -ar, -er o -ir.` };
+    return { ok: false, error: 'No parece un infinitivo: un verbo termina en -ar, -er o -ir.' };
   }
 
   const verb = new Verb(infinitive, options);
@@ -15186,12 +15178,12 @@ function renderMiss(word, error, search) {
   return el('div', { class: 'empty' },
     el('h3', {}, t('dictionary.noResults')),
     el('p', {}, error.message || {
-      fr: `Je n'ai pas trouvé « ${word} ».`,
-      it: `Non ho trovato «${word}».`,
-      de: `Ich habe „${word}“ nicht gefunden.`,
-      nl: `Ik heb “${word}” niet gevonden.`,
-      pt: `Não encontrei «${word}».`,
-    }[studyLang()] || `No encontré "${word}".`),
+      fr: 'Ce mot ne figure pas dans le dictionnaire.',
+      it: 'Questa parola non compare nel dizionario.',
+      de: 'Dieses Wort steht nicht im Wörterbuch.',
+      nl: 'Dit woord staat niet in het woordenboek.',
+      pt: 'Esta palavra não consta do dicionário.',
+    }[studyLang()] || 'Esta palabra no aparece en el Diccionario de la lengua española.'),
     suggestions.length
       ? el('div', { class: 'wordlist wordlist--centred' },
         el('span', {}, t('dictionary.didYouMean')),
@@ -15200,17 +15192,8 @@ function renderMiss(word, error, search) {
       : null);
 }
 
-/**
- * The button that says the headword out loud.
- *
- * One <audio> per entry, reused: a reader who presses it twice wants to hear
- * the word again, not two overlapping copies of it. The clip is cached by the
- * browser and by the server, so pressing it again costs nothing at all.
- *
- * If pronunciation is not configured the button removes itself rather than
- * standing there failing — the site works without a key, as everything else
- * here does.
- */
+
+
 function speakButton(word) {
   const button = el('button', {
     class: 'speak',
@@ -15238,7 +15221,7 @@ function speakButton(word) {
       const response = await fetch(url);
 
       if (!response.ok) {
-        // Not configured at all: the button is noise, so it goes.
+        
         if (response.status === 503) { button.remove(); return; }
         const failure = await response.json().catch(() => ({}));
         button.classList.add('speak--failed');
@@ -15267,27 +15250,18 @@ function renderEntry(data, search) {
     el('h2', {}, data.word),
     speakButton(data.word)));
 
-  // Say when the word looked up was not quite the word typed. Only ever the
-  // same word with its accents put back — see server/accents.js — but the
-  // reader should still be told, since the accent is part of the spelling.
-  // what the typed word was missing: its ñ (nina, niña), its accent (jamon, jamón), or both (compania, compañía)
-  if (data.corrected) {
-    const { from, to } = data.corrected;
-    const ene = to.includes('ñ') && !from.includes('ñ');
-    const accent = to.replace(/ñ/g, 'n').normalize('NFD').replace(/[\u0300-\u036f]/g, '') !== to.replace(/ñ/g, 'n');
-    const key = ene && accent ? 'dictionary.correctedBoth' : ene ? 'dictionary.correctedEne' : 'dictionary.corrected';
-    // one plain line under the word, not a box
-    wrap.appendChild(el('p', { class: 'facts' }, t(key, { from, to })));
-  }
+  
+  
+  
 
 
-  // A short English gloss, where the dictionary gives only its own language.
+  
   if (data.gloss?.senses?.length) {
     wrap.appendChild(el('p', { class: 'entry__gloss' }, data.gloss.senses.join('; ')));
   }
 
-  // Sentences from a corpus belong to the word, not to one sense: they contain
-  // it, they do not promise to illustrate a particular meaning.
+  
+  
   if (data.usage?.sentences?.length) {
     wrap.appendChild(el('section', { class: 'usage' },
       el('h3', { class: 'mood__title' }, t('dictionary.inUse')),
@@ -15307,7 +15281,7 @@ function renderEntry(data, search) {
     for (const sense of entry.senses) {
       senseIndex += 1;
       const example = data.examples?.[sense.number];
-      // numbered down the whole entry (the data restarts at 1 for each source entry, which read 1, 1, 1)
+      
       wrap.appendChild(renderSense(sense, example, data.exampleSource, search, senseIndex));
     }
 
@@ -15324,7 +15298,7 @@ function renderEntry(data, search) {
 }
 
 function renderSense(sense, example, exampleSource, search, shown = sense.number) {
-  // what kind of word it is, as one plain line, spelled out (no chips)
+  
   const facts = [
     sense.category ? label('categories', sense.category) : null,
     sense.gender ? label('genders', sense.gender) : null,
@@ -15332,9 +15306,9 @@ function renderSense(sense, example, exampleSource, search, shown = sense.number
     sense.usage || null,
   ].filter(Boolean).join(', ');
 
-  // Every dictionary defines in its own language. In English the translation
-  // leads and the original stays underneath, because the original wording is
-  // the authoritative text.
+  
+  
+  
   const englishDef = example?.def;
   const body = el('div', {},
     facts ? el('p', { class: 'facts' }, facts) : null,
@@ -15363,7 +15337,7 @@ function renderSense(sense, example, exampleSource, search, shown = sense.number
 function wordList(label, words, search) {
   return el('div', { class: 'wordlist' },
     el('span', {}, label),
-    // each word a plain link that looks it up; a word keeps its own case (German nouns)
+    
     ...words.slice(0, 12).map((word) =>
       el('button', { class: 'textlink', type: 'button', onclick: () => search(word) }, word)));
 }
@@ -15382,11 +15356,8 @@ const __import6 = __require("public/js/lib/i18n.js"); const { lang, t } = __impo
 const __import7 = __require("public/js/lib/chat-session.js"); const { ask, getState, isBusy, subscribe } = __import7;
 const __import8 = __require("public/js/lib/report.js"); const { confirmReport } = __import8;
 
-/**
- * The chat page is a pure view over lib/chat-session.js. It owns no
- * conversation state, so unmounting it — switching page, language or theme —
- * cannot lose an answer that is still being looked up.
- */
+
+
 function renderChat(main) {
   const log = el('div', { class: 'chat__log' });
   const input = el('textarea', { rows: 1, placeholder: t('chat.placeholder'), 'aria-label': t('chat.messageLabel') });
@@ -15398,9 +15369,9 @@ function renderChat(main) {
   const chat = el('div', { class: 'chat' }, log, composer);
   main.append(el('div', { class: 'page shell' }, el('div', { class: 'page__head' }, el('h1', {}, t('nav.chat'))), chat));
 
-  // --- painting ------------------------------------------------------------
+  
 
-  // Keep the newest message and the box to type in on screen: never the page's end, where its pictures are.
+  
   const scrollDown = () => composer.scrollIntoView({ block: 'end', behavior: 'smooth' });
 
   function bubble(role) {
