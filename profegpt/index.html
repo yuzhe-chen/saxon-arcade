@@ -227,6 +227,8 @@
   --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px;
    
   --t-small: 15px; --t-body: 17px; --t-title: clamp(32px, 5vw, 48px);
+   
+  --control: 48px;
   --t-cap: var(--t-small); --t-h3: var(--t-body); --t-h2: var(--t-title); --t-h1: var(--t-title);
   --radius-xs: 8px;
   --radius-sm: 12px;
@@ -432,15 +434,15 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
   align-items: center;
   justify-content: center;
   gap: var(--sp-2);
-  min-height: 48px;
-  padding: 0 var(--sp-5);
+  min-height: var(--control);
+  padding: 0 var(--sp-4);
   border: 2px solid var(--line);
   border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--brand);
   font-family: var(--sans);
   font-weight: 800;
-  font-size: var(--t-small);
+  font-size: var(--t-body);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -450,8 +452,8 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 .btn--primary { border-color: var(--brand); background: var(--brand); color: #fff; }
 .btn--primary:hover { background: #63a8f6; color: #fff; }
 
-.btn--lg { min-height: 54px; padding: 0 var(--sp-5); font-size: var(--t-small); border-radius: var(--radius); }
-.btn--sm { min-height: 36px; padding: 0 var(--sp-4); font-size: var(--t-cap); border-radius: var(--radius-sm); }
+.btn--lg { min-height: var(--control); padding: 0 var(--sp-4); font-size: var(--t-body); border-radius: var(--radius); }
+.btn--sm { min-height: 36px; padding: 0 var(--sp-3); font-size: var(--t-small); border-radius: var(--radius-sm); }
 
  
 
@@ -673,7 +675,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 .finder__form input {
   flex: 1;
   min-width: 0;
-  height: 54px;
+  height: var(--control);
   padding: 0 var(--sp-4);
   border: 2px solid var(--line);
   border-radius: var(--radius-sm);
@@ -684,7 +686,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 }
 .finder__form input:focus { border-color: var(--brand); background: var(--bg); }
 .finder__form input::placeholder { color: var(--text-faint); font-weight: 600; }
-.finder__form .btn { min-height: 54px; }
+.finder__form .btn { min-height: var(--control); }
 
  
 .features__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-5); }
@@ -738,7 +740,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
   color: var(--text-faint);
 }
 .search__field:focus-within { border-color: var(--brand); background: var(--bg); }
-.search__field input { flex: 1; min-width: 0; height: 50px; border: 0; background: none; color: var(--text); font-size: var(--t-body); font-weight: 700; outline: none; }
+.search__field input { flex: 1; min-width: 0; height: calc(var(--control) - 4px); border: 0; background: none; color: var(--text); font-size: var(--t-body); font-weight: 700; outline: none; }
 .search__field input::placeholder { color: var(--text-faint); font-weight: 600; }
 .search__field input::-webkit-search-cancel-button { display: none; }
 
@@ -765,7 +767,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
  
 .tabs { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .tabs > button {
-  min-height: 44px;
+  min-height: var(--control);
   padding: 0 var(--sp-4);
   border: 2px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1040,6 +1042,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
  
 .suggestions { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); margin: var(--sp-1) 0 var(--sp-1); }
 .suggestions__item {
+  min-height: var(--control);
   padding: var(--sp-2) var(--sp-4);
   border: 2px solid var(--line);
   border-radius: var(--radius-sm);
@@ -1275,6 +1278,8 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 
  
 @media (max-width: 760px) {
+   
+  .tabs > button { flex: 1 1 auto; }
   html:not(.is-tilde) .nav__inner { flex-wrap: wrap; row-gap: 0; padding-top: var(--sp-3); }
   html:not(.is-tilde) .nav__right { display: contents; }
   html:not(.is-tilde) .nav__brand { order: 1; }
@@ -1367,9 +1372,11 @@ h1, h2, h3, .section__title, .mood__title { text-transform: lowercase; }
   border-radius: var(--radius-sm);
   background: var(--bg);
   color: var(--text);
-  font-size: var(--t-small);
+  font-size: var(--t-body);
   font-weight: 800;
 }
+ 
+.key, .swap, .speak, .nav__settings, .btn--sm { font-size: var(--t-small); }
 .btn:hover, .chip:hover, .swap:hover, .speak:hover, .key:hover, .tabs > button:hover, .starters button:hover,
 .suggestions__item:hover, .nav__settings:hover, .settings__choice:hover, .nav__switch:hover, .wotd-gallery__chip:hover {
   border-color: var(--brand); background: var(--bg); color: var(--brand);
@@ -1798,7 +1805,7 @@ html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
  
 .search--button { display: flex; align-items: stretch; gap: var(--sp-3); max-width: none; }
 .search--button .search__field { flex: 1; }
-.search--button > .btn { flex: none; min-height: 0; padding: 0 var(--sp-5); }
+.search--button > .btn { flex: none; min-height: 0; padding: 0 var(--sp-4); }
 
 </style>
   <script>
@@ -16562,14 +16569,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     es: {
       define: (word) => `qué significa ${word}`,
       conjugate: (verb) => `conjuga ${verb}`,
-      translate: (phrase) => `cómo se dice ${phrase} en español`,
-      examples: ['conjuga salir', 'qué significa madrugar', 'qué es tuve', 'ser y estar'],
+      translate: (phrase) => `cómo se dice «${phrase}» en español`,
+      examples: ['conjuga salir', 'qué significa madrugar', 'qué es «tuve»', 'ser y estar'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in Spanish`,
-      examples: ['conjugate salir', 'what does madrugar mean', 'what is tuve', 'ser vs estar'],
+      translate: (phrase) => `how do you say «${phrase}» in Spanish`,
+      examples: ['conjugate salir', 'what does madrugar mean', 'what is "tuve"', 'ser vs estar'],
     },
   },
 
@@ -17815,14 +17822,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     fr: {
       define: (word) => `que veut dire ${word}`,
       conjugate: (verb) => `conjugue ${verb}`,
-      translate: (phrase) => `comment dit-on ${phrase} en français`,
-      examples: ['conjugue partir', 'que veut dire flâner', 'c\'est quoi vinrent', 'le subjonctif'],
+      translate: (phrase) => `comment dit-on «${phrase}» en français`,
+      examples: ['conjugue partir', 'que veut dire flâner', 'c\'est quoi « vinrent »', 'le subjonctif'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in French`,
-      examples: ['conjugate partir', 'what does flâner mean', 'what is vinrent', 'the subjunctive'],
+      translate: (phrase) => `how do you say «${phrase}» in French`,
+      examples: ['conjugate partir', 'what does flâner mean', 'what is "vinrent"', 'the subjunctive'],
     },
   },
 
@@ -19249,14 +19256,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     it: {
       define: (word) => `cosa vuol dire ${word}`,
       conjugate: (verb) => `coniuga ${verb}`,
-      translate: (phrase) => `come si dice ${phrase} in italiano`,
-      examples: ['coniuga partire', 'cosa vuol dire sciopero', 'che forma è fecero', 'il congiuntivo'],
+      translate: (phrase) => `come si dice «${phrase}» in italiano`,
+      examples: ['coniuga partire', 'cosa vuol dire sciopero', 'che forma è «fecero»', 'il congiuntivo'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in Italian`,
-      examples: ['conjugate partire', 'what does sciopero mean', 'what form is fecero', 'the subjunctive'],
+      translate: (phrase) => `how do you say «${phrase}» in Italian`,
+      examples: ['conjugate partire', 'what does sciopero mean', 'what form is "fecero"', 'the subjunctive'],
     },
   },
 
@@ -20924,14 +20931,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     de: {
       define: (word) => `was bedeutet ${word}`,
       conjugate: (verb) => `konjugiere ${verb}`,
-      translate: (phrase) => `wie sagt man ${phrase} auf Deutsch`,
-      examples: ['konjugiere gehen', 'was bedeutet Fernweh', 'welche Form ist ging', 'der Konjunktiv II'],
+      translate: (phrase) => `wie sagt man «${phrase}» auf Deutsch`,
+      examples: ['konjugiere gehen', 'was bedeutet Fernweh', 'welche Form ist «ging»', 'der Konjunktiv II'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in German`,
-      examples: ['conjugate gehen', 'what does Fernweh mean', 'what form is ging', 'the Konjunktiv II'],
+      translate: (phrase) => `how do you say «${phrase}» in German`,
+      examples: ['conjugate gehen', 'what does Fernweh mean', 'what form is "ging"', 'the Konjunktiv II'],
     },
   },
 
@@ -23124,14 +23131,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     nl: {
       define: (word) => `wat betekent ${word}`,
       conjugate: (verb) => `vervoeg ${verb}`,
-      translate: (phrase) => `hoe zeg je ${phrase} in het Nederlands`,
-      examples: ['vervoeg gaan', 'wat betekent gezellig', 'welke vorm is ging', 'de of het'],
+      translate: (phrase) => `hoe zeg je «${phrase}» in het Nederlands`,
+      examples: ['vervoeg gaan', 'wat betekent gezellig', 'welke vorm is «ging»', 'de of het'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in Dutch`,
-      examples: ['conjugate gaan', 'what does gezellig mean', 'what form is ging', 'de or het'],
+      translate: (phrase) => `how do you say «${phrase}» in Dutch`,
+      examples: ['conjugate gaan', 'what does gezellig mean', 'what form is "ging"', 'de or het'],
     },
   },
 
@@ -25161,14 +25168,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     pt: {
       define: (word) => `o que significa ${word}`,
       conjugate: (verb) => `conjuga ${verb}`,
-      translate: (phrase) => `como se diz ${phrase} em português`,
-      examples: ['conjuga partir', 'o que significa saudade', 'que forma é fizeram', 'o conjuntivo'],
+      translate: (phrase) => `como se diz «${phrase}» em português`,
+      examples: ['conjuga partir', 'o que significa saudade', 'que forma é «fizeram»', 'o conjuntivo'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say ${phrase} in Portuguese`,
-      examples: ['conjugate partir', 'what does saudade mean', 'what form is fizeram', 'the subjunctive'],
+      translate: (phrase) => `how do you say «${phrase}» in Portuguese`,
+      examples: ['conjugate partir', 'what does saudade mean', 'what form is "fizeram"', 'the subjunctive'],
     },
   },
 
