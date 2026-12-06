@@ -7653,8 +7653,28 @@ function accentLastVowel(word) {
   return word;
 }
 
+
+
 function syllableCount(word) {
-  return (word.match(/[aeiouáéíóú]+/g) || []).length;
+  let count = 0;
+  for (const run of word.match(/[aeiouáéíóúü]+/g) || []) {
+    count += 1;
+    for (let i = 1; i < run.length; i += 1) {
+      const a = run[i - 1]; const b = run[i];
+      if (/[íú]/.test(a) || /[íú]/.test(b) || (/[aeoáéó]/.test(a) && /[aeoáéó]/.test(b))) count += 1;
+    }
+  }
+  return count;
+}
+
+ 
+function accentNucleus(word) {
+  const runs = [...word.matchAll(/[aeiouü]+/g)];
+  const last = runs[runs.length - 1];
+  if (!last) return word;
+  const strong = [...last[0]].map((ch, i) => (/[aeo]/.test(ch) ? i : -1)).filter((i) => i >= 0).pop();
+  const at = last.index + (strong ?? last[0].length - 1);
+  return word.slice(0, at) + (ACCENTS[word[at]] ?? word[at]) + word.slice(at + 1);
 }
 
 
@@ -7667,7 +7687,12 @@ function shiftStem(stem, from, to) {
   return head + replacement + stem.slice(at + from.length);
 }
 
+
+
+const oneSyllable = (form) => (typeof form === 'string' ? form.replace(/^([^aeiouáéíóú]*u)í(s?)$/, '$1i$2') : form);
+
 function row(forms) {
+  forms = forms.map(oneSyllable);
   return Object.fromEntries(PERSONS.map((person, index) => [person, forms[index] ?? null]));
 }
 
@@ -7717,7 +7742,7 @@ function findIrregular(verb) {
 function prefixImperative(form, prefix, base) {
   if (!prefix) return form;
   if (base === 'decir') return null; 
-  if (syllableCount(form) === 1 && /[ns]$|[aeiou]$/.test(form)) return prefix + accentLastVowel(form);
+  if (!/[áéíóú]/.test(form) && syllableCount(form) === 1 && /[ns]$|[aeiou]$/.test(form)) return prefix + accentNucleus(form);
   return prefix + form;
 }
 
@@ -7726,8 +7751,9 @@ function prefixImperative(form, prefix, base) {
 function prefixForm(form, prefix) {
   if (!prefix || form == null) return form;
   const unaccented = !/[áéíóú]/.test(form);
-  if (unaccented && syllableCount(form) === 1 && VOWELS.includes(form.slice(-1))) {
-    return prefix + accentLastVowel(form);
+  
+  if (unaccented && syllableCount(form) === 1 && /[aeiouns]$/.test(form) && /[aeiou][^aeiou]*$/.test(form) && syllableCount(prefix + form) > 1) {
+    return prefix + accentNucleus(form);
   }
   return prefix + form;
 }
@@ -8757,7 +8783,9 @@ class FrenchVerb {
 
   auxiliary(pronominal) {
     if (pronominal) return 'être';
-    if (this.irr.aux) return this.irr.aux;
+    
+    
+    if (this.irr.aux && !this.prefix) return this.irr.aux;
     return ETRE_VERBS.has(this.infinitive) ? 'être' : 'avoir';
   }
 }
@@ -9019,6 +9047,31 @@ const IRREGULARS = {
     subjonctifStem: 'dis',
     participePasse: 'dit',
   },
+  
+  interdire: {
+    present: ['interdis', 'interdis', 'interdit', 'interdisons', 'interdisez', 'interdisent'],
+    passeSimpleStem: 'interd', passeSimpleType: 'i',
+    subjonctifStem: 'interdis',
+    participePasse: 'interdit',
+  },
+  prédire: {
+    present: ['prédis', 'prédis', 'prédit', 'prédisons', 'prédisez', 'prédisent'],
+    passeSimpleStem: 'préd', passeSimpleType: 'i',
+    subjonctifStem: 'prédis',
+    participePasse: 'prédit',
+  },
+  contredire: {
+    present: ['contredis', 'contredis', 'contredit', 'contredisons', 'contredisez', 'contredisent'],
+    passeSimpleStem: 'contred', passeSimpleType: 'i',
+    subjonctifStem: 'contredis',
+    participePasse: 'contredit',
+  },
+  médire: {
+    present: ['médis', 'médis', 'médit', 'médisons', 'médisez', 'médisent'],
+    passeSimpleStem: 'méd', passeSimpleType: 'i',
+    subjonctifStem: 'médis',
+    participePasse: 'médit',
+  },
   pouvoir: {
     present: ['peux', 'peux', 'peut', 'pouvons', 'pouvez', 'peuvent'],
     futurStem: 'pourr',
@@ -9137,6 +9190,13 @@ const IRREGULARS = {
     subjonctifStem: 'écriv',
     participePasse: 'écrit',
   },
+  
+  scrire: {
+    present: ['scris', 'scris', 'scrit', 'scrivons', 'scrivez', 'scrivent'],
+    passeSimpleStem: 'scriv', passeSimpleType: 'i',
+    subjonctifStem: 'scriv',
+    participePasse: 'scrit',
+  },
   lire: {
     present: ['lis', 'lis', 'lit', 'lisons', 'lisez', 'lisent'],
     passeSimpleStem: 'l', passeSimpleType: 'u',
@@ -9178,6 +9238,18 @@ const IRREGULARS = {
     passeSimpleStem: 'craign', passeSimpleType: 'i',
     subjonctifStem: 'craign',
     participePasse: 'craint',
+  },
+  plaindre: {
+    present: ['plains', 'plains', 'plaint', 'plaignons', 'plaignez', 'plaignent'],
+    passeSimpleStem: 'plaign', passeSimpleType: 'i',
+    subjonctifStem: 'plaign',
+    participePasse: 'plaint',
+  },
+  contraindre: {
+    present: ['contrains', 'contrains', 'contraint', 'contraignons', 'contraignez', 'contraignent'],
+    passeSimpleStem: 'contraign', passeSimpleType: 'i',
+    subjonctifStem: 'contraign',
+    participePasse: 'contraint',
   },
   peindre: {
     present: ['peins', 'peins', 'peint', 'peignons', 'peignez', 'peignent'],
@@ -9398,7 +9470,7 @@ const IRREGULARS = {
 
 
 const PREFIXABLE = [
-  'prendre', 'mettre', 'venir', 'tenir', 'dire', 'faire', 'écrire',
+  'prendre', 'mettre', 'venir', 'tenir', 'dire', 'faire', 'écrire', 'scrire',
   'lire', 'voir', 'courir', 'ouvrir', 'couvrir', 'offrir', 'souffrir', 'battre', 'rompre',
   'connaître', 'paraître', 'naître', 'croître', 'vivre', 'suivre', 'rire', 'plaire', 'taire',
   'craindre', 'peindre', 'atteindre', 'éteindre', 'joindre', 'mourir', 'quérir', 'valoir',
@@ -9672,7 +9744,7 @@ __define("public/js/lib/conjugator-it.js", function (exports) {
 
 
 
-const __import1 = __require("public/js/data/verbs-it.js"); const { ESSERE_VERBS, IRREGULARS, ISC_VERBS, NOT_DERIVED, PREFIXABLE, STRESSED_IARE } = __import1;
+const __import1 = __require("public/js/data/verbs-it.js"); const { ESSERE_VERBS, IENTE_VERBS, IRREGULARS, ISC_VERBS, NOT_DERIVED, PREFIXABLE, STRESSED_IARE } = __import1;
 
 const PERSONS = ['io', 'tu', 'lui', 'noi', 'voi', 'loro'];
 
@@ -9959,6 +10031,7 @@ class ItalianVerb {
     if (this.irr.participioPresente !== undefined) {
       return this.irr.participioPresente === null ? null : this.prefix + this.irr.participioPresente;
     }
+    if (IENTE_VERBS.has(this.infinitive)) return `${this.stem}iente`;
     return this.stem + (this.theme === 'a' ? 'ante' : 'ente');
   }
 
@@ -10183,6 +10256,7 @@ __define("public/js/data/verbs-it.js", function (exports) {
   Object.defineProperty(exports, "IRREGULARS", { enumerable: true, get: () => IRREGULARS });
   Object.defineProperty(exports, "PREFIXABLE", { enumerable: true, get: () => PREFIXABLE });
   Object.defineProperty(exports, "NOT_DERIVED", { enumerable: true, get: () => NOT_DERIVED });
+  Object.defineProperty(exports, "IENTE_VERBS", { enumerable: true, get: () => IENTE_VERBS });
   Object.defineProperty(exports, "ESSERE_VERBS", { enumerable: true, get: () => ESSERE_VERBS });
   Object.defineProperty(exports, "COMMON_VERBS", { enumerable: true, get: () => COMMON_VERBS });
 
@@ -10282,6 +10356,8 @@ const IRREGULARS = {
     futuroStem: 'verr',
     remotoStrong: 'venn',
     participio: 'venuto',
+    
+    participioPresente: 'veniente',
   },
   tenere: {
     presente: ['tengo', 'tieni', 'tiene', 'teniamo', 'tenete', 'tengono'],
@@ -10518,12 +10594,17 @@ const PREFIXABLE = [
 
 const NOT_DERIVED = new Set([
   'ardire', 'ordire', 'blandire', 'brandire', 'condire', 'stridere', 'provvedere',
+  
+  'spedire', 'impedire', 'obbedire', 'ubbidire', 'tradire', 'gradire', 'erudire', 'esaudire', 'seppellire',
 ]);
+
+ 
+const IENTE_VERBS = new Set(['obbedire', 'ubbidire', 'impedire', 'punire']);
 
 
 
 const ESSERE_VERBS = new Set([
-  'essere', 'stare', 'andare', 'venire', 'divenire', 'avvenire', 'svenire',
+  'essere', 'stare', 'andare', 'venire', 'divenire', 'avvenire', 'svenire', 'sopravvivere', 'bisognare',
   'provenire', 'intervenire', 'arrivare', 'partire', 'ripartire', 'uscire',
   'riuscire', 'entrare', 'rientrare', 'tornare', 'ritornare', 'restare', 'rimanere',
   'nascere', 'rinascere', 'morire', 'diventare', 'cadere', 'accadere', 'scadere',
@@ -11124,11 +11205,12 @@ class GermanVerb {
     if (this.irr.konjunktiv1) return this.own(this.irr.konjunktiv1);
     const { stem } = this;
     
+    
     if (this.kind === 'eln') {
-      const short = `${stem.slice(0, -2)}le`;
-      return [short, `${stem}st`, short, this.core, `${stem}t`, this.core];
+      const short = stem.slice(0, -2);
+      return [`${short}le`, `${short}lest`, `${short}le`, this.core, `${short}let`, this.core];
     }
-    if (this.kind === 'ern') return [`${stem}e`, `${stem}st`, `${stem}e`, this.core, `${stem}t`, this.core];
+    if (this.kind === 'ern') return [`${stem}e`, `${stem}est`, `${stem}e`, this.core, `${stem}et`, this.core];
     return KONJUNKTIV1.map((ending) => join(stem, ending));
   }
 
@@ -12559,7 +12641,8 @@ class DutchVerb {
 
 function withGe(form) {
   const first = form[0];
-  if ('eiu'.includes(first) && !/^(?:ij|ui)/.test(form)) {
+  
+  if ('eiu'.includes(first) && !/^ij/.test(form)) {
     return `ge${{ e: 'ë', i: 'ï', u: 'ü' }[first]}${form.slice(1)}`;
   }
   return `ge${form}`;
