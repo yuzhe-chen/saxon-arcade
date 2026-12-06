@@ -1487,8 +1487,8 @@ const LATIN = {
       'Give the genitive too, as in “puella, puellae”. Without it the declension cannot be worked out.',
     ),
     wrongGenitive: latine(
-      'Genetivus verbi “{lemma}” est “{expected}”, non id quod scripsisti.',
-      'The genitive of “{lemma}” is “{expected}”, not what you typed.',
+      'Genetivus est {expected}.',
+      'Its genitive is {expected}.',
     ),
     unknown: latine(
       'Hoc verbum in lexico non est. Scribe et nominativum et genetivum.',
@@ -3665,7 +3665,8 @@ function renderMiss(word, error, search) {
   const suggestions = error.data?.suggestions || [];
   return el('div', { class: 'empty' },
     
-    el('h3', {}, `${t('dictionary.noResults')} for “${word}”`),
+    
+    el('h3', {}, t('dictionary.noResults')),
     suggestions.length
       ? el('div', { class: 'wordlist wordlist--centred' },
         el('span', {}, t('dictionary.didYouMean')),
@@ -5157,7 +5158,9 @@ function renderDeclensions(main) {
       results.appendChild(el('div', { class: 'empty' },
         el('h3', {}, t('declension.notANoun')),
         resolved.error === 'wrong-genitive'
-          ? el('p', {}, t('declension.wrongGenitive', { lemma: resolved.lemma, expected: resolved.expected }))
+          
+          ? el('p', {}, ...t('declension.wrongGenitive', { expected: '\u0000' }).split('\u0000')
+            .flatMap((part, i) => (i ? [el('b', {}, resolved.expected), part] : [part])))
           : null));
       return;
     }
