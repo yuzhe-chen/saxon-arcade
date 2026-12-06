@@ -339,10 +339,8 @@ button, input { font: inherit; color: inherit; }
 .tabmenu__list button em { font-style: normal; font-weight: 500; color: var(--dim); }
 
  
-.chip { display: inline-flex; align-items: center; padding: var(--sp-1) var(--sp-2); border-radius: var(--r-sm); background: var(--shore); color: var(--dim); font-size: var(--t-small); font-weight: 500; }
-.chip--es { background: var(--sea-wash); color: var(--sea); }
-a.chip { color: var(--sea); }
-a.chip:hover { background: var(--sea-wash); }
+ 
+.facts { margin-top: var(--sp-1); color: var(--dim); }
 .wordlist { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin-top: var(--sp-3); font-size: var(--t-small); color: var(--dim); }
 .wordlist--centred { justify-content: center; margin-top: var(--sp-4); }
 .wordlist button { padding: var(--sp-1) var(--sp-3); border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--bg); font-size: var(--t-small); font-weight: 700; color: var(--ink); cursor: pointer; }
@@ -359,7 +357,6 @@ a.chip:hover { background: var(--sea-wash); }
  
 .verbcard { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-5); align-items: center; padding: var(--sp-5); margin-bottom: var(--sp-5); border: 2px solid var(--line); border-radius: var(--r-sm); }
 .verbcard__gloss { margin-top: var(--sp-1); color: var(--dim); }
-.verbcard__tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-top: var(--sp-3); }
 .verbcard__forms { display: grid; gap: var(--sp-1); min-width: 260px; }
 .verbcard__forms > div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); background: var(--shore); font-size: var(--t-small); }
 .verbcard__forms > div span:first-child { font-weight: 500; color: var(--dim); text-transform: lowercase; }
@@ -398,11 +395,12 @@ table.conj--prose td { font-weight: 500; }
 .wordlink { padding: 0; border: 0; background: none; text-align: left; font-size: var(--t-body); font-weight: 700; color: var(--sea); cursor: pointer; }
 .wordlink:hover { text-decoration: underline; text-underline-offset: 3px; }
 .entry__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); }
-.entry__gloss { margin: var(--sp-2) 0 var(--sp-4); font-weight: 700; }
+.entry__gloss { margin: var(--sp-2) 0 var(--sp-2); font-weight: 700; }
+.entry__source { display: inline-block; margin-bottom: var(--sp-4); font-size: var(--t-small); font-weight: 700; color: var(--sea); }
+.entry__source:hover { text-decoration: underline; text-underline-offset: 3px; }
 .entry__origin { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--t-small); color: var(--dim); }
 .sense { display: grid; grid-template-columns: 34px 1fr; gap: var(--sp-3); padding: var(--sp-4) 0; border-top: 2px solid var(--line); }
 .sense__headword { margin-bottom: var(--sp-2); font-weight: 700; }
-.sense__tags { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin-bottom: var(--sp-2); }
 .sense__original { margin-top: var(--sp-1); font-size: var(--t-small); color: var(--dim); }
 .sense__note { margin-top: var(--sp-2); font-size: var(--t-small); color: var(--dim); }
 .sense__example, .usage__item { padding: var(--sp-3) var(--sp-4); border-radius: var(--r-sm); background: var(--shore); font-size: var(--t-small); }
@@ -412,9 +410,8 @@ table.conj--prose td { font-weight: 500; }
 .usage { margin: var(--sp-4) 0; display: grid; gap: var(--sp-2); }
  
 .entry__part { margin: var(--sp-4) 0 var(--sp-2); font-size: var(--t-body); font-weight: 700; color: var(--sea); text-transform: lowercase; }
-.parses { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1); margin-top: var(--sp-3); }
-.parses__label { width: 100%; font-size: var(--t-small); font-weight: 700; color: var(--dim); text-transform: lowercase; }
-.parses__item { padding: var(--sp-1) var(--sp-2); border-radius: var(--r-sm); background: var(--shore); font-size: var(--t-small); color: var(--dim); }
+.parses { margin-top: var(--sp-3); font-size: var(--t-small); color: var(--dim); }
+.parses__label { font-weight: 700; text-transform: lowercase; }
 .locutions { margin-top: var(--sp-4); }
 .locution { padding: var(--sp-2) 0; border-top: 2px solid var(--line); }
 .locution p { font-size: var(--t-small); color: var(--dim); }
@@ -442,14 +439,13 @@ table.conj--prose td { font-weight: 500; }
 .topics__item:hover .topics__blurb { color: var(--sea); }
 .grammar__body { display: flex; flex-direction: column; gap: var(--sp-5); }
 .grammar__title { margin-bottom: var(--sp-4); }
-.grammar__case .grammar__title { margin-bottom: var(--sp-3); }
+.grammar__case .grammar__title { margin-bottom: 0; }
 .grammar__sub { margin: var(--sp-5) 0 var(--sp-2); }
 .grammar__p { margin: var(--sp-3) 0; }
 .grammar__list { display: flex; flex-direction: column; gap: var(--sp-2); margin: 0; padding-left: var(--sp-5); }
 .grammar__list li::marker { color: var(--sea); }
 .grammar__card em, .grammar__use em { font-style: normal; color: var(--sea); }
 .grammar__table { margin: var(--sp-3) 0; }
-.grammar__casetags { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .grammar__uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-4); }
 .grammar__use { padding: var(--sp-5); border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--bg); }
 .grammar__what { margin-top: var(--sp-1); color: var(--dim); }
@@ -1465,6 +1461,13 @@ const LATIN = {
     button: latine('Declinare', 'Decline'),
     tab: latine('declinatio {n}', '{n} declension'),
     adjectives: latine('Adiectiva', 'Adjectives'),
+    adjective: latine('adiectivum', 'adjective'),
+    family: latine('declinatio {family}', '{family} declension'),
+    firstSecond: latine('prima et secunda', '1st and 2nd'),
+    terminations1: latine('una terminatio', 'one termination'),
+    terminations2: latine('duae terminationes', 'two terminations'),
+    terminations3: latine('tres terminationes', 'three terminations'),
+    pluralOnly: latine('plurale tantum', 'plural only'),
     adjectives12: latine('Adiectiva I/II', '1st/2nd adjectives'),
     adjectives3: latine('Adiectiva III', '3rd adjectives'),
     pickKind: latine('Elige genus adiectivi', 'Which kind?'),
@@ -1506,6 +1509,7 @@ const LATIN = {
     masculine: latine('masculinum', 'masculine'),
     feminine: latine('femininum', 'feminine'),
     neuter: latine('neutrum', 'neuter'),
+    common: latine('commune', 'masculine or feminine'),
     nominative: latine('nominativus', 'nominative'),
     vocative: latine('vocativus', 'vocative'),
     accusative: latine('accusativus', 'accusative'),
@@ -2093,7 +2097,7 @@ const PLAN = {
  "pages": {
   "home": [
    {
-    "title": "roma",
+    "title": "rōma",
     "layout": "frieze",
     "photos": [
      "colosseumn",
@@ -2105,7 +2109,7 @@ const PLAN = {
   ],
   "conjugacion": [
    {
-    "title": "pompeii",
+    "title": "pompēiī",
     "layout": "columns",
     "photos": [
      "necropolis",
@@ -2116,7 +2120,7 @@ const PLAN = {
   ],
   "declinationes": [
    {
-    "title": "provinciae",
+    "title": "prōvinciae",
     "layout": "lintel",
     "photos": [
      "pontdugard",
@@ -2138,7 +2142,7 @@ const PLAN = {
   ],
   "grammatica": [
    {
-    "title": "aeneas",
+    "title": "aenēās",
     "layout": "duo",
     "photos": [
      "virgil",
@@ -2218,39 +2222,39 @@ __define("public/js/data/words-la.js", function (exports) {
 
 
 const WORDS = [
-  { word: 'alea, aleae', kind: 'noun, feminine', meaning: 'a die, a game of chance', quote: 'Iacta alea est.', english: 'The die is cast.', source: 'Suetonius, Life of Julius Caesar 32', note: 'Caesar’s words in January 49 BC as he led his army across the Rubicon into Italy, breaking the law and starting the civil war that ended the Republic.' },
-  { word: 'arma, armorum', kind: 'noun, neuter plural', meaning: 'arms, weapons', quote: 'Arma virumque cano.', english: 'I sing of arms and the man.', source: 'Virgil, Aeneid 1.1', note: 'The first words of the Aeneid, the epic of Aeneas’s voyage from burning Troy to Italy, written for Augustus and read in Roman schools for centuries after.' },
-  { word: 'venio, venire, veni, ventum', kind: 'verb, 4th conjugation', meaning: 'to come', quote: 'Veni, vidi, vici.', english: 'I came, I saw, I conquered.', source: 'Suetonius, Life of Julius Caesar 37', note: 'Caesar’s whole report of his victory over Pharnaces at Zela in 47 BC, a war won in five days; it was carried on a placard in his triumph.' },
-  { word: 'hortus, horti', kind: 'noun, masculine', meaning: 'a garden', quote: 'Caecilius est in horto.', english: 'Caecilius is in the garden.', source: 'Cambridge Latin Course, Stage 1', note: 'Lucius Caecilius Iucundus was a real banker of Pompeii: his house still stands, and the wax tablets of his accounts were found in it.' },
-  { word: 'canis, canis', kind: 'noun, masculine or feminine', meaning: 'a dog', quote: 'Cave canem.', english: 'Beware of the dog.', source: 'Mosaic in the House of the Tragic Poet, Pompeii', note: 'Laid in the floor at the front door of a Pompeian house and buried by Vesuvius in AD 79; Caecilius’s dog in the course is Cerberus.' },
-  { word: 'carpo, carpere, carpsi, carptum', kind: 'verb, 3rd conjugation', meaning: 'to pluck, to seize', quote: 'Carpe diem, quam minimum credula postero.', english: 'Pluck the day, trusting as little as you can in tomorrow.', source: 'Horace, Odes 1.11', note: 'Horace pictures the day as fruit to be picked while it is ripe; the two words became one of the best-known phrases in any language.' },
-  { word: 'lacrima, lacrimae', kind: 'noun, feminine', meaning: 'a tear', quote: 'Sunt lacrimae rerum et mentem mortalia tangunt.', english: 'There are tears in things, and what is mortal touches the mind.', source: 'Virgil, Aeneid 1.462', note: 'Aeneas, shipwrecked at Carthage, finds the Trojan War painted on a temple wall and weeps at seeing his own story.' },
-  { word: 'tempus, temporis', kind: 'noun, neuter', meaning: 'time', quote: 'O tempora, o mores!', english: 'Oh, the times! Oh, the ways!', source: 'Cicero, Against Catiline 1.2', note: 'Cicero, consul in 63 BC, before the Senate with the conspirator Catiline sitting in front of him, appalled that he is still free.' },
-  { word: 'amor, amoris', kind: 'noun, masculine', meaning: 'love', quote: 'Omnia vincit Amor: et nos cedamus Amori.', english: 'Love conquers all: let us too give way to Love.', source: 'Virgil, Eclogues 10.69', note: 'The poet Gallus, dying of love in Virgil’s pastoral, gives up the fight; the first three words became a motto carved and stitched on everything from rings to Chaucer’s Prioress.' },
-  { word: 'odi, odisse', kind: 'verb, defective (perfect forms only)', meaning: 'to hate', quote: 'Odi et amo.', english: 'I hate and I love.', source: 'Catullus 85', note: 'The opening of a two-line poem about Catullus’s love for Lesbia; the whole poem has eight verbs and no adjectives.' },
-  { word: 'panis, panis', kind: 'noun, masculine', meaning: 'bread', quote: 'Panem et circenses.', english: 'Bread and circuses.', source: 'Juvenal, Satires 10.81', note: 'Juvenal’s complaint that the Roman people, who once gave out armies and offices, now want only two things: free grain and the races.' },
-  { word: 'custos, custodis', kind: 'noun, masculine', meaning: 'a guard', quote: 'Quis custodiet ipsos custodes?', english: 'Who will guard the guards themselves?', source: 'Juvenal, Satires 6', note: 'In Juvenal it is a husband setting guards on his wife; it has become the standing question about anyone given power over others.' },
-  { word: 'mens, mentis', kind: 'noun, feminine', meaning: 'the mind', quote: 'Orandum est ut sit mens sana in corpore sano.', english: 'You should pray for a sound mind in a sound body.', source: 'Juvenal, Satires 10.356', note: 'Juvenal’s answer to what is worth praying for, after a whole poem on the wishes that ruined the people who got them.' },
-  { word: 'timeo, timere, timui', kind: 'verb, 2nd conjugation', meaning: 'to fear', quote: 'Timeo Danaos et dona ferentes.', english: 'I fear the Greeks, even when they bring gifts.', source: 'Virgil, Aeneid 2.49', note: 'The priest Laocoön, warning the Trojans against the wooden horse; moments later sea serpents kill him and his sons.' },
-  { word: 'audeo, audere, ausus sum', kind: 'verb, 2nd conjugation, semi-deponent', meaning: 'to dare', quote: 'Audentes fortuna iuvat.', english: 'Fortune helps the daring.', source: 'Virgil, Aeneid 10.284', note: 'Turnus urging his men into battle against Aeneas’s Trojans. Pliny the Elder said much the same, “fortes fortuna iuvat”, as he sailed toward Vesuvius in AD 79 (Pliny the Younger, Letters 6.16).' },
-  { word: 'pax, pacis', kind: 'noun, feminine', meaning: 'peace', quote: 'Ubi solitudinem faciunt, pacem appellant.', english: 'Where they make a desert, they call it peace.', source: 'Tacitus, Agricola 30', note: 'Words Tacitus gives to Calgacus, a Caledonian chief facing Agricola’s legions in AD 83; Agricola, Tacitus’s father-in-law, is in Book III of the course.' },
-  { word: 'homo, hominis', kind: 'noun, masculine', meaning: 'a human being', quote: 'Homo sum: humani nil a me alienum puto.', english: 'I am human: nothing human is foreign to me.', source: 'Terence, The Self-Tormentor 77', note: 'In the play a nosy neighbour’s excuse for prying; it was taken up as a motto of human sympathy, and Terence himself, by tradition, had come to Rome as an enslaved boy from Africa.' },
-  { word: 'populus, populi', kind: 'noun, masculine', meaning: 'a people, the people', quote: 'Senatus Populusque Romanus', english: 'The Senate and the Roman People', source: 'SPQR, on Roman inscriptions and standards', note: 'The name of the Roman state, carved on arches and carried on standards; the city of Rome still puts the letters on its drain covers.' },
-  { word: 'dulcis, dulce', kind: 'adjective, 3rd declension', meaning: 'sweet', quote: 'Dulce et decorum est pro patria mori.', english: 'It is sweet and fitting to die for one’s country.', source: 'Horace, Odes 3.2.13', note: 'Horace’s line was carved on war memorials, and Wilfred Owen, writing from the trenches in 1917, called it the old lie.' },
-  { word: 'fames, famis', kind: 'noun, feminine', meaning: 'hunger', quote: 'Quid non mortalia pectora cogis, auri sacra fames?', english: 'To what do you not drive human hearts, accursed hunger for gold?', source: 'Virgil, Aeneid 3.56–57', note: 'Aeneas tells how a Trojan prince sent away for safekeeping was murdered by his host for the gold sent with him.' },
-  { word: 'labor, laboris', kind: 'noun, masculine', meaning: 'work, toil', quote: 'Labor omnia vicit improbus.', english: 'Relentless work conquered everything.', source: 'Virgil, Georgics 1.145–146', note: 'Virgil’s poem on farming says the gods made the land hard so that people would have to invent the arts to live on it.' },
-  { word: 'pars, partis', kind: 'noun, feminine', meaning: 'a part', quote: 'Gallia est omnis divisa in partes tres.', english: 'Gaul as a whole is divided into three parts.', source: 'Caesar, Gallic War 1.1', note: 'The first sentence of Caesar’s own account of his conquest of Gaul, written in the third person and read by beginners for two thousand years.' },
-  { word: 'ira, irae', kind: 'noun, feminine', meaning: 'anger', quote: 'Ira furor brevis est.', english: 'Anger is a short madness.', source: 'Horace, Epistles 1.2.62', note: 'Horace’s advice to a young friend: rule your temper, or it will rule you.' },
-  { word: 'pius, pia, pium', kind: 'adjective, 1st and 2nd declension', meaning: 'dutiful, devoted', quote: 'Sum pius Aeneas.', english: 'I am dutiful Aeneas.', source: 'Virgil, Aeneid 1.378', note: 'Pietas, duty to the gods, to family and to country, is Aeneas’s defining virtue: he carries his father out of burning Troy on his shoulders.' },
-  { word: 'moles, molis', kind: 'noun, feminine', meaning: 'a mass, a great effort', quote: 'Tantae molis erat Romanam condere gentem.', english: 'So great a task it was to found the Roman people.', source: 'Virgil, Aeneid 1.33', note: 'The line that closes the Aeneid’s opening: everything Aeneas suffers is the price of Rome.' },
-  { word: 'lupus, lupi', kind: 'noun, masculine', meaning: 'a wolf', quote: 'Lupus est homo homini.', english: 'Man is a wolf to man.', source: 'Plautus, The Comedy of Asses 495', note: 'In Plautus it is a merchant refusing credit to a stranger; the wolf was also Rome’s own animal, the she-wolf who fed Romulus and Remus.' },
-  { word: 'sapio, sapere, sapivi', kind: 'verb, 3rd conjugation', meaning: 'to be wise, to taste', quote: 'Sapere aude.', english: 'Dare to be wise.', source: 'Horace, Epistles 1.2.40', note: 'Kant made it the motto of the Enlightenment in 1784: have the courage to use your own understanding.' },
-  { word: 'valeo, valere, valui', kind: 'verb, 2nd conjugation', meaning: 'to be strong, to be well', quote: 'Atque in perpetuum, frater, ave atque vale.', english: 'And forever, brother, hail and farewell.', source: 'Catullus 101', note: 'Catullus at his brother’s grave near Troy, having travelled across the sea to say the last words over him.' },
-  { word: 'imperium, imperii', kind: 'noun, neuter', meaning: 'command, power, empire', quote: 'Imperium sine fine dedi.', english: 'I have given them empire without end.', source: 'Virgil, Aeneid 1.279', note: 'Jupiter’s promise to Venus about her son Aeneas’s descendants, the Romans; imperium is also the title of the course’s last stage.' },
-  { word: 'morior, mori, mortuus sum', kind: 'verb, deponent', meaning: 'to die', quote: 'Ave, imperator, morituri te salutant.', english: 'Hail, emperor, those who are about to die salute you.', source: 'Suetonius, Life of Claudius 21', note: 'Shouted by men about to fight a mock sea battle on the Fucine Lake in AD 52; it is the only ancient record of the words, and they were not said by gladiators in the arena.' },
-  { word: 'festino, festinare, festinavi', kind: 'verb, 1st conjugation', meaning: 'to hurry', quote: 'Festina lente.', english: 'Make haste slowly.', source: 'Augustus, in Suetonius, Life of Augustus 25', note: 'Augustus’s favourite saying (Suetonius gives it in Greek); a Renaissance printer, Aldus Manutius, took it as his mark with a dolphin and an anchor.' },
-  { word: 'astrum, astri', kind: 'noun, neuter', meaning: 'a star', quote: 'Sic itur ad astra.', english: 'This is the way to the stars.', source: 'Virgil, Aeneid 9.641', note: 'Apollo praising Aeneas’s young son Ascanius after his first kill in battle; it is now the motto of air forces and schools.' },
-  { word: 'desidero, desiderare', kind: 'verb, 1st conjugation', meaning: 'to long for, to want', quote: 'Igitur qui desiderat pacem, praeparet bellum.', english: 'So let whoever wants peace prepare for war.', source: 'Vegetius, Epitome of Military Science 3, preface', note: 'Vegetius wrote in the late empire, urging a return to the old discipline; the line was later shortened to “si vis pacem, para bellum”.' },
+  { word: 'ālea, āleae', kind: 'noun, feminine', meaning: 'a die, a game of chance', quote: 'Iacta ālea est.', english: 'The die is cast.', source: 'Suetonius, Life of Julius Caesar 32', note: 'Caesar’s words in January 49 BC as he led his army across the Rubicon into Italy, breaking the law and starting the civil war that ended the Republic.' },
+  { word: 'arma, armōrum', kind: 'noun, neuter plural', meaning: 'arms, weapons', quote: 'Arma virumque canō.', english: 'I sing of arms and the man.', source: 'Virgil, Aeneid 1.1', note: 'The first words of the Aeneid, the epic of Aeneas’s voyage from burning Troy to Italy, written for Augustus and read in Roman schools for centuries after.' },
+  { word: 'veniō, venīre, vēnī, ventum', kind: 'verb, 4th conjugation', meaning: 'to come', quote: 'Vēnī, vīdī, vīcī.', english: 'I came, I saw, I conquered.', source: 'Suetonius, Life of Julius Caesar 37', note: 'Caesar’s whole report of his victory over Pharnaces at Zela in 47 BC, a war won in five days; it was carried on a placard in his triumph.' },
+  { word: 'hortus, hortī', kind: 'noun, masculine', meaning: 'a garden', quote: 'Caecilius est in hortō.', english: 'Caecilius is in the garden.', source: 'Cambridge Latin Course, Stage 1', note: 'Lucius Caecilius Iucundus was a real banker of Pompeii: his house still stands, and the wax tablets of his accounts were found in it.' },
+  { word: 'canis, canis', kind: 'noun, masculine or feminine', meaning: 'a dog', quote: 'Cavē canem.', english: 'Beware of the dog.', source: 'Mosaic in the House of the Tragic Poet, Pompeii', note: 'Laid in the floor at the front door of a Pompeian house and buried by Vesuvius in AD 79; Caecilius’s dog in the course is Cerberus.' },
+  { word: 'carpō, carpere, carpsī, carptum', kind: 'verb, 3rd conjugation', meaning: 'to pluck, to seize', quote: 'Carpe diem, quam minimum crēdula posterō.', english: 'Pluck the day, trusting as little as you can in tomorrow.', source: 'Horace, Odes 1.11', note: 'Horace pictures the day as fruit to be picked while it is ripe; the two words became one of the best-known phrases in any language.' },
+  { word: 'lacrima, lacrimae', kind: 'noun, feminine', meaning: 'a tear', quote: 'Sunt lacrimae rērum et mentem mortālia tangunt.', english: 'There are tears in things, and what is mortal touches the mind.', source: 'Virgil, Aeneid 1.462', note: 'Aeneas, shipwrecked at Carthage, finds the Trojan War painted on a temple wall and weeps at seeing his own story.' },
+  { word: 'tempus, temporis', kind: 'noun, neuter', meaning: 'time', quote: 'Ō tempora, ō mōrēs!', english: 'Oh, the times! Oh, the ways!', source: 'Cicero, Against Catiline 1.2', note: 'Cicero, consul in 63 BC, before the Senate with the conspirator Catiline sitting in front of him, appalled that he is still free.' },
+  { word: 'amor, amōris', kind: 'noun, masculine', meaning: 'love', quote: 'Omnia vincit Amor: et nōs cēdāmus Amōrī.', english: 'Love conquers all: let us too give way to Love.', source: 'Virgil, Eclogues 10.69', note: 'The poet Gallus, dying of love in Virgil’s pastoral, gives up the fight; the first three words became a motto carved and stitched on everything from rings to Chaucer’s Prioress.' },
+  { word: 'ōdī, ōdisse', kind: 'verb, defective (perfect forms only)', meaning: 'to hate', quote: 'Ōdī et amō.', english: 'I hate and I love.', source: 'Catullus 85', note: 'The opening of a two-line poem about Catullus’s love for Lesbia; the whole poem has eight verbs and no adjectives.' },
+  { word: 'pānis, pānis', kind: 'noun, masculine', meaning: 'bread', quote: 'Pānem et circēnsēs.', english: 'Bread and circuses.', source: 'Juvenal, Satires 10.81', note: 'Juvenal’s complaint that the Roman people, who once gave out armies and offices, now want only two things: free grain and the races.' },
+  { word: 'custōs, custōdis', kind: 'noun, masculine', meaning: 'a guard', quote: 'Quis custōdiet ipsōs custōdēs?', english: 'Who will guard the guards themselves?', source: 'Juvenal, Satires 6', note: 'In Juvenal it is a husband setting guards on his wife; it has become the standing question about anyone given power over others.' },
+  { word: 'mēns, mentis', kind: 'noun, feminine', meaning: 'the mind', quote: 'Ōrandum est ut sit mēns sāna in corpore sānō.', english: 'You should pray for a sound mind in a sound body.', source: 'Juvenal, Satires 10.356', note: 'Juvenal’s answer to what is worth praying for, after a whole poem on the wishes that ruined the people who got them.' },
+  { word: 'timeō, timēre, timuī', kind: 'verb, 2nd conjugation', meaning: 'to fear', quote: 'Timeō Danaōs et dōna ferentēs.', english: 'I fear the Greeks, even when they bring gifts.', source: 'Virgil, Aeneid 2.49', note: 'The priest Laocoön, warning the Trojans against the wooden horse; moments later sea serpents kill him and his sons.' },
+  { word: 'audeō, audēre, ausus sum', kind: 'verb, 2nd conjugation, semi-deponent', meaning: 'to dare', quote: 'Audentēs fortūna iuvat.', english: 'Fortune helps the daring.', source: 'Virgil, Aeneid 10.284', note: 'Turnus urging his men into battle against Aeneas’s Trojans. Pliny the Elder said much the same, “fortes fortuna iuvat”, as he sailed toward Vesuvius in AD 79 (Pliny the Younger, Letters 6.16).' },
+  { word: 'pāx, pācis', kind: 'noun, feminine', meaning: 'peace', quote: 'Ubī sōlitūdinem faciunt, pācem appellant.', english: 'Where they make a desert, they call it peace.', source: 'Tacitus, Agricola 30', note: 'Words Tacitus gives to Calgacus, a Caledonian chief facing Agricola’s legions in AD 83; Agricola, Tacitus’s father-in-law, is in Book III of the course.' },
+  { word: 'homō, hominis', kind: 'noun, masculine', meaning: 'a human being', quote: 'Homō sum: hūmānī nīl ā mē aliēnum putō.', english: 'I am human: nothing human is foreign to me.', source: 'Terence, The Self-Tormentor 77', note: 'In the play a nosy neighbour’s excuse for prying; it was taken up as a motto of human sympathy, and Terence himself, by tradition, had come to Rome as an enslaved boy from Africa.' },
+  { word: 'populus, populī', kind: 'noun, masculine', meaning: 'a people, the people', quote: 'Senātus Populusque Rōmānus', english: 'The Senate and the Roman People', source: 'SPQR, on Roman inscriptions and standards', note: 'The name of the Roman state, carved on arches and carried on standards; the city of Rome still puts the letters on its drain covers.' },
+  { word: 'dulcis, dulce', kind: 'adjective, 3rd declension', meaning: 'sweet', quote: 'Dulce et decōrum est prō patriā morī.', english: 'It is sweet and fitting to die for one’s country.', source: 'Horace, Odes 3.2.13', note: 'Horace’s line was carved on war memorials, and Wilfred Owen, writing from the trenches in 1917, called it the old lie.' },
+  { word: 'famēs, famis', kind: 'noun, feminine', meaning: 'hunger', quote: 'Quid nōn mortālia pectora cōgis, aurī sacra famēs?', english: 'To what do you not drive human hearts, accursed hunger for gold?', source: 'Virgil, Aeneid 3.56–57', note: 'Aeneas tells how a Trojan prince sent away for safekeeping was murdered by his host for the gold sent with him.' },
+  { word: 'labor, labōris', kind: 'noun, masculine', meaning: 'work, toil', quote: 'Labor omnia vīcit improbus.', english: 'Relentless work conquered everything.', source: 'Virgil, Georgics 1.145–146', note: 'Virgil’s poem on farming says the gods made the land hard so that people would have to invent the arts to live on it.' },
+  { word: 'pars, partis', kind: 'noun, feminine', meaning: 'a part', quote: 'Gallia est omnis dīvīsa in partēs trēs.', english: 'Gaul as a whole is divided into three parts.', source: 'Caesar, Gallic War 1.1', note: 'The first sentence of Caesar’s own account of his conquest of Gaul, written in the third person and read by beginners for two thousand years.' },
+  { word: 'īra, īrae', kind: 'noun, feminine', meaning: 'anger', quote: 'Īra furor brevis est.', english: 'Anger is a short madness.', source: 'Horace, Epistles 1.2.62', note: 'Horace’s advice to a young friend: rule your temper, or it will rule you.' },
+  { word: 'pius, pia, pium', kind: 'adjective, 1st and 2nd declension', meaning: 'dutiful, devoted', quote: 'Sum pius Aenēās.', english: 'I am dutiful Aeneas.', source: 'Virgil, Aeneid 1.378', note: 'Pietas, duty to the gods, to family and to country, is Aeneas’s defining virtue: he carries his father out of burning Troy on his shoulders.' },
+  { word: 'mōlēs, mōlis', kind: 'noun, feminine', meaning: 'a mass, a great effort', quote: 'Tantae mōlis erat Rōmānam condere gentem.', english: 'So great a task it was to found the Roman people.', source: 'Virgil, Aeneid 1.33', note: 'The line that closes the Aeneid’s opening: everything Aeneas suffers is the price of Rome.' },
+  { word: 'lupus, lupī', kind: 'noun, masculine', meaning: 'a wolf', quote: 'Lupus est homō hominī.', english: 'Man is a wolf to man.', source: 'Plautus, The Comedy of Asses 495', note: 'In Plautus it is a merchant refusing credit to a stranger; the wolf was also Rome’s own animal, the she-wolf who fed Romulus and Remus.' },
+  { word: 'sapiō, sapere, sapīvī', kind: 'verb, 3rd conjugation', meaning: 'to be wise, to taste', quote: 'Sapere audē.', english: 'Dare to be wise.', source: 'Horace, Epistles 1.2.40', note: 'Kant made it the motto of the Enlightenment in 1784: have the courage to use your own understanding.' },
+  { word: 'valeō, valēre, valuī', kind: 'verb, 2nd conjugation', meaning: 'to be strong, to be well', quote: 'Atque in perpetuum, frāter, avē atque valē.', english: 'And forever, brother, hail and farewell.', source: 'Catullus 101', note: 'Catullus at his brother’s grave near Troy, having travelled across the sea to say the last words over him.' },
+  { word: 'imperium, imperiī', kind: 'noun, neuter', meaning: 'command, power, empire', quote: 'Imperium sine fīne dedī.', english: 'I have given them empire without end.', source: 'Virgil, Aeneid 1.279', note: 'Jupiter’s promise to Venus about her son Aeneas’s descendants, the Romans; imperium is also the title of the course’s last stage.' },
+  { word: 'morior, morī, mortuus sum', kind: 'verb, deponent', meaning: 'to die', quote: 'Avē, imperātor, moritūrī tē salūtant.', english: 'Hail, emperor, those who are about to die salute you.', source: 'Suetonius, Life of Claudius 21', note: 'Shouted by men about to fight a mock sea battle on the Fucine Lake in AD 52; it is the only ancient record of the words, and they were not said by gladiators in the arena.' },
+  { word: 'festīnō, festīnāre, festīnāvī', kind: 'verb, 1st conjugation', meaning: 'to hurry', quote: 'Festīnā lentē.', english: 'Make haste slowly.', source: 'Augustus, in Suetonius, Life of Augustus 25', note: 'Augustus’s favourite saying (Suetonius gives it in Greek); a Renaissance printer, Aldus Manutius, took it as his mark with a dolphin and an anchor.' },
+  { word: 'astrum, astrī', kind: 'noun, neuter', meaning: 'a star', quote: 'Sīc ītur ad astra.', english: 'This is the way to the stars.', source: 'Virgil, Aeneid 9.641', note: 'Apollo praising Aeneas’s young son Ascanius after his first kill in battle; it is now the motto of air forces and schools.' },
+  { word: 'dēsīderō, dēsīderāre', kind: 'verb, 1st conjugation', meaning: 'to long for, to want', quote: 'Igitur quī dēsīderat pācem, praeparet bellum.', english: 'So let whoever wants peace prepare for war.', source: 'Vegetius, Epitome of Military Science 3, preface', note: 'Vegetius wrote in the late empire, urging a return to the old discipline; the line was later shortened to “si vis pacem, para bellum”.' },
 ];
 
 });
@@ -2291,38 +2295,38 @@ const ENGINES = {
     ...latin,
     ...latinVerbs,
     moods: { indicative: 'indicativus', subjunctive: 'coniunctivus', imperative: 'imperativus', forms: 'formae' },
-    imperativeKinds: [['praesens', 'Imperativus', 'do it'], ['negativus', 'Negativus', "don't do it"]],
+    imperativeKinds: [['praesens', 'Imperātīvus', 'do it'], ['negativus', 'Negātīvus', "don't do it"]],
     imperativePersons: [['tu', 'tu'], ['vos', 'vos']],
     
     
     
     indicativeSimple: [
-      ['praesens', 'Praesens', 'present'],
+      ['praesens', 'Praesēns', 'present'],
       ['imperfectum', 'Imperfectum', 'imperfect'],
-      ['futurum', 'Futurum', 'future'],
+      ['futurum', 'Futūrum', 'future'],
       ['perfectum', 'Perfectum', 'perfect'],
-      ['plusquamperfectum', 'Plusquamperfectum', 'pluperfect'],
-      ['futurumExactum', 'Futurum exactum', 'future perfect'],
+      ['plusquamperfectum', 'Plūsquamperfectum', 'pluperfect'],
+      ['futurumExactum', 'Futūrum exāctum', 'future perfect'],
     ],
     indicativeCompound: [
-      ['praesensPassivum', 'Praesens', 'present'],
+      ['praesensPassivum', 'Praesēns', 'present'],
       ['imperfectumPassivum', 'Imperfectum', 'imperfect'],
-      ['futurumPassivum', 'Futurum', 'future'],
+      ['futurumPassivum', 'Futūrum', 'future'],
       ['perfectumPassivum', 'Perfectum', 'perfect'],
-      ['plusquamperfectumPassivum', 'Plusquamperfectum', 'pluperfect'],
-      ['futurumExactumPassivum', 'Futurum exactum', 'future perfect'],
+      ['plusquamperfectumPassivum', 'Plūsquamperfectum', 'pluperfect'],
+      ['futurumExactumPassivum', 'Futūrum exāctum', 'future perfect'],
     ],
     subjunctiveSimple: [
-      ['praesens', 'Praesens', 'present'],
+      ['praesens', 'Praesēns', 'present'],
       ['imperfectum', 'Imperfectum', 'imperfect'],
       ['perfectum', 'Perfectum', 'perfect'],
-      ['plusquamperfectum', 'Plusquamperfectum', 'pluperfect'],
+      ['plusquamperfectum', 'Plūsquamperfectum', 'pluperfect'],
     ],
     subjunctiveCompound: [
-      ['praesensPassivum', 'Praesens', 'present'],
+      ['praesensPassivum', 'Praesēns', 'present'],
       ['imperfectumPassivum', 'Imperfectum', 'imperfect'],
       ['perfectumPassivum', 'Perfectum', 'perfect'],
-      ['plusquamperfectumPassivum', 'Plusquamperfectum', 'pluperfect'],
+      ['plusquamperfectumPassivum', 'Plūsquamperfectum', 'pluperfect'],
     ],
     nonFinite: [
       ['conjugator.gerund', 'participiumPraesens'],
@@ -2334,7 +2338,8 @@ const ENGINES = {
     
     
     modelInput: (model) => model.parts ?? model.verb,
-    glossKey: (parts) => String(parts).split(',')[0].trim(),
+    
+    glossKey: (parts) => latin.plainLatin(String(parts).split(',')[0].trim()).toLowerCase(),
   },
 };
 
@@ -2522,26 +2527,23 @@ function renderConjugator(main) {
 function verbCard(result, glosses) {
   const { moods, nonFinite, stemChangeLabels } = engine();
   const gloss = glosses.get(result.verb);
-  const tags = [];
-
-  tags.push(el('span', { class: 'chip' }, t('conjugator.verbClass', { ending: result.class })));
   
-  
-  if (result.deponent) tags.push(el('span', { class: 'chip chip--warn' }, t('conjugator.pronominal')));
-  if (result.flags.irregular) tags.push(el('span', { class: 'chip chip--warn' }, t('conjugator.irregular')));
-  if (result.flags.stemChange) {
-    tags.push(el('span', { class: 'chip chip--es' },
-      t('conjugator.stemChange', { change: stemChangeLabels[result.flags.stemChange] ?? result.flags.stemChange })));
-  }
-  if (result.flags.ortho) tags.push(el('span', { class: 'chip' }, t('conjugator.spelling', { change: result.flags.ortho })));
-  if (result.flags.derivedFrom) tags.push(el('span', { class: 'chip' }, t('conjugator.likeVerb', { verb: result.flags.derivedFrom })));
+  const facts = [
+    result.class === 'irregular' ? null : t('conjugator.verbClass', { ending: result.class }),
+    result.deponent ? t('conjugator.pronominal') : null,
+    result.flags.irregular || result.class === 'irregular' ? t('conjugator.irregular') : null,
+    result.flags.stemChange ? t('conjugator.stemChange', { change: stemChangeLabels[result.flags.stemChange] ?? result.flags.stemChange }) : null,
+    result.flags.ortho ? t('conjugator.spelling', { change: result.flags.ortho }) : null,
+    result.flags.derivedFrom ? t('conjugator.likeVerb', { verb: result.flags.derivedFrom }) : null,
+  ].filter(Boolean).join(', ');
 
   const forms = result.table[moods.forms];
   return el('div', { class: 'verbcard' },
     el('div', {},
-      el('h2', {}, result.input),
+      
+      el('h2', {}, result.principalParts),
       el('p', { class: 'verbcard__gloss' }, result.definition || (gloss ? `“${gloss}”` : t('conjugator.fullTable'))),
-      el('div', { class: 'verbcard__tags' }, tags)),
+      el('p', { class: 'facts' }, facts)),
     el('div', { class: 'verbcard__forms' },
       ...nonFinite.map(([label, key]) => formRow(t(label), forms[key] || '-'))));
 }
@@ -2647,6 +2649,8 @@ __define("public/js/lib/conjugator-la.js", function (exports) {
   Object.defineProperty(exports, "PERSON_LABELS", { enumerable: true, get: () => PERSON_LABELS });
   Object.defineProperty(exports, "IMPERATIVE_PERSONS", { enumerable: true, get: () => IMPERATIVE_PERSONS });
   Object.defineProperty(exports, "SHAPE", { enumerable: true, get: () => SHAPE });
+  Object.defineProperty(exports, "plainLatin", { enumerable: true, get: () => plainLatin });
+  Object.defineProperty(exports, "shorten", { enumerable: true, get: () => shorten });
   Object.defineProperty(exports, "parseParts", { enumerable: true, get: () => parseParts });
   Object.defineProperty(exports, "classify", { enumerable: true, get: () => classify });
   Object.defineProperty(exports, "conjugate", { enumerable: true, get: () => conjugate });
@@ -2654,7 +2658,7 @@ __define("public/js/lib/conjugator-la.js", function (exports) {
 
 
 
-const __import1 = __require("public/js/data/verbs-la.js"); const { COMPOUNDS, DEPONENTS, FUTURE_PARTICIPLES, IMPERSONAL_PASSIVE, IRREGULARS, NO_PASSIVE, PREFIXABLE, THIRD_PERSON_PASSIVE } = __import1;
+const __import1 = __require("public/js/data/verbs-la.js"); const { COMMON_VERBS, COMPOUNDS, DEPONENTS, FUTURE_PARTICIPLES, IMPERSONAL_PASSIVE, IRREGULARS, MODEL_VERBS, NO_PASSIVE, PREFIXABLE, THIRD_PERSON_PASSIVE } = __import1;
 
 const PERSONS = ['s1', 's2', 's3', 'p1', 'p2', 'p3'];
 
@@ -2672,41 +2676,73 @@ const SHAPE = {
 
 
 
-const ACTIVE = ['o', 's', 't', 'mus', 'tis', 'nt'];
+
+
+const ACTIVE = ['ō', 's', 't', 'mus', 'tis', 'nt'];
 const ACTIVE_M = ['m', 's', 't', 'mus', 'tis', 'nt'];
-const PASSIVE = ['or', 'ris', 'tur', 'mur', 'mini', 'ntur'];
-const PASSIVE_R = ['r', 'ris', 'tur', 'mur', 'mini', 'ntur'];
+const PASSIVE = ['or', 'ris', 'tur', 'mur', 'minī', 'ntur'];
+const PASSIVE_R = ['r', 'ris', 'tur', 'mur', 'minī', 'ntur'];
 
  
-const PERFECT = ['i', 'isti', 'it', 'imus', 'istis', 'erunt'];
-const PLUPERFECT = ['eram', 'eras', 'erat', 'eramus', 'eratis', 'erant'];
-const FUTURE_PERFECT = ['ero', 'eris', 'erit', 'erimus', 'eritis', 'erint'];
-const SUBJ_PERFECT = ['erim', 'eris', 'erit', 'erimus', 'eritis', 'erint'];
-const SUBJ_PLUPERFECT = ['issem', 'isses', 'isset', 'issemus', 'issetis', 'issent'];
+const PERFECT = ['ī', 'istī', 'it', 'imus', 'istis', 'ērunt'];
+const PLUPERFECT = ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'];
+const FUTURE_PERFECT = ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erint'];
+const SUBJ_PERFECT = ['erim', 'erīs', 'erit', 'erīmus', 'erītis', 'erint'];
+const SUBJ_PLUPERFECT = ['issem', 'issēs', 'isset', 'issēmus', 'issētis', 'issent'];
 
  
 const SUM = {
   praesens: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'],
-  imperfectum: ['eram', 'eras', 'erat', 'eramus', 'eratis', 'erant'],
-  futurum: ['ero', 'eris', 'erit', 'erimus', 'eritis', 'erunt'],
-  coniunctivusPraesens: ['sim', 'sis', 'sit', 'simus', 'sitis', 'sint'],
-  coniunctivusImperfectum: ['essem', 'esses', 'esset', 'essemus', 'essetis', 'essent'],
+  imperfectum: ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'],
+  futurum: ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erunt'],
+  coniunctivusPraesens: ['sim', 'sīs', 'sit', 'sīmus', 'sītis', 'sint'],
+  coniunctivusImperfectum: ['essem', 'essēs', 'esset', 'essēmus', 'essētis', 'essent'],
 };
 
 const strip = (word) => String(word ?? '').trim().toLowerCase();
 
+ 
+const plainLatin = (word) => String(word ?? '').normalize('NFD').replace(/[\u0304\u0306]/g, '').normalize('NFC');
+
+const SHORT = { ā: 'a', ē: 'e', ī: 'i', ō: 'o', ū: 'u', ȳ: 'y' };
+
+
+const LONG = { a: 'ā', e: 'ē', i: 'ī', o: 'ō', u: 'ū', y: 'ȳ' };
+function shorten(form) {
+  if (form == null) return form;
+  return String(form).split(' ').map((word) => word
+    
+    .replace(/[aeiouy](?=n[sf])/g, (v) => LONG[v])
+    
+    .replace(/[āēīōūȳ](?=n(?:t|tur|dus|dum)$)/g, (v) => SHORT[v])
+    .replace(/[āēīōūȳ](?=[mtr]$)/g, (v) => SHORT[v])
+    .replace(/[āēīōūȳ](?=[aeiouyāēīōūȳ])/g, (v, i, w) => ((v === 'ī' && w[i - 1] === 'f') || (v === 'ē' && w[i - 1] === 'i' && w[i + 1] === 'ī') ? v : SHORT[v])))
+    .join(' ');
+}
+
 function row(forms) {
-  return Object.fromEntries(PERSONS.map((person, index) => [person, forms[index] ?? null]));
+  return Object.fromEntries(PERSONS.map((person, index) => [person, shorten(forms[index]) ?? null]));
 }
 
 const add = (stem, endings) => endings.map((ending) => (stem == null ? null : stem + ending));
 
  
+const KNOWN = new Map();
+for (const parts of [...COMMON_VERBS.map(([p]) => p), ...Object.values(MODEL_VERBS).map((m) => m.parts)]) {
+  KNOWN.set(plainLatin(parts).toLowerCase().replace(/\s+/g, ' '), parts);
+  const first = plainLatin(parts.split(',')[0]).trim().toLowerCase();
+  if (!KNOWN.has(first)) KNOWN.set(first, parts);
+}
+
  
-const ACTIVE_ENDING = [/(?:o|m)$/, /s$/, /t$/, /mus$/, /tis$/, /nt$/];
+ 
+const ACTIVE_ENDING = [/(?:o|ō|m)$/, /s$/, /t$/, /mus$/, /tis$/, /nt$/];
+
 const passiveOf = (activeForms, endings) => activeForms.map((form, index) => {
   if (!form) return null;
-  return form.replace(ACTIVE_ENDING[index], '') + endings[index];
+  const second = activeForms[index < 3 ? 1 : 4];
+  const stem = (index === 2 || index === 5) && second ? second.replace(ACTIVE_ENDING[index < 3 ? 1 : 4], '') : form.replace(ACTIVE_ENDING[index], '');
+  return stem + endings[index];
 });
 
 
@@ -2715,45 +2751,50 @@ const passiveOf = (activeForms, endings) => activeForms.map((form, index) => {
 function parseParts(input) {
   return String(input ?? '')
     .split(',')
-    .map((part) => strip(part).replace(/\(.*?\)/g, '').split(/\s+/)[0].replace(/[^a-z]/g, ''))
+    
+    .map((part) => strip(part).normalize('NFC').replace(/\(.*?\)/g, '').split(/\s+/)[0].replace(/[^a-zāēīōūȳ]/g, ''))
     .filter(Boolean);
 }
 
 
 
 function classify(parts) {
-  const [first, infinitive] = parts;
-  if (!first || !infinitive) return null;
+  const [givenFirst, given] = parts;
+  if (!givenFirst || !given) return null;
+  
+  
+  const first = plainLatin(givenFirst);
+  const infinitive = plainLatin(given);
+  const stemOf = (cut, vowel = '') => given.slice(0, given.length - cut) + vowel;
 
-  if (infinitive.endsWith('are')) return { conjugation: '1st', stem: infinitive.slice(0, -2) };
-  if (infinitive.endsWith('ire')) return { conjugation: '4th', stem: infinitive.slice(0, -2) };
+  if (infinitive.endsWith('are')) return { conjugation: '1st', stem: stemOf(3, 'ā') };
+  if (infinitive.endsWith('ire')) return { conjugation: '4th', stem: stemOf(3, 'ī') };
 
   
   
   
   const passiveFirst = first.endsWith('r');
-  if (passiveFirst && infinitive.endsWith('ari')) return { conjugation: '1st', stem: infinitive.slice(0, -2), deponent: true };
-  if (passiveFirst && infinitive.endsWith('eri')) return { conjugation: '2nd', stem: infinitive.slice(0, -2), deponent: true };
-  if (passiveFirst && infinitive.endsWith('iri')) return { conjugation: '4th', stem: infinitive.slice(0, -2), deponent: true };
+  if (passiveFirst && infinitive.endsWith('ari')) return { conjugation: '1st', stem: stemOf(3, 'ā'), deponent: true };
+  if (passiveFirst && infinitive.endsWith('eri')) return { conjugation: '2nd', stem: stemOf(3, 'ē'), deponent: true };
+  if (passiveFirst && infinitive.endsWith('iri')) return { conjugation: '4th', stem: stemOf(3, 'ī'), deponent: true };
   if (passiveFirst && infinitive.endsWith('i')) {
-    const stem = infinitive.slice(0, -1);
-    return { conjugation: /ior$/.test(first) ? '3rd-io' : '3rd', stem, deponent: true };
+    return { conjugation: /ior$/.test(first) ? '3rd-io' : '3rd', stem: stemOf(1), deponent: true };
   }
   if (infinitive.endsWith('ere')) {
     
     
     
     
-    if (/eo$/.test(first)) return { conjugation: '2nd', stem: infinitive.slice(0, -2) };
-    if (/io$/.test(first)) return { conjugation: '3rd-io', stem: infinitive.slice(0, -3) };
-    return { conjugation: '3rd', stem: infinitive.slice(0, -3) };
+    if (/eo$/.test(first)) return { conjugation: '2nd', stem: stemOf(3, 'ē') };
+    if (/io$/.test(first)) return { conjugation: '3rd-io', stem: stemOf(3) };
+    return { conjugation: '3rd', stem: stemOf(3) };
   }
   
   
   
   
   if (/(?:re|se|le|ri)$/.test(infinitive)) {
-    return { conjugation: 'irregular', stem: infinitive.replace(/(?:re|sse|lle|ri)$/, '') };
+    return { conjugation: 'irregular', stem: given.replace(/(?:re|sse|lle|ri|rī)$/, '') };
   }
   return null;
 }
@@ -2783,7 +2824,7 @@ function findIrregular(lemma) {
 }
 
  
-const join = (prefix, form) => (prefix === 'pro' && /^[aeiou]/.test(form) ? `prod${form}` : prefix + form);
+const join = (prefix, form) => (plainLatin(prefix) === 'pro' && /^[aeiouāēīōū]/.test(form) ? `${prefix}d${form}` : prefix + form);
 const withPrefix = (value, prefix) => {
   if (!prefix || value == null) return value;
   if (Array.isArray(value)) return value.map((item) => (item == null ? null : join(prefix, item)));
@@ -2793,8 +2834,28 @@ const withPrefix = (value, prefix) => {
 
 
 function thirdConjugationOf(first) {
-  if (/io$/.test(first)) return { conjugation: '3rd-io', stem: first.slice(0, -2) };
-  return { conjugation: '3rd', stem: first.replace(/(?:um|o)$/, '') };
+  if (/io$/.test(plainLatin(first))) return { conjugation: '3rd-io', stem: first.slice(0, -2) };
+  return { conjugation: '3rd', stem: first.replace(/(?:um|o|ō)$/, '') };
+}
+
+ 
+function markLengths(parts, shape) {
+  const { conjugation: conj, stem, deponent } = shape;
+  if (conj === 'irregular') return parts;
+  const long = { '1st': 'ā', '2nd': 'ē', '4th': 'ī' }[conj];
+  const out = [...parts];
+  out[0] = out[0].replace(/o$/, 'ō');
+  out[1] = long ? `${stem}${deponent ? 'rī' : 're'}` : `${stem}${deponent ? 'ī' : 'ere'}`;
+  const mark = (part) => {
+    if (!part) return part;
+    if (conj === '1st') part = part.replace(/av(?=i$)/, 'āv').replace(/at(?=us$|um$)/, 'āt');
+    if (conj === '4th') part = part.replace(/iv(?=i$)/, 'īv').replace(/it(?=us$|um$)/, 'īt');
+    if (conj === '2nd') part = part.replace(/ev(?=i$)/, 'ēv').replace(/et(?=us$|um$)/, 'ēt');
+    return part.replace(/i$/, 'ī').replace(/urus$/, 'ūrus');
+  };
+  if (out[2]) out[2] = mark(out[2]);
+  if (out[3]) out[3] = mark(out[3]);
+  return out;
 }
 
 
@@ -2805,8 +2866,11 @@ function conjugate(input, { plain = false } = {}) {
   const raw = String(input ?? '').trim();
   if (!raw) return { ok: false, error: 'empty' };
 
-  let parts = parseParts(raw);
-  const lemma = parts[0];
+  
+  const known = KNOWN.get(plainLatin(raw).toLowerCase().replace(/\s+/g, ' ').replace(/\s*,\s*/g, ', '));
+  let parts = parseParts(known ?? raw);
+  
+  const lemma = plainLatin(parts[0] ?? '').toLowerCase();
   if (!lemma) return { ok: false, error: 'empty' };
 
   
@@ -2825,32 +2889,37 @@ function conjugate(input, { plain = false } = {}) {
   if (!classified) return { ok: false, error: 'not-a-verb' };
   
   
+  if (!known && !found && !own.parts && !/[āēīōūȳ]/.test(raw)) parts = markLengths(parts, classified);
+  
+  
   
   const outside = classified.conjugation === 'irregular';
-  const shape = outside ? thirdConjugationOf(lemma) : classified;
+  const shape = outside ? thirdConjugationOf(parts[0]) : classified;
 
   const irr = plain ? {} : (found?.data ?? {});
-  const prefix = plain ? '' : (found?.prefix ?? '');
+  
+  const prefix = plain || !found?.prefix ? '' : parts[0].slice(0, found.prefix.length);
   
   
   const deponent = DEPONENTS.has(lemma) || Boolean(irr.semiDeponent) || Boolean(shape.deponent)
-    || (parts.length === 3 && /(?:or|r)$/.test(lemma));
+    || (parts.length === 3 && /r$/.test(lemma));
   
   
   
   const passiveMeansActive = deponent && !irr.semiDeponent;
 
-  const present = shape.stem;
+  
+  const present = irr.stem ? join(prefix, irr.stem) : shape.stem;
   
   
-  const perfectStem = parts[2] && /i$/.test(parts[2]) ? parts[2].slice(0, -1) : null;
+  const perfectStem = parts[2] && /i$/.test(plainLatin(parts[2])) ? parts[2].slice(0, -1) : null;
   
   
   
-  const futureFourth = /urus$/.test(parts[3] ?? '');
+  const futureFourth = /urus$/.test(plainLatin(parts[3] ?? ''));
   const supineStem = futureFourth ? null
     : parts[3] ? parts[3].replace(/(?:us|um|a)$/, '') : (deponent && parts[2] ? parts[2].replace(/(?:us|um)$/, '') : null);
-  const futureParticiple = FUTURE_PARTICIPLES[lemma] ?? (futureFourth ? parts[3] : (supineStem ? `${supineStem}urus` : null));
+  const futureParticiple = FUTURE_PARTICIPLES[lemma] ?? (futureFourth ? parts[3] : (supineStem ? `${supineStem}ūrus` : null));
 
   const conj = shape.conjugation;
   const io = conj === '3rd-io' || conj === '4th';
@@ -2858,22 +2927,22 @@ function conjugate(input, { plain = false } = {}) {
 
   
   const praesens = irr.praesens ? withPrefix(irr.praesens, prefix) : (() => {
-    if (conj === '1st') return [`${present.slice(0, -1)}o`, ...add(present, ACTIVE.slice(1))];
+    if (conj === '1st') return [`${present.slice(0, -1)}ō`, ...add(present, ACTIVE.slice(1))];
     if (conj === '2nd') return add(present, ACTIVE);
-    if (conj === '3rd') return [`${present}o`, `${present}is`, `${present}it`, `${present}imus`, `${present}itis`, `${present}unt`];
-    if (conj === '3rd-io') return [`${present}io`, `${present}is`, `${present}it`, `${present}imus`, `${present}itis`, `${present}iunt`];
-    return [`${present}o`, ...add(present, ACTIVE.slice(1, 5)), `${present}unt`];
+    if (conj === '3rd') return [`${present}ō`, `${present}is`, `${present}it`, `${present}imus`, `${present}itis`, `${present}unt`];
+    if (conj === '3rd-io') return [`${present}iō`, `${present}is`, `${present}it`, `${present}imus`, `${present}itis`, `${present}iunt`];
+    return [`${present}ō`, ...add(present, ACTIVE.slice(1, 5)), `${present}unt`];
   })();
 
   const imperfectStem = present + ({
-    '1st': 'ba', '2nd': 'ba', '3rd': 'eba', '3rd-io': 'ieba', '4th': 'eba',
-  }[conj] ?? 'ba');
+    '1st': 'bā', '2nd': 'bā', '3rd': 'ēbā', '3rd-io': 'iēbā', '4th': 'ēbā',
+  }[conj] ?? 'bā');
   const imperfectum = irr.imperfectum ? withPrefix(irr.imperfectum, prefix) : add(imperfectStem, ACTIVE_M);
 
   const futurum = irr.futurum ? withPrefix(irr.futurum, prefix) : (() => {
-    if (conj === '1st' || conj === '2nd') return [`${present}bo`, `${present}bis`, `${present}bit`, `${present}bimus`, `${present}bitis`, `${present}bunt`];
+    if (conj === '1st' || conj === '2nd') return [`${present}bō`, `${present}bis`, `${present}bit`, `${present}bimus`, `${present}bitis`, `${present}bunt`];
     const stem = conj === '3rd-io' ? `${present}i` : present;
-    return [`${stem}am`, `${stem}es`, `${stem}et`, `${stem}emus`, `${stem}etis`, `${stem}ent`];
+    return [`${stem}am`, `${stem}ēs`, `${stem}et`, `${stem}ēmus`, `${stem}ētis`, `${stem}ent`];
   })();
 
   
@@ -2883,9 +2952,9 @@ function conjugate(input, { plain = false } = {}) {
 
   
   
-  const subjStem = conj === '1st' ? `${present.slice(0, -1)}e`
-    : conj === '3rd-io' ? `${present}ia`
-      : `${present}a`;
+  const subjStem = conj === '1st' ? `${present.slice(0, -1)}ē`
+    : conj === '3rd-io' ? `${present}iā`
+      : `${present}ā`;
   const coniunctivusPraesens = irr.coniunctivusPraesens
     ? withPrefix(irr.coniunctivusPraesens, prefix)
     : add(subjStem, ACTIVE_M);
@@ -2897,16 +2966,18 @@ function conjugate(input, { plain = false } = {}) {
   const activeInfinitive = passiveMeansActive
     ? `${present}${third ? 'ere' : 're'}`
     : infinitive;
+  
+  const subjImperfectStem = `${activeInfinitive.slice(0, -1)}ē`;
   const coniunctivusImperfectum = irr.coniunctivusImperfectum
     ? withPrefix(irr.coniunctivusImperfectum, prefix)
-    : add(activeInfinitive, ACTIVE_M);
+    : add(subjImperfectStem, ACTIVE_M);
 
   const coniunctivusPraesensPassivum = irr.coniunctivusPraesensPassivum ? withPrefix(irr.coniunctivusPraesensPassivum, prefix)
     : irr.coniunctivusPraesens ? passiveOf(withPrefix(irr.coniunctivusPraesens, prefix), PASSIVE_R)
       : add(subjStem, PASSIVE_R);
   const coniunctivusImperfectumPassivum = irr.coniunctivusImperfectumPassivum
     ? withPrefix(irr.coniunctivusImperfectumPassivum, prefix)
-    : add(activeInfinitive, PASSIVE_R);
+    : add(subjImperfectStem, PASSIVE_R);
 
   const coniunctivusPerfectum = perfectStem ? add(perfectStem, SUBJ_PERFECT) : [];
   const coniunctivusPlusquamperfectum = perfectStem ? add(perfectStem, SUBJ_PLUPERFECT) : [];
@@ -2922,14 +2993,14 @@ function conjugate(input, { plain = false } = {}) {
     : thirdOnly ? forms.map((form, index) => (index === 2 || index === 5 ? form : null)) : forms);
   const participle = supineStem ? `${supineStem}${impersonal || thirdOnly ? 'um' : 'us'}` : null;
   
-  const participlePlural = !participle || impersonal ? null : thirdOnly ? `${supineStem}a` : participle.replace(/us$/, 'i');
+  const participlePlural = !participle || impersonal ? null : thirdOnly ? `${supineStem}a` : participle.replace(/us$/, 'ī');
 
   const praesensPassivum = noPassive ? [] : (irr.praesensPassivum ? withPrefix(irr.praesensPassivum, prefix) : (() => {
-    if (conj === '1st') return [`${present.slice(0, -1)}or`, `${present}ris`, `${present}tur`, `${present}mur`, `${present}mini`, `${present}ntur`];
+    if (conj === '1st') return [`${present.slice(0, -1)}or`, `${present}ris`, `${present}tur`, `${present}mur`, `${present}minī`, `${present}ntur`];
     if (conj === '2nd') return add(present, PASSIVE);
-    if (conj === '3rd') return [`${present}or`, `${present}eris`, `${present}itur`, `${present}imur`, `${present}imini`, `${present}untur`];
-    if (conj === '3rd-io') return [`${present}ior`, `${present}eris`, `${present}itur`, `${present}imur`, `${present}imini`, `${present}iuntur`];
-    return [`${present}or`, `${present}ris`, `${present}tur`, `${present}mur`, `${present}mini`, `${present}untur`];
+    if (conj === '3rd') return [`${present}or`, `${present}eris`, `${present}itur`, `${present}imur`, `${present}iminī`, `${present}untur`];
+    if (conj === '3rd-io') return [`${present}ior`, `${present}eris`, `${present}itur`, `${present}imur`, `${present}iminī`, `${present}iuntur`];
+    return [`${present}or`, `${present}ris`, `${present}tur`, `${present}mur`, `${present}minī`, `${present}untur`];
   })());
 
   
@@ -2938,14 +3009,14 @@ function conjugate(input, { plain = false } = {}) {
     : (irr.imperfectum ? passiveOf(imperfectum, PASSIVE_R) : add(imperfectStem, PASSIVE_R));
   const futurumPassivum = noPassive ? [] : (() => {
     if (irr.futurumPassivum) return withPrefix(irr.futurumPassivum, prefix);
-    if (irr.futurum && /bo$/.test(futurum[0])) {
+    if (irr.futurum && /b[oō]$/.test(futurum[0])) {
       const stem = futurum[0].slice(0, -2);
-      return [`${stem}bor`, `${stem}beris`, `${stem}bitur`, `${stem}bimur`, `${stem}bimini`, `${stem}buntur`];
+      return [`${stem}bor`, `${stem}beris`, `${stem}bitur`, `${stem}bimur`, `${stem}biminī`, `${stem}buntur`];
     }
     if (irr.futurum) return passiveOf(futurum, PASSIVE_R);
-    if (conj === '1st' || conj === '2nd') return [`${present}bor`, `${present}beris`, `${present}bitur`, `${present}bimur`, `${present}bimini`, `${present}buntur`];
+    if (conj === '1st' || conj === '2nd') return [`${present}bor`, `${present}beris`, `${present}bitur`, `${present}bimur`, `${present}biminī`, `${present}buntur`];
     const stem = conj === '3rd-io' ? `${present}i` : present;
-    return [`${stem}ar`, `${stem}eris`, `${stem}etur`, `${stem}emur`, `${stem}emini`, `${stem}entur`];
+    return [`${stem}ar`, `${stem}ēris`, `${stem}ētur`, `${stem}ēmur`, `${stem}ēminī`, `${stem}entur`];
   })();
 
   
@@ -2987,40 +3058,41 @@ function conjugate(input, { plain = false } = {}) {
     : passiveMeansActive ? `${present}${third ? 'e' : ''}re`
       : (third ? `${present}e` : present);
   const plural = explicit ? explicit[1]
-    : passiveMeansActive ? `${present}${third ? 'i' : ''}mini`
+    : passiveMeansActive ? `${present}${third ? 'i' : ''}minī`
       : (third ? `${present}ite` : `${present}te`);
 
   const imperativus = {
-    praesens: { tu: singular, vos: plural },
+    praesens: { tu: shorten(singular), vos: shorten(plural) },
     negativus: {
-      tu: singular ? `noli ${infinitive}` : null,
-      vos: plural ? `nolite ${infinitive}` : null,
+      tu: singular ? `nōlī ${infinitive}` : null,
+      vos: plural ? `nōlīte ${infinitive}` : null,
     },
   };
 
   
   const presentParticiple = irr.participiumPraesens !== undefined
     ? (irr.participiumPraesens === null ? null : join(prefix, irr.participiumPraesens))
-    : present + ({ '1st': 'ns', '2nd': 'ns', '3rd': 'ens', '3rd-io': 'iens', '4th': 'ens' }[conj] ?? 'ns');
+    : present + ({ '1st': 'ns', '2nd': 'ns', '3rd': 'ēns', '3rd-io': 'iēns', '4th': 'ēns' }[conj] ?? 'ns');
 
   const missing = new Set(irr.without ?? []);
   const unless = (name, value) => (missing.has(name) ? null : value);
 
   const formae = {
     infinitivusPraesens: infinitive,
-    infinitivusPraesensPassivus: noPassive ? null : (third && !outside ? `${present}i` : `${infinitive.slice(0, -1)}i`),
+    infinitivusPraesensPassivus: noPassive ? null : (third && !outside ? `${present}ī` : `${infinitive.slice(0, -1)}ī`),
     infinitivusPerfectus: perfectStem ? `${perfectStem}isse` : (deponent && participle ? `${participle} esse` : null),
     infinitivusFuturus: futureParticiple && !missing.has('participiumFuturum') ? `${futureParticiple} esse` : null,
     participiumPraesens: presentParticiple,
     participiumPerfectum: participle,
     participiumFuturum: unless('participiumFuturum', futureParticiple),
-    gerundivum: unless('gerundivum', (irr.gerundivum ? join(prefix, irr.gerundivum) : present + ({ '1st': 'ndus', '2nd': 'ndus', '3rd': 'endus', '3rd-io': 'iendus', '4th': 'endus' }[conj] ?? 'ndus')).replace(/us$/, impersonal ? 'um' : 'us')),
+    gerundivum: unless('gerundivum', (irr.gerundivum ? join(prefix, irr.gerundivum) : present + ({ '1st': 'ndus', '2nd': 'ndus', '3rd': 'endus', '3rd-io': 'iendus', '4th': 'endus' }[conj] ?? 'ndus')).replace(/us$/, impersonal || thirdOnly ? 'um' : 'us')),
     gerundium: unless('gerundium', irr.gerundium ? join(prefix, irr.gerundium) : present + ({ '1st': 'ndum', '2nd': 'ndum', '3rd': 'endum', '3rd-io': 'iendum', '4th': 'endum' }[conj] ?? 'ndum')),
     supinum: supineStem ? `${supineStem}um` : null,
   };
   
   for (const [name, value] of Object.entries(irr.formae ?? {})) formae[name] = value === null ? null : join(prefix, value);
   if (!plain) for (const [name, value] of Object.entries(own.formae ?? {})) formae[name] = value;
+  for (const name of Object.keys(formae)) formae[name] = shorten(formae[name]);
 
   return {
     ok: true,
@@ -3028,6 +3100,8 @@ function conjugate(input, { plain = false } = {}) {
     input: raw,
     parts,
     principalParts: parts.join(', '),
+    
+    macra: Boolean(known) || Boolean(found?.data?.parts) || Boolean(own.parts) || /[āēīōū]/.test(raw),
     class: classified.conjugation,
     stem: present,
     source: 'local',
@@ -3090,11 +3164,11 @@ __define("public/js/data/verbs-la.js", function (exports) {
 
 
 const MODEL_VERBS = {
-  '1st': { verb: 'amo', parts: 'amo, amare, amavi, amatus', gloss: 'to love' },
-  '2nd': { verb: 'moneo', parts: 'moneo, monere, monui, monitus', gloss: 'to warn, advise' },
-  '3rd': { verb: 'rego', parts: 'rego, regere, rexi, rectus', gloss: 'to rule' },
-  '3rd-io': { verb: 'capio', parts: 'capio, capere, cepi, captus', gloss: 'to take, capture' },
-  '4th': { verb: 'audio', parts: 'audio, audire, audivi, auditus', gloss: 'to hear' },
+  '1st': { verb: 'amo', parts: 'amō, amāre, amāvī, amātus', gloss: 'to love' },
+  '2nd': { verb: 'moneo', parts: 'moneō, monēre, monuī, monitus', gloss: 'to warn, advise' },
+  '3rd': { verb: 'rego', parts: 'regō, regere, rēxī, rēctus', gloss: 'to rule' },
+  '3rd-io': { verb: 'capio', parts: 'capiō, capere, cēpī, captus', gloss: 'to take, capture' },
+  '4th': { verb: 'audio', parts: 'audiō, audīre, audīvī, audītus', gloss: 'to hear' },
 };
 
 
@@ -3102,12 +3176,12 @@ const MODEL_VERBS = {
 const IRREGULARS = {
   sum: {
     without: ['gerundivum', 'gerundium'],
-    parts: 'sum, esse, fui, futurus',
+    parts: 'sum, esse, fuī, futūrus',
     praesens: ['sum', 'es', 'est', 'sumus', 'estis', 'sunt'],
-    imperfectum: ['eram', 'eras', 'erat', 'eramus', 'eratis', 'erant'],
-    futurum: ['ero', 'eris', 'erit', 'erimus', 'eritis', 'erunt'],
-    coniunctivusPraesens: ['sim', 'sis', 'sit', 'simus', 'sitis', 'sint'],
-    coniunctivusImperfectum: ['essem', 'esses', 'esset', 'essemus', 'essetis', 'essent'],
+    imperfectum: ['eram', 'erās', 'erat', 'erāmus', 'erātis', 'erant'],
+    futurum: ['erō', 'eris', 'erit', 'erimus', 'eritis', 'erunt'],
+    coniunctivusPraesens: ['sim', 'sīs', 'sit', 'sīmus', 'sītis', 'sint'],
+    coniunctivusImperfectum: ['essem', 'essēs', 'esset', 'essēmus', 'essētis', 'essent'],
     imperativus: ['es', 'este'],
     participiumPraesens: null,
     
@@ -3115,102 +3189,106 @@ const IRREGULARS = {
   },
   possum: {
     without: ['gerundivum', 'gerundium', 'participiumFuturum'],
-    parts: 'possum, posse, potui',
+    parts: 'possum, posse, potuī',
     praesens: ['possum', 'potes', 'potest', 'possumus', 'potestis', 'possunt'],
-    imperfectum: ['poteram', 'poteras', 'poterat', 'poteramus', 'poteratis', 'poterant'],
-    futurum: ['potero', 'poteris', 'poterit', 'poterimus', 'poteritis', 'poterunt'],
-    coniunctivusPraesens: ['possim', 'possis', 'possit', 'possimus', 'possitis', 'possint'],
-    coniunctivusImperfectum: ['possem', 'posses', 'posset', 'possemus', 'possetis', 'possent'],
+    imperfectum: ['poteram', 'poterās', 'poterat', 'poterāmus', 'poterātis', 'poterant'],
+    futurum: ['poterō', 'poteris', 'poterit', 'poterimus', 'poteritis', 'poterunt'],
+    coniunctivusPraesens: ['possim', 'possīs', 'possit', 'possīmus', 'possītis', 'possint'],
+    coniunctivusImperfectum: ['possem', 'possēs', 'posset', 'possēmus', 'possētis', 'possent'],
     imperativus: [null, null],
-    participiumPraesens: 'potens',
+    participiumPraesens: 'potēns',
     noPassive: true,
   },
   eo: {
-    parts: 'eo, ire, ivi, itus',
-    praesens: ['eo', 'is', 'it', 'imus', 'itis', 'eunt'],
-    imperfectum: ['ibam', 'ibas', 'ibat', 'ibamus', 'ibatis', 'ibant'],
-    futurum: ['ibo', 'ibis', 'ibit', 'ibimus', 'ibitis', 'ibunt'],
-    coniunctivusPraesens: ['eam', 'eas', 'eat', 'eamus', 'eatis', 'eant'],
+    parts: 'eō, īre, īvī, itum',
+    praesens: ['eō', 'īs', 'it', 'īmus', 'ītis', 'eunt'],
+    imperfectum: ['ībam', 'ībās', 'ībat', 'ībāmus', 'ībātis', 'ībant'],
+    futurum: ['ībō', 'ībis', 'ībit', 'ībimus', 'ībitis', 'ībunt'],
+    coniunctivusPraesens: ['eam', 'eās', 'eat', 'eāmus', 'eātis', 'eant'],
     
     
-    praesensPassivum: ['eor', 'iris', 'itur', 'imur', 'imini', 'euntur'],
-    imperativus: ['i', 'ite'],
-    participiumPraesens: 'iens',
+    praesensPassivum: ['eor', 'īris', 'ītur', 'īmur', 'īminī', 'euntur'],
+    imperativus: ['ī', 'īte'],
+    participiumPraesens: 'iēns',
     
     gerundium: 'eundum',
     gerundivum: 'eundus',
   },
   fero: {
-    parts: 'fero, ferre, tuli, latus',
-    praesens: ['fero', 'fers', 'fert', 'ferimus', 'fertis', 'ferunt'],
-    coniunctivusPraesens: ['feram', 'feras', 'ferat', 'feramus', 'feratis', 'ferant'],
-    praesensPassivum: ['feror', 'ferris', 'fertur', 'ferimur', 'ferimini', 'feruntur'],
+    parts: 'ferō, ferre, tulī, lātus',
+    praesens: ['ferō', 'fers', 'fert', 'ferimus', 'fertis', 'ferunt'],
+    coniunctivusPraesens: ['feram', 'ferās', 'ferat', 'ferāmus', 'ferātis', 'ferant'],
+    praesensPassivum: ['feror', 'ferris', 'fertur', 'ferimur', 'feriminī', 'feruntur'],
     
     imperativus: ['fer', 'ferte'],
   },
   volo: {
     without: ['gerundivum', 'gerundium', 'participiumFuturum'],
-    parts: 'volo, velle, volui',
-    praesens: ['volo', 'vis', 'vult', 'volumus', 'vultis', 'volunt'],
-    coniunctivusPraesens: ['velim', 'velis', 'velit', 'velimus', 'velitis', 'velint'],
-    coniunctivusImperfectum: ['vellem', 'velles', 'vellet', 'vellemus', 'velletis', 'vellent'],
+    parts: 'volō, velle, voluī',
+    praesens: ['volō', 'vīs', 'vult', 'volumus', 'vultis', 'volunt'],
+    coniunctivusPraesens: ['velim', 'velīs', 'velit', 'velīmus', 'velītis', 'velint'],
+    coniunctivusImperfectum: ['vellem', 'vellēs', 'vellet', 'vellēmus', 'vellētis', 'vellent'],
     imperativus: [null, null],
-    participiumPraesens: 'volens',
+    participiumPraesens: 'volēns',
     noPassive: true,
   },
   nolo: {
     without: ['gerundivum', 'gerundium', 'participiumFuturum'],
-    parts: 'nolo, nolle, nolui',
-    praesens: ['nolo', 'non vis', 'non vult', 'nolumus', 'non vultis', 'nolunt'],
-    coniunctivusPraesens: ['nolim', 'nolis', 'nolit', 'nolimus', 'nolitis', 'nolint'],
-    coniunctivusImperfectum: ['nollem', 'nolles', 'nollet', 'nollemus', 'nolletis', 'nollent'],
-    imperativus: ['noli', 'nolite'],
-    participiumPraesens: 'nolens',
+    parts: 'nōlō, nōlle, nōluī',
+    praesens: ['nōlō', 'nōn vīs', 'nōn vult', 'nōlumus', 'nōn vultis', 'nōlunt'],
+    coniunctivusPraesens: ['nōlim', 'nōlīs', 'nōlit', 'nōlīmus', 'nōlītis', 'nōlint'],
+    coniunctivusImperfectum: ['nōllem', 'nōllēs', 'nōllet', 'nōllēmus', 'nōllētis', 'nōllent'],
+    imperativus: ['nōlī', 'nōlīte'],
+    participiumPraesens: 'nōlēns',
     noPassive: true,
   },
   malo: {
     without: ['gerundivum', 'gerundium', 'participiumFuturum'],
-    parts: 'malo, malle, malui',
-    praesens: ['malo', 'mavis', 'mavult', 'malumus', 'mavultis', 'malunt'],
-    coniunctivusPraesens: ['malim', 'malis', 'malit', 'malimus', 'malitis', 'malint'],
-    coniunctivusImperfectum: ['mallem', 'malles', 'mallet', 'mallemus', 'malletis', 'mallent'],
+    parts: 'mālō, mālle, māluī',
+    praesens: ['mālō', 'māvīs', 'māvult', 'mālumus', 'māvultis', 'mālunt'],
+    coniunctivusPraesens: ['mālim', 'mālīs', 'mālit', 'mālīmus', 'mālītis', 'mālint'],
+    coniunctivusImperfectum: ['māllem', 'māllēs', 'māllet', 'māllēmus', 'māllētis', 'māllent'],
     imperativus: [null, null],
-    participiumPraesens: 'malens',
+    participiumPraesens: 'mālēns',
     noPassive: true,
   },
   fio: {
     
     
     semiDeponent: true,
-    parts: 'fio, fieri, factus',
-    praesens: ['fio', 'fis', 'fit', 'fimus', 'fitis', 'fiunt'],
-    imperfectum: ['fiebam', 'fiebas', 'fiebat', 'fiebamus', 'fiebatis', 'fiebant'],
-    futurum: ['fiam', 'fies', 'fiet', 'fiemus', 'fietis', 'fient'],
-    coniunctivusPraesens: ['fiam', 'fias', 'fiat', 'fiamus', 'fiatis', 'fiant'],
-    coniunctivusImperfectum: ['fierem', 'fieres', 'fieret', 'fieremus', 'fieretis', 'fierent'],
-    imperativus: ['fi', 'fite'],
+    parts: 'fīō, fierī, factus',
+    praesens: ['fīō', 'fīs', 'fit', 'fīmus', 'fītis', 'fīunt'],
+    imperfectum: ['fīēbam', 'fīēbās', 'fīēbat', 'fīēbāmus', 'fīēbātis', 'fīēbant'],
+    futurum: ['fīam', 'fīēs', 'fīet', 'fīēmus', 'fīētis', 'fīent'],
+    coniunctivusPraesens: ['fīam', 'fīās', 'fīat', 'fīāmus', 'fīātis', 'fīant'],
+    coniunctivusImperfectum: ['fierem', 'fierēs', 'fieret', 'fierēmus', 'fierētis', 'fierent'],
+    imperativus: ['fī', 'fīte'],
+    participiumPraesens: 'fīēns',
+    gerundivum: 'fīendus',
+    gerundium: 'fīendum',
     
-    formae: { infinitivusFuturus: 'factum iri' },
+    formae: { infinitivusFuturus: 'factum īrī' },
     noPassive: true,
   },
   facio: {
     
     
-    parts: 'facio, facere, feci, factus',
+    parts: 'faciō, facere, fēcī, factus',
     imperativus: ['fac', 'facite'],
-    praesensPassivum: ['fio', 'fis', 'fit', 'fimus', 'fitis', 'fiunt'],
-    imperfectumPassivum: ['fiebam', 'fiebas', 'fiebat', 'fiebamus', 'fiebatis', 'fiebant'],
-    futurumPassivum: ['fiam', 'fies', 'fiet', 'fiemus', 'fietis', 'fient'],
-    coniunctivusPraesensPassivum: ['fiam', 'fias', 'fiat', 'fiamus', 'fiatis', 'fiant'],
-    coniunctivusImperfectumPassivum: ['fierem', 'fieres', 'fieret', 'fieremus', 'fieretis', 'fierent'],
-    formae: { infinitivusPraesensPassivus: 'fieri' },
+    praesensPassivum: ['fīō', 'fīs', 'fit', 'fīmus', 'fītis', 'fīunt'],
+    imperfectumPassivum: ['fīēbam', 'fīēbās', 'fīēbat', 'fīēbāmus', 'fīēbātis', 'fīēbant'],
+    futurumPassivum: ['fīam', 'fīēs', 'fīet', 'fīēmus', 'fīētis', 'fīent'],
+    coniunctivusPraesensPassivum: ['fīam', 'fīās', 'fīat', 'fīāmus', 'fīātis', 'fīant'],
+    coniunctivusImperfectumPassivum: ['fierem', 'fierēs', 'fieret', 'fierēmus', 'fierētis', 'fierent'],
+    formae: { infinitivusPraesensPassivus: 'fierī' },
   },
   do: {
     
-    parts: 'do, dare, dedi, datus',
-    praesens: ['do', 'das', 'dat', 'damus', 'datis', 'dant'],
-    coniunctivusImperfectum: ['darem', 'dares', 'daret', 'daremus', 'daretis', 'darent'],
-    imperativus: ['da', 'date'],
+    parts: 'dō, dare, dedī, datus',
+    stem: 'da',
+    praesens: ['dō', 'dās', 'dat', 'damus', 'datis', 'dant'],
+    coniunctivusImperfectum: ['darem', 'darēs', 'daret', 'darēmus', 'darētis', 'darent'],
+    imperativus: ['dā', 'date'],
   },
 };
 
@@ -3220,19 +3298,19 @@ const PREFIXABLE = ['sum', 'eo', 'fero', 'volo', 'facio'];
 
 
 const COMPOUNDS = {
-  affero: { parts: 'affero, afferre, attuli, allatus' },
-  aufero: { parts: 'aufero, auferre, abstuli, ablatus' },
-  confero: { parts: 'confero, conferre, contuli, collatus' },
-  differo: { parts: 'differo, differre, distuli, dilatus' },
-  effero: { parts: 'effero, efferre, extuli, elatus' },
-  infero: { parts: 'infero, inferre, intuli, illatus' },
-  offero: { parts: 'offero, offerre, obtuli, oblatus' },
-  refero: { parts: 'refero, referre, rettuli, relatus' },
-  suffero: { parts: 'suffero, sufferre, sustuli, sublatus' },
-  absum: { parts: 'absum, abesse, afui, afuturus', formae: { participiumPraesens: 'absens' } },
-  adsum: { parts: 'adsum, adesse, adfui, adfuturus' },
-  praesum: { parts: 'praesum, praeesse, praefui, praefuturus', formae: { participiumPraesens: 'praesens' } },
-  prosum: { parts: 'prosum, prodesse, profui, profuturus' },
+  affero: { parts: 'afferō, afferre, attulī, allātus' },
+  aufero: { parts: 'auferō, auferre, abstulī, ablātus' },
+  confero: { parts: 'cōnferō, cōnferre, contulī, collātus' },
+  differo: { parts: 'differō, differre, distulī, dīlātus' },
+  effero: { parts: 'efferō, efferre, extulī, ēlātus' },
+  infero: { parts: 'īnferō, īnferre, intulī, illātus' },
+  offero: { parts: 'offerō, offerre, obtulī, oblātus' },
+  refero: { parts: 'referō, referre, rettulī, relātus' },
+  suffero: { parts: 'sufferō, sufferre, sustulī, sublātus' },
+  absum: { parts: 'absum, abesse, āfuī, āfutūrus', formae: { participiumPraesens: 'absēns' } },
+  adsum: { parts: 'adsum, adesse, adfuī, adfutūrus' },
+  praesum: { parts: 'praesum, praeesse, praefuī, praefutūrus', formae: { participiumPraesens: 'praesēns' } },
+  prosum: { parts: 'prōsum, prōdesse, prōfuī, prōfutūrus' },
 };
 
 
@@ -3248,7 +3326,7 @@ const THIRD_PERSON_PASSIVE = new Set(['laboro', 'respondeo']);
 const NO_PASSIVE = new Set(['placeo']);
 
  
-const FUTURE_PARTICIPLES = { morior: 'moriturus', orior: 'oriturus', nascor: 'nasciturus' };
+const FUTURE_PARTICIPLES = { morior: 'moritūrus', orior: 'oritūrus', nascor: 'nāscitūrus', sto: 'stātūrus' };
 
 
 
@@ -3262,139 +3340,139 @@ const DEPONENTS = new Set([
 
  
 const COMMON_VERBS = [
-  ['sum, esse, fui, futurus', 'to be'],
-  ['possum, posse, potui', 'to be able, can'],
-  ['eo, ire, ivi, itus', 'to go'],
-  ['fero, ferre, tuli, latus', 'to bring, carry, bear'],
-  ['volo, velle, volui', 'to want, wish'],
-  ['nolo, nolle, nolui', 'to not want, refuse'],
-  ['malo, malle, malui', 'to prefer'],
-  ['fio, fieri, factus', 'to become, be made, happen'],
-  ['amo, amare, amavi, amatus', 'to love'],
-  ['ambulo, ambulare, ambulavi, ambulatus', 'to walk'],
-  ['clamo, clamare, clamavi, clamatus', 'to shout'],
-  ['do, dare, dedi, datus', 'to give'],
-  ['exspecto, exspectare, exspectavi, exspectatus', 'to wait for, expect'],
-  ['festino, festinare, festinavi, festinatus', 'to hurry'],
-  ['intro, intrare, intravi, intratus', 'to enter'],
-  ['iuvo, iuvare, iuvi, iutus', 'to help, please'],
-  ['laboro, laborare, laboravi, laboratus', 'to work'],
-  ['lacrimo, lacrimare, lacrimavi, lacrimatus', 'to weep, cry'],
-  ['laudo, laudare, laudavi, laudatus', 'to praise'],
-  ['libero, liberare, liberavi, liberatus', 'to free'],
-  ['narro, narrare, narravi, narratus', 'to tell, relate'],
-  ['navigo, navigare, navigavi, navigatus', 'to sail'],
-  ['neco, necare, necavi, necatus', 'to kill'],
-  ['nuntio, nuntiare, nuntiavi, nuntiatus', 'to announce'],
-  ['occupo, occupare, occupavi, occupatus', 'to seize'],
-  ['oppugno, oppugnare, oppugnavi, oppugnatus', 'to attack'],
-  ['paro, parare, paravi, paratus', 'to prepare'],
-  ['porto, portare, portavi, portatus', 'to carry'],
-  ['pugno, pugnare, pugnavi, pugnatus', 'to fight'],
-  ['puto, putare, putavi, putatus', 'to think'],
-  ['rogo, rogare, rogavi, rogatus', 'to ask'],
-  ['saluto, salutare, salutavi, salutatus', 'to greet'],
-  ['servo, servare, servavi, servatus', 'to save, protect'],
-  ['specto, spectare, spectavi, spectatus', 'to look at, watch'],
-  ['sto, stare, steti, status', 'to stand'],
-  ['supero, superare, superavi, superatus', 'to overcome, surpass'],
-  ['voco, vocare, vocavi, vocatus', 'to call'],
-  ['habito, habitare, habitavi, habitatus', 'to live, dwell'],
-  ['moneo, monere, monui, monitus', 'to warn, advise'],
-  ['debeo, debere, debui, debitus', 'to owe, ought'],
-  ['doceo, docere, docui, doctus', 'to teach'],
-  ['taceo, tacere, tacui, tacitus', 'to be silent'],
-  ['teneo, tenere, tenui, tentus', 'to hold'],
-  ['terreo, terrere, terrui, territus', 'to frighten'],
-  ['timeo, timere, timui', 'to fear'],
-  ['video, videre, vidi, visus', 'to see'],
-  ['moveo, movere, movi, motus', 'to move'],
-  ['iubeo, iubere, iussi, iussus', 'to order'],
-  ['maneo, manere, mansi, mansus', 'to remain, stay'],
-  ['rideo, ridere, risi, risus', 'to laugh, smile'],
-  ['respondeo, respondere, respondi, responsus', 'to reply'],
-  ['sedeo, sedere, sedi, sessus', 'to sit'],
-  ['habeo, habere, habui, habitus', 'to have, hold'],
-  ['placeo, placere, placui, placitus', 'to please'],
-  ['rego, regere, rexi, rectus', 'to rule'],
-  ['ago, agere, egi, actus', 'to do, drive, discuss'],
-  ['bibo, bibere, bibi', 'to drink'],
-  ['cado, cadere, cecidi, casus', 'to fall'],
-  ['canto, cantare, cantavi, cantatus', 'to sing'],
-  ['cedo, cedere, cessi, cessus', 'to yield, withdraw'],
-  ['claudo, claudere, clausi, clausus', 'to close, shut'],
-  ['cognosco, cognoscere, cognovi, cognitus', 'to get to know, learn'],
-  ['colo, colere, colui, cultus', 'to cultivate, worship'],
-  ['consumo, consumere, consumpsi, consumptus', 'to consume, use up'],
-  ['contendo, contendere, contendi, contentus', 'to hurry, strive, contend'],
-  ['credo, credere, credidi, creditus', 'to believe, trust'],
-  ['curro, currere, cucurri, cursus', 'to run'],
-  ['dico, dicere, dixi, dictus', 'to say, speak'],
-  ['discedo, discedere, discessi, discessus', 'to depart, leave'],
-  ['disco, discere, didici', 'to learn'],
-  ['duco, ducere, duxi, ductus', 'to lead'],
-  ['emo, emere, emi, emptus', 'to buy'],
-  ['gero, gerere, gessi, gestus', 'to carry on, wage, wear'],
-  ['lego, legere, legi, lectus', 'to read, choose'],
-  ['ludo, ludere, lusi, lusus', 'to play'],
-  ['mitto, mittere, misi, missus', 'to send'],
-  ['ostendo, ostendere, ostendi, ostentus', 'to show'],
-  ['peto, petere, petivi, petitus', 'to seek, ask for, attack'],
-  ['pono, ponere, posui, positus', 'to place, put'],
-  ['quaero, quaerere, quaesivi, quaesitus', 'to search for, ask'],
-  ['reddo, reddere, reddidi, redditus', 'to give back, return'],
-  ['relinquo, relinquere, reliqui, relictus', 'to leave behind, abandon'],
-  ['scribo, scribere, scripsi, scriptus', 'to write'],
-  ['sumo, sumere, sumpsi, sumptus', 'to take up'],
-  ['surgo, surgere, surrexi, surrectus', 'to rise, get up'],
-  ['trado, tradere, tradidi, traditus', 'to hand over, hand down'],
-  ['traho, trahere, traxi, tractus', 'to drag, draw'],
-  ['vendo, vendere, vendidi, venditus', 'to sell'],
-  ['vinco, vincere, vici, victus', 'to conquer'],
-  ['vivo, vivere, vixi, victus', 'to live'],
-  ['ago, agere, egi, actus', 'to do, drive'],
-  ['capio, capere, cepi, captus', 'to take, capture'],
-  ['accipio, accipere, accepi, acceptus', 'to accept, receive'],
-  ['conspicio, conspicere, conspexi, conspectus', 'to catch sight of'],
-  ['cupio, cupere, cupivi, cupitus', 'to desire, want'],
-  ['facio, facere, feci, factus', 'to make, do'],
-  ['fugio, fugere, fugi, fugitus', 'to flee'],
-  ['iacio, iacere, ieci, iactus', 'to throw'],
-  ['incipio, incipere, incepi, inceptus', 'to begin'],
-  ['interficio, interficere, interfeci, interfectus', 'to kill'],
-  ['rapio, rapere, rapui, raptus', 'to seize, snatch'],
-  ['audio, audire, audivi, auditus', 'to hear, listen to'],
-  ['advenio, advenire, adveni, adventus', 'to arrive'],
-  ['aperio, aperire, aperui, apertus', 'to open'],
-  ['convenio, convenire, conveni, conventus', 'to come together, meet'],
-  ['custodio, custodire, custodivi, custoditus', 'to guard'],
-  ['dormio, dormire, dormivi, dormitus', 'to sleep'],
-  ['finio, finire, finivi, finitus', 'to finish, end'],
-  ['impedio, impedire, impedivi, impeditus', 'to hinder, obstruct'],
-  ['invenio, invenire, inveni, inventus', 'to find'],
-  ['munio, munire, munivi, munitus', 'to fortify'],
-  ['punio, punire, punivi, punitus', 'to punish'],
-  ['scio, scire, scivi, scitus', 'to know'],
-  ['sentio, sentire, sensi, sensus', 'to feel, perceive'],
-  ['venio, venire, veni, ventus', 'to come'],
-  ['abeo, abire, abii, abitus', 'to go away'],
-  ['adeo, adire, adii, aditus', 'to approach'],
-  ['exeo, exire, exii, exitus', 'to go out'],
-  ['redeo, redire, redii, reditus', 'to return, go back'],
-  ['adsum, adesse, adfui, adfuturus', 'to be present'],
-  ['absum, abesse, afui, afuturus', 'to be absent'],
-  ['refero, referre, rettuli, relatus', 'to bring back, report'],
-  ['sequor, sequi, secutus', 'to follow (deponent)'],
-  ['loquor, loqui, locutus', 'to speak (deponent)'],
-  ['conor, conari, conatus', 'to try (deponent)'],
-  ['hortor, hortari, hortatus', 'to encourage, urge (deponent)'],
-  ['progredior, progredi, progressus', 'to advance (deponent)'],
-  ['egredior, egredi, egressus', 'to go out (deponent)'],
-  ['morior, mori, mortuus', 'to die (deponent)'],
-  ['nascor, nasci, natus', 'to be born (deponent)'],
-  ['proficiscor, proficisci, profectus', 'to set out (deponent)'],
-  ['patior, pati, passus', 'to suffer, allow (deponent)'],
-  ['utor, uti, usus', 'to use (deponent, + ablative)'],
+  ['sum, esse, fuī, futūrus', 'to be'],
+  ['possum, posse, potuī', 'to be able, can'],
+  ['eō, īre, īvī, itum', 'to go'],
+  ['ferō, ferre, tulī, lātus', 'to bring, carry, bear'],
+  ['volō, velle, voluī', 'to want, wish'],
+  ['nōlō, nōlle, nōluī', 'to not want, refuse'],
+  ['mālō, mālle, māluī', 'to prefer'],
+  ['fīō, fierī, factus', 'to become, be made, happen'],
+  ['amō, amāre, amāvī, amātus', 'to love'],
+  ['ambulō, ambulāre, ambulāvī, ambulātus', 'to walk'],
+  ['clāmō, clāmāre, clāmāvī, clāmātus', 'to shout'],
+  ['dō, dare, dedī, datus', 'to give'],
+  ['exspectō, exspectāre, exspectāvī, exspectātus', 'to wait for, expect'],
+  ['festīnō, festīnāre, festīnāvī, festīnātus', 'to hurry'],
+  ['intrō, intrāre, intrāvī, intrātus', 'to enter'],
+  ['iuvō, iuvāre, iūvī, iūtus', 'to help, please'],
+  ['labōrō, labōrāre, labōrāvī, labōrātum', 'to work'],
+  ['lacrimō, lacrimāre, lacrimāvī, lacrimātus', 'to weep, cry'],
+  ['laudō, laudāre, laudāvī, laudātus', 'to praise'],
+  ['līberō, līberāre, līberāvī, līberātus', 'to free'],
+  ['narrō, narrāre, narrāvī, narrātus', 'to tell, relate'],
+  ['nāvigō, nāvigāre, nāvigāvī, nāvigātus', 'to sail'],
+  ['necō, necāre, necāvī, necātus', 'to kill'],
+  ['nūntiō, nūntiāre, nūntiāvī, nūntiātus', 'to announce'],
+  ['occupō, occupāre, occupāvī, occupātus', 'to seize'],
+  ['oppugnō, oppugnāre, oppugnāvī, oppugnātus', 'to attack'],
+  ['parō, parāre, parāvī, parātus', 'to prepare'],
+  ['portō, portāre, portāvī, portātus', 'to carry'],
+  ['pugnō, pugnāre, pugnāvī, pugnātus', 'to fight'],
+  ['putō, putāre, putāvī, putātus', 'to think'],
+  ['rogō, rogāre, rogāvī, rogātus', 'to ask'],
+  ['salūtō, salūtāre, salūtāvī, salūtātus', 'to greet'],
+  ['servō, servāre, servāvī, servātus', 'to save, protect'],
+  ['spectō, spectāre, spectāvī, spectātus', 'to look at, watch'],
+  ['stō, stāre, stetī, statum', 'to stand'],
+  ['superō, superāre, superāvī, superātus', 'to overcome, surpass'],
+  ['vocō, vocāre, vocāvī, vocātus', 'to call'],
+  ['habitō, habitāre, habitāvī, habitātus', 'to live, dwell'],
+  ['moneō, monēre, monuī, monitus', 'to warn, advise'],
+  ['dēbeō, dēbēre, dēbuī, dēbitus', 'to owe, ought'],
+  ['doceō, docēre, docuī, doctus', 'to teach'],
+  ['taceō, tacēre, tacuī, tacitus', 'to be silent'],
+  ['teneō, tenēre, tenuī, tentus', 'to hold'],
+  ['terreō, terrēre, terruī, territus', 'to frighten'],
+  ['timeō, timēre, timuī', 'to fear'],
+  ['videō, vidēre, vīdī, vīsus', 'to see'],
+  ['moveō, movēre, mōvī, mōtus', 'to move'],
+  ['iubeō, iubēre, iussī, iussus', 'to order'],
+  ['maneō, manēre, mānsī, mānsus', 'to remain, stay'],
+  ['rīdeō, rīdēre, rīsī, rīsus', 'to laugh, smile'],
+  ['respondeō, respondēre, respondī, respōnsum', 'to reply'],
+  ['sedeō, sedēre, sēdī, sessum', 'to sit'],
+  ['habeō, habēre, habuī, habitus', 'to have, hold'],
+  ['placeō, placēre, placuī, placitus', 'to please'],
+  ['regō, regere, rēxī, rēctus', 'to rule'],
+  ['agō, agere, ēgī, āctus', 'to do, drive, discuss'],
+  ['bibō, bibere, bibī', 'to drink'],
+  ['cadō, cadere, cecidī, cāsum', 'to fall'],
+  ['cantō, cantāre, cantāvī, cantātus', 'to sing'],
+  ['cēdō, cēdere, cessī, cessus', 'to yield, withdraw'],
+  ['claudō, claudere, clausī, clausus', 'to close, shut'],
+  ['cognōscō, cognōscere, cognōvī, cognitus', 'to get to know, learn'],
+  ['colō, colere, coluī, cultus', 'to cultivate, worship'],
+  ['cōnsūmō, cōnsūmere, cōnsūmpsī, cōnsūmptus', 'to consume, use up'],
+  ['contendō, contendere, contendī, contentus', 'to hurry, strive, contend'],
+  ['crēdō, crēdere, crēdidī, crēditus', 'to believe, trust'],
+  ['currō, currere, cucurrī, cursus', 'to run'],
+  ['dīcō, dīcere, dīxī, dictus', 'to say, speak'],
+  ['discēdō, discēdere, discessī, discessus', 'to depart, leave'],
+  ['discō, discere, didicī', 'to learn'],
+  ['dūcō, dūcere, dūxī, ductus', 'to lead'],
+  ['emō, emere, ēmī, ēmptus', 'to buy'],
+  ['gerō, gerere, gessī, gestus', 'to carry on, wage, wear'],
+  ['legō, legere, lēgī, lēctus', 'to read, choose'],
+  ['lūdō, lūdere, lūsī, lūsus', 'to play'],
+  ['mittō, mittere, mīsī, missus', 'to send'],
+  ['ostendō, ostendere, ostendī, ostentus', 'to show'],
+  ['petō, petere, petīvī, petītus', 'to seek, ask for, attack'],
+  ['pōnō, pōnere, posuī, positus', 'to place, put'],
+  ['quaerō, quaerere, quaesīvī, quaesītus', 'to search for, ask'],
+  ['reddō, reddere, reddidī, redditus', 'to give back, return'],
+  ['relinquō, relinquere, relīquī, relictus', 'to leave behind, abandon'],
+  ['scrībō, scrībere, scrīpsī, scrīptus', 'to write'],
+  ['sūmō, sūmere, sūmpsī, sūmptus', 'to take up'],
+  ['surgō, surgere, surrēxī, surrēctus', 'to rise, get up'],
+  ['trādō, trādere, trādidī, trāditus', 'to hand over, hand down'],
+  ['trahō, trahere, trāxī, tractus', 'to drag, draw'],
+  ['vēndō, vēndere, vēndidī, vēnditus', 'to sell'],
+  ['vincō, vincere, vīcī, victus', 'to conquer'],
+  ['vīvō, vīvere, vīxī, vīctum', 'to live'],
+  ['agō, agere, ēgī, āctus', 'to do, drive'],
+  ['capiō, capere, cēpī, captus', 'to take, capture'],
+  ['accipiō, accipere, accēpī, acceptus', 'to accept, receive'],
+  ['cōnspiciō, cōnspicere, cōnspexī, cōnspectus', 'to catch sight of'],
+  ['cupiō, cupere, cupīvī, cupītus', 'to desire, want'],
+  ['faciō, facere, fēcī, factus', 'to make, do'],
+  ['fugiō, fugere, fūgī, fugitus', 'to flee'],
+  ['iaciō, iacere, iēcī, iactus', 'to throw'],
+  ['incipiō, incipere, incēpī, inceptus', 'to begin'],
+  ['interficiō, interficere, interfēcī, interfectus', 'to kill'],
+  ['rapiō, rapere, rapuī, raptus', 'to seize, snatch'],
+  ['audiō, audīre, audīvī, audītus', 'to hear, listen to'],
+  ['adveniō, advenīre, advēnī, adventum', 'to arrive'],
+  ['aperiō, aperīre, aperuī, apertus', 'to open'],
+  ['conveniō, convenīre, convēnī, conventus', 'to come together, meet'],
+  ['custōdiō, custōdīre, custōdīvī, custōdītus', 'to guard'],
+  ['dormiō, dormīre, dormīvī, dormītum', 'to sleep'],
+  ['fīniō, fīnīre, fīnīvī, fīnītus', 'to finish, end'],
+  ['impediō, impedīre, impedīvī, impedītus', 'to hinder, obstruct'],
+  ['inveniō, invenīre, invēnī, inventus', 'to find'],
+  ['mūniō, mūnīre, mūnīvī, mūnītus', 'to fortify'],
+  ['pūniō, pūnīre, pūnīvī, pūnītus', 'to punish'],
+  ['sciō, scīre, scīvī, scītus', 'to know'],
+  ['sentiō, sentīre, sēnsī, sēnsus', 'to feel, perceive'],
+  ['veniō, venīre, vēnī, ventum', 'to come'],
+  ['abeō, abīre, abiī, abitum', 'to go away'],
+  ['adeō, adīre, adiī, aditus', 'to approach'],
+  ['exeō, exīre, exiī, exitus', 'to go out'],
+  ['redeō, redīre, rediī, reditum', 'to return, go back'],
+  ['adsum, adesse, adfuī, adfutūrus', 'to be present'],
+  ['absum, abesse, āfuī, āfutūrus', 'to be absent'],
+  ['referō, referre, rettulī, relātus', 'to bring back, report'],
+  ['sequor, sequī, secūtus', 'to follow (deponent)'],
+  ['loquor, loquī, locūtus', 'to speak (deponent)'],
+  ['cōnor, cōnārī, cōnātus', 'to try (deponent)'],
+  ['hortor, hortārī, hortātus', 'to encourage, urge (deponent)'],
+  ['prōgredior, prōgredī, prōgressus', 'to advance (deponent)'],
+  ['ēgredior, ēgredī, ēgressus', 'to go out (deponent)'],
+  ['morior, morī, mortuus', 'to die (deponent)'],
+  ['nāscor, nāscī, nātus', 'to be born (deponent)'],
+  ['proficīscor, proficīscī, profectus', 'to set out (deponent)'],
+  ['patior, patī, passus', 'to suffer, allow (deponent)'],
+  ['ūtor, ūtī, ūsus', 'to use (deponent, + ablative)'],
 ];
 
 });
@@ -3406,7 +3484,8 @@ const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, cl
 const __import2 = __require("public/js/lib/memory.js"); const { remember, recall } = __import2;
 const __import3 = __require("public/js/lib/gallery.js"); const { inline } = __import3;
 const __import4 = __require("public/js/data/stages-la.js"); const { findStage } = __import4;
-const __import5 = __require("public/js/lib/i18n.js"); const { lang, t } = __import5;
+const __import5 = __require("public/js/lib/macra-la.js"); const { plainLatin, withMacrons } = __import5;
+const __import6 = __require("public/js/lib/i18n.js"); const { lang, t } = __import6;
 
 
 
@@ -3430,10 +3509,10 @@ const LABELS = {
     supine: ['supinum', 'supine'],
   },
   genders: {
-    masculine: ['m.', 'masc.'],
-    feminine: ['f.', 'fem.'],
-    neuter: ['n.', 'neut.'],
-    common: ['c.', 'common'],
+    masculine: ['masculinum', 'masculine'],
+    feminine: ['femininum', 'feminine'],
+    neuter: ['neutrum', 'neuter'],
+    common: ['commune', 'common'],
   },
   verbKinds: {
     transitive: ['transitivum', 'transitive'],
@@ -3507,7 +3586,8 @@ function renderDictionary(main) {
     results.appendChild(el('div', { class: 'empty' }, el('p', {}, ...working(t('dictionary.looking')))));
 
     try {
-      const data = await getJson(`/api/dictionary?word=${encodeURIComponent(word)}&lang=${lang()}`);
+      
+      const data = await getJson(`/api/dictionary?word=${encodeURIComponent(plainLatin(word))}&lang=${lang()}`);
       if (ticket !== state.request) return;
       clear(results);
       results.appendChild(renderEntry(data, search));
@@ -3544,10 +3624,7 @@ function buildStage(raw, lookUp) {
     el('a', { class: 'backlink', href: '/stadia', 'data-link': '' }, t('stages.eyebrow')),
     el('div', { class: 'stagecard' },
       el('h3', { class: 'stagecard__title' }, `${stage.number}. ${stage.title}`),
-      el('p', { class: 'stagecard__setting' }, stage.setting),
-      el('div', { class: 'verbcard__tags' },
-        stage.book ? el('span', { class: 'chip chip--es' }, stage.book.label) : null,
-        null)),
+      el('p', { class: 'stagecard__setting' }, stage.book ? `${stage.setting}, ${stage.book.label}` : stage.setting)),
     wordColumns(stage.words.map(([latin, english]) => ({ latin, english })), lookUp));
 }
 
@@ -3602,10 +3679,9 @@ function renderEntry(data, search) {
   
   
 
-  wrap.appendChild(el('div', { class: 'entry__head' },
-    el('h2', {}, data.word),
-    el('a', { class: 'chip', href: data.source.url, target: '_blank', rel: 'noopener' },
-      t('dictionary.seeOnRae'))));
+  wrap.appendChild(el('div', { class: 'entry__head' }, el('h2', {}, withMacrons(data.word))));
+  
+  const fullEntry = el('a', { class: 'entry__source', href: data.source.url, target: '_blank', rel: 'noopener' }, t('dictionary.seeOnRae'));
 
   
 
@@ -3618,6 +3694,7 @@ function renderEntry(data, search) {
   if (data.gloss?.senses?.length) {
     wrap.appendChild(el('p', { class: 'entry__gloss' }, data.gloss.senses.join('; ')));
   }
+  wrap.appendChild(fullEntry);
 
   
   
@@ -3657,16 +3734,16 @@ function renderEntry(data, search) {
 }
 
 function renderSense(sense, example, exampleSource, search) {
-  const tags = [];
-  if (sense.category) tags.push(el('span', { class: 'chip' }, label('categories', sense.category)));
-  if (sense.gender) tags.push(el('span', { class: 'chip' }, label('genders', sense.gender)));
   
-  if (sense.declension) tags.push(el('span', { class: 'chip chip--es' }, `${sense.declension} decl.`));
-  if (sense.conjugation) tags.push(el('span', { class: 'chip chip--es' }, `${sense.conjugation} conj.`));
-  for (const kind of String(sense.verbCategory || '').split(',').map((item) => item.trim()).filter(Boolean)) {
-    tags.push(el('span', { class: 'chip' }, label('verbKinds', kind)));
-  }
-  if (sense.usage) tags.push(el('span', { class: 'chip chip--warn' }, sense.usage));
+  
+  const facts = [
+    sense.category ? label('categories', sense.category) : null,
+    sense.gender ? label('genders', sense.gender) : null,
+    sense.declension ? `${sense.declension} declension` : null,
+    sense.conjugation ? `${sense.conjugation} conjugation` : null,
+    ...String(sense.verbCategory || '').split(',').map((item) => item.trim()).filter(Boolean).map((kind) => label('verbKinds', kind)),
+    sense.usage || null,
+  ].filter(Boolean).join(', ');
 
   
   
@@ -3676,17 +3753,17 @@ function renderSense(sense, example, exampleSource, search) {
     
     
     sense.headword
-      ? el('p', { class: 'sense__headword' }, sense.headword)
+      ? el('p', { class: 'sense__headword' }, withMacrons(sense.headword))
       : null,
-    tags.length ? el('div', { class: 'sense__tags' }, tags) : null,
+    facts ? el('p', { class: 'facts' }, facts) : null,
     el('p', { class: 'sense__def' }, englishDef || sense.description || '-'),
     englishDef ? el('p', { class: 'sense__original' }, sense.description) : null,
     
     
     sense.parses?.length
-      ? el('div', { class: 'parses' },
-        el('span', { class: 'parses__label' }, t('dictionary.parses')),
-        ...sense.parses.map((parse) => el('span', { class: 'parses__item' }, parse)))
+      ? el('p', { class: 'parses' },
+        el('span', { class: 'parses__label' }, `${t('dictionary.parses')}: `),
+        sense.parses.join(', '))
       : null,
     ...sense.usageNotes.map((note) => el('p', { class: 'sense__note' }, note)),
   );
@@ -3747,90 +3824,90 @@ const STAGES = {
       ['est', 'is'],
       ['in', 'in, on'],
       ['pater', 'father'],
-      ['mater', 'mother'],
-      ['filius', 'son'],
+      ['māter', 'mother'],
+      ['fīlius', 'son'],
       ['canis', 'dog'],
       ['servus', 'slave'],
       ['coquus', 'cook'],
       ['via', 'street, road'],
-      ['villa', 'house, villa'],
+      ['vīlla', 'house, villa'],
       ['hortus', 'garden'],
-      ['culina', 'kitchen'],
-      ['triclinium', 'dining room'],
-      ['atrium', 'atrium, main room'],
-      ['tablinum', 'study'],
+      ['culīna', 'kitchen'],
+      ['trīclīnium', 'dining room'],
+      ['ātrium', 'atrium, main room'],
+      ['tablīnum', 'study'],
       ['sedet', 'sits'],
-      ['laborat', 'works'],
+      ['labōrat', 'works'],
       ['bibit', 'drinks'],
       ['dormit', 'sleeps'],
       ['intrat', 'enters'],
-      ['scribit', 'writes'],
+      ['scrībit', 'writes'],
       ['ambulat', 'walks'],
       ['stat', 'stands'],
       ['coquit', 'cooks'],
-      ['pecunia', 'money'],
+      ['pecūnia', 'money'],
       ['cibus', 'food'],
-      ['mercator', 'merchant'],
+      ['mercātor', 'merchant'],
     ],
   },
   2: {
-    title: 'in villa',
+    title: 'in vīllā',
     setting: 'the household',
     words: [
-      ['amicus', 'friend'],
+      ['amīcus', 'friend'],
       ['ancilla', 'slave-girl, maid'],
       ['dominus', 'master'],
       ['laetus', 'happy'],
-      ['iratus', 'angry'],
+      ['īrātus', 'angry'],
       ['magnus', 'big, large, great'],
-      ['salutat', 'greets'],
+      ['salūtat', 'greets'],
       ['spectat', 'looks at, watches'],
       ['portat', 'carries'],
       ['vituperat', 'blames, curses'],
       ['laudat', 'praises'],
       ['quaerit', 'searches for, looks for'],
       ['contendit', 'hurries'],
-      ['non', 'not'],
+      ['nōn', 'not'],
       ['sed', 'but'],
       ['tamen', 'however'],
       ['quoque', 'also, too'],
-      ['subito', 'suddenly'],
+      ['subitō', 'suddenly'],
       ['statim', 'at once, immediately'],
       ['pestis', 'pest, scoundrel'],
-      ['clamat', 'shouts'],
-      ['ridet', 'laughs, smiles'],
+      ['clāmat', 'shouts'],
+      ['rīdet', 'laughs, smiles'],
       ['videt', 'sees'],
       ['audit', 'hears, listens to'],
     ],
   },
   3: {
-    title: 'negotium',
+    title: 'negōtium',
     setting: 'shops and business',
     words: [
       ['taberna', 'shop, inn'],
-      ['tabernarius', 'shopkeeper'],
+      ['tabernārius', 'shopkeeper'],
       ['pictor', 'painter'],
-      ['tonsor', 'barber'],
-      ['poeta', 'poet'],
-      ['vendit', 'sells'],
+      ['tōnsor', 'barber'],
+      ['poēta', 'poet'],
+      ['vēndit', 'sells'],
       ['emit', 'buys'],
       ['pingit', 'paints'],
       ['tondet', 'trims, cuts hair'],
-      ['avarus', 'miserly, mean'],
+      ['avārus', 'miserly, mean'],
       ['novus', 'new'],
       ['optimus', 'very good, excellent, best'],
-      ['argentarius', 'banker'],
+      ['argentārius', 'banker'],
       ['multus', 'much, many'],
       ['parvus', 'small'],
       ['ego', 'I'],
-      ['tu', 'you'],
+      ['tū', 'you'],
       ['est', 'is'],
       ['sunt', 'are'],
-      ['fero', 'I bring, carry'],
+      ['ferō', 'I bring, carry'],
     ],
   },
   4: {
-    title: 'in foro',
+    title: 'in forō',
     setting: 'the forum',
     words: [
       ['forum', 'forum, market place'],
@@ -3838,7 +3915,7 @@ const STAGES = {
       ['senex', 'old man'],
       ['puella', 'girl'],
       ['puer', 'boy'],
-      ['femina', 'woman'],
+      ['fēmina', 'woman'],
       ['vir', 'man'],
       ['agit', 'does, acts'],
       ['respondet', 'replies'],
@@ -3847,84 +3924,84 @@ const STAGES = {
       ['reddit', 'gives back, returns'],
       ['tenet', 'holds'],
       ['verberat', 'strikes, beats'],
-      ['fabula', 'play, story'],
+      ['fābula', 'play, story'],
       ['signum', 'sign, signal, seal'],
-      ['nomen', 'name'],
+      ['nōmen', 'name'],
       ['quod', 'because'],
-      ['ubi', 'where, when'],
+      ['ubī', 'where, when'],
       ['postquam', 'after, when'],
     ],
   },
   5: {
-    title: 'in theatro',
+    title: 'in theātrō',
     setting: 'the theatre',
     words: [
-      ['theatrum', 'theatre'],
-      ['actor', 'actor'],
-      ['spectator', 'spectator'],
+      ['theātrum', 'theatre'],
+      ['āctor', 'actor'],
+      ['spectātor', 'spectator'],
       ['plaudit', 'applauds, claps'],
       ['superat', 'overcomes, overpowers'],
-      ['delectat', 'delights, pleases'],
+      ['dēlectat', 'delights, pleases'],
       ['timet', 'fears, is afraid'],
-      ['custodit', 'guards'],
-      ['ferox', 'fierce, ferocious'],
+      ['custōdit', 'guards'],
+      ['ferōx', 'fierce, ferocious'],
       ['fortis', 'brave'],
       ['omnis', 'all, every'],
-      ['notus', 'well known, famous'],
-      ['olim', 'once, some time ago'],
+      ['nōtus', 'well known, famous'],
+      ['ōlim', 'once, some time ago'],
       ['iterum', 'again'],
       ['tandem', 'at last'],
       ['itaque', 'and so, therefore'],
-      ['clamor', 'shout, uproar'],
+      ['clāmor', 'shout, uproar'],
       ['turba', 'crowd'],
-      ['nuntius', 'messenger, news'],
-      ['nuntiat', 'announces'],
+      ['nūntius', 'messenger, news'],
+      ['nūntiat', 'announces'],
     ],
   },
   6: {
-    title: 'Felix',
+    title: 'Fēlīx',
     setting: 'a freedman remembers',
     words: [
-      ['libertus', 'freedman, ex-slave'],
+      ['lībertus', 'freedman, ex-slave'],
       ['deus', 'god'],
       ['dea', 'goddess'],
       ['templum', 'temple'],
-      ['ara', 'altar'],
-      ['sacerdos', 'priest'],
-      ['infans', 'baby, child'],
-      ['fur', 'thief'],
-      ['lacrimo', 'I weep, cry'],
-      ['servo', 'I save, protect'],
-      ['valde', 'very much, very'],
+      ['āra', 'altar'],
+      ['sacerdōs', 'priest'],
+      ['īnfāns', 'baby, child'],
+      ['fūr', 'thief'],
+      ['lacrimō', 'I weep, cry'],
+      ['servō', 'I save, protect'],
+      ['valdē', 'very much, very'],
       ['semper', 'always'],
       ['numquam', 'never'],
       ['iam', 'now, already'],
-      ['heri', 'yesterday'],
-      ['hodie', 'today'],
+      ['herī', 'yesterday'],
+      ['hodiē', 'today'],
       ['abest', 'is out, is absent'],
       ['adest', 'is here, is present'],
       ['ad', 'to, at'],
-      ['e', 'from, out of'],
+      ['ē', 'from, out of'],
     ],
   },
   7: {
-    title: 'cena',
+    title: 'cēna',
     setting: 'the dinner party',
     words: [
-      ['cena', 'dinner, meal'],
+      ['cēna', 'dinner, meal'],
       ['hospes', 'guest, host'],
-      ['convivium', 'feast, banquet'],
-      ['vinum', 'wine'],
-      ['mensa', 'table'],
-      ['poculum', 'cup, goblet'],
+      ['convīvium', 'feast, banquet'],
+      ['vīnum', 'wine'],
+      ['mēnsa', 'table'],
+      ['pōculum', 'cup, goblet'],
       ['gustat', 'tastes'],
-      ['consumit', 'eats, consumes'],
+      ['cōnsūmit', 'eats, consumes'],
       ['effundit', 'pours out'],
-      ['ebrius', 'drunk'],
+      ['ēbrius', 'drunk'],
       ['sollicitus', 'worried, anxious'],
       ['pulcher', 'beautiful, handsome'],
       ['medius', 'middle'],
-      ['primus', 'first'],
+      ['prīmus', 'first'],
       ['deinde', 'then'],
       ['post', 'after, behind'],
       ['ante', 'before, in front of'],
@@ -3934,27 +4011,27 @@ const STAGES = {
     ],
   },
   8: {
-    title: 'gladiatores',
+    title: 'gladiātōrēs',
     setting: 'the amphitheatre',
     words: [
-      ['gladiator', 'gladiator'],
-      ['amphitheatrum', 'amphitheatre'],
-      ['spectaculum', 'show, spectacle'],
+      ['gladiātor', 'gladiator'],
+      ['amphitheātrum', 'amphitheatre'],
+      ['spectāculum', 'show, spectacle'],
       ['pugna', 'fight'],
       ['pugnat', 'fights'],
       ['vulnerat', 'wounds, injures'],
       ['necat', 'kills'],
       ['gladius', 'sword'],
       ['hasta', 'spear'],
-      ['leo', 'lion'],
-      ['bestia', 'beast, wild animal'],
+      ['leō', 'lion'],
+      ['bēstia', 'beast, wild animal'],
       ['fortiter', 'bravely'],
-      ['ferociter', 'fiercely'],
+      ['ferōciter', 'fiercely'],
       ['celeriter', 'quickly'],
       ['saepe', 'often'],
       ['mox', 'soon'],
-      ['nos', 'we, us'],
-      ['vos', 'you (plural)'],
+      ['nōs', 'we, us'],
+      ['vōs', 'you (plural)'],
       ['dat', 'gives'],
       ['petit', 'begs for, asks for, attacks'],
     ],
@@ -3965,7 +4042,7 @@ const STAGES = {
     words: [
       ['thermae', 'baths'],
       ['palaestra', 'palaestra, exercise area'],
-      ['athleta', 'athlete'],
+      ['āthlēta', 'athlete'],
       ['unguentum', 'perfume, ointment'],
       ['exercet', 'exercises, trains'],
       ['lavat', 'washes'],
@@ -3975,21 +4052,21 @@ const STAGES = {
       ['strigilis', 'strigil'],
       ['aqua', 'water'],
       ['calidus', 'hot'],
-      ['frigidus', 'cold'],
+      ['frīgidus', 'cold'],
       ['fessus', 'tired'],
-      ['fortasse', 'perhaps'],
+      ['fortāsse', 'perhaps'],
       ['prope', 'near'],
       ['procul', 'far off'],
       ['nihil', 'nothing'],
-      ['nemo', 'no one'],
+      ['nēmō', 'no one'],
       ['quis', 'who?'],
     ],
   },
   10: {
-    title: 'rhetor',
+    title: 'rhētor',
     setting: 'the school',
     words: [
-      ['rhetor', 'teacher (of public speaking)'],
+      ['rhētor', 'teacher (of public speaking)'],
       ['discipulus', 'student, pupil'],
       ['magister', 'teacher, master'],
       ['sententia', 'opinion, sentence'],
@@ -3998,7 +4075,7 @@ const STAGES = {
       ['discit', 'learns'],
       ['recitat', 'recites'],
       ['stultus', 'stupid, foolish'],
-      ['sapiens', 'wise'],
+      ['sapiēns', 'wise'],
       ['doctus', 'learned, educated, skilful'],
       ['facile', 'easily'],
       ['difficilis', 'difficult'],
@@ -4007,56 +4084,56 @@ const STAGES = {
       ['satis', 'enough'],
       ['tam', 'so'],
       ['quam', 'than, how'],
-      ['scio', 'I know'],
-      ['nescio', 'I do not know'],
+      ['sciō', 'I know'],
+      ['nesciō', 'I do not know'],
     ],
   },
   11: {
-    title: 'candidati',
+    title: 'candidātī',
     setting: 'the election',
     words: [
-      ['candidatus', 'candidate'],
-      ['civis', 'citizen'],
-      ['senator', 'senator'],
-      ['suffragium', 'vote'],
+      ['candidātus', 'candidate'],
+      ['cīvis', 'citizen'],
+      ['senātor', 'senator'],
+      ['suffrāgium', 'vote'],
       ['comitium', 'assembly place'],
-      ['promittit', 'promises'],
+      ['prōmittit', 'promises'],
       ['favet', 'favours, supports'],
       ['sustinet', 'supports, holds up'],
-      ['orat', 'begs, pleads'],
-      ['pollicetur', 'promises'],
-      ['cunctus', 'all'],
-      ['notissimus', 'very well known'],
+      ['ōrat', 'begs, pleads'],
+      ['pollicētur', 'promises'],
+      ['cūnctus', 'all'],
+      ['nōtissimus', 'very well known'],
       ['probus', 'honest'],
       ['dignus', 'worthy, suitable'],
       ['numerus', 'number'],
-      ['res', 'thing, matter, business'],
+      ['rēs', 'thing, matter, business'],
       ['pars', 'part'],
       ['locus', 'place'],
       ['quod', 'which, because'],
-      ['qui', 'who'],
+      ['quī', 'who'],
     ],
   },
   12: {
     title: 'Vesuvius',
     setting: 'the eruption',
     words: [
-      ['mons', 'mountain'],
+      ['mōns', 'mountain'],
       ['terra', 'ground, land, earth'],
       ['flamma', 'flame'],
       ['cinis', 'ash'],
-      ['fumus', 'smoke'],
-      ['nubes', 'cloud'],
-      ['ruina', 'collapse, ruin'],
+      ['fūmus', 'smoke'],
+      ['nūbēs', 'cloud'],
+      ['ruīna', 'collapse, ruin'],
       ['mortuus', 'dead'],
       ['perterritus', 'terrified'],
-      ['deicit', 'throws down'],
-      ['apparet', 'appears'],
-      ['evadit', 'escapes'],
+      ['dēicit', 'throws down'],
+      ['appāret', 'appears'],
+      ['ēvādit', 'escapes'],
       ['effugit', 'escapes'],
       ['tenet', 'holds'],
       ['auxilium', 'help'],
-      ['periculum', 'danger'],
+      ['perīculum', 'danger'],
       ['tumultus', 'riot, uproar'],
       ['undique', 'on all sides'],
       ['vix', 'hardly, scarcely'],
@@ -4064,28 +4141,28 @@ const STAGES = {
     ],
   },
   13: {
-    title: 'in Britannia',
+    title: 'in Britanniā',
     setting: 'Salvius\u2019 estate in Britain',
     words: [
       ['aula', 'palace'],
-      ['rex', 'king'],
-      ['regina', 'queen'],
-      ['miles', 'soldier'],
+      ['rēx', 'king'],
+      ['rēgīna', 'queen'],
+      ['mīles', 'soldier'],
       ['comes', 'comrade, companion'],
-      ['princeps', 'chief, leader'],
+      ['prīnceps', 'chief, leader'],
       ['silva', 'wood, forest'],
       ['ager', 'field'],
-      ['advenio', 'I arrive'],
-      ['invito', 'I invite'],
-      ['ostendo', 'I show'],
-      ['resisto', 'I resist'],
-      ['ferox', 'fierce, ferocious'],
+      ['adveniō', 'I arrive'],
+      ['invītō', 'I invite'],
+      ['ostendō', 'I show'],
+      ['resistō', 'I resist'],
+      ['ferōx', 'fierce, ferocious'],
       ['validus', 'strong'],
       ['longus', 'long'],
-      ['nonne', 'surely?'],
+      ['nōnne', 'surely?'],
       ['num', 'surely not?'],
       ['quod', 'because'],
-      ['ubi', 'when, where'],
+      ['ubī', 'when, where'],
       ['postquam', 'after, when'],
     ],
   },
@@ -4093,18 +4170,18 @@ const STAGES = {
     title: 'apud Salvium',
     setting: 'the household of Salvius',
     words: [
-      ['vilicus', 'farm manager, bailiff'],
+      ['vīlicus', 'farm manager, bailiff'],
       ['sella', 'chair, seat'],
       ['lectus', 'couch, bed'],
       ['poena', 'punishment'],
       ['verber', 'blow, lash'],
-      ['punio', 'I punish'],
-      ['impero', 'I order, command'],
-      ['iubeo', 'I order'],
+      ['pūniō', 'I punish'],
+      ['imperō', 'I order, command'],
+      ['iubeō', 'I order'],
       ['molestus', 'troublesome'],
-      ['ignavus', 'lazy, cowardly'],
+      ['ignāvus', 'lazy, cowardly'],
       ['benignus', 'kind'],
-      ['crudelis', 'cruel'],
+      ['crūdēlis', 'cruel'],
       ['saevus', 'savage, cruel'],
       ['fessus', 'tired'],
       ['tuus', 'your'],
@@ -4116,44 +4193,44 @@ const STAGES = {
     ],
   },
   15: {
-    title: 'rex Cogidubnus',
+    title: 'rēx Cogidubnus',
     setting: 'the king\u2019s palace at Fishbourne',
     words: [
       ['faber', 'craftsman, workman'],
       ['opus', 'work'],
-      ['pictura', 'picture, painting'],
+      ['pictūra', 'picture, painting'],
       ['statua', 'statue'],
       ['columna', 'column, pillar'],
-      ['fons', 'fountain, spring'],
-      ['aedifico', 'I build'],
-      ['orno', 'I decorate'],
+      ['fōns', 'fountain, spring'],
+      ['aedificō', 'I build'],
+      ['ōrnō', 'I decorate'],
       ['magnificus', 'magnificent'],
       ['splendidus', 'splendid, impressive'],
       ['pulcher', 'beautiful'],
       ['tantus', 'so great, such a great'],
-      ['talis', 'such'],
+      ['tālis', 'such'],
       ['tam', 'so'],
       ['quam', 'how, than'],
       ['ipse', 'himself, herself, itself'],
       ['maximus', 'very great, greatest'],
       ['optimus', 'very good, best'],
-      ['plurimus', 'very many, most'],
+      ['plūrimus', 'very many, most'],
       ['melior', 'better'],
     ],
   },
   16: {
-    title: 'in aula',
+    title: 'in aulā',
     setting: 'entertainment at the palace',
     words: [
-      ['pantomimus', 'pantomime actor, dancer'],
+      ['pantomīmus', 'pantomime actor, dancer'],
       ['ars', 'art, skill'],
-      ['ludus', 'game, school'],
-      ['athleta', 'athlete'],
+      ['lūdus', 'game, school'],
+      ['āthlēta', 'athlete'],
       ['modus', 'manner, way'],
-      ['salto', 'I dance'],
-      ['ludo', 'I play'],
-      ['gusto', 'I taste'],
-      ['promitto', 'I promise'],
+      ['saltō', 'I dance'],
+      ['lūdō', 'I play'],
+      ['gustō', 'I taste'],
+      ['prōmittō', 'I promise'],
       ['agilis', 'agile, nimble'],
       ['callidus', 'clever, cunning'],
       ['doctus', 'learned, skilful'],
@@ -4168,74 +4245,74 @@ const STAGES = {
     ],
   },
   17: {
-    title: 'Alexandria',
+    title: 'Alexandrīa',
     setting: 'the harbour and the streets',
     words: [
-      ['navis', 'ship'],
+      ['nāvis', 'ship'],
       ['portus', 'harbour, port'],
       ['mare', 'sea'],
       ['unda', 'wave'],
       ['ventus', 'wind'],
-      ['negotium', 'business'],
+      ['negōtium', 'business'],
       ['argentum', 'silver, money'],
       ['aurum', 'gold'],
       ['turba', 'crowd'],
-      ['clamor', 'shout, uproar'],
-      ['navigo', 'I sail'],
-      ['ascendo', 'I climb, I board'],
-      ['descendo', 'I go down'],
-      ['pervenio', 'I reach, I arrive at'],
-      ['conspicio', 'I catch sight of'],
-      ['ingens', 'huge'],
-      ['plenus', 'full'],
+      ['clāmor', 'shout, uproar'],
+      ['nāvigō', 'I sail'],
+      ['ascendō', 'I climb, I board'],
+      ['dēscendō', 'I go down'],
+      ['perveniō', 'I reach, I arrive at'],
+      ['cōnspiciō', 'I catch sight of'],
+      ['ingēns', 'huge'],
+      ['plēnus', 'full'],
       ['inter', 'among, between'],
-      ['trans', 'across'],
+      ['trāns', 'across'],
       ['sine', 'without'],
     ],
   },
   18: {
-    title: 'Eutychus et Clemens',
+    title: 'Eutychus et Clēmēns',
     setting: 'the glass shop and the protection racket',
     words: [
-      ['latro', 'robber, thug'],
-      ['statio', 'post, station'],
-      ['officina', 'workshop'],
+      ['latrō', 'robber, thug'],
+      ['statiō', 'post, station'],
+      ['officīna', 'workshop'],
       ['vitrum', 'glass'],
-      ['custos', 'guard'],
-      ['fustis', 'club, cudgel'],
+      ['custōs', 'guard'],
+      ['fūstis', 'club, cudgel'],
       ['terror', 'terror, fear'],
-      ['oppugno', 'I attack'],
-      ['defendo', 'I defend'],
-      ['recuso', 'I refuse'],
-      ['reddo', 'I give back, restore'],
-      ['pecunia', 'money'],
+      ['oppugnō', 'I attack'],
+      ['dēfendō', 'I defend'],
+      ['recūsō', 'I refuse'],
+      ['reddō', 'I give back, restore'],
+      ['pecūnia', 'money'],
       ['pretium', 'price'],
       ['sollicitus', 'worried, anxious'],
-      ['tutus', 'safe'],
-      ['solus', 'alone, only'],
-      ['totus', 'whole'],
+      ['tūtus', 'safe'],
+      ['sōlus', 'alone, only'],
+      ['tōtus', 'whole'],
       ['alius', 'other, another'],
       ['alter', 'the other, the second'],
       ['neuter', 'neither'],
     ],
   },
   19: {
-    title: 'Isis',
+    title: 'Īsis',
     setting: 'the festival of the goddess',
     words: [
       ['dea', 'goddess'],
-      ['sacerdos', 'priest'],
+      ['sacerdōs', 'priest'],
       ['sacrificium', 'sacrifice'],
       ['pompa', 'procession'],
-      ['flumen', 'river'],
+      ['flūmen', 'river'],
       ['cista', 'chest, box'],
-      ['adoro', 'I worship'],
+      ['adōrō', 'I worship'],
       ['precor', 'I pray (deponent)'],
-      ['celebro', 'I celebrate'],
-      ['cano', 'I sing'],
+      ['celebrō', 'I celebrate'],
+      ['canō', 'I sing'],
       ['sacer', 'sacred'],
-      ['sanctus', 'holy'],
-      ['festus', 'festival, holiday'],
+      ['sānctus', 'holy'],
+      ['fēstus', 'festival, holiday'],
       ['undique', 'on all sides'],
       ['tandem', 'at last'],
       ['itaque', 'and so'],
@@ -4255,18 +4332,18 @@ const STAGES = {
       ['remedium', 'cure, remedy'],
       ['aeger', 'sick, ill'],
       ['mors', 'death'],
-      ['vita', 'life'],
+      ['vīta', 'life'],
       ['corpus', 'body'],
       ['caput', 'head'],
       ['oculus', 'eye'],
-      ['sano', 'I heal, cure'],
-      ['curo', 'I care for, look after'],
+      ['sānō', 'I heal, cure'],
+      ['cūrō', 'I care for, look after'],
       ['morior', 'I die (deponent)'],
-      ['convalesco', 'I recover, get better'],
+      ['convalēscō', 'I recover, get better'],
       ['gravis', 'serious, heavy'],
       ['mortuus', 'dead'],
       ['miser', 'wretched, miserable'],
-      ['sanus', 'well, healthy'],
+      ['sānus', 'well, healthy'],
       ['statim', 'at once'],
       ['iam', 'now, already'],
     ],
@@ -4275,48 +4352,48 @@ const STAGES = {
     title: 'Aquae Sulis',
     setting: 'the baths at Bath',
     words: [
-      ['fons', 'spring, fountain'],
+      ['fōns', 'spring, fountain'],
       ['thermae', 'baths'],
-      ['donum', 'gift, present'],
-      ['sanitas', 'health'],
+      ['dōnum', 'gift, present'],
+      ['sānitās', 'health'],
       ['caecus', 'blind'],
       ['claudus', 'lame'],
-      ['offero', 'I offer'],
-      ['lavo', 'I wash'],
-      ['spes', 'hope'],
-      ['miraculum', 'miracle'],
+      ['offerō', 'I offer'],
+      ['lavō', 'I wash'],
+      ['spēs', 'hope'],
+      ['mīrāculum', 'miracle'],
       ['aqua', 'water'],
       ['calidus', 'hot'],
-      ['ara', 'altar'],
+      ['āra', 'altar'],
       ['templum', 'temple'],
       ['ingredior', 'I enter (deponent)'],
-      ['egredior', 'I go out (deponent)'],
+      ['ēgredior', 'I go out (deponent)'],
       ['sequor', 'I follow (deponent)'],
       ['loquor', 'I speak (deponent)'],
-      ['conor', 'I try (deponent)'],
-      ['proficiscor', 'I set out (deponent)'],
+      ['cōnor', 'I try (deponent)'],
+      ['proficīscor', 'I set out (deponent)'],
     ],
   },
   22: {
-    title: 'defixio',
+    title: 'dēfīxiō',
     setting: 'the curse tablet',
     words: [
-      ['defixio', 'curse, curse tablet'],
+      ['dēfīxiō', 'curse, curse tablet'],
       ['maledictum', 'curse'],
       ['tabula', 'tablet, writing tablet'],
       ['plumbum', 'lead'],
-      ['ira', 'anger'],
-      ['inimicus', 'enemy'],
-      ['ultio', 'revenge'],
+      ['īra', 'anger'],
+      ['inimīcus', 'enemy'],
+      ['ultiō', 'revenge'],
       ['scelus', 'crime'],
-      ['venenum', 'poison'],
+      ['venēnum', 'poison'],
       ['umbra', 'shadow, ghost'],
-      ['maledico', 'I curse'],
-      ['ulciscor', 'I take revenge on (deponent)'],
+      ['maledīcō', 'I curse'],
+      ['ulcīscor', 'I take revenge on (deponent)'],
       ['occultus', 'hidden, secret'],
-      ['iratus', 'angry'],
-      ['crudelis', 'cruel'],
-      ['tacite', 'quietly, silently'],
+      ['īrātus', 'angry'],
+      ['crūdēlis', 'cruel'],
+      ['tacitē', 'quietly, silently'],
       ['celeriter', 'quickly'],
       ['fortiter', 'bravely'],
       ['libenter', 'gladly, willingly'],
@@ -4330,23 +4407,23 @@ const STAGES = {
       ['haruspex', 'soothsayer, diviner'],
       ['victima', 'victim, sacrificial animal'],
       ['exta', 'entrails'],
-      ['omen', 'omen, sign'],
-      ['prodigium', 'portent, omen'],
+      ['ōmen', 'omen, sign'],
+      ['prōdigium', 'portent, omen'],
       ['sanguis', 'blood'],
-      ['murus', 'wall'],
-      ['ruina', 'collapse, ruin'],
-      ['inspicio', 'I examine, inspect'],
-      ['immolo', 'I sacrifice'],
-      ['nuntio', 'I announce'],
-      ['cado', 'I fall'],
-      ['funestus', 'fatal, deadly'],
-      ['subito', 'suddenly'],
+      ['mūrus', 'wall'],
+      ['ruīna', 'collapse, ruin'],
+      ['īnspiciō', 'I examine, inspect'],
+      ['immolō', 'I sacrifice'],
+      ['nūntiō', 'I announce'],
+      ['cadō', 'I fall'],
+      ['fūnestus', 'fatal, deadly'],
+      ['subitō', 'suddenly'],
       ['sacer', 'sacred'],
-      ['aedifico', 'I build'],
-      ['reficio', 'I repair, restore'],
-      ['perficio', 'I finish, complete'],
-      ['efficio', 'I bring about, achieve'],
-      ['deficio', 'I fail, run out'],
+      ['aedificō', 'I build'],
+      ['reficiō', 'I repair, restore'],
+      ['perficiō', 'I finish, complete'],
+      ['efficiō', 'I bring about, achieve'],
+      ['dēficiō', 'I fail, run out'],
     ],
   },
   24: {
@@ -4355,19 +4432,19 @@ const STAGES = {
     words: [
       ['fuga', 'escape, flight'],
       ['carcer', 'prison'],
-      ['catena', 'chain'],
+      ['catēna', 'chain'],
       ['nox', 'night'],
       ['tenebrae', 'darkness'],
-      ['periculum', 'danger'],
-      ['salus', 'safety'],
-      ['effugio', 'I escape'],
-      ['celo', 'I hide'],
-      ['libero', 'I free, set free'],
-      ['obscurus', 'dark, dim'],
+      ['perīculum', 'danger'],
+      ['salūs', 'safety'],
+      ['effugiō', 'I escape'],
+      ['cēlō', 'I hide'],
+      ['līberō', 'I free, set free'],
+      ['obscūrus', 'dark, dim'],
       ['perterritus', 'terrified'],
-      ['tutus', 'safe'],
-      ['ferox', 'fierce'],
-      ['ne', 'that not, lest'],
+      ['tūtus', 'safe'],
+      ['ferōx', 'fierce'],
+      ['nē', 'that not, lest'],
       ['ut', 'that, so that'],
       ['cum', 'when, since'],
       ['antequam', 'before'],
@@ -4376,78 +4453,78 @@ const STAGES = {
     ],
   },
   25: {
-    title: 'milites',
+    title: 'mīlitēs',
     setting: 'the legion',
     words: [
-      ['miles', 'soldier'],
-      ['legio', 'legion'],
-      ['centurio', 'centurion'],
+      ['mīles', 'soldier'],
+      ['legiō', 'legion'],
+      ['centuriō', 'centurion'],
       ['castra', 'camp'],
       ['arma', 'arms, weapons'],
       ['gladius', 'sword'],
-      ['scutum', 'shield'],
+      ['scūtum', 'shield'],
       ['hasta', 'spear'],
-      ['pilum', 'javelin'],
+      ['pīlum', 'javelin'],
       ['signum', 'signal, standard'],
-      ['tribunus', 'tribune'],
-      ['imperator', 'emperor, general'],
-      ['exerceo', 'I train, exercise'],
-      ['pugno', 'I fight'],
-      ['strenuus', 'active, energetic'],
-      ['disciplina', 'discipline, training'],
-      ['peritus', 'skilful, experienced'],
+      ['tribūnus', 'tribune'],
+      ['imperātor', 'emperor, general'],
+      ['exerceō', 'I train, exercise'],
+      ['pugnō', 'I fight'],
+      ['strēnuus', 'active, energetic'],
+      ['disciplīna', 'discipline, training'],
+      ['perītus', 'skilful, experienced'],
       ['fortis', 'brave'],
-      ['acer', 'keen, sharp, fierce'],
-      ['cotidie', 'every day'],
+      ['ācer', 'keen, sharp, fierce'],
+      ['cotīdiē', 'every day'],
     ],
   },
   26: {
     title: 'Agricola',
     setting: 'the governor of Britain',
     words: [
-      ['legatus', 'commander, governor'],
-      ['provincia', 'province'],
+      ['lēgātus', 'commander, governor'],
+      ['prōvincia', 'province'],
       ['imperium', 'empire, power'],
       ['bellum', 'war'],
-      ['pax', 'peace'],
-      ['victoria', 'victory'],
+      ['pāx', 'peace'],
+      ['victōria', 'victory'],
       ['hostis', 'enemy'],
-      ['gens', 'family, tribe, race'],
-      ['consilium', 'plan, advice'],
-      ['iustitia', 'justice'],
+      ['gēns', 'family, tribe, race'],
+      ['cōnsilium', 'plan, advice'],
+      ['iūstitia', 'justice'],
       ['laus', 'praise'],
       ['honor', 'honour'],
-      ['administro', 'I manage, administer'],
-      ['vinco', 'I conquer, win'],
-      ['supero', 'I overcome'],
-      ['sapiens', 'wise'],
-      ['iustus', 'just, fair'],
-      ['clemens', 'merciful, lenient'],
-      ['nobilis', 'noble'],
-      ['egregius', 'outstanding, excellent'],
+      ['administrō', 'I manage, administer'],
+      ['vincō', 'I conquer, win'],
+      ['superō', 'I overcome'],
+      ['sapiēns', 'wise'],
+      ['iūstus', 'just, fair'],
+      ['clēmēns', 'merciful, lenient'],
+      ['nōbilis', 'noble'],
+      ['ēgregius', 'outstanding, excellent'],
     ],
   },
   27: {
-    title: 'in castris',
+    title: 'in castrīs',
     setting: 'inside the fortress',
     words: [
       ['vallum', 'rampart, wall'],
       ['fossa', 'ditch'],
       ['porta', 'gate'],
-      ['principia', 'headquarters'],
+      ['prīncipia', 'headquarters'],
       ['horreum', 'granary, barn'],
       ['ballista', 'catapult'],
-      ['machina', 'machine, engine'],
-      ['tiro', 'recruit'],
-      ['veteranus', 'veteran'],
+      ['māchina', 'machine, engine'],
+      ['tīrō', 'recruit'],
+      ['veterānus', 'veteran'],
       ['exercitus', 'army'],
-      ['munio', 'I fortify'],
-      ['paro', 'I prepare'],
-      ['instruo', 'I draw up, equip'],
-      ['erigo', 'I raise, set up'],
+      ['mūniō', 'I fortify'],
+      ['parō', 'I prepare'],
+      ['īnstruō', 'I draw up, equip'],
+      ['ērigō', 'I raise, set up'],
       ['aedificium', 'building'],
       ['locus', 'place'],
-      ['ordo', 'rank, order'],
+      ['ōrdō', 'rank, order'],
       ['numerus', 'number'],
       ['prope', 'near'],
       ['procul', 'far off'],
@@ -4457,26 +4534,26 @@ const STAGES = {
     title: 'imperium',
     setting: 'Rome and the empire',
     words: [
-      ['imperator', 'emperor'],
-      ['senatus', 'senate'],
-      ['civis', 'citizen'],
-      ['tributum', 'tribute, tax'],
-      ['potestas', 'power'],
-      ['gloria', 'glory'],
+      ['imperātor', 'emperor'],
+      ['senātus', 'senate'],
+      ['cīvis', 'citizen'],
+      ['tribūtum', 'tribute, tax'],
+      ['potestās', 'power'],
+      ['glōria', 'glory'],
       ['triumphus', 'triumph'],
       ['aquila', 'eagle, standard'],
-      ['regnum', 'kingdom'],
-      ['libertas', 'freedom'],
-      ['dignitas', 'dignity, standing'],
-      ['auctoritas', 'authority'],
-      ['obtineo', 'I hold, obtain'],
-      ['administro', 'I govern, manage'],
+      ['rēgnum', 'kingdom'],
+      ['lībertās', 'freedom'],
+      ['dignitās', 'dignity, standing'],
+      ['auctōritās', 'authority'],
+      ['obtineō', 'I hold, obtain'],
+      ['administrō', 'I govern, manage'],
       ['superbus', 'proud, arrogant'],
-      ['potens', 'powerful'],
+      ['potēns', 'powerful'],
       ['aeternus', 'eternal'],
-      ['universus', 'whole, entire'],
-      ['res', 'thing, matter, affair'],
-      ['res publica', 'the state, republic'],
+      ['ūniversus', 'whole, entire'],
+      ['rēs', 'thing, matter, affair'],
+      ['rēs pūblica', 'the state, republic'],
     ],
   },
 };
@@ -4506,6 +4583,8 @@ function roman(n) {
 }
 
 function findStage(input) {
+  
+  const bare = (t) => t.normalize('NFD').replace(/[\u0304\u0306]/g, '').normalize('NFC');
   const text = String(input ?? '').trim().toLowerCase().replace(/^stage\s*/, '');
   if (!text) return null;
 
@@ -4514,7 +4593,7 @@ function findStage(input) {
   
   if (!number) {
     number = STAGE_NUMBERS.find((n) => roman(n) === text
-      || STAGES[n].title.toLowerCase() === text) ?? 0;
+      || bare(STAGES[n].title.toLowerCase()) === bare(text)) ?? 0;
   }
   if (!number || !STAGES[number]) return null;
   return { number, book: bookOf(number), ...STAGES[number] };
@@ -4530,6 +4609,367 @@ function allWords() {
 
 });
 
+__define("public/js/lib/macra-la.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "plainLatin", { enumerable: true, get: () => plainLatin });
+  Object.defineProperty(exports, "withMacrons", { enumerable: true, get: () => withMacrons });
+
+
+const __import1 = __require("public/js/data/verbs-la.js"); const { COMMON_VERBS, MODEL_VERBS } = __import1;
+const __import2 = __require("public/js/data/lexicon-la.js"); const { ADJECTIVES, NOUNS } = __import2;
+
+ 
+const plainLatin = (text) => String(text ?? '').normalize('NFD').replace(/[̄̆]/g, '').normalize('NFC');
+
+const WORDS = new Map();
+const AMBIGUOUS = new Set();
+const learn = (text) => {
+  for (const word of String(text).split(/[\s,]+/).filter(Boolean)) {
+    
+    const key = plainLatin(word).toLowerCase();
+    if (AMBIGUOUS.has(key)) continue;
+    const seen = WORDS.get(key);
+    if (seen && seen !== word.toLowerCase()) { WORDS.delete(key); AMBIGUOUS.add(key); continue; }
+    WORDS.set(key, word.toLowerCase());
+  }
+};
+COMMON_VERBS.forEach(([parts]) => learn(parts));
+Object.values(MODEL_VERBS).forEach((model) => learn(model.parts));
+Object.values(NOUNS).forEach(learn);
+Object.values(ADJECTIVES).forEach(learn);
+
+ 
+const ENTRIES = new Map();
+for (const entry of [...COMMON_VERBS.map(([p]) => p), ...Object.values(MODEL_VERBS).map((m) => m.parts), ...Object.values(NOUNS), ...Object.values(ADJECTIVES)]) {
+  const words = entry.split(/[\s,]+/).filter(Boolean);
+  if (words.length > 1) ENTRIES.set(words.slice(0, 2).map((w) => plainLatin(w).toLowerCase()).join(' '), words);
+}
+
+const LETTERS = /[A-Za-zāēīōūȳĀĒĪŌŪȲ]+/g;
+const keepCase = (word, found) => (word[0] !== word[0].toLowerCase() ? found[0].toUpperCase() + found.slice(1) : found);
+
+
+
+function withMacrons(text) {
+  const source = String(text ?? '');
+  const words = source.match(LETTERS) ?? [];
+  const entry = words.length > 1 ? ENTRIES.get(words.slice(0, 2).map((w) => plainLatin(w).toLowerCase()).join(' ')) : null;
+  const stem = entry ? entry[0].toLowerCase() : null;
+  let index = -1;
+  return source.replace(LETTERS, (word) => {
+    index += 1;
+    const key = plainLatin(word).toLowerCase();
+    
+    const own = (entry?.[index] && plainLatin(entry[index]).toLowerCase() === key ? entry[index] : null)
+      ?? entry?.find((w) => plainLatin(w).toLowerCase() === key);
+    if (own) return keepCase(word, own.toLowerCase());
+    
+    if (stem && key.length > stem.length && key.startsWith(plainLatin(stem).replace(/(?:us|er|is|s)$/, ''))) {
+      const root = plainLatin(stem).replace(/(?:us|er|is|s)$/, '');
+      
+      const built = (stem.slice(0, root.length) + key.slice(root.length)).replace(/[āēīōū](?=n[td])/g, (v) => ({ ā: 'a', ē: 'e', ī: 'i', ō: 'o', ū: 'u' }[v]));
+      return keepCase(word, built);
+    }
+    const found = WORDS.get(key);
+    return found ? keepCase(word, found) : word;
+  });
+}
+
+});
+
+__define("public/js/data/lexicon-la.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "NOUNS", { enumerable: true, get: () => NOUNS });
+  Object.defineProperty(exports, "ADJECTIVES", { enumerable: true, get: () => ADJECTIVES });
+
+
+const NOUNS = {
+  'accusativus, accusativi': 'accūsātīvus, accūsātīvī',
+  'actor, actoris': 'āctor, āctōris',
+  'aedificium, aedificii': 'aedificium, aedificiī',
+  'aeger, aegri': 'aeger, aegrī',
+  'ager, agri': 'ager, agrī',
+  'alea, aleae': 'ālea, āleae',
+  'amicus, amici': 'amīcus, amīcī',
+  'amo, amonis': 'amō, amōnis',
+  'amor, amoris': 'amor, amōris',
+  'amphitheatrum, amphitheatri': 'amphitheātrum, amphitheātrī',
+  'animal, animalis': 'animal, animālis',
+  'ara, arae': 'āra, ārae',
+  'argentarius, argentarii': 'argentārius, argentāriī',
+  'argentum, argenti': 'argentum, argentī',
+  'arma, armorum': 'arma, armōrum',
+  'astrum, astri': 'astrum, astrī',
+  'athleta, athletae': 'āthlēta, āthlētae',
+  'atrium, atrii': 'ātrium, ātriī',
+  'auctoritas, auctoritatis': 'auctōritās, auctōritātis',
+  'aurum, auri': 'aurum, aurī',
+  'ausus, ausus': 'ausus, ausūs',
+  'auxilium, auxilii': 'auxilium, auxiliī',
+  'avarus, avari': 'avārus, avārī',
+  'bellum, belli': 'bellum, bellī',
+  'bestia, bestiae': 'bēstia, bēstiae',
+  'bonus, boni': 'bonus, bonī',
+  'candidatus, candidati': 'candidātus, candidātī',
+  'candidatus, candidatus': 'candidātus, candidātūs',
+  'capio, capionis': 'capiō, capiōnis',
+  'castra, castrorum': 'castra, castrōrum',
+  'catena, catenae': 'catēna, catēnae',
+  'cena, cenae': 'cēna, cēnae',
+  'centurio, centurionis': 'centuriō, centuriōnis',
+  'cibus, cibi': 'cibus, cibī',
+  'circenses, circensium': 'circēnsēs, circēnsium',
+  'civis, civis': 'cīvis, cīvis',
+  'clamor, clamoris': 'clāmor, clāmōris',
+  'comitium, comitii': 'comitium, comitiī',
+  'comparatio, comparationis': 'comparātiō, comparātiōnis',
+  'consilium, consilii': 'cōnsilium, cōnsiliī',
+  'convivium, convivii': 'convīvium, convīviī',
+  'coquus, coqui': 'coquus, coquī',
+  'cornu, cornus': 'cornū, cornūs',
+  'culina, culinae': 'culīna, culīnae',
+  'cupiditas, cupiditatis': 'cupiditās, cupiditātis',
+  'custos, custodis': 'custōs, custōdis',
+  'declinatio, declinationis': 'dēclīnātiō, dēclīnātiōnis',
+  'decorum, decori': 'decōrum, decōrī',
+  'defixio, defixionis': 'dēfīxiō, dēfīxiōnis',
+  'deus, dei': 'deus, deī',
+  'dies, diei': 'diēs, diēī',
+  'dignitas, dignitatis': 'dignitās, dignitātis',
+  'disciplina, disciplinae': 'disciplīna, disciplīnae',
+  'discipulus, discipuli': 'discipulus, discipulī',
+  'discus, disci': 'discus, discī',
+  'dominus, domini': 'dominus, dominī',
+  'domus, domus': 'domus, domūs',
+  'donum, doni': 'dōnum, dōnī',
+  'exercitus, exercitus': 'exercitus, exercitūs',
+  'exta, extorum': 'exta, extōrum',
+  'faber, fabri': 'faber, fabrī',
+  'fabula, fabulae': 'fābula, fābulae',
+  'fames, famis': 'famēs, famis',
+  'femina, feminae': 'fēmina, fēminae',
+  'fidelis, fidelis': 'fidēlis, fidēlis',
+  'filia, filiae': 'fīlia, fīliae',
+  'filius, filii': 'fīlius, fīliī',
+  'flumen, fluminis': 'flūmen, flūminis',
+  'fons, fontis': 'fōns, fontis',
+  'forma, formae': 'fōrma, fōrmae',
+  'fortuna, fortunae': 'fortūna, fortūnae',
+  'forum, fori': 'forum, forī',
+  'frater, fratris': 'frāter, frātris',
+  'fretus, fretus': 'fretus, fretūs',
+  'fumus, fumi': 'fūmus, fūmī',
+  'fur, furis': 'fūr, fūris',
+  'furor, furoris': 'furor, furōris',
+  'fustis, fustis': 'fūstis, fūstis',
+  'genetivus, genetivi': 'genetīvus, genetīvī',
+  'gens, gentis': 'gēns, gentis',
+  'gladiator, gladiatoris': 'gladiātor, gladiātōris',
+  'gladius, gladii': 'gladius, gladiī',
+  'gloria, gloriae': 'glōria, glōriae',
+  'homo, hominis': 'homō, hominis',
+  'honor, honoris': 'honor, honōris',
+  'horreum, horrei': 'horreum, horreī',
+  'hortus, horti': 'hortus, hortī',
+  'imperator, imperatoris': 'imperātor, imperātōris',
+  'imperium, imperii': 'imperium, imperiī',
+  'infans, infantis': 'īnfāns, īnfantis',
+  'inimicus, inimici': 'inimīcus, inimīcī',
+  'ira, irae': 'īra, īrae',
+  'ius, iuris': 'iūs, iūris',
+  'iustitia, iustitiae': 'iūstitia, iūstitiae',
+  'labor, laboris': 'labor, labōris',
+  'laetus, laeti': 'laetus, laetī',
+  'latro, latronis': 'latrō, latrōnis',
+  'lectus, lecti': 'lectus, lectī',
+  'legatus, legati': 'lēgātus, lēgātī',
+  'legio, legionis': 'legiō, legiōnis',
+  'leo, leonis': 'leō, leōnis',
+  'liber, liberi': 'līber, līberī',
+  'liber, libri': 'liber, librī',
+  'libertas, libertatis': 'lībertās, lībertātis',
+  'libertus, liberti': 'lībertus, lībertī',
+  'limus, limi': 'līmus, līmī',
+  'locus, loci': 'locus, locī',
+  'ludus, ludi': 'lūdus, lūdī',
+  'lupus, lupi': 'lupus, lupī',
+  'machina, machinae': 'māchina, māchinae',
+  'magister, magistri': 'magister, magistrī',
+  'maledictum, maledicti': 'maledictum, maledictī',
+  'manus, manus': 'manus, manūs',
+  'marcus, marci': 'marcus, marcī',
+  'mater, matris': 'māter, mātris',
+  'medicus, medici': 'medicus, medicī',
+  'mens, mentis': 'mēns, mentis',
+  'mensa, mensae': 'mēnsa, mēnsae',
+  'mercator, mercatoris': 'mercātor, mercātōris',
+  'metus, metus': 'metus, metūs',
+  'miles, militis': 'mīles, mīlitis',
+  'miraculum, miraculi': 'mīrāculum, mīrāculī',
+  'modus, modi': 'modus, modī',
+  'moles, molis': 'mōlēs, mōlis',
+  'mons, montis': 'mōns, montis',
+  'morbus, morbi': 'morbus, morbī',
+  'mortuus, mortui': 'mortuus, mortuī',
+  'murus, muri': 'mūrus, mūrī',
+  'natura, naturae': 'nātūra, nātūrae',
+  'navis, navis': 'nāvis, nāvis',
+  'necessarius, necessarii': 'necessārius, necessāriī',
+  'negotium, negotii': 'negōtium, negōtiī',
+  'nomen, nominis': 'nōmen, nōminis',
+  'nubes, nubis': 'nūbēs, nūbis',
+  'numerus, numeri': 'numerus, numerī',
+  'nuntius, nuntii': 'nūntius, nūntiī',
+  'oculus, oculi': 'oculus, oculī',
+  'officina, officinae': 'officīna, officīnae',
+  'omen, ominis': 'ōmen, ōminis',
+  'ordo, ordinis': 'ōrdō, ōrdinis',
+  'ortus, ortus': 'ortus, ortūs',
+  'panis, panis': 'pānis, pānis',
+  'pantomimus, pantomimi': 'pantomīmus, pantomīmī',
+  'parvus, parvi': 'parvus, parvī',
+  'pax, pacis': 'pāx, pācis',
+  'pecunia, pecuniae': 'pecūnia, pecūniae',
+  'periculum, periculi': 'perīculum, perīculī',
+  'pictor, pictoris': 'pictor, pictōris',
+  'pictura, picturae': 'pictūra, pictūrae',
+  'pilum, pili': 'pīlum, pīlī',
+  'plumbum, plumbi': 'plumbum, plumbī',
+  'poculum, poculi': 'pōculum, pōculī',
+  'poeta, poetae': 'poēta, poētae',
+  'populus, populi': 'populus, populī',
+  'portus, portus': 'portus, portūs',
+  'potestas, potestatis': 'potestās, potestātis',
+  'pretium, pretii': 'pretium, pretiī',
+  'princeps, principis': 'prīnceps, prīncipis',
+  'prodigium, prodigii': 'prōdigium, prōdigiī',
+  'provincia, provinciae': 'prōvincia, prōvinciae',
+  'publica, publicae': 'pūblica, pūblicae',
+  'puer, pueri': 'puer, puerī',
+  'regina, reginae': 'rēgīna, rēgīnae',
+  'regnum, regni': 'rēgnum, rēgnī',
+  'remedium, remedii': 'remedium, remediī',
+  'res, rei': 'rēs, reī',
+  'rex, regis': 'rēx, rēgis',
+  'rhetor, rhetoris': 'rhētor, rhētoris',
+  'romanus, romani': 'rōmānus, rōmānī',
+  'ruina, ruinae': 'ruīna, ruīnae',
+  'sacerdos, sacerdotis': 'sacerdōs, sacerdōtis',
+  'sacrificium, sacrificii': 'sacrificium, sacrificiī',
+  'salus, salutis': 'salūs, salūtis',
+  'sanctus, sancti': 'sānctus, sānctī',
+  'sanguis, sanguinis': 'sanguīs, sanguinis',
+  'sanitas, sanitatis': 'sānitās, sānitātis',
+  'satus, satus': 'satus, satūs',
+  'scutum, scuti': 'scūtum, scūtī',
+  'senator, senatoris': 'senātor, senātōris',
+  'senatus, senatus': 'senātus, senātūs',
+  'servus, servi': 'servus, servī',
+  'signum, signi': 'signum, signī',
+  'spectaculum, spectaculi': 'spectāculum, spectāculī',
+  'spectator, spectatoris': 'spectātor, spectātōris',
+  'spes, spei': 'spēs, speī',
+  'statio, stationis': 'statiō, statiōnis',
+  'stultus, stulti': 'stultus, stultī',
+  'suffragium, suffragii': 'suffrāgium, suffrāgiī',
+  'tabernarius, tabernarii': 'tabernārius, tabernāriī',
+  'tablinum, tablini': 'tablīnum, tablīnī',
+  'templum, templi': 'templum, templī',
+  'tenebrae, tenebrarum': 'tenebrae, tenebrārum',
+  'terror, terroris': 'terror, terrōris',
+  'theatrum, theatri': 'theātrum, theātrī',
+  'tiro, tironis': 'tīrō, tīrōnis',
+  'tonsor, tonsoris': 'tōnsor, tōnsōris',
+  'tribunus, tribuni': 'tribūnus, tribūnī',
+  'tributum, tributi': 'tribūtum, tribūtī',
+  'triclinium, triclinii': 'trīclīnium, trīclīniī',
+  'triumphus, triumphi': 'triumphus, triumphī',
+  'tumultus, tumultus': 'tumultus, tumultūs',
+  'ultio, ultionis': 'ultiō, ultiōnis',
+  'unguentum, unguenti': 'unguentum, unguentī',
+  'uter, uteri': 'uter, uterī',
+  'vallum, valli': 'vallum, vallī',
+  'venenum, veneni': 'venēnum, venēnī',
+  'ventus, venti': 'ventus, ventī',
+  'ventus, ventus': 'ventus, ventūs',
+  'verbum, verbi': 'verbum, verbī',
+  'victoria, victoriae': 'victōria, victōriae',
+  'vilicus, vilici': 'vīlicus, vīlicī',
+  'villa, villae': 'vīlla, vīllae',
+  'vinum, vini': 'vīnum, vīnī',
+  'vir, viri': 'vir, virī',
+  'vis, vis': 'vīs, vīs',
+  'vita, vitae': 'vīta, vītae',
+  'vitrum, vitri': 'vitrum, vitrī',
+};
+
+const ADJECTIVES = {
+  'ablativus, ablativa, ablativum': 'ablātīvus, ablātīva, ablātīvum',
+  'accusativus, accusativa, accusativum': 'accūsātīvus, accūsātīva, accūsātīvum',
+  'acer, acris, acre': 'ācer, ācris, ācre',
+  'amicus, amica, amicum': 'amīcus, amīca, amīcum',
+  'argentarius, argentaria, argentarium': 'argentārius, argentāria, argentārium',
+  'audax, audacis': 'audāx, audācis',
+  'avarus, avara, avarum': 'avārus, avāra, avārum',
+  'candidatus, candidata, candidatum': 'candidātus, candidāta, candidātum',
+  'carus, cara, carum': 'cārus, cāra, cārum',
+  'clemens, clementis': 'clēmēns, clēmentis',
+  'crudelis, crudele': 'crūdēlis, crūdēle',
+  'cunctus, cuncta, cunctum': 'cūnctus, cūncta, cūnctum',
+  'dativus, dativa, dativum': 'datīvus, datīva, datīvum',
+  'ebrius, ebria, ebrium': 'ēbrius, ēbria, ēbrium',
+  'egregius, egregia, egregium': 'ēgregius, ēgregia, ēgregium',
+  'felix, felicis': 'fēlīx, fēlīcis',
+  'ferox, ferocis': 'ferōx, ferōcis',
+  'festus, festa, festum': 'fēstus, fēsta, fēstum',
+  'fidelis, fidele': 'fidēlis, fidēle',
+  'fretus, freta, fretum': 'frētus, frēta, frētum',
+  'frigidus, frigida, frigidum': 'frīgidus, frīgida, frīgidum',
+  'funestus, funesta, funestum': 'fūnestus, fūnesta, fūnestum',
+  'genetivus, genetiva, genetivum': 'genetīvus, genetīva, genetīvum',
+  'gratus, grata, gratum': 'grātus, grāta, grātum',
+  'idoneus, idonea, idoneum': 'idōneus, idōnea, idōneum',
+  'ignavus, ignava, ignavum': 'ignāvus, ignāva, ignāvum',
+  'imperitus, imperita, imperitum': 'imperītus, imperīta, imperītum',
+  'infans, infantis': 'īnfāns, īnfantis',
+  'ingens, ingentis': 'ingēns, ingentis',
+  'inimicus, inimica, inimicum': 'inimīcus, inimīca, inimīcum',
+  'iustus, iusta, iustum': 'iūstus, iūsta, iūstum',
+  'liber, libera, liberum': 'līber, lībera, līberum',
+  'limus, lima, limum': 'līmus, līma, līmum',
+  'locativus, locativa, locativum': 'locātīvus, locātīva, locātīvum',
+  'manus, mana, manum': 'mānus, māna, mānum',
+  'necessarius, necessaria, necessarium': 'necessārius, necessāria, necessārium',
+  'nobilis, nobile': 'nōbilis, nōbile',
+  'nominativus, nominativa, nominativum': 'nōminātīvus, nōminātīva, nōminātīvum',
+  'notissimus, notissima, notissimum': 'nōtissimus, nōtissima, nōtissimum',
+  'notus, nota, notum': 'nōtus, nōta, nōtum',
+  'obscurus, obscura, obscurum': 'obscūrus, obscūra, obscūrum',
+  'peritus, perita, peritum': 'perītus, perīta, perītum',
+  'plenus, plena, plenum': 'plēnus, plēna, plēnum',
+  'plurimus, plurima, plurimum': 'plūrimus, plūrima, plūrimum',
+  'potens, potentis': 'potēns, potentis',
+  'primus, prima, primum': 'prīmus, prīma, prīmum',
+  'princeps, principis': 'prīnceps, prīncipis',
+  'romanus, romana, romanum': 'rōmānus, rōmāna, rōmānum',
+  'sacer, sacris, sacre': 'sācer, sācris, sācre',
+  'sanus, sana, sanum': 'sānus, sāna, sānum',
+  'solus, sola, solum': 'sōlus, sōla, sōlum',
+  'strenuus, strenua, strenuum': 'strēnuus, strēnua, strēnuum',
+  'studiosus, studiosa, studiosum': 'studiōsus, studiōsa, studiōsum',
+  'tabernarius, tabernaria, tabernarium': 'tabernārius, tabernāria, tabernārium',
+  'talis, tale': 'tālis, tāle',
+  'totus, tota, totum': 'tōtus, tōta, tōtum',
+  'tutus, tuta, tutum': 'tūtus, tūta, tūtum',
+  'universus, universa, universum': 'ūniversus, ūniversa, ūniversum',
+  'unus, una, unum': 'ūnus, ūna, ūnum',
+  'utilis, utile': 'ūtilis, ūtile',
+  'veteranus, veterana, veteranum': 'veterānus, veterāna, veterānum',
+  'vocativus, vocativa, vocativum': 'vocātīvus, vocātīva, vocātīvum',
+};
+
+});
+
 __define("public/js/views/declensions.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderDeclensions", { enumerable: true, get: () => renderDeclensions });
@@ -4540,7 +4980,8 @@ const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, cl
 const __import2 = __require("public/js/lib/memory.js"); const { remember, recall } = __import2;
 const __import3 = __require("public/js/lib/decliner-la.js"); const { CASE_ORDER, declineAdjective, declineNoun, parseParts } = __import3;
 const __import4 = __require("public/js/lib/latin-lookup.js"); const { resolveLatinWord } = __import4;
-const __import5 = __require("public/js/lib/i18n.js"); const { lang, t } = __import5;
+const __import5 = __require("public/js/lib/macra-la.js"); const { withMacrons } = __import5;
+const __import6 = __require("public/js/lib/i18n.js"); const { lang, t } = __import6;
 
 
 
@@ -4678,7 +5119,7 @@ function renderDeclensions(main) {
           show(variant.parts, variant.gender, kindOf(model));
         },
       }, t(variant.label),
-      el('em', {}, variant.parts))));
+      el('em', {}, withMacrons(variant.parts)))));
 
     holder.appendChild(list);
   }
@@ -4760,37 +5201,38 @@ function renderDeclensions(main) {
 const caseLabel = (name) => t(`declension.${name}`);
 
 function nounCard(result, gender) {
-  const tags = [
-    el('span', { class: 'chip' }, t('declension.tab', { n: ordinal(result.declension) })),
-  ];
-  if (gender) tags.push(el('span', { class: 'chip chip--es' }, t(`declension.${gender}`)));
-  if (result.iStem) tags.push(el('span', { class: 'chip chip--warn' }, t('declension.iStem')));
-  tags.push(el('span', { class: 'chip' }, `${t('declension.stem')} ${result.stem}-`));
+  
+  const facts = [
+    t('declension.tab', { n: ordinal(result.declension) }),
+    result.iStem ? t('declension.iStem') : null,
+    gender ? t(`declension.${gender}`) : null,
+    result.pluralOnly ? t('declension.pluralOnly') : null,
+    `${t('declension.stem')} ${result.stem}-`,
+  ].filter(Boolean).join(', ');
 
   return el('div', {},
     el('div', { class: 'verbcard' },
       el('div', {},
         el('h2', {}, `${result.lemma}, ${result.genitive}`),
-        el('div', { class: 'verbcard__tags' }, tags))),
+        el('p', { class: 'facts' }, facts))),
     el('div', { class: 'conj-tables' },
-      el('section', { class: 'mood' },
-        el('h2', { class: 'mood__title' }, t('declension.cases')),
-        caseTable(result.table))));
+      
+      el('section', { class: 'mood' }, caseTable(result.table))));
 }
 
 function adjectiveCard(result, parts) {
-  const tags = [el('span', { class: 'chip' }, t('declension.adjectives'))];
-  tags.push(el('span', { class: 'chip chip--es' }, result.family));
-  if (result.terminations) {
-    tags.push(el('span', { class: 'chip' }, `${result.terminations}-termination`));
-  }
-  tags.push(el('span', { class: 'chip' }, `${t('declension.stem')} ${result.stem}-`));
+  const facts = [
+    t('declension.adjective'),
+    t('declension.family', { family: result.family === '1st/2nd' ? t('declension.firstSecond') : result.family }),
+    result.terminations ? t(`declension.terminations${result.terminations}`) : null,
+    `${t('declension.stem')} ${result.stem}-`,
+  ].filter(Boolean).join(', ');
 
   return el('div', {},
     el('div', { class: 'verbcard' },
       el('div', {},
-        el('h2', {}, parts.join(', ')),
-        el('div', { class: 'verbcard__tags' }, tags))),
+        el('h2', {}, (result.parts ?? parts).join(', ')),
+        el('p', { class: 'facts' }, facts))),
     el('div', { class: 'conj-tables' },
       ...['masculine', 'feminine', 'neuter'].map((gender) =>
         el('section', { class: 'mood' },
@@ -4833,6 +5275,8 @@ __define("public/js/lib/decliner-la.js", function (exports) {
 
 
 
+const __import1 = __require("public/js/data/lexicon-la.js"); const { ADJECTIVES, NOUNS } = __import1;
+
 const CASES = ['nominative', 'vocative', 'accusative', 'genitive', 'dative', 'ablative'];
 const NUMBERS = ['singular', 'plural'];
 const GENDERS = ['masculine', 'feminine', 'neuter'];
@@ -4840,58 +5284,62 @@ const GENDERS = ['masculine', 'feminine', 'neuter'];
  
 const CASE_ORDER = ['nominative', 'vocative', 'accusative', 'genitive', 'dative', 'ablative'];
 
+
 const ENDINGS = {
   1: {
-    singular: { nominative: 'a', vocative: 'a', accusative: 'am', genitive: 'ae', dative: 'ae', ablative: 'a' },
-    plural: { nominative: 'ae', vocative: 'ae', accusative: 'as', genitive: 'arum', dative: 'is', ablative: 'is' },
+    singular: { nominative: 'a', vocative: 'a', accusative: 'am', genitive: 'ae', dative: 'ae', ablative: 'ā' },
+    plural: { nominative: 'ae', vocative: 'ae', accusative: 'ās', genitive: 'ārum', dative: 'īs', ablative: 'īs' },
   },
   2: {
-    singular: { nominative: 'us', vocative: 'e', accusative: 'um', genitive: 'i', dative: 'o', ablative: 'o' },
-    plural: { nominative: 'i', vocative: 'i', accusative: 'os', genitive: 'orum', dative: 'is', ablative: 'is' },
+    singular: { nominative: 'us', vocative: 'e', accusative: 'um', genitive: 'ī', dative: 'ō', ablative: 'ō' },
+    plural: { nominative: 'ī', vocative: 'ī', accusative: 'ōs', genitive: 'ōrum', dative: 'īs', ablative: 'īs' },
   },
   '2n': {
-    singular: { nominative: 'um', vocative: 'um', accusative: 'um', genitive: 'i', dative: 'o', ablative: 'o' },
-    plural: { nominative: 'a', vocative: 'a', accusative: 'a', genitive: 'orum', dative: 'is', ablative: 'is' },
+    singular: { nominative: 'um', vocative: 'um', accusative: 'um', genitive: 'ī', dative: 'ō', ablative: 'ō' },
+    plural: { nominative: 'a', vocative: 'a', accusative: 'a', genitive: 'ōrum', dative: 'īs', ablative: 'īs' },
   },
   3: {
-    singular: { nominative: null, vocative: null, accusative: 'em', genitive: 'is', dative: 'i', ablative: 'e' },
-    plural: { nominative: 'es', vocative: 'es', accusative: 'es', genitive: 'um', dative: 'ibus', ablative: 'ibus' },
+    singular: { nominative: null, vocative: null, accusative: 'em', genitive: 'is', dative: 'ī', ablative: 'e' },
+    plural: { nominative: 'ēs', vocative: 'ēs', accusative: 'ēs', genitive: 'um', dative: 'ibus', ablative: 'ibus' },
   },
   '3n': {
-    singular: { nominative: null, vocative: null, accusative: null, genitive: 'is', dative: 'i', ablative: 'e' },
+    singular: { nominative: null, vocative: null, accusative: null, genitive: 'is', dative: 'ī', ablative: 'e' },
     plural: { nominative: 'a', vocative: 'a', accusative: 'a', genitive: 'um', dative: 'ibus', ablative: 'ibus' },
   },
   4: {
-    singular: { nominative: 'us', vocative: 'us', accusative: 'um', genitive: 'us', dative: 'ui', ablative: 'u' },
-    plural: { nominative: 'us', vocative: 'us', accusative: 'us', genitive: 'uum', dative: 'ibus', ablative: 'ibus' },
+    singular: { nominative: 'us', vocative: 'us', accusative: 'um', genitive: 'ūs', dative: 'uī', ablative: 'ū' },
+    plural: { nominative: 'ūs', vocative: 'ūs', accusative: 'ūs', genitive: 'uum', dative: 'ibus', ablative: 'ibus' },
   },
   '4n': {
-    singular: { nominative: 'u', vocative: 'u', accusative: 'u', genitive: 'us', dative: 'u', ablative: 'u' },
+    singular: { nominative: 'ū', vocative: 'ū', accusative: 'ū', genitive: 'ūs', dative: 'ū', ablative: 'ū' },
     plural: { nominative: 'ua', vocative: 'ua', accusative: 'ua', genitive: 'uum', dative: 'ibus', ablative: 'ibus' },
   },
+  
   5: {
-    singular: { nominative: 'es', vocative: 'es', accusative: 'em', genitive: 'ei', dative: 'ei', ablative: 'e' },
-    plural: { nominative: 'es', vocative: 'es', accusative: 'es', genitive: 'erum', dative: 'ebus', ablative: 'ebus' },
+    singular: { nominative: 'ēs', vocative: 'ēs', accusative: 'em', genitive: 'eī', dative: 'eī', ablative: 'ē' },
+    plural: { nominative: 'ēs', vocative: 'ēs', accusative: 'ēs', genitive: 'ērum', dative: 'ēbus', ablative: 'ēbus' },
   },
 };
 
  
 const I_STEM = {
   masculine: { plural: { genitive: 'ium' } },
-  neuter: { singular: { ablative: 'i' }, plural: { nominative: 'ia', vocative: 'ia', accusative: 'ia', genitive: 'ium' } },
+  neuter: { singular: { ablative: 'ī' }, plural: { nominative: 'ia', vocative: 'ia', accusative: 'ia', genitive: 'ium' } },
 };
 
-const strip = (word) => String(word ?? '').trim().toLowerCase();
+const strip = (word) => String(word ?? '').trim().toLowerCase().normalize('NFC');
+ 
+const plainOf = (word) => strip(word).normalize('NFD').replace(/[\u0304\u0306]/g, '').normalize('NFC');
 
 
 
 const IRREGULAR_NOUNS = {
   deus: { singular: { vocative: 'deus' } },
-  dea: { plural: { dative: 'deabus', ablative: 'deabus' } },
-  filia: { plural: { dative: 'filiabus', ablative: 'filiabus' } },
+  dea: { plural: { dative: 'deābus', ablative: 'deābus' } },
+  filia: { plural: { dative: 'fīliābus', ablative: 'fīliābus' } },
   vis: {
-    singular: { accusative: 'vim', ablative: 'vi' },
-    plural: { nominative: 'vires', vocative: 'vires', accusative: 'vires', genitive: 'virium', dative: 'viribus', ablative: 'viribus' },
+    singular: { genitive: 'vīs', dative: 'vī', accusative: 'vim', ablative: 'vī' },
+    plural: { nominative: 'vīrēs', vocative: 'vīrēs', accusative: 'vīrēs', genitive: 'vīrium', dative: 'vīribus', ablative: 'vīribus' },
   },
 };
 
@@ -4900,14 +5348,14 @@ const NOT_I_STEMS = new Set(['canis', 'iuvenis', 'panis', 'vates', 'sedes']);
 
 
 
-function pluralOnly(nom, gen) {
-  if (nom.endsWith('ae') && gen === `${nom.slice(0, -2)}arum`) return { declension: 1, stem: nom.slice(0, -2), key: 1 };
-  if (nom.endsWith('i') && gen === `${nom.slice(0, -1)}orum`) return { declension: 2, stem: nom.slice(0, -1), key: 2 };
-  if (nom.endsWith('a') && gen === `${nom.slice(0, -1)}orum`) return { declension: 2, stem: nom.slice(0, -1), key: '2n' };
-  if (nom.endsWith('ia') && gen === `${nom.slice(0, -1)}um`) return { declension: 3, stem: nom.slice(0, -2), key: '3n', iStem: true };
+function pluralOnly(nom, gen, nomM, genM) {
+  if (nom.endsWith('ae') && gen === `${nom.slice(0, -2)}arum`) return { declension: 1, stem: nomM.slice(0, -2), key: 1 };
+  if (nom.endsWith('i') && gen === `${nom.slice(0, -1)}orum`) return { declension: 2, stem: nomM.slice(0, -1), key: 2 };
+  if (nom.endsWith('a') && gen === `${nom.slice(0, -1)}orum`) return { declension: 2, stem: nomM.slice(0, -1), key: '2n' };
+  if (nom.endsWith('ia') && gen === `${nom.slice(0, -1)}um`) return { declension: 3, stem: nomM.slice(0, -2), key: '3n', iStem: true };
   if (nom.endsWith('es') && gen.endsWith('um')) {
     const iStem = gen.endsWith('ium');
-    return { declension: 3, stem: gen.slice(0, iStem ? -3 : -2), key: 3, iStem };
+    return { declension: 3, stem: genM.slice(0, iStem ? -3 : -2), key: 3, iStem };
   }
   return null;
 }
@@ -4922,41 +5370,43 @@ function parseParts(input) {
 
 
 function classifyNoun(nominative, genitive, gender = '') {
-  const nom = strip(nominative);
-  const gen = strip(genitive);
+  
+  const nom = plainOf(nominative);
+  const gen = plainOf(genitive);
+  const genM = strip(genitive);
   if (!nom || !gen) return null;
 
   const neuter = gender === 'neuter';
 
-  if (gen.endsWith('ae')) return { declension: 1, stem: gen.slice(0, -2), key: 1 };
+  if (gen.endsWith('ae')) return { declension: 1, stem: genM.slice(0, -2), key: 1 };
 
   
   
-  if (gen.endsWith('ei') && nom.endsWith('es')) return { declension: 5, stem: gen.slice(0, -2), key: 5 };
+  if (gen.endsWith('ei') && nom.endsWith('es')) return { declension: 5, stem: genM.slice(0, -2), key: 5 };
 
   
   
   if (gen.endsWith('us') && (nom.endsWith('us') || nom.endsWith('u')) && gen === nom.replace(/u$/, 'us')) {
-    return { declension: 4, stem: gen.slice(0, -2), key: neuter ? '4n' : 4 };
+    return { declension: 4, stem: genM.slice(0, -2), key: neuter ? '4n' : 4 };
   }
-  if (gen.endsWith('us') && nom === gen) return { declension: 4, stem: gen.slice(0, -2), key: neuter ? '4n' : 4 };
+  if (gen.endsWith('us') && nom === gen) return { declension: 4, stem: genM.slice(0, -2), key: neuter ? '4n' : 4 };
 
   if (gen.endsWith('is')) {
-    const stem = gen.slice(0, -2);
+    const stem = genM.slice(0, -2);
     
     const neuterByForm = !gender && (/us$/.test(nom) && /(?:or|er|ur)is$/.test(gen) || /men$/.test(nom) && /minis$/.test(gen)
       || /ut$/.test(nom) && /itis$/.test(gen) || /e$/.test(nom) && gen === `${nom.slice(0, -1)}is`);
     const asNeuter = neuter || neuterByForm;
-    return { declension: 3, stem, key: asNeuter ? '3n' : 3, iStem: isIStem(nom, stem, asNeuter ? 'neuter' : gender) };
+    return { declension: 3, stem, key: asNeuter ? '3n' : 3, iStem: isIStem(nom, plainOf(stem), asNeuter ? 'neuter' : gender) };
   }
 
   if (gen.endsWith('i')) {
-    const stem = gen.slice(0, -1);
+    const stem = genM.slice(0, -1);
     
     return { declension: 2, stem, key: neuter || nom.endsWith('um') ? '2n' : 2 };
   }
 
-  const plural = pluralOnly(nom, gen);
+  const plural = pluralOnly(nom, gen, strip(nominative), genM);
   if (plural) return { ...plural, pluralOnly: true };
   return null;
 }
@@ -4964,7 +5414,7 @@ function classifyNoun(nominative, genitive, gender = '') {
 
 
 function isIStem(nominative, stem, gender = '') {
-  const nom = strip(nominative);
+  const nom = plainOf(nominative);
   const syllables = (word) => (word.match(/[aeiouāēīōū]+/g) || []).length;
 
   if (NOT_I_STEMS.has(nom)) return false;
@@ -4987,11 +5437,15 @@ function endingsFor(key, iStem, gender) {
 
 
 
-function declineNoun(nominative, genitive, gender = '') {
+function declineNoun(givenNominative, givenGenitive, gender = '') {
+  
+  const known = NOUNS[`${plainOf(givenNominative)}, ${plainOf(givenGenitive)}`];
+  const [nominative, genitive] = known ? known.split(', ') : [givenNominative, givenGenitive];
   const found = classifyNoun(nominative, genitive, gender);
   if (!found) return { ok: false, error: 'not-a-noun' };
 
   const nom = strip(nominative);
+  const nomPlain = plainOf(nominative);
   const neuterNoun = gender === 'neuter' || found.key === '2n' || found.key === '3n' || found.key === '4n';
   const endings = endingsFor(found.key, found.iStem, neuterNoun ? 'neuter' : gender);
   const table = {};
@@ -5016,14 +5470,16 @@ function declineNoun(nominative, genitive, gender = '') {
   
   
   if (found.declension === 2 && !neuterNoun && !found.pluralOnly) {
-    if (/(?:er|ir)$/.test(nom)) { table.singular.nominative = nom; table.singular.vocative = nom; }
-    else if (nom.endsWith('ius')) table.singular.vocative = `${found.stem.slice(0, -1)}i`;
+    if (/(?:er|ir)$/.test(nomPlain)) { table.singular.nominative = nom; table.singular.vocative = nom; }
+    else if (nomPlain.endsWith('ius')) table.singular.vocative = `${found.stem.slice(0, -1)}ī`;
     else table.singular.nominative = nom;
   }
   if ((found.declension === 1 || found.declension === 4 || found.declension === 5) && !found.pluralOnly) {
     table.singular.nominative = nom;
   }
-  for (const [number, cells] of Object.entries(IRREGULAR_NOUNS[nom] ?? {})) Object.assign(table[number], cells);
+  
+  if (found.declension === 5 && /[aeiouāēīōū]$/.test(found.stem)) Object.assign(table.singular, { genitive: `${found.stem}ēī`, dative: `${found.stem}ēī` });
+  for (const [number, cells] of Object.entries(IRREGULAR_NOUNS[nomPlain] ?? {})) Object.assign(table[number], cells);
 
   return {
     ok: true,
@@ -5052,8 +5508,11 @@ const CONSONANT_ADJECTIVES = new Set(['vetus', 'dives', 'pauper', 'particeps', '
 
 
 function declineAdjective(parts) {
-  const forms = (Array.isArray(parts) ? parts : parseParts(parts)).map(strip).filter(Boolean);
-  if (!forms.length) return { ok: false, error: 'not-an-adjective' };
+  const given = (Array.isArray(parts) ? parts : parseParts(parts)).map(strip).filter(Boolean);
+  if (!given.length) return { ok: false, error: 'not-an-adjective' };
+  
+  const known = ADJECTIVES[given.map(plainOf).join(', ')];
+  const forms = known ? known.split(', ') : given;
 
   const [first, second, third] = forms;
 
@@ -5066,13 +5525,13 @@ function declineAdjective(parts) {
       neuter: declineNoun(third, `${stem}i`, 'neuter').table,
     };
     
-    if (first.endsWith('ius')) table.masculine.singular.vocative = `${stem}e`;
+    if (plainOf(first).endsWith('ius')) table.masculine.singular.vocative = `${stem}e`;
     
-    if (PRONOMINAL.has(first)) {
-      for (const gender of GENDERS) Object.assign(table[gender].singular, { genitive: `${stem}ius`, dative: `${stem}i` });
+    if (PRONOMINAL.has(plainOf(first))) {
+      for (const gender of GENDERS) Object.assign(table[gender].singular, { genitive: `${stem}īus`, dative: `${stem}ī` });
       if (third === 'aliud') Object.assign(table.neuter.singular, { nominative: 'aliud', vocative: 'aliud', accusative: 'aliud' });
     }
-    return { ok: true, lemma: first, family: '1st/2nd', stem, table };
+    return { ok: true, lemma: first, parts: forms, family: '1st/2nd', stem, table };
   }
 
   
@@ -5088,19 +5547,22 @@ function declineAdjective(parts) {
 
   const neuterNominative = third || (genitiveQuoted ? first : second) || `${stem}e`;
   
-  const consonant = (/ior$/.test(first) && /ius$/.test(neuterNominative)) || CONSONANT_ADJECTIVES.has(first);
-  const masculine = thirdAdjective(stem, first, false, consonant);
+  const comparative = /ior$/.test(plainOf(first)) && /ius$/.test(plainOf(neuterNominative));
+  
+  const consonant = comparative || CONSONANT_ADJECTIVES.has(plainOf(first));
+  const masculine = thirdAdjective(comparative ? `${first.slice(0, -3)}iōr` : stem, first, false, consonant);
 
   return {
     ok: true,
     lemma: first,
+    parts: forms,
     family: '3rd',
     terminations: third ? 3 : genitiveQuoted ? 1 : 2,
     stem,
     table: {
       masculine,
       feminine: third ? thirdAdjective(stem, second, false, consonant) : masculine,
-      neuter: thirdAdjective(stem, neuterNominative, true, consonant),
+      neuter: thirdAdjective(comparative ? `${first.slice(0, -3)}iōr` : stem, neuterNominative, true, consonant),
     },
   };
 }
@@ -5110,9 +5572,9 @@ function thirdAdjective(stem, nominative, neuter, consonant = false) {
   const nom = strip(nominative);
   if (consonant) {
     return {
-      singular: { nominative: nom, vocative: nom, accusative: neuter ? nom : `${stem}em`, genitive: `${stem}is`, dative: `${stem}i`, ablative: `${stem}e` },
+      singular: { nominative: nom, vocative: nom, accusative: neuter ? nom : `${stem}em`, genitive: `${stem}is`, dative: `${stem}ī`, ablative: `${stem}e` },
       plural: {
-        nominative: neuter ? `${stem}a` : `${stem}es`, vocative: neuter ? `${stem}a` : `${stem}es`, accusative: neuter ? `${stem}a` : `${stem}es`,
+        nominative: neuter ? `${stem}a` : `${stem}ēs`, vocative: neuter ? `${stem}a` : `${stem}ēs`, accusative: neuter ? `${stem}a` : `${stem}ēs`,
         genitive: `${stem}um`, dative: `${stem}ibus`, ablative: `${stem}ibus`,
       },
     };
@@ -5123,13 +5585,13 @@ function thirdAdjective(stem, nominative, neuter, consonant = false) {
       vocative: nom,
       accusative: neuter ? nom : `${stem}em`,
       genitive: `${stem}is`,
-      dative: `${stem}i`,
-      ablative: `${stem}i`,
+      dative: `${stem}ī`,
+      ablative: `${stem}ī`,
     },
     plural: {
-      nominative: neuter ? `${stem}ia` : `${stem}es`,
-      vocative: neuter ? `${stem}ia` : `${stem}es`,
-      accusative: neuter ? `${stem}ia` : `${stem}es`,
+      nominative: neuter ? `${stem}ia` : `${stem}ēs`,
+      vocative: neuter ? `${stem}ia` : `${stem}ēs`,
+      accusative: neuter ? `${stem}ia` : `${stem}ēs`,
       genitive: `${stem}ium`,
       dative: `${stem}ibus`,
       ablative: `${stem}ibus`,
@@ -5155,11 +5617,12 @@ __define("public/js/lib/latin-lookup.js", function (exports) {
 
 
 const __import1 = __require("public/js/lib/dom.js"); const { getJson } = __import1;
-const __import2 = __require("public/js/lib/decliner-la.js"); const { parseParts } = __import2;
+const __import2 = __require("public/js/lib/macra-la.js"); const { plainLatin } = __import2;
+const __import3 = __require("public/js/lib/decliner-la.js"); const { parseParts } = __import3;
 
  
 async function readings(lemma) {
-  const data = await getJson(`/api/dictionary?word=${encodeURIComponent(lemma)}&study=la`)
+  const data = await getJson(`/api/dictionary?word=${encodeURIComponent(plainLatin(lemma))}&study=la`)
     .catch(() => null);
   return data?.entries?.[0]?.senses ?? [];
 }
@@ -5425,12 +5888,10 @@ function table(head, rows) {
 
 function caseView(entry) {
   const out = [
-    el('section', { class: 'panel grammar__card grammar__case' },
+    
+    el('section', { class: 'grammar__case' },
       el('h2', { class: 'grammar__title' }, entry.label.toLowerCase()),
-      el('div', { class: 'grammar__casetags' },
-        el('span', { class: 'chip chip--es' }, entry.latin),
-        el('span', { class: 'chip' }, entry.asks),
-        el('span', { class: 'chip' }, entry.uses.length === 1 ? '1 use' : `${entry.uses.length} uses`))),
+      el('p', { class: 'facts' }, `${entry.latin}: answers ${entry.asks.toLowerCase()}`)),
     el('div', { class: 'grammar__uses' }, ...entry.uses.map(useCard)),
   ];
   if (entry.table) {
@@ -6258,7 +6719,7 @@ const CASES = [
         name: 'Indirect object',
         what: 'The person to whom something is given, shown or said.',
         examples: [['Servō librum dedit.', 'He gave the book to the slave.']],
-        look: 'dō, dōnō, reddō, mōnstrō, ostendō, dīcō, nūntiō, nārrō. Motion toward a place takes ad with the accusative instead.',
+        look: 'dō, dōnō, reddō, mōnstrō, ostendō, dīcō, nūntiō, narrō. Motion toward a place takes ad with the accusative instead.',
       },
       {
         name: 'Reference (advantage or disadvantage)',
