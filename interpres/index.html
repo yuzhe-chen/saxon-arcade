@@ -307,6 +307,12 @@ button, input { font: inherit; color: inherit; }
 .suggest, .tabmenu__list { background: var(--bg); border: 2px solid var(--line); border-radius: var(--r-sm); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .suggest { position: absolute; top: calc(100% + var(--sp-2)); left: 0; right: 0; z-index: 20; max-height: 300px; overflow-y: auto; padding: var(--sp-1); }
 .suggest:empty { display: none; }
+ 
+.suggest, .tabmenu__list { animation: dropdown-open 120ms ease-out; }
+@keyframes dropdown-open { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .suggest, .tabmenu__list { animation: none; } }
+ 
+.is-loading { opacity: 0.45; pointer-events: none; }
 .suggest button {
   display: flex; width: 100%; gap: var(--sp-2); align-items: baseline; padding: var(--sp-2) var(--sp-3);
   border: 0; border-radius: var(--r-sm); background: none; text-align: left; font-size: var(--t-body); font-weight: 700; cursor: pointer;
@@ -1105,6 +1111,8 @@ __define("public/js/lib/dom.js", function (exports) {
   Object.defineProperty(exports, "icon", { enumerable: true, get: () => icon });
   Object.defineProperty(exports, "ICONS", { enumerable: true, get: () => ICONS });
   Object.defineProperty(exports, "working", { enumerable: true, get: () => working });
+  Object.defineProperty(exports, "painted", { enumerable: true, get: () => painted });
+  Object.defineProperty(exports, "busy", { enumerable: true, get: () => busy });
   Object.defineProperty(exports, "debounce", { enumerable: true, get: () => debounce });
   Object.defineProperty(exports, "fold", { enumerable: true, get: () => fold });
   Object.defineProperty(exports, "postJson", { enumerable: true, get: () => postJson });
@@ -1230,6 +1238,25 @@ function working(text = '') {
   const words = String(text).replace(/(?:…|\.\.\.)\s*$/, '');
   const dots = el('span', { class: 'dots', 'aria-hidden': 'true' }, el('span', {}, '.'), el('span', {}, '.'), el('span', {}, '.'));
   return words ? [words, dots] : [dots];
+}
+
+ 
+const painted = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+
+
+
+async function busy(results, button = null) {
+  if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+  if (results) {
+    results.setAttribute('aria-busy', 'true');
+    if (results.childElementCount) results.classList.add('is-loading');
+    else results.replaceChildren(el('div', { class: 'empty' }, el('p', {}, ...working())));
+  }
+  await painted();
+  return () => {
+    if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+    if (results) { results.classList.remove('is-loading'); results.removeAttribute('aria-busy'); }
+  };
 }
 
 function debounce(fn, wait) {
@@ -1494,13 +1521,16 @@ const LATIN = {
     adjectives12: latine('Adiectiva I/II', '1st/2nd adjectives'),
     adjectives3: latine('Adiectiva III', '3rd adjectives'),
     pickKind: latine('Elige genus adiectivi', 'Which kind?'),
-    kindUs: latine('in -us', 'ending in -us'),
-    kindErKeeps: latine('in -er, e manet', 'ending in -er, keeps the e'),
-    kindErDrops: latine('in -er, e cadit', 'ending in -er, drops the e'),
+    
+    menuGendered: latine('Masculinum / femininum', 'Masculine / feminine'),
+    menuNeuter: latine('Neutrum', 'Neuter'),
+    kindUs: latine('In -us', 'Ending in -us'),
+    kindErKeeps: latine('In -er, e manet', 'Ending in -er, keeps the e'),
+    kindErDrops: latine('In -er, e cadit', 'Ending in -er, drops the e'),
     pickEndings: latine('Quot terminationes?', 'How many endings?'),
-    endings3: latine('tres terminationes', 'three endings'),
-    endings2: latine('duae terminationes', 'two endings'),
-    endings1: latine('una terminatio', 'one ending'),
+    endings3: latine('Tres terminationes', 'Three endings'),
+    endings2: latine('Duae terminationes', 'Two endings'),
+    endings1: latine('Una terminatio', 'One ending'),
     singular: latine('singularis', 'singular'),
     plural: latine('pluralis', 'plural'),
     notANoun: latine('Hoc declinare non possum', "I can't decline that"),
@@ -1524,7 +1554,6 @@ const LATIN = {
       'Hoc genetivus est. Nominativum ex lexico addidi: {parts}.',
       'That is a genitive. Nominative filled in from the dictionary: {parts}.',
     ),
-    gendered: latine('masculinum / femininum', 'masculine / feminine'),
     pickGender: latine('Elige genus', 'Choose a gender'),
     iStem: latine('stirps in -i', 'i-stem'),
     stem: latine('stirps', 'stem'),
@@ -2316,7 +2345,7 @@ __define("public/js/views/conjugator.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "ENGINES", { enumerable: true, get: () => ENGINES });
   Object.defineProperty(exports, "renderConjugator", { enumerable: true, get: () => renderConjugator });
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, fold } = __import1;
+const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, fold, busy } = __import1;
 const __import2 = __require("public/js/lib/memory.js"); const { remember, recall } = __import2;
 const __import3 = __require("public/js/lib/gallery.js"); const { inline } = __import3;
 const __import4 = __require("public/js/lib/conjugator-la.js"); const latin = __import4;
@@ -2506,6 +2535,14 @@ function renderConjugator(main) {
   }
 
   async function show(rawVerb, mode = null) {
+    
+    const ticket = (showing += 1);
+    const done = await busy(results);
+    try { if (ticket === showing) build(rawVerb, mode); } finally { if (ticket === showing) done(); }
+  }
+  let showing = 0;
+
+  function build(rawVerb, mode) {
     const result = conjugate(withParts(rawVerb));
     if (!result.ok) {
       clear(results);
@@ -3515,7 +3552,7 @@ const COMMON_VERBS = [
 __define("public/js/views/dictionary.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderDictionary", { enumerable: true, get: () => renderDictionary });
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, getJson, working } = __import1;
+const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, getJson, working, painted } = __import1;
 const __import2 = __require("public/js/lib/memory.js"); const { remember, recall } = __import2;
 const __import3 = __require("public/js/lib/gallery.js"); const { inline } = __import3;
 const __import4 = __require("public/js/data/stages-la.js"); const { findStage } = __import4;
@@ -3579,11 +3616,12 @@ function renderDictionary(main) {
   const results = el('div', { class: 'panel__results' });
 
   
+  const submit = el('button', { class: 'btn btn--primary', type: 'submit' }, t('dictionary.button'));
   const form = el('form', { class: 'search search--button' },
     el('div', { class: 'search__field' },
       icon(ICONS.search, { size: 15 }),
       input),
-    el('button', { class: 'btn btn--primary', type: 'submit' }, t('dictionary.button')));
+    submit);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -3619,8 +3657,12 @@ function renderDictionary(main) {
     clear(results);
     
     results.appendChild(el('div', { class: 'empty' }, el('p', {}, ...working(t('dictionary.looking')))));
+    submit.disabled = true;
+    submit.setAttribute('aria-busy', 'true');
 
     try {
+      
+      await painted();
       
       const data = await getJson(`/api/dictionary?word=${encodeURIComponent(plainLatin(word))}&lang=${lang()}`);
       if (ticket !== state.request) return;
@@ -3630,6 +3672,8 @@ function renderDictionary(main) {
       if (ticket !== state.request) return;
       clear(results);
       results.appendChild(renderMiss(word, error, search));
+    } finally {
+      if (ticket === state.request) { submit.disabled = false; submit.removeAttribute('aria-busy'); }
     }
   }
 
@@ -5012,7 +5056,7 @@ __define("public/js/views/declensions.js", function (exports) {
 
 
 
-const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, getJson } = __import1;
+const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS, clear, debounce, getJson, busy } = __import1;
 const __import2 = __require("public/js/lib/memory.js"); const { remember, recall } = __import2;
 const __import3 = __require("public/js/lib/decliner-la.js"); const { CASE_ORDER, declineAdjective, declineNoun, parseParts } = __import3;
 const __import4 = __require("public/js/lib/latin-lookup.js"); const { resolveLatinWord } = __import4;
@@ -5029,8 +5073,8 @@ const MODELS = [
     gender: 'masculine',
     gloss: 'master',
     variants: [
-      { label: 'declension.gendered', parts: 'dominus, domini', gender: 'masculine' },
-      { label: 'declension.neuter', parts: 'bellum, belli', gender: 'neuter' },
+      { label: 'declension.menuGendered', parts: 'dominus, domini', gender: 'masculine' },
+      { label: 'declension.menuNeuter', parts: 'bellum, belli', gender: 'neuter' },
     ],
   },
   {
@@ -5039,8 +5083,8 @@ const MODELS = [
     gender: 'masculine',
     gloss: 'king',
     variants: [
-      { label: 'declension.gendered', parts: 'rex, regis', gender: 'masculine' },
-      { label: 'declension.neuter', parts: 'nomen, nominis', gender: 'neuter' },
+      { label: 'declension.menuGendered', parts: 'rex, regis', gender: 'masculine' },
+      { label: 'declension.menuNeuter', parts: 'nomen, nominis', gender: 'neuter' },
     ],
   },
   { key: '4th', parts: 'manus, manus', gender: 'feminine', gloss: 'hand' },
@@ -5090,11 +5134,12 @@ function renderDeclensions(main) {
   });
 
   
+  const submit = el('button', { class: 'btn btn--primary', type: 'submit' }, t('declension.button'));
   const form = el('form', { class: 'search search--button' },
     el('div', { class: 'search__field' },
       icon(ICONS.search, { size: 15 }),
       input),
-    el('button', { class: 'btn btn--primary', type: 'submit' }, t('declension.button')));
+    submit);
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -5178,6 +5223,12 @@ function renderDeclensions(main) {
 
   async function show(raw, knownGender = '', knownKind = '') {
     const ticket = (state.request += 1);
+    
+    const done = await busy(results, knownKind ? null : submit);
+    try { await decline(raw, knownGender, knownKind, ticket); } finally { if (ticket === state.request) done(); }
+  }
+
+  async function decline(raw, knownGender, knownKind, ticket) {
     
     
     
@@ -5549,27 +5600,40 @@ function declineAdjective(parts) {
   const given = (Array.isArray(parts) ? parts : parseParts(parts)).map(strip).filter(Boolean);
   if (!given.length) return { ok: false, error: 'not-an-adjective' };
   
-  const known = ADJECTIVES[given.map(plainOf).join(', ')];
+  
+  const typed = given.map(plainOf);
+  const keys = Object.keys(ADJECTIVES).filter((k) => { const p = k.split(', '); return typed.every((x, i) => p[i] === x); });
+  const known = keys.length === 1 ? ADJECTIVES[keys[0]] : null;
   const forms = known ? known.split(', ') : given;
 
   const [first, second, third] = forms;
 
   
-  if (second && /a$/.test(second) && (third ? /um$/.test(third) : false)) {
-    const stem = second.slice(0, -1);
+  
+  
+  
+  const p2 = second ? plainOf(second) : '';
+  const p3 = third ? plainOf(third) : '';
+  const firstSecond = (p2.endsWith('a') && (!third || p3.endsWith('um') || p3.endsWith('ud')))
+    || (p2.endsWith('um') && !third)
+    || (!second && plainOf(first).endsWith('us') && !CONSONANT_ADJECTIVES.has(plainOf(first)));
+  if (firstSecond) {
+    const stem = p2.endsWith('a') ? second.slice(0, -1) : p2.endsWith('um') ? second.slice(0, -2) : first.slice(0, -2);
+    const neuter = third ?? (p2.endsWith('um') ? second : `${stem}um`);
     const table = {
       masculine: declineNoun(first, `${stem}i`, 'masculine').table,
       feminine: declineNoun(`${stem}a`, `${stem}ae`, 'feminine').table,
-      neuter: declineNoun(third, `${stem}i`, 'neuter').table,
+      neuter: declineNoun(neuter, `${stem}i`, 'neuter').table,
     };
     
     if (plainOf(first).endsWith('ius')) table.masculine.singular.vocative = `${stem}e`;
     
     if (PRONOMINAL.has(plainOf(first))) {
-      for (const gender of GENDERS) Object.assign(table[gender].singular, { genitive: `${stem}īus`, dative: `${stem}ī` });
+      
+      for (const gender of GENDERS) Object.assign(table[gender].singular, { genitive: `${stem.replace(/i$/, '')}īus`, dative: `${stem}ī` });
       if (third === 'aliud') Object.assign(table.neuter.singular, { nominative: 'aliud', vocative: 'aliud', accusative: 'aliud' });
     }
-    return { ok: true, lemma: first, parts: forms, family: '1st/2nd', stem, table };
+    return { ok: true, lemma: first, parts: [first, `${stem}a`, neuter], family: '1st/2nd', terminations: 3, stem, table };
   }
 
   
@@ -7180,7 +7244,7 @@ function renderCredits(main) {
 __define("public/js/views/translator.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderTranslator", { enumerable: true, get: () => renderTranslator });
-const __import1 = __require("public/js/lib/dom.js"); const { el, clear, getJson, working } = __import1;
+const __import1 = __require("public/js/lib/dom.js"); const { el, clear, getJson, working, painted } = __import1;
 const __import2 = __require("public/js/lib/memory.js"); const { remember, recall } = __import2;
 const __import3 = __require("public/js/lib/macra-la.js"); const { plainLatin, withMacrons } = __import3;
 const __import4 = __require("public/js/lib/i18n.js"); const { t } = __import4;
@@ -7244,6 +7308,7 @@ function renderTranslator(main) {
     clear(output).append(...working());
     clear(reading);
     try {
+      await painted();
       const data = await getJson(`/api/translate?text=${encodeURIComponent(text)}`);
       if (request !== state.request) return;
       clear(output).append(data.english);
