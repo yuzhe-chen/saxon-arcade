@@ -1463,7 +1463,7 @@ a[data-link] { cursor: pointer; }
 :root, :root[data-theme="dark"] { --text-dim: var(--muted); --text-faint: var(--muted); --heading: var(--brand); }
 
  
-.nav__links a, .nav__switch { text-transform: lowercase; }
+.nav__links a { text-transform: lowercase; }
 
  
 :root { --section: var(--sp-7); }
@@ -1580,6 +1580,8 @@ html.is-tilde main[data-page="tilde"] .page { padding-top: calc(var(--sp-4) + 44
  
 main[data-page="conjugacion"] { text-transform: lowercase; }
 html[data-study="de"] main[data-page="conjugacion"] { text-transform: none; }
+ 
+main[data-page="conjugacion"] :is(button, .btn, input, select, textarea) { text-transform: none; }
 table.conj thead th { white-space: nowrap; }
  
 table.conj thead th:first-child { white-space: normal; }
@@ -1672,7 +1674,6 @@ table.conj thead tr:last-child th { border-bottom: 2px solid var(--line); }
 @media (prefers-reduced-motion: reduce) { .dots span { animation: none; } }
 
  
-.btn { text-transform: lowercase; }
 
  
 .tilde__info-close {
@@ -1798,7 +1799,6 @@ html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
 .search--button { display: flex; align-items: stretch; gap: var(--sp-3); max-width: none; }
 .search--button .search__field { flex: 1; }
 .search--button > .btn { flex: none; min-height: 0; padding: 0 var(--sp-5); }
-.search--button > .btn, .finder__form .btn { text-transform: capitalize; }
 
 </style>
   <script>
@@ -3349,7 +3349,7 @@ const SPANISH = {
       'Empieza por un modelo regular o busca un verbo. Las formas irregulares salen resaltadas.',
       'Start from a regular model or search for a verb. Irregular forms are highlighted.',
     ),
-    tab: two('verbos -{ending}', '-{ending} verbs'),
+    tab: two('Verbos -{ending}', '-{ending} verbs'),
     search: two('Busca un verbo', 'Search a verb'),
     searchLabel: two('Busca un verbo', 'Search for a verb'),
     highlight: two('Resalta las irregulares', 'Highlight irregulars'),
@@ -3438,9 +3438,9 @@ const SPANISH = {
 
   word: {
     title: two('palabra del día', 'word of the day'),
-    look: two('diccionario', 'dictionary'),
-    story: two('historia', 'story'),
-    hide: two('ocultar', 'hide'),
+    look: two('Diccionario', 'Dictionary'),
+    story: two('Historia', 'Story'),
+    hide: two('Ocultar', 'Hide'),
   },
 
   // The daily word game, on the Spanish side only (views/tilde.js).
@@ -3456,7 +3456,7 @@ const SPANISH = {
     board: two('Tablero', 'Board'),
     row: two('Intento {n}', 'Guess {n}'),
     keyboard: two('Teclado', 'Keyboard'),
-    enter: two('envía', 'enter'),
+    enter: two('Envía', 'Enter'),
     delete: two('Borra', 'Delete'),
     tooShort: two('A la palabra le faltan letras.', 'The word needs more letters.'),
     unknown: two('No está en la lista de palabras.', 'Not in the word list.'),
@@ -3469,7 +3469,7 @@ const SPANISH = {
     lost: two('La palabra se te escapó esta vez.', 'The word got away from you this time.'),
     was: two('La palabra era', 'The word was'),
     meaning: two('en inglés', 'in English'),
-    lookUp: two('diccionario', 'dictionary'),
+    lookUp: two('Diccionario', 'Dictionary'),
     conjugate: two('Conjuga {verb}', 'Conjugate {verb}'),
     share: two('Comparte', 'Share'),
     result: two('Ver el resultado', 'See the result'),
@@ -3658,7 +3658,7 @@ const FRENCH = {
       'Commencez par un modèle régulier ou cherchez un verbe. Les formes irrégulières sont mises en évidence.',
       'Start from a regular model or search for a verb. Irregular forms are highlighted.',
     ),
-    tab: deux('verbes en -{ending}', '-{ending} verbs'),
+    tab: deux('Verbes en -{ending}', '-{ending} verbs'),
     search: deux('Cherchez un verbe', 'Search a verb'),
     searchLabel: deux('Cherchez un verbe', 'Search for a verb'),
     highlight: deux('Surlignez les irrégularités', 'Highlight irregulars'),
@@ -3749,9 +3749,9 @@ const FRENCH = {
 
   word: {
     title: deux('mot du jour', 'word of the day'),
-    look: deux('dictionnaire', 'dictionary'),
-    story: deux('histoire', 'story'),
-    hide: deux('masquer', 'hide'),
+    look: deux('Dictionnaire', 'Dictionary'),
+    story: deux('Histoire', 'Story'),
+    hide: deux('Masquer', 'Hide'),
   },
 
   credits: {
@@ -3871,7 +3871,7 @@ const ITALIAN = {
       'Parti da un modello regolare o cerca un verbo. Le forme irregolari sono evidenziate.',
       'Start from a regular model or search for a verb. Irregular forms are highlighted.',
     ),
-    tab: due('verbi in -{ending}', '-{ending} verbs'),
+    tab: due('Verbi in -{ending}', '-{ending} verbs'),
     search: due('Cerca un verbo', 'Search a verb'),
     searchLabel: due('Cerca un verbo', 'Search for a verb'),
     highlight: due('Evidenzia le forme irregolari', 'Highlight irregulars'),
@@ -3962,9 +3962,9 @@ const ITALIAN = {
 
   word: {
     title: due('parola del giorno', 'word of the day'),
-    look: due('dizionario', 'dictionary'),
-    story: due('storia', 'story'),
-    hide: due('nascondi', 'hide'),
+    look: due('Dizionario', 'Dictionary'),
+    story: due('Storia', 'Story'),
+    hide: due('Nascondi', 'Hide'),
   },
 
   credits: {
@@ -4086,7 +4086,7 @@ const PORTUGUESE = {
       'Parte de um modelo regular ou procura um verbo. As formas irregulares aparecem destacadas.',
       'Start from a regular model or search for a verb. Irregular forms are highlighted.',
     ),
-    tab: dois('verbos em -{ending}', '-{ending} verbs'),
+    tab: dois('Verbos em -{ending}', '-{ending} verbs'),
     search: dois('Procurar um verbo', 'Search a verb'),
     searchLabel: dois('Procurar um verbo', 'Search for a verb'),
     highlight: dois('Destacar as formas irregulares', 'Highlight irregulars'),
@@ -4176,9 +4176,9 @@ const PORTUGUESE = {
 
   word: {
     title: dois('palavra do dia', 'word of the day'),
-    look: dois('dicionário', 'dictionary'),
-    story: dois('história', 'story'),
-    hide: dois('ocultar', 'hide'),
+    look: dois('Dicionário', 'Dictionary'),
+    story: dois('História', 'Story'),
+    hide: dois('Ocultar', 'Hide'),
   },
 
   credits: {
@@ -4390,9 +4390,9 @@ const GERMAN = {
 
   word: {
     title: zwei('wort des tages', 'word of the day'),
-    look: zwei('wörterbuch', 'dictionary'),
-    story: zwei('geschichte', 'story'),
-    hide: zwei('ausblenden', 'hide'),
+    look: zwei('Wörterbuch', 'Dictionary'),
+    story: zwei('Geschichte', 'Story'),
+    hide: zwei('Ausblenden', 'Hide'),
   },
 
   credits: {
@@ -4604,9 +4604,9 @@ const DUTCH = {
 
   word: {
     title: twee('woord van de dag', 'word of the day'),
-    look: twee('woordenboek', 'dictionary'),
-    story: twee('verhaal', 'story'),
-    hide: twee('verbergen', 'hide'),
+    look: twee('Woordenboek', 'Dictionary'),
+    story: twee('Verhaal', 'Story'),
+    hide: twee('Verbergen', 'Hide'),
   },
 
   credits: {
@@ -10928,15 +10928,15 @@ const SHAPE = {
  
 const CLASS_LABELS = {
   schwach: {
-    tab: { de: 'schwache Verben', en: 'weak verbs' },
+    tab: { de: 'Schwache Verben', en: 'Weak verbs' },
     chip: { de: 'schwaches Verb', en: 'weak verb' },
   },
   stark: {
-    tab: { de: 'starke Verben', en: 'strong verbs' },
+    tab: { de: 'Starke Verben', en: 'Strong verbs' },
     chip: { de: 'starkes Verb', en: 'strong verb' },
   },
   gemischt: {
-    tab: { de: 'gemischte Verben', en: 'mixed verbs' },
+    tab: { de: 'Gemischte Verben', en: 'Mixed verbs' },
     chip: { de: 'gemischtes Verb', en: 'mixed verb' },
   },
 };
@@ -12213,23 +12213,23 @@ const SHAPE = {
 
 const CLASS_LABELS = {
   te: {
-    tab: { nl: 'zwakke werkwoorden op -te', en: 'weak verbs in -te' },
+    tab: { nl: 'Zwakke werkwoorden op -te', en: 'Weak verbs in -te' },
     chip: { nl: 'zwak werkwoord (-te)', en: 'weak verb (-te)' },
   },
   de: {
-    tab: { nl: 'zwakke werkwoorden op -de', en: 'weak verbs in -de' },
+    tab: { nl: 'Zwakke werkwoorden op -de', en: 'Weak verbs in -de' },
     chip: { nl: 'zwak werkwoord (-de)', en: 'weak verb (-de)' },
   },
   sterk: {
-    tab: { nl: 'sterke werkwoorden', en: 'strong verbs' },
+    tab: { nl: 'Sterke werkwoorden', en: 'Strong verbs' },
     chip: { nl: 'sterk werkwoord', en: 'strong verb' },
   },
   gemengd: {
-    tab: { nl: 'gemengde werkwoorden', en: 'mixed verbs' },
+    tab: { nl: 'Gemengde werkwoorden', en: 'Mixed verbs' },
     chip: { nl: 'gemengd werkwoord', en: 'mixed verb' },
   },
   onregelmatig: {
-    tab: { nl: 'onregelmatige werkwoorden', en: 'irregular verbs' },
+    tab: { nl: 'Onregelmatige werkwoorden', en: 'Irregular verbs' },
     chip: { nl: 'onregelmatig werkwoord', en: 'irregular verb' },
   },
 };
@@ -15353,6 +15353,16 @@ const __import3 = __require("public/js/lib/dom.js"); const { working, el, icon, 
 const __import4 = __require("public/js/lib/markdown.js"); const { renderMarkdown } = __import4;
 const __import5 = __require("public/js/lib/study.js"); const { studyLang } = __import5;
 const __import6 = __require("public/js/lib/i18n.js"); const { lang, t } = __import6;
+
+ 
+const QUOTED = /(?:«\s*|"|“)([^«»"“”]+?)(?:\s*»|"|”)/g;
+ 
+const unquoted = (text) => String(text).replace(QUOTED, '$1');
+ 
+function label(text) {
+  const parts = String(text).replace(/^\p{Ll}/u, (c) => c.toUpperCase()).split(QUOTED);
+  return parts.map((part, i) => (i % 2 ? el('b', {}, part) : part)).filter((part) => part !== '');
+}
 const __import7 = __require("public/js/lib/chat-session.js"); const { ask, getState, isBusy, subscribe } = __import7;
 const __import8 = __require("public/js/lib/report.js"); const { confirmReport } = __import8;
 
@@ -15404,8 +15414,8 @@ function renderChat(main) {
           ...block.items.map((item) => el('button', {
             class: 'suggestions__item',
             type: 'button',
-            onclick: () => { input.value = item; resize(); submit(); },
-          }, item))));
+            onclick: () => { input.value = unquoted(item); resize(); submit(); },
+          }, ...label(item)))));
       } else if (block.type === 'links') {
         target.appendChild(el('div', { class: 'wordlist' },
           el('span', {}, block.label),
@@ -15423,8 +15433,8 @@ function renderChat(main) {
         ...freshExamples(studyLang(), lang()).map((starter) => el('button', {
           class: 'suggestions__item',
           type: 'button',
-          onclick: () => { input.value = starter; resize(); submit(); },
-        }, starter))));
+          onclick: () => { input.value = unquoted(starter); resize(); submit(); },
+        }, ...label(starter)))));
   }
 
    
@@ -15896,7 +15906,7 @@ async function translationAnswer(pack, text, from, language) {
     { type: 'md', text: `**${data.translation}**` },
     {
       type: 'md',
-      text: `_«${text}»_`,
+      text: `_${text}_`,
     },
   ];
   
@@ -16520,16 +16530,16 @@ const PACK = {
       ? `Esto es lo que sé hacer, y todo sale de los datos del propio sitio:
 
 - **Conjugar** cualquier verbo: *conjuga tener en subjuntivo*
-- **Identificar formas**: *qué es «dijeron»*
+- **Identificar formas**: *qué es* **dijeron**
 - **Buscar palabras** en el diccionario: *qué significa sobremesa*
-- **Traducir** frases: *cómo se dice "I'm tired" en español*
+- **Traducir** frases: *cómo se dice* **I'm tired** *en español*
 - **Explicar gramática**: ser y estar, por y para, pretérito e imperfecto, el subjuntivo, gustar, saber y conocer, los pronombres de objeto, los usos de «se», las tildes, el futuro, la «a» personal, tú y usted, los adjetivos, haber y tener, muy y mucho, el condicional.`
       : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate tener in the subjunctive*
-- **Identify a form**: *what is "dijeron"*
+- **Identify a form**: *what is* **dijeron**
 - **Look words up** in the dictionary: *what does sobremesa mean*
-- **Translate** phrases: *how do you say "I'm tired" in Spanish*
+- **Translate** phrases: *how do you say* **I'm tired** *in Spanish*
 - **Explain grammar**: ser vs estar, por vs para, preterite vs imperfect, the subjunctive, gustar, saber vs conocer, object pronouns, the uses of "se", written accents, the future, the personal "a", tú vs usted, adjectives, haber vs tener, muy vs mucho, the conditional.`;
   },
 
@@ -16552,14 +16562,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     es: {
       define: (word) => `qué significa ${word}`,
       conjugate: (verb) => `conjuga ${verb}`,
-      translate: (phrase) => `cómo se dice "${phrase}" en español`,
-      examples: ['conjuga salir', 'qué significa madrugar', 'qué es «tuve»', 'ser y estar'],
+      translate: (phrase) => `cómo se dice ${phrase} en español`,
+      examples: ['conjuga salir', 'qué significa madrugar', 'qué es tuve', 'ser y estar'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in Spanish`,
-      examples: ['conjugate salir', 'what does madrugar mean', 'what is "tuve"', 'ser vs estar'],
+      translate: (phrase) => `how do you say ${phrase} in Spanish`,
+      examples: ['conjugate salir', 'what does madrugar mean', 'what is tuve', 'ser vs estar'],
     },
   },
 
@@ -17777,16 +17787,16 @@ const PACK = {
       ? `Voici ce que je sais faire, et tout vient des données du site lui-même :
 
 - **Conjuguer** n'importe quel verbe: *conjugue prendre au subjonctif*
-- **Identifier une forme**: *c'est quoi « vinrent »*
+- **Identifier une forme**: *c'est quoi* **vinrent**
 - **Chercher un mot** dans le dictionnaire: *que veut dire flâner*
-- **Traduire** des phrases: *comment dit-on "I'm tired" en français*
+- **Traduire** des phrases: *comment dit-on* **I'm tired** *en français*
 - **Expliquer la grammaire** : être et avoir, le passé composé, passé composé et imparfait, le subjonctif, le genre et les articles, l'article partitif, les pronoms d'objet, y et en, la négation, les adjectifs, le futur, le conditionnel et les phrases en « si », savoir et connaître, c'est et il est, qui que dont où, les accents, tu et vous, les verbes pronominaux, le comparatif, depuis et pendant.`
       : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate prendre in the subjunctive*
-- **Identify a form**: *what is "vinrent"*
+- **Identify a form**: *what is* **vinrent**
 - **Look words up** in the dictionary: *what does flâner mean*
-- **Translate** phrases: *how do you say "I'm tired" in French*
+- **Translate** phrases: *how do you say* **I'm tired** *in French*
 - **Explain grammar**: être vs avoir, the passé composé, passé composé vs imparfait, the subjunctive, gender and articles, the partitive, object pronouns, y and en, negation, adjectives, the future, the conditional and si clauses, savoir vs connaître, c'est vs il est, relative pronouns, written accents, tu vs vous, pronominal verbs, comparatives, depuis vs pendant.`;
   },
 
@@ -17800,19 +17810,19 @@ Posée autrement, je pourrai peut-être y répondre. Essayez l'une de ces formul
 Asked another way, I might be able to. Try one of these, or type **help** for the full list:`;
   },
 
-  /** The shapes a question can be put in so the tutor can answer it. See tutor.js. */
+   
   REPHRASE: {
     fr: {
       define: (word) => `que veut dire ${word}`,
       conjugate: (verb) => `conjugue ${verb}`,
-      translate: (phrase) => `comment dit-on "${phrase}" en français`,
-      examples: ['conjugue partir', 'que veut dire flâner', 'c\'est quoi « vinrent »', 'le subjonctif'],
+      translate: (phrase) => `comment dit-on ${phrase} en français`,
+      examples: ['conjugue partir', 'que veut dire flâner', 'c\'est quoi vinrent', 'le subjonctif'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in French`,
-      examples: ['conjugate partir', 'what does flâner mean', 'what is "vinrent"', 'the subjunctive'],
+      translate: (phrase) => `how do you say ${phrase} in French`,
+      examples: ['conjugate partir', 'what does flâner mean', 'what is vinrent', 'the subjunctive'],
     },
   },
 
@@ -17831,7 +17841,7 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
 
   DEFAULT_TENSES: ['indicatif.present', 'indicatif.passeCompose', 'subjonctif.present'],
 
-  /** The regular verbs a tense is shown on when no verb is named. */
+   
   MODEL_VERBS: ['parler', 'finir', 'vendre'],
 };
 
@@ -17842,17 +17852,8 @@ __define("public/js/data/grammar-fr.js", function (exports) {
   Object.defineProperty(exports, "TOPICS", { enumerable: true, get: () => TOPICS });
   Object.defineProperty(exports, "EXCLAMATIONS", { enumerable: true, get: () => EXCLAMATIONS });
   Object.defineProperty(exports, "SMALL_TALK", { enumerable: true, get: () => SMALL_TALK });
-/**
- * Curated grammar explanations for the tutor, French side.
- *
- * The same contract as data/grammar.js: each topic carries the words that
- * should summon it and a short explanation in both languages, so the tutor can
- * answer in whichever one it was asked. Bodies are markdown.
- *
- * Hand-written rather than generated, for the same reason as the Spanish set —
- * everything the tutor says about French should be something a teacher would
- * actually sign off on.
- */
+
+
 
 const TOPICS = [
   {
@@ -18949,15 +18950,18 @@ Les deux actions doivent avoir le **même sujet**. C'est la règle qu'on enfrein
 
 ];
 
-
-
+/**
+ * The counterparts to the profe's interjections, fired on the same three
+ * moments: a word found, a question outside what the tutor covers, and a verb
+ * hairy enough to deserve a reaction.
+ */
 const EXCLAMATIONS = {
   good: ['Et voilà !', 'Parfait !', 'Magnifique !'],
   bad: ['Zut alors !', 'Mince alors !'],
   wow: ['Oh là là !', "Nom d'un chien !"],
 };
 
- 
+/** Conversational openers the tutor answers without looking anything up. */
 const SMALL_TALK = [
   {
     match: /^(bonjour|bonsoir|salut|coucou|hey|hi|hello|ca va|comment ca va|comment allez vous)\b/,
@@ -18987,16 +18991,28 @@ const SMALL_TALK = [
 __define("public/js/lib/tutor-it.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "PACK", { enumerable: true, get: () => PACK });
-
-
+/**
+ * The Italian language pack for the tutor.
+ *
+ * The same contract as tutor-es.js and tutor-fr.js. What differs beyond
+ * vocabulary: the paradigm has Italian mood names, the verb groups are the
+ * three classic conjugations (-are, -ere, -ire, with the contracted -rre verbs
+ * such as *porre* and *tradurre* counted in the second, where their Latin
+ * infinitives put them), and the imperative carries a formal *Lei* form that
+ * the indicative persons have no label for.
+ */
 
 const __import1 = __require("public/js/lib/conjugator-it.js"); const { conjugate, PERSONS, PERSON_LABELS: ENGINE_PERSON_LABELS } = __import1;
 const __import2 = __require("public/js/data/verbs-it.js"); const { COMMON_VERBS, IRREGULARS } = __import2;
 const __import3 = __require("public/js/data/grammar-it.js"); const { TOPICS, SMALL_TALK, EXCLAMATIONS } = __import3;
 const __import4 = __require("public/js/lib/dom.js"); const { fold } = __import4;
 
-
-
+/**
+ * The engine's labels, plus one for the formal imperative. The imperative
+ * table has a *lei* cell (*venga!*, *si accomodi!*) that no indicative person
+ * matches, and the form index labels every hit by its person — without this,
+ * "che forma è venga" would answer "undefined, imperativo".
+ */
 const PERSON_LABELS = { lei: 'Lei', ...ENGINE_PERSON_LABELS };
 
 const TENSE_LABELS = {
@@ -19016,8 +19032,11 @@ const GROUP_NAMES = {
   3: { it: 'terza coniugazione', en: 'third-conjugation' },
 };
 
-
-
+/**
+ * The conjugation a verb belongs to. The engine reports it; the ending is the
+ * fallback, so a verb the engine forgot to number still gets a sensible
+ * headline rather than a crash.
+ */
 function groupOf(result) {
   if (GROUP_NAMES[result.flags?.group]) return result.flags.group;
   const verb = String(result.verb ?? '');
@@ -19026,7 +19045,7 @@ function groupOf(result) {
   return 2;
 }
 
- 
+/** The ending to name in the headline: the contracted -rre verbs say so. */
 function endingOf(result) {
   const verb = String(result.verb ?? '');
   if (verb.endsWith('rre')) return 'rre';
@@ -19037,8 +19056,8 @@ function describeFlags(result, language) {
   const it = language === 'it';
   const parts = [];
   const { flags } = result;
-  
-  
+  // -isc- is reported as a stem change by the engine, and it deserves its own
+  // wording: it is the one "irregularity" every -ire learner meets first.
   if (flags.stemChange === 'isc' || flags.isc) {
     parts.push(it ? 'con *-isc-* (finisco, finisci…)' : 'inserts *-isc-* (finisco, finisci…)');
   } else if (flags.stemChange) {
@@ -19053,7 +19072,7 @@ function describeFlags(result, language) {
   return parts.length ? `, ${parts.join(', ')}` : '';
 }
 
- 
+/** IRREGULARS may be keyed by infinitive or listed; either way, the names. */
 function namesOf(collection) {
   if (!collection) return [];
   if (collection instanceof Set || Array.isArray(collection)) return [...collection];
@@ -19065,16 +19084,16 @@ function capabilities(language) {
     ? `Ecco cosa so fare, e tutto viene dai dati del sito stesso:
 
 - **Coniugare** qualsiasi verbo: *coniuga prendere al congiuntivo*
-- **Riconoscere una forma**: *che forma è «fecero»*
+- **Riconoscere una forma**: *che forma è* **fecero**
 - **Cercare una parola** nel dizionario: *cosa vuol dire sciopero*
-- **Tradurre** frasi: *come si dice "I'm tired" in italiano*
+- **Tradurre** frasi: *come si dice* **I'm tired** *in italiano*
 - **Spiegare la grammatica**: essere e avere, il passato prossimo, passato prossimo e imperfetto, il congiuntivo, il genere e gli articoli, le preposizioni articolate, il partitivo, i pronomi diretti, indiretti e combinati, ci e ne, la negazione, gli aggettivi (bello, buono, grande), il futuro e il futuro di probabilità, il condizionale e il periodo ipotetico, sapere e conoscere, piacere, tu e Lei, i verbi riflessivi, comparativi e superlativi, da e per, doppie e accenti.`
     : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate prendere in the subjunctive*
-- **Identify a form**: *what form is "fecero"*
+- **Identify a form**: *what form is* **fecero**
 - **Look words up** in the dictionary: *what does sciopero mean*
-- **Translate** phrases: *how do you say "I'm tired" in Italian*
+- **Translate** phrases: *how do you say* **I'm tired** *in Italian*
 - **Explain grammar**: essere vs avere, the passato prossimo, passato prossimo vs imperfetto, the subjunctive, gender and articles, prepositions with the article, the partitive, object pronouns (single and combined), ci and ne, negation, adjectives (bello, buono, grande), the future and the future of probability, the conditional and se clauses, sapere vs conoscere, piacere, tu vs Lei, reflexive verbs, comparatives and superlatives, da vs per, double consonants and written accents.`;
 }
 
@@ -19097,18 +19116,22 @@ const PACK = {
     participle: 'participioPassato',
   },
 
-  
-
+  /**
+   * A closed list, for the same reason as the Spanish and French ones: English
+   * has its share of words ending in -are and -ire (*care*, *share*, *fire*,
+   * *desire*), and reading one of those as a verb is worse than missing an
+   * unusual Italian one.
+   */
   KNOWN_VERBS: new Set([
     ...COMMON_VERBS.map(([verb]) => fold(verb)),
     ...namesOf(IRREGULARS).map(fold),
   ]),
 
-   
+  /** -are, -ere, -ire, the contracted -rre, and the reflexive -rsi. */
   INFINITIVE: /(?:are|ere|ire|rre|rsi)$/,
 
   TENSE_LABELS,
-  
+  // Compound tenses are not single words, so they are never looked up.
   INDEX_TENSES: Object.keys(TENSE_LABELS).filter((key) => key !== 'indicativo.passatoProssimo'),
 
   FORM_LABELS: {
@@ -19117,12 +19140,18 @@ const PACK = {
     participle: { it: 'participio passato', en: 'past participle' },
   },
 
-  
-
+  /**
+   * Matched against the folded question. *tempo* is left out on purpose: it is
+   * also the weather and the "time" of *da quanto tempo*, and a duration
+   * question that names a verb should not turn into a table.
+   */
   CONJUGATION_CUE: /\b(coniug\w*|conjug\w*|tense|tenses|tempi|forms?|forma|forme|present|presente|passato|past|prossimo|remoto|imperfetto|imperfect|futuro|future|congiuntivo|subjunctive|condizionale|conditional|imperativo|imperative|participio|participle|gerundio|gerund|infinito|infinitive)\b/,
 
-  
-
+  /**
+   * Order matters: the first match wins, so the two-word names come before the
+   * single words they contain — "congiuntivo presente" must not stop at
+   * "presente", nor "passato remoto" at "passato".
+   */
   TENSE_HINTS: [
     [/\b(passato prossimo|present perfect|perfect)\b/, 'indicativo.passatoProssimo'],
     [/\b(congiuntivo imperfetto|imperfetto (?:del )?congiuntivo|imperfect subjunctive)\b/, 'congiuntivo.imperfetto'],
@@ -19136,8 +19165,10 @@ const PACK = {
     [/\b(passato|past)\b/, 'indicativo.passatoProssimo'],
   ],
 
-  
-
+  /**
+   * Matched against the accented text. *Lei* counts as the third person, which
+   * is what it is grammatically, formal or not.
+   */
   PERSON_HINTS: [
     [/\b(io|first person singular|prima persona singolare)\b/, 'io'],
     [/\b(tu|second person singular|seconda persona singolare)\b/, 'tu'],
@@ -19147,8 +19178,11 @@ const PACK = {
     [/\b(loro|third person plural|terza persona plurale)\b/, 'loro'],
   ],
 
-  
-
+  /**
+   * Counted on the lowercased question. Words ending in an accented letter
+   * (*perché*, *cos'è*) are left to the diacritics test: \b does not see a
+   * boundary after *é*, so listing them here would never match.
+   */
   MARKERS: {
     study: /\b(che|cosa|come|quando|quale|qual|il|lo|la|gli|le|un|uno|una|di|del|della|vuol|dire|significa|differenza|tra|fra|coniuga|coniugare|spiega|spiegami|aiuto|verbo|parola|si|dice|ciao|buongiorno|buonasera|salve|grazie|arrivederci|in italiano|italiano)\b/g,
     english: /\b(what|how|when|why|which|does|do|is|are|the|of|mean|means|say|difference|between|conjugate|tell|explain|help|verb|word|in italian)\b/g,
@@ -19215,14 +19249,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     it: {
       define: (word) => `cosa vuol dire ${word}`,
       conjugate: (verb) => `coniuga ${verb}`,
-      translate: (phrase) => `come si dice "${phrase}" in italiano`,
-      examples: ['coniuga partire', 'cosa vuol dire sciopero', 'che forma è «fecero»', 'il congiuntivo'],
+      translate: (phrase) => `come si dice ${phrase} in italiano`,
+      examples: ['coniuga partire', 'cosa vuol dire sciopero', 'che forma è fecero', 'il congiuntivo'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in Italian`,
-      examples: ['conjugate partire', 'what does sciopero mean', 'what form is "fecero"', 'the subjunctive'],
+      translate: (phrase) => `how do you say ${phrase} in Italian`,
+      examples: ['conjugate partire', 'what does sciopero mean', 'what form is fecero', 'the subjunctive'],
     },
   },
 
@@ -20734,16 +20768,16 @@ function capabilities(language) {
     ? `Das kann ich, und alles kommt aus den Daten der Seite selbst:
 
 - **Verben konjugieren**: *konjugiere gehen im Konjunktiv*
-- **Eine Form erkennen**: *welche Form ist «ging»*
+- **Eine Form erkennen**: *welche Form ist* **ging**
 - **Ein Wort nachschlagen** im Wörterbuch: *was bedeutet Fernweh*
-- **Übersetzen**: *wie sagt man "I'm tired" auf Deutsch*
+- **Übersetzen**: *wie sagt man* **I'm tired** *auf Deutsch*
 - **Grammatik erklären**: ${topicTitles('de')}.`
     : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate gehen in the Konjunktiv*
-- **Identify a form**: *what form is "ging"*
+- **Identify a form**: *what form is* **ging**
 - **Look words up** in the dictionary: *what does Fernweh mean*
-- **Translate** phrases: *how do you say "I'm tired" in German*
+- **Translate** phrases: *how do you say* **I'm tired** *in German*
 - **Explain grammar**: ${topicTitles('en')}.`;
 }
 
@@ -20890,14 +20924,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     de: {
       define: (word) => `was bedeutet ${word}`,
       conjugate: (verb) => `konjugiere ${verb}`,
-      translate: (phrase) => `wie sagt man "${phrase}" auf Deutsch`,
-      examples: ['konjugiere gehen', 'was bedeutet Fernweh', 'welche Form ist «ging»', 'der Konjunktiv II'],
+      translate: (phrase) => `wie sagt man ${phrase} auf Deutsch`,
+      examples: ['konjugiere gehen', 'was bedeutet Fernweh', 'welche Form ist ging', 'der Konjunktiv II'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in German`,
-      examples: ['conjugate gehen', 'what does Fernweh mean', 'what form is "ging"', 'the Konjunktiv II'],
+      translate: (phrase) => `how do you say ${phrase} in German`,
+      examples: ['conjugate gehen', 'what does Fernweh mean', 'what form is ging', 'the Konjunktiv II'],
     },
   },
 
@@ -22939,16 +22973,16 @@ function capabilities(language) {
     ? `Dit kan ik, en alles komt uit de gegevens van de site zelf:
 
 - **Vervoegen** van elk werkwoord: *vervoeg gaan in de verleden tijd*
-- **Een vorm herkennen**: *welke vorm is «ging»*
+- **Een vorm herkennen**: *welke vorm is* **ging**
 - **Woorden opzoeken** in het woordenboek: *wat betekent gezellig*
-- **Zinnen vertalen**: *hoe zeg je "I'm tired" in het Nederlands*
+- **Zinnen vertalen**: *hoe zeg je* **I'm tired** *in het Nederlands*
 - **Grammatica uitleggen**: ${topicTitles('nl')}.`
     : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate gaan in the past tense*
-- **Identify a form**: *what form is "ging"*
+- **Identify a form**: *what form is* **ging**
 - **Look words up** in the dictionary: *what does gezellig mean*
-- **Translate** phrases: *how do you say "I'm tired" in Dutch*
+- **Translate** phrases: *how do you say* **I'm tired** *in Dutch*
 - **Explain grammar**: ${topicTitles('en')}.`;
 }
 
@@ -23090,14 +23124,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     nl: {
       define: (word) => `wat betekent ${word}`,
       conjugate: (verb) => `vervoeg ${verb}`,
-      translate: (phrase) => `hoe zeg je "${phrase}" in het Nederlands`,
-      examples: ['vervoeg gaan', 'wat betekent gezellig', 'welke vorm is «ging»', 'de of het'],
+      translate: (phrase) => `hoe zeg je ${phrase} in het Nederlands`,
+      examples: ['vervoeg gaan', 'wat betekent gezellig', 'welke vorm is ging', 'de of het'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in Dutch`,
-      examples: ['conjugate gaan', 'what does gezellig mean', 'what form is "ging"', 'de or het'],
+      translate: (phrase) => `how do you say ${phrase} in Dutch`,
+      examples: ['conjugate gaan', 'what does gezellig mean', 'what form is ging', 'de or het'],
     },
   },
 
@@ -24972,16 +25006,16 @@ function capabilities(language) {
     ? `Eis o que sei fazer, e tudo vem dos dados do próprio site:
 
 - **Conjugar** qualquer verbo: *conjuga fazer no conjuntivo*
-- **Reconhecer uma forma**: *que forma é «fizeram»*
+- **Reconhecer uma forma**: *que forma é* **fizeram**
 - **Procurar uma palavra** no dicionário: *o que significa saudade*
-- **Traduzir** frases: *como se diz "I'm tired" em português*
+- **Traduzir** frases: *como se diz* **I'm tired** *em português*
 - **Explicar a gramática**: ${topicTitles('pt')}.`
     : `Here's what I can do, and all of it comes from the site's own data:
 
 - **Conjugate** any verb: *conjugate fazer in the subjunctive*
-- **Identify a form**: *what form is "fizeram"*
+- **Identify a form**: *what form is* **fizeram**
 - **Look words up** in the dictionary: *what does saudade mean*
-- **Translate** phrases: *how do you say "I'm tired" in Portuguese*
+- **Translate** phrases: *how do you say* **I'm tired** *in Portuguese*
 - **Explain grammar**: ${topicTitles('en')}.`;
 }
 
@@ -25127,14 +25161,14 @@ Asked another way, I might be able to. Try one of these, or type **help** for th
     pt: {
       define: (word) => `o que significa ${word}`,
       conjugate: (verb) => `conjuga ${verb}`,
-      translate: (phrase) => `como se diz "${phrase}" em português`,
-      examples: ['conjuga partir', 'o que significa saudade', 'que forma é «fizeram»', 'o conjuntivo'],
+      translate: (phrase) => `como se diz ${phrase} em português`,
+      examples: ['conjuga partir', 'o que significa saudade', 'que forma é fizeram', 'o conjuntivo'],
     },
     en: {
       define: (word) => `what does ${word} mean`,
       conjugate: (verb) => `conjugate ${verb}`,
-      translate: (phrase) => `how do you say "${phrase}" in Portuguese`,
-      examples: ['conjugate partir', 'what does saudade mean', 'what form is "fizeram"', 'the subjunctive'],
+      translate: (phrase) => `how do you say ${phrase} in Portuguese`,
+      examples: ['conjugate partir', 'what does saudade mean', 'what form is fizeram', 'the subjunctive'],
     },
   },
 
