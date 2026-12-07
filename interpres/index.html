@@ -403,6 +403,39 @@ table.conj--prose td { font-weight: 500; }
 .pane__out { flex: 1; padding: var(--sp-4); font-size: var(--t-body); font-weight: 700; line-height: 1.5; color: var(--ink); }
 .pane__out.is-error { font-weight: 500; color: var(--dim); }
 .pane__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); border-top: 2px solid var(--line); font-size: var(--t-small); color: var(--dim); }
+.pane__foot--end { justify-content: flex-end; }
+ 
+.pane__report { padding: 0; border: 0; background: none; font: inherit; font-size: var(--t-small); color: var(--dim); cursor: pointer; }
+.pane__report:hover { color: var(--sea); }
+.pane__report[hidden] { display: none; }
+
+ 
+.report {
+  position: fixed; width: min(480px, calc(100vw - var(--sp-6))); max-height: calc(100svh - var(--sp-6)); overflow-y: auto;
+  padding: var(--sp-6); border: 2px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--ink);
+}
+.report:focus { outline: none; }
+.report::backdrop { background: color-mix(in srgb, var(--ink) 40%, transparent); }
+.report__close {
+  position: absolute; top: calc(var(--sp-6) - var(--sp-1)); right: calc(var(--sp-6) - var(--sp-1)); width: 24px; height: 24px;
+  margin: 0; padding: 0; border: 0; background: none; color: var(--dim); cursor: pointer;
+}
+.report__close svg { display: block; width: 24px; height: 24px; }
+.report__close:hover { color: var(--sea); }
+.report__title { margin: 0 0 var(--sp-5); padding-right: calc(24px + var(--sp-4)); font-family: var(--display); font-weight: 400; font-size: var(--t-body); line-height: 1.3; color: var(--sea); }
+.report__rows { display: grid; gap: var(--sp-4); margin: 0; }
+.report__row dt { font-size: var(--t-small); color: var(--dim); }
+.report__row dd { margin: var(--sp-1) 0 0; font-size: var(--t-body); line-height: 1.5; color: var(--ink); white-space: pre-wrap; word-break: break-word; }
+.report__notelabel { display: grid; gap: var(--sp-1); margin-top: var(--sp-5); font-size: var(--t-small); color: var(--dim); }
+.report__note {
+  width: 100%; box-sizing: border-box; padding: var(--sp-3); border: 2px solid var(--line); border-radius: var(--r-sm);
+  background: var(--bg); color: var(--ink); font: inherit; font-size: var(--t-body); line-height: 1.5; resize: vertical;
+}
+.report__note:focus { border-color: var(--sea); outline: none; }
+.report__note::placeholder { color: var(--dim); }
+.report__status { margin: var(--sp-4) 0 0; font-size: var(--t-small); color: var(--ink); }
+.report__status:empty { display: none; }
+.report__actions { display: flex; gap: var(--sp-3); margin-top: var(--sp-5); }
 .reading { display: grid; gap: var(--sp-6); margin-top: var(--sp-6); }
 .reading:empty { display: none; }
 .reading__latin { margin-bottom: var(--sp-3); font-family: var(--display); font-weight: 400; font-size: var(--t-body); line-height: 1.3; color: var(--ink); }
@@ -1604,6 +1637,19 @@ const LATIN = {
     what: latine('quid sit', 'what it is'),
     role: latine('officium', 'role'),
     meaning: latine('significatio', 'meaning'),
+  },
+
+  report: {
+    link: latine('Errorem nuntia', 'Report'),
+    title: latine('hanc conversionem nuntia', 'report this translation'),
+    when: latine('quando', 'date'),
+    site: latine('situs', 'site'),
+    note: latine('nota (si vis)', 'note (optional)'),
+    notePlaceholder: latine('Quid exspectabas?', 'What should it say?'),
+    send: latine('Mitte', 'Send'),
+    cancel: latine('Omitte', 'Cancel'),
+    sent: latine('Missum', 'Sent'),
+    failed: latine('Nuntium mitti non potuit. Mox iterum tempta.', 'The report could not be sent. Try again in a moment.'),
   },
 
   dictionary: {
@@ -7296,6 +7342,7 @@ const __import1 = __require("public/js/lib/dom.js"); const { el, clear, getJson,
 const __import2 = __require("public/js/lib/memory.js"); const { remember, recall } = __import2;
 const __import3 = __require("public/js/lib/macra-la.js"); const { plainLatin, withMacrons } = __import3;
 const __import4 = __require("public/js/lib/i18n.js"); const { t } = __import4;
+const __import5 = __require("public/js/lib/report.js"); const { confirmReport } = __import5;
 
 
 
@@ -7314,6 +7361,26 @@ function renderTranslator(main) {
   const button = el('button', { class: 'btn btn--primary', type: 'submit' }, t('translator.button'));
   const output = el('div', { class: 'pane__out', 'aria-live': 'polite' });
   const reading = el('div', { class: 'reading' });
+  
+  
+  const shown = { text: '', english: '' };
+  const report = el('button', { class: 'pane__report', type: 'button', hidden: true }, t('report.link'));
+  report.addEventListener('click', async () => {
+    if (!shown.english) return;
+    const sent = await confirmReport({
+      title: t('report.title'),
+      rows: [
+        [t('translator.latin'), shown.text, 'la'],
+        [t('translator.english'), shown.english, 'en'],
+        [t('report.when'), new Date().toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' })],
+      ],
+      report: { kind: 'translation', text: shown.text, translation: shown.english },
+    });
+    if (sent) {
+      report.textContent = t('report.sent');
+      setTimeout(() => { report.textContent = t('report.link'); }, 2400);
+    }
+  });
 
   const form = el('form', { class: 'panes' },
     el('div', { class: 'pane' },
@@ -7322,7 +7389,8 @@ function renderTranslator(main) {
       el('div', { class: 'pane__foot' }, counter, button)),
     el('div', { class: 'pane' },
       el('div', { class: 'pane__bar' }, t('translator.english')),
-      output));
+      output,
+      el('div', { class: 'pane__foot pane__foot--end' }, report)));
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -7353,6 +7421,8 @@ function renderTranslator(main) {
     const request = ++state.request;
     button.disabled = true;
     output.classList.remove('is-error');
+    report.hidden = true;
+    shown.english = '';
     clear(output).append(...working());
     clear(reading);
     try {
@@ -7360,6 +7430,8 @@ function renderTranslator(main) {
       const data = await getJson(`/api/translate?text=${encodeURIComponent(text)}`, { memoryOnly: true });
       if (request !== state.request) return;
       clear(output).append(data.english);
+      Object.assign(shown, { text, english: data.english });
+      report.hidden = !data.english;
       showReading(data.sentences ?? [], text);
     } catch (error) {
       if (request !== state.request) return;
@@ -7418,6 +7490,97 @@ function spelling(typed) {
     if (!found) return form;
     return found === plainLatin(found) ? withMacrons(found) : found;
   };
+}
+
+});
+
+__define("public/js/lib/report.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "sendReport", { enumerable: true, get: () => sendReport });
+  Object.defineProperty(exports, "confirmReport", { enumerable: true, get: () => confirmReport });
+const __import1 = __require("public/js/lib/dom.js"); const { el, icon, ICONS } = __import1;
+const __import2 = __require("public/js/lib/i18n.js"); const { t } = __import2;
+
+
+
+const STORE = 'https:' + '/' + '/departed-rooms-6e8e1e-default-rtdb.firebaseio.com/reports/canere.json';
+const OWNER = { kty: 'EC', crv: 'P-256', x: 'EYe-t_ykkIvihdIQrX5wBhBgd0S30e5cBeCO5siwmjA', y: 'b8SDRgBh83oA2phdjh4-VT_jWtnUkFsO-LcmXnOfBfk' };
+
+const b64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+
+async function seal(report) {
+  const { subtle } = crypto;
+  const owner = await subtle.importKey('jwk', OWNER, { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const mine = await subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveKey']);
+  const key = await subtle.deriveKey({ name: 'ECDH', public: owner }, mine.privateKey, { name: 'AES-GCM', length: 256 }, false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const sealed = await subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(report)));
+  return { k: b64(await subtle.exportKey('raw', mine.publicKey)), i: b64(iv), c: b64(sealed) };
+}
+
+ 
+async function sendReport(report) {
+  const body = { ...(await seal({ ...report, at: new Date().toISOString(), site: window.location.hostname })), t: { '.sv': 'timestamp' } };
+  if (body.c.length > 16000) throw new Error('too long');
+  const response = await fetch(STORE, {
+    method: 'POST',
+    body: JSON.stringify(body),
+    headers: { 'Content-Type': 'text/plain' },
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+  });
+  if (!response.ok) throw new Error(String(response.status));
+}
+
+
+
+function confirmReport({ title, rows, report }) {
+  return new Promise((resolve) => {
+    const close = el('button', { class: 'report__close', type: 'button', 'aria-label': t('report.cancel') }, icon(ICONS.close, { size: 24 }));
+    const noteBox = el('textarea', { class: 'report__note', rows: 3, maxLength: 500, placeholder: t('report.notePlaceholder'), 'aria-label': t('report.note') });
+    const status = el('p', { class: 'report__status', 'aria-live': 'polite' });
+    const send = el('button', { class: 'btn btn--primary', type: 'button' }, t('report.send'));
+    const cancel = el('button', { class: 'btn', type: 'button' }, t('report.cancel'));
+    const popup = el('dialog', { class: 'report', tabindex: '-1', 'aria-labelledby': 'report-title' },
+      close,
+      el('h2', { class: 'report__title', id: 'report-title' }, title),
+      el('dl', { class: 'report__rows' },
+        ...rows.filter(([, text]) => text).map(([label, text, lang]) => el('div', { class: 'report__row' },
+          el('dt', {}, label),
+          el('dd', lang ? { lang } : {}, text)))),
+      el('label', { class: 'report__notelabel' }, el('span', {}, t('report.note')), noteBox),
+      status,
+      el('div', { class: 'report__actions' }, send, cancel));
+
+    let done = false;
+    const finish = (sent) => {
+      if (done) return;
+      done = true;
+      popup.close();
+      popup.remove();
+      resolve(sent);
+    };
+    close.addEventListener('click', () => finish(false));
+    cancel.addEventListener('click', () => finish(false));
+    popup.addEventListener('cancel', (event) => { event.preventDefault(); finish(false); });
+    popup.addEventListener('click', (event) => { if (event.target === popup) finish(false); });
+    send.addEventListener('click', async () => {
+      send.disabled = true;
+      cancel.disabled = true;
+      status.textContent = '';
+      try {
+        await sendReport({ ...report, note: noteBox.value.trim() });
+        finish(true);
+      } catch {
+        status.textContent = t('report.failed');
+        send.disabled = false;
+        cancel.disabled = false;
+      }
+    });
+    document.body.append(popup);
+    popup.showModal();
+    popup.focus({ preventScroll: true });
+  });
 }
 
 });
