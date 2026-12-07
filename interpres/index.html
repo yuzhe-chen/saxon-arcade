@@ -5727,6 +5727,36 @@ __define("public/js/lib/latin-lookup.js", function (exports) {
 const __import1 = __require("public/js/lib/dom.js"); const { getJson } = __import1;
 const __import2 = __require("public/js/lib/macra-la.js"); const { plainLatin } = __import2;
 const __import3 = __require("public/js/lib/decliner-la.js"); const { parseParts } = __import3;
+const __import4 = __require("public/js/data/stages-la.js"); const { allWords } = __import4;
+
+ 
+const FREQUENCY = ['very frequent', 'frequent', 'common', 'lesser', 'uncommon', 'very rare', 'inscription', 'graffiti', 'pliny'];
+const rank = (sense) => { const i = FREQUENCY.indexOf(sense?.frequency ?? ''); return i < 0 ? FREQUENCY.length : i; };
+
+ 
+function meanings(sense) {
+  const out = [];
+  for (const item of String(sense?.description ?? '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').split(/[;,]/)) {
+    const parts = item.trim().split('/').map((p) => p.trim()).filter(Boolean);
+    if (!parts.length) continue;
+    const tail = parts[parts.length - 1].split(' ').slice(1).join(' ');
+    parts.forEach((p, k) => out.push((k < parts.length - 1 && tail && !p.includes(' ') ? `${p} ${tail}` : p).toLowerCase()));
+  }
+  return out;
+}
+
+
+
+function courseKind(word, noun, adjective) {
+  const plainWord = plainLatin(word).toLowerCase();
+  const taught = allWords().filter((w) => plainLatin(w.latin.split(',')[0]).trim().toLowerCase() === plainWord)
+    .flatMap((w) => w.english.toLowerCase().split(/[,;]/).map((x) => x.trim().replace(/^(?:a|an|the) /, '')));
+  if (!taught.length) return null;
+  const fits = (sense) => sense && meanings(sense).some((m) => taught.includes(m));
+  if (fits(noun) && !fits(adjective)) return 'noun';
+  if (fits(adjective) && !fits(noun)) return 'adjective';
+  return null;
+}
 
  
 async function readings(lemma) {
@@ -5796,13 +5826,23 @@ async function resolveLatinWord(input) {
   
   const nouns = senses.filter((sense) => sense.category === 'noun' && nominativeMatches(sense, parts[0]));
   const pluralGloss = (sense) => /\(pl\.\)/.test(String(sense.description ?? '').split(';')[0]);
-  const noun = nouns.find((sense) => !pluralGloss(sense)) ?? nouns[0];
+  let noun = nouns.find((sense) => !pluralGloss(sense)) ?? nouns[0];
   const adjective = senses.find((sense) => sense.category === 'adjective');
+  
+  
+  
+  if (parts.length === 1 && noun && adjective) {
+    const kind = courseKind(parts[0], noun, adjective) ?? (rank(adjective) < Math.min(...nouns.map(rank)) ? 'adjective' : 'noun');
+    if (kind === 'adjective') noun = undefined;
+  }
 
   
 
-  const byGenitive = parts.length === 1 && !noun
+  
+  
+  const byGenitive = parts.length === 1 && !noun && !adjective
     ? senses.find((sense) => sense.category === 'noun' && genitiveMatches(sense, parts[0]))
+      ?? senses.find((sense) => sense.category === 'noun' && (sense.parses ?? []).length)
     : null;
 
   
