@@ -170,7 +170,7 @@
   
   <meta name="google" content="notranslate" />
   <title>Profe</title>
-  <meta name="description" content="Spanish, French, Italian, German, Dutch and Portuguese: a translator, full conjugation tables, a dictionary and a tutor for each." />
+  <meta name="description" content="Spanish, French, Italian, German, Dutch, Portuguese and Japanese: a translator, a dictionary and a tutor for each, and full conjugation tables for the European six." />
   <meta name="theme-color" content="#ffffff" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -367,6 +367,8 @@ button, input, textarea, select { font: inherit; color: inherit; }
  
  
 html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !important; }
+ 
+html[data-study="ja"] .nav__links a[data-nav="conjugacion"] { display: none !important; }
 
  
 
@@ -466,6 +468,7 @@ html:not([data-study="es"]) .nav__links a[data-nav="tilde"] { display: none !imp
 .wotd__language::before { content: ' '; }
 .wotd__word { margin: 0; font-family: var(--display); font-weight: 700; font-size: var(--t-h1); line-height: 1.05; letter-spacing: -0.02em; color: var(--heading); overflow-wrap: anywhere; }
 .wotd__gloss { margin: var(--sp-2) 0 0; font-size: var(--t-body); font-weight: 600; color: var(--text-dim); }
+.wotd__reading { margin: var(--sp-2) 0 0; font-size: var(--t-body); color: var(--text); }
 .wotd__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-4); }
 .wotd__story { margin: var(--sp-4) 0 0; padding-top: var(--sp-4); border-top: 2px solid var(--line); font-size: var(--t-small); line-height: 1.5; color: var(--text); }
 .wotd__story[hidden] { display: none; }
@@ -909,6 +912,9 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .entry__head { display: flex; align-items: center; gap: var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-3); }
 .entry__head h2 { font-family: var(--display); font-weight: 700; font-size: var(--t-h1); letter-spacing: -0.02em; color: var(--text); }
 .entry__origin { margin: 0 0 var(--sp-5); color: var(--text-dim); font-size: var(--t-small); font-style: italic; }
+ 
+.entry__alt { font-size: var(--t-body); color: var(--text-dim); }
+html[data-study="ja"] .entry__origin { font-style: normal; }
 .entry__gloss { margin: 0 0 var(--sp-5); font-size: var(--t-body); color: var(--text-dim); }
 
 .speak {
@@ -1331,11 +1337,7 @@ table.md-table tbody td:first-child { color: var(--text-dim); white-space: nowra
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
  
-.nav__switch { flex: none; padding: var(--sp-2) var(--sp-3); border: 2px solid var(--line); border-radius: var(--radius-sm); color: var(--text-dim); font-size: var(--t-small); font-weight: 600; white-space: nowrap; }
-.nav__switch:hover, .nav__switch.is-active { color: var(--brand); border-color: var(--brand-light); }
-
- 
-.nav__switch { flex: none; padding: var(--sp-2) var(--sp-3); border: 2px solid var(--line); border-radius: var(--radius-sm); color: var(--text-dim); font-size: var(--t-small); font-weight: 600; white-space: nowrap; }
+.nav__switch { flex: none; padding: var(--sp-2) var(--sp-3); border: 2px solid var(--line); border-radius: var(--radius-sm); color: var(--text-dim); font-size: var(--t-small); font-weight: 800; white-space: nowrap; }
 .nav__switch:hover, .nav__switch.is-active { color: var(--brand); border-color: var(--brand-light); }
 
  
@@ -1711,7 +1713,7 @@ table.conj thead tr:last-child th { border-bottom: 2px solid var(--line); }
 .tilde__end .tilde__result { padding: 0; border: 0; border-radius: 0; background: none; }
 .tilde__info::backdrop { background: color-mix(in srgb, var(--text) 40%, transparent); }
  
-.nav__switch { color: var(--text-faint); }
+.nav__switch { color: var(--text-faint); font-size: var(--t-small); font-weight: 800; text-transform: lowercase; }
 .nav__switch:hover, .nav__switch.is-active { color: var(--text-dim); }
 
  
@@ -1828,7 +1830,7 @@ html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
       var path = window.location.pathname;
       if (base && path.indexOf(base) === 0) path = path.slice(base.length) || '/';
       var first = path.split('/')[1];
-      var study = ['fr', 'it', 'de', 'nl', 'pt'].indexOf(first) !== -1 ? first : 'es';
+      var study = ['fr', 'it', 'de', 'nl', 'pt', 'ja'].indexOf(first) !== -1 ? first : 'es';
       document.documentElement.dataset.study = study;
       if (path === '/' || path === '') {
         document.documentElement.classList.add('is-home');
@@ -2064,6 +2066,7 @@ html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
     de: 'Hinweis: Diese Version hat noch keine API-Schlüssel, deshalb sind der Übersetzer und die Aussprache vorerst ausgeschaltet. Die vollständige Seite findest du auf ',
     nl: 'Let op: deze versie heeft nog geen API-sleutels, dus de vertaler en de uitspraak staan voorlopig uit. De volledige site staat op ',
     pt: 'Nota: esta versão ainda não tem chaves de API, por isso o tradutor e a pronúncia estão desligados por agora. O site completo está em ',
+    ja: 'お知らせ: この版にはまだ API キーがないため、翻訳と発音は今は使えません。完全なサイトはこちら: ',
     en: 'Note: this version has no API keys yet, so the translator and pronunciation are off for now. The full site is at ',
   };
   const WEBSITE = 'https://profegpt.github.io';
@@ -2106,6 +2109,7 @@ html.is-tilde.drawer-moving .nav { transition: transform 0.2s ease; }
     de: { title: 'Nimm profegpt.web.app', body: 'Die web.app-Version ist schneller, läuft mit jedem Konto und auf jedem Computer und bekommt Neuerungen zuerst.', go: 'profegpt.web.app öffnen', stay: 'Hier bleiben' },
     nl: { title: 'Gebruik profegpt.web.app', body: 'De web.app-versie is sneller, werkt met elk account en op elke computer en krijgt nieuwe dingen het eerst.', go: 'Open profegpt.web.app', stay: 'Hier blijven' },
     pt: { title: 'Usa profegpt.web.app', body: 'A versão web.app é mais rápida, funciona em todas as contas e computadores e recebe as novidades primeiro.', go: 'Abrir profegpt.web.app', stay: 'Ficar aqui' },
+    ja: { title: 'profegpt.web.app を使う', body: 'web.app 版のほうが速く、どのアカウントやコンピューターでも動き、新しい機能も先に届きます。', go: 'profegpt.web.app を開く', stay: 'ここにいる' },
     en: { title: 'Use profegpt.web.app', body: 'The web.app version is faster, works on every account and computer, and gets updates first.', go: 'Open profegpt.web.app', stay: 'Stay here' },
   };
 
@@ -2210,7 +2214,7 @@ const __import14 = __require("public/js/lib/site.js"); const { withBase, without
 
 const ROUTES = [
   { path: '/', nav: 'traductor', render: renderTranslatorPage },
-  { path: '/conjugacion', nav: 'conjugacion', render: renderConjugator },
+  { path: '/conjugacion', nav: 'conjugacion', render: renderConjugator, except: ['ja'] },
   { path: '/diccionario', nav: 'diccionario', render: renderDictionary },
   { path: '/chat', nav: 'chat', render: renderChat },
   { path: '/tilde', nav: 'tilde', render: renderTilde, only: 'es' },
@@ -2305,7 +2309,8 @@ function match() {
 
   setStudyLang(study);
   const rest = pageOf(pathname).replace(/\/+$/, '') || '/';
-  return ROUTES.find((route) => route.path === rest && (!route.only || route.only === study)) ?? ROUTES[0];
+  return ROUTES.find((route) => route.path === rest && (!route.only || route.only === study)
+    && !route.except?.includes(study)) ?? ROUTES[0];
 }
 
 function markActive(nav) {
@@ -2586,6 +2591,7 @@ const LANGUAGES = [
   { code: 'de', name: 'Deutsch', english: 'German' },
   { code: 'nl', name: 'Nederlands', english: 'Dutch' },
   { code: 'pt', name: 'Português', english: 'Portuguese' },
+  { code: 'ja', name: '日本語', english: 'Japanese' },
 ];
 
 function renderHome(main) {
@@ -2848,9 +2854,10 @@ function photoUrl(lang, name, small = false) {
 
 
 
+
 const ARTICLES = /^(?:el|la|los|las|un|una|le|les|l’|l'|il|lo|gli|i|der|die|das|de|het|een|o|a|os|as)\s+/i;
 function shortName(caption) {
-  return String(caption).split(',')[0].trim().replace(ARTICLES, '').toLocaleLowerCase();
+  return String(caption).split(/[,、]/)[0].trim().replace(ARTICLES, '').toLocaleLowerCase();
 }
 
 
@@ -3002,7 +3009,7 @@ __define("public/js/data/photos.js", function (exports) {
  * licence and a link to the original (shown on the Credits page). color is a
  * picture's mean colour, which tints the section it sits in.
  */
-const PHOTOS = {"es": [{"name": "landmark", "caption": "Sagrada Família, Barcelona", "author": "Bernard Gagnon", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Sagrada_Familia_03.jpg", "width": 1200, "height": 1600, "color": [129, 137, 144]}, {"name": "alhambra", "caption": "La Alhambra, Granada", "author": "Jebulon", "licence": "Public domain", "licenceUrl": "", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Alhambra_in_the_evening.jpg", "width": 1200, "height": 424, "color": [144, 128, 107]}, {"name": "paella", "caption": "Paella", "author": "Wilfredo Rodríguez", "licence": "CC0", "licenceUrl": "http:/" + "/creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Paella_de_fruit_de_mer.jpg", "width": 1200, "height": 839, "color": [208, 186, 133]}, {"name": "flamenco", "caption": "Flamenco", "author": "Jakub Hałun", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:34._Ulica_-_Bogumi%C5%82a_Delimata_La_Bogusha_-_A_Trav%C3%A9s_del_Humo_-_20210710_1659_8746.jpg", "width": 1200, "height": 2249, "color": [139, 125, 120]}, {"name": "sevilla", "caption": "Plaza de España, Sevilla", "author": "kallerna", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a,_Seville_4.jpg", "width": 1200, "height": 800, "color": [106, 126, 152]}, {"name": "toledo", "caption": "El puente de San Martín, Toledo", "author": "Ввласенко", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Puente_de_San_Mart%C3%ADn._Toledo,_Spain.jpg", "width": 1200, "height": 765, "color": [105,120,117]}, {"name": "segovia", "caption": "El acueducto de Segovia", "author": "Bernard Gagnon", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Aqueduct_of_Segovia_08.jpg", "width": 1200, "height": 900, "color": [134, 136, 135]}, {"name": "cuenca", "caption": "Las Casas Colgadas, Cuenca", "author": "Edmundo Sáez", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Casas_colgantes_de_Cuenca_iluminadas_01.jpg", "width": 1200, "height": 800, "color": [90, 128, 147]}, {"name": "ronda", "caption": "Ronda", "author": "Benjamin Smith", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Ronda_-_View_from_Puente_Nuevo_-_5.jpg", "width": 1200, "height": 801, "color": [117, 113, 90]}, {"name": "valencia", "caption": "La Ciudad de las Artes y las Ciencias, Valencia", "author": "Diego Delso", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Museo_Pr%C3%ADncipe_Felipe,_Ciudad_de_las_Artes_y_las_Ciencias,_Valencia,_Espa%C3%B1a,_2014-06-29,_DD_59.JPG", "width": 1200, "height": 730, "color": [130, 120, 110]}, {"name": "bilbao", "caption": "El Guggenheim, Bilbao", "author": "José Ligero Loarte", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Museo_Guggenheim_--_2021_--_Bilbao,_Euskadi,_Espa%C3%B1a.jpg", "width": 1200, "height": 750, "color": [99, 113, 121]}, {"name": "madrid", "caption": "El Palacio Real, Madrid", "author": "Carlos Delgado", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_-_13.jpg", "width": 1200, "height": 800, "color": [113, 138, 158]}, {"name": "cordoba", "caption": "La Mezquita, Córdoba", "author": "kallerna", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mezquita-catedral_de_C%C3%B3rdoba_interior_20.jpg", "width": 1200, "height": 991, "color": [91, 76, 57]}, {"name": "guell", "caption": "El Park Güell, Barcelona", "author": "Bernard Gagnon", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Park_G%C3%BCell_02.jpg", "width": 1200, "height": 905, "color": [141, 132, 115]}, {"name": "santiago", "caption": "Santiago de Compostela", "author": "Luis Miguel Bugallo Sánchez", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:2010-Catedral_de_Santiago_de_Compostela-Galicia_(Spain)_3.jpg", "width": 1200, "height": 800, "color": [112, 129, 154]}, {"name": "nerja", "caption": "La costa de Nerja", "author": "Tuxyso", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:View_from_Balc%C3%B3n_de_Europa_in_Nerja_2014.jpg", "width": 1200, "height": 829, "color": [140, 152, 155]}, {"name": "teide", "caption": "El Teide, Tenerife", "author": "Ingo Mehling", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Teide_Canadas.jpg", "width": 1200, "height": 518, "color": [143, 146, 154]}, {"name": "mallorca", "caption": "Una cala de Mallorca", "author": "Isiwal", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mallorca_Cala_Rajada_Cala_Pedruscada_rocks.jpg", "width": 1200, "height": 800, "color": [108, 128, 141]}, {"name": "olivos", "caption": "Olivares", "author": "Wildmountainscene", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Olive_groves_in_Andalucia.jpg", "width": 1200, "height": 900, "color": [115, 124, 120]}, {"name": "tapas", "caption": "Tapas", "author": "Basotxerri", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pincho_Vitoria_15.jpg", "width": 1200, "height": 901, "color": [58, 53, 35]}, {"name": "churros", "caption": "Churros con chocolate", "author": "Jorge Castro Ruso", "licence": "CC BY-SA 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Chocolate_con_churros_20180604_094957.jpg", "width": 1200, "height": 675, "color": [188, 175, 165]}, {"name": "jamon", "caption": "Jamón", "author": "Diego Delso", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Jam%C3%B3n_ib%C3%A9rico,_Set%C3%BAbal,_Portugal,_2012-05-11,_DD_01.JPG", "width": 1200, "height": 724, "color": [83, 91, 64]}, {"name": "gazpacho", "caption": "Gazpacho", "author": "Bocadorada", "licence": "CC BY-SA 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Gazpacho_Cazuela_Barro.jpg", "width": 1200, "height": 900, "color": [153, 124, 100]}, {"name": "tortilla", "caption": "Tortilla de patatas", "author": "Tamorlan", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tortilla_de_Patatas_(Corte_transversal).jpg", "width": 1200, "height": 800, "color": [124, 99, 34]}, {"name": "castells", "caption": "Castells", "author": "Castellers d'Esplugues", "licence": "CC BY 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Castellers_d%27Esplugues_-_Concurs_de_Castells_2018_-_31286939938.jpg", "width": 1200, "height": 1805, "color": [107, 99, 98]}, {"name": "feria", "caption": "La Feria de Abril, Sevilla", "author": "Frobles", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Caseta_de_Radio_Sevilla_en_la_Feria_de_Abril.JPG", "width": 1200, "height": 900, "color": [147, 124, 118]}, {"name": "semana", "caption": "Semana Santa", "author": "Sema MzB", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Procesi%C3%B3n_Semana_Santa_Lebrija_2015.jpg", "width": 1200, "height": 675, "color": [138, 129, 121]}], "fr": [{"name": "landmark", "caption": "La tour Eiffel, Paris", "author": "Benh LIEU SONG", "licence": "Public domain", "licenceUrl": "", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg", "width": 1200, "height": 2221, "color": [71, 97, 108]}, {"name": "montsaintmichel", "caption": "Le Mont-Saint-Michel", "author": "Lynx1211", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mont_St_Michel_at_sunrise.jpg", "width": 1200, "height": 800, "color": [149, 138, 117]}, {"name": "croissants", "caption": "Croissants", "author": "SKopp", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Croissant,_whole.jpg", "width": 1200, "height": 900, "color": [225, 186, 157]}, {"name": "baguettes", "caption": "Baguettes", "author": "jules / stonesoup", "licence": "CC BY 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Baguettes_-_stonesoup.jpg", "width": 1200, "height": 1803, "color": [225, 166, 117]}, {"name": "lavande", "caption": "Champs de lavande, Valensole", "author": "Einaz80", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Lavender_field_in_Valensole.jpg", "width": 1200, "height": 900, "color": [132, 142, 150]}], "it": [{"name": "landmark", "caption": "La Torre di Pisa", "author": "PaestumPaestum", "licence": "CC BY 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Exterior_of_the_Leaning_Tower_(Pisa)_in_April_2024.1.jpg", "width": 1200, "height": 2334, "color": [139, 142, 140]}, {"name": "colosseo", "caption": "Il Colosseo, Roma", "author": "Diliff", "licence": "CC BY-SA 2.5", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.5", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg", "width": 1200, "height": 704, "color": [62, 79, 111]}, {"name": "pizza", "caption": "Pizza margherita", "author": "Gatorfan252525", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Neapolitan_pizza_in_Fort_Lauderdale,_Florida.jpg", "width": 1200, "height": 1274, "color": [149, 112, 87]}, {"name": "venezia", "caption": "Il Canal Grande, Venezia", "author": "Wolfgang Moroder", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg", "width": 1200, "height": 807, "color": [116, 139, 155]}, {"name": "pasta", "caption": "Pasta", "author": "Rocky Masum", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:A_plate_of_red_sauce_pasta.jpg", "width": 1200, "height": 800, "color": [130, 109, 91]}], "de": [{"name": "landmark", "caption": "Das Brandenburger Tor, Berlin", "author": "Thomas Wolf, www.foto-tw.de", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Brandenburger_Tor_morgens.jpg", "width": 1200, "height": 802, "color": [163, 162, 159]}, {"name": "neuschwanstein", "caption": "Schloss Neuschwanstein", "author": "Thomas Wolf, www.foto-tw.de", "licence": "CC BY-SA 3.0 de", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/de/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_2013.jpg", "width": 1200, "height": 897, "color": [120, 142, 142]}, {"name": "brezel", "caption": "Brezel", "author": "Renee Comet", "licence": "Public domain", "licenceUrl": "", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pretzel_(1).jpg", "width": 1176, "height": 800, "color": [198, 182, 176]}, {"name": "weihnachtsmarkt", "caption": "Weihnachtsmarkt", "author": "Arild Vågen", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Breitscheidplatz_November_2013.jpg", "width": 1200, "height": 857, "color": [109, 79, 71]}, {"name": "koeln", "caption": "Der Kölner Dom", "author": "Thomas Wolf, www.foto-tw.de", "licence": "CC BY-SA 3.0 de", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/de/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_nachts_2013.jpg", "width": 1200, "height": 1119, "color": [36, 29, 27]}], "nl": [{"name": "landmark", "caption": "De molens van Kinderdijk", "author": "Tarod", "licence": "CC BY-SA 3.0 nl", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/nl/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:The_windmills_of_Kinderdijk.JPG", "width": 1200, "height": 800, "color": [138, 154, 140]}, {"name": "tulpen", "caption": "Tulpenvelden", "author": "Michielverbeek", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Noordwijkerhout,_veld_met_tulpen_aan_de_Oosterduinen_IMG_9032_2021-04-27_13.43.jpg", "width": 1200, "height": 724, "color": [142, 98, 104]}, {"name": "kaasmarkt", "caption": "De kaasmarkt van Alkmaar", "author": "Raimond Spekking", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Cheese_market_in_Alkmaar-0419.jpg", "width": 1200, "height": 800, "color": [128, 113, 97]}, {"name": "grachten", "caption": "Amsterdamse grachten", "author": "Basile Morin", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg", "width": 1200, "height": 675, "color": [58, 74, 109]}, {"name": "stroopwafels", "caption": "Stroopwafels", "author": "Takeaway", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Stroopwafels_01.jpg", "width": 1200, "height": 1200, "color": [165, 128, 101]}], "pt": [{"name": "landmark", "caption": "A Torre de Belém, Lisboa", "author": "Norbert Nagel", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Torre_de_Bel%C3%A9m_and_wooden_bridge_-_landscape_view_-_Lisbon_-_2026-05-14.jpg", "width": 1200, "height": 803, "color": [121, 145, 161]}, {"name": "eletrico", "caption": "O elétrico 28, Lisboa", "author": "Jakub Hałun", "licence": "CC BY 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon,_20250606_1958_0419.jpg", "width": 1200, "height": 1798, "color": [144, 133, 131]}, {"name": "nata", "caption": "Pastel de nata", "author": "Addshore", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pastel_de_nata_-_Nazare_2021.jpg", "width": 1200, "height": 898, "color": [156, 132, 106]}, {"name": "azulejos", "caption": "Azulejos", "author": "Y.ssk", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Azulejos,_Palacio_da_Pena.jpg", "width": 1200, "height": 1800, "color": [118, 121, 117]}, {"name": "porto", "caption": "O Douro no Porto", "author": "Jakub Hałun", "licence": "CC BY 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Rabelo_boats_and_Ribeira_seen_from_Cais_de_Gaia,_20250605_1623_9879.jpg", "width": 1200, "height": 801, "color": [131, 141, 157]}]};
+const PHOTOS = {"es": [{"name": "landmark", "caption": "Sagrada Família, Barcelona", "author": "Bernard Gagnon", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Sagrada_Familia_03.jpg", "width": 1200, "height": 1600, "color": [129, 137, 144]}, {"name": "alhambra", "caption": "La Alhambra, Granada", "author": "Jebulon", "licence": "Public domain", "licenceUrl": "", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Alhambra_in_the_evening.jpg", "width": 1200, "height": 424, "color": [144, 128, 107]}, {"name": "paella", "caption": "Paella", "author": "Wilfredo Rodríguez", "licence": "CC0", "licenceUrl": "http:/" + "/creativecommons.org/publicdomain/zero/1.0/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Paella_de_fruit_de_mer.jpg", "width": 1200, "height": 839, "color": [208, 186, 133]}, {"name": "flamenco", "caption": "Flamenco", "author": "Jakub Hałun", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:34._Ulica_-_Bogumi%C5%82a_Delimata_La_Bogusha_-_A_Trav%C3%A9s_del_Humo_-_20210710_1659_8746.jpg", "width": 1200, "height": 2249, "color": [139, 125, 120]}, {"name": "sevilla", "caption": "Plaza de España, Sevilla", "author": "kallerna", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Plaza_de_Espa%C3%B1a,_Seville_4.jpg", "width": 1200, "height": 800, "color": [106, 126, 152]}, {"name": "toledo", "caption": "El puente de San Martín, Toledo", "author": "Ввласенко", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Puente_de_San_Mart%C3%ADn._Toledo,_Spain.jpg", "width": 1200, "height": 765, "color": [105,120,117]}, {"name": "segovia", "caption": "El acueducto de Segovia", "author": "Bernard Gagnon", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Aqueduct_of_Segovia_08.jpg", "width": 1200, "height": 900, "color": [134, 136, 135]}, {"name": "cuenca", "caption": "Las Casas Colgadas, Cuenca", "author": "Edmundo Sáez", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Casas_colgantes_de_Cuenca_iluminadas_01.jpg", "width": 1200, "height": 800, "color": [90, 128, 147]}, {"name": "ronda", "caption": "Ronda", "author": "Benjamin Smith", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Ronda_-_View_from_Puente_Nuevo_-_5.jpg", "width": 1200, "height": 801, "color": [117, 113, 90]}, {"name": "valencia", "caption": "La Ciudad de las Artes y las Ciencias, Valencia", "author": "Diego Delso", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Museo_Pr%C3%ADncipe_Felipe,_Ciudad_de_las_Artes_y_las_Ciencias,_Valencia,_Espa%C3%B1a,_2014-06-29,_DD_59.JPG", "width": 1200, "height": 730, "color": [130, 120, 110]}, {"name": "bilbao", "caption": "El Guggenheim, Bilbao", "author": "José Ligero Loarte", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Museo_Guggenheim_--_2021_--_Bilbao,_Euskadi,_Espa%C3%B1a.jpg", "width": 1200, "height": 750, "color": [99, 113, 121]}, {"name": "madrid", "caption": "El Palacio Real, Madrid", "author": "Carlos Delgado", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Palacio_Real_de_Madrid_-_13.jpg", "width": 1200, "height": 800, "color": [113, 138, 158]}, {"name": "cordoba", "caption": "La Mezquita, Córdoba", "author": "kallerna", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mezquita-catedral_de_C%C3%B3rdoba_interior_20.jpg", "width": 1200, "height": 991, "color": [91, 76, 57]}, {"name": "guell", "caption": "El Park Güell, Barcelona", "author": "Bernard Gagnon", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Park_G%C3%BCell_02.jpg", "width": 1200, "height": 905, "color": [141, 132, 115]}, {"name": "santiago", "caption": "Santiago de Compostela", "author": "Luis Miguel Bugallo Sánchez", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:2010-Catedral_de_Santiago_de_Compostela-Galicia_(Spain)_3.jpg", "width": 1200, "height": 800, "color": [112, 129, 154]}, {"name": "nerja", "caption": "La costa de Nerja", "author": "Tuxyso", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:View_from_Balc%C3%B3n_de_Europa_in_Nerja_2014.jpg", "width": 1200, "height": 829, "color": [140, 152, 155]}, {"name": "teide", "caption": "El Teide, Tenerife", "author": "Ingo Mehling", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Teide_Canadas.jpg", "width": 1200, "height": 518, "color": [143, 146, 154]}, {"name": "mallorca", "caption": "Una cala de Mallorca", "author": "Isiwal", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mallorca_Cala_Rajada_Cala_Pedruscada_rocks.jpg", "width": 1200, "height": 800, "color": [108, 128, 141]}, {"name": "olivos", "caption": "Olivares", "author": "Wildmountainscene", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Olive_groves_in_Andalucia.jpg", "width": 1200, "height": 900, "color": [115, 124, 120]}, {"name": "tapas", "caption": "Tapas", "author": "Basotxerri", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pincho_Vitoria_15.jpg", "width": 1200, "height": 901, "color": [58, 53, 35]}, {"name": "churros", "caption": "Churros con chocolate", "author": "Jorge Castro Ruso", "licence": "CC BY-SA 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Chocolate_con_churros_20180604_094957.jpg", "width": 1200, "height": 675, "color": [188, 175, 165]}, {"name": "jamon", "caption": "Jamón", "author": "Diego Delso", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Jam%C3%B3n_ib%C3%A9rico,_Set%C3%BAbal,_Portugal,_2012-05-11,_DD_01.JPG", "width": 1200, "height": 724, "color": [83, 91, 64]}, {"name": "gazpacho", "caption": "Gazpacho", "author": "Bocadorada", "licence": "CC BY-SA 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Gazpacho_Cazuela_Barro.jpg", "width": 1200, "height": 900, "color": [153, 124, 100]}, {"name": "tortilla", "caption": "Tortilla de patatas", "author": "Tamorlan", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tortilla_de_Patatas_(Corte_transversal).jpg", "width": 1200, "height": 800, "color": [124, 99, 34]}, {"name": "castells", "caption": "Castells", "author": "Castellers d'Esplugues", "licence": "CC BY 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Castellers_d%27Esplugues_-_Concurs_de_Castells_2018_-_31286939938.jpg", "width": 1200, "height": 1805, "color": [107, 99, 98]}, {"name": "feria", "caption": "La Feria de Abril, Sevilla", "author": "Frobles", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Caseta_de_Radio_Sevilla_en_la_Feria_de_Abril.JPG", "width": 1200, "height": 900, "color": [147, 124, 118]}, {"name": "semana", "caption": "Semana Santa", "author": "Sema MzB", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Procesi%C3%B3n_Semana_Santa_Lebrija_2015.jpg", "width": 1200, "height": 675, "color": [138, 129, 121]}], "fr": [{"name": "landmark", "caption": "La tour Eiffel, Paris", "author": "Benh LIEU SONG", "licence": "Public domain", "licenceUrl": "", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons.jpg", "width": 1200, "height": 2221, "color": [71, 97, 108]}, {"name": "montsaintmichel", "caption": "Le Mont-Saint-Michel", "author": "Lynx1211", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Mont_St_Michel_at_sunrise.jpg", "width": 1200, "height": 800, "color": [149, 138, 117]}, {"name": "croissants", "caption": "Croissants", "author": "SKopp", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Croissant,_whole.jpg", "width": 1200, "height": 900, "color": [225, 186, 157]}, {"name": "baguettes", "caption": "Baguettes", "author": "jules / stonesoup", "licence": "CC BY 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Baguettes_-_stonesoup.jpg", "width": 1200, "height": 1803, "color": [225, 166, 117]}, {"name": "lavande", "caption": "Champs de lavande, Valensole", "author": "Einaz80", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Lavender_field_in_Valensole.jpg", "width": 1200, "height": 900, "color": [132, 142, 150]}], "it": [{"name": "landmark", "caption": "La Torre di Pisa", "author": "PaestumPaestum", "licence": "CC BY 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Exterior_of_the_Leaning_Tower_(Pisa)_in_April_2024.1.jpg", "width": 1200, "height": 2334, "color": [139, 142, 140]}, {"name": "colosseo", "caption": "Il Colosseo, Roma", "author": "Diliff", "licence": "CC BY-SA 2.5", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.5", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colosseum_in_Rome,_Italy_-_April_2007.jpg", "width": 1200, "height": 704, "color": [62, 79, 111]}, {"name": "pizza", "caption": "Pizza margherita", "author": "Gatorfan252525", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Neapolitan_pizza_in_Fort_Lauderdale,_Florida.jpg", "width": 1200, "height": 1274, "color": [149, 112, 87]}, {"name": "venezia", "caption": "Il Canal Grande, Venezia", "author": "Wolfgang Moroder", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Canal_Grande_Chiesa_della_Salute_e_Dogana_dal_ponte_dell_Accademia.jpg", "width": 1200, "height": 807, "color": [116, 139, 155]}, {"name": "pasta", "caption": "Pasta", "author": "Rocky Masum", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:A_plate_of_red_sauce_pasta.jpg", "width": 1200, "height": 800, "color": [130, 109, 91]}], "de": [{"name": "landmark", "caption": "Das Brandenburger Tor, Berlin", "author": "Thomas Wolf, www.foto-tw.de", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Brandenburger_Tor_morgens.jpg", "width": 1200, "height": 802, "color": [163, 162, 159]}, {"name": "neuschwanstein", "caption": "Schloss Neuschwanstein", "author": "Thomas Wolf, www.foto-tw.de", "licence": "CC BY-SA 3.0 de", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/de/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Schloss_Neuschwanstein_2013.jpg", "width": 1200, "height": 897, "color": [120, 142, 142]}, {"name": "brezel", "caption": "Brezel", "author": "Renee Comet", "licence": "Public domain", "licenceUrl": "", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pretzel_(1).jpg", "width": 1176, "height": 800, "color": [198, 182, 176]}, {"name": "weihnachtsmarkt", "caption": "Weihnachtsmarkt", "author": "Arild Vågen", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Breitscheidplatz_November_2013.jpg", "width": 1200, "height": 857, "color": [109, 79, 71]}, {"name": "koeln", "caption": "Der Kölner Dom", "author": "Thomas Wolf, www.foto-tw.de", "licence": "CC BY-SA 3.0 de", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/de/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:K%C3%B6lner_Dom_nachts_2013.jpg", "width": 1200, "height": 1119, "color": [36, 29, 27]}], "nl": [{"name": "landmark", "caption": "De molens van Kinderdijk", "author": "Tarod", "licence": "CC BY-SA 3.0 nl", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0/nl/deed.en", "source": "https:/" + "/commons.wikimedia.org/wiki/File:The_windmills_of_Kinderdijk.JPG", "width": 1200, "height": 800, "color": [138, 154, 140]}, {"name": "tulpen", "caption": "Tulpenvelden", "author": "Michielverbeek", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Noordwijkerhout,_veld_met_tulpen_aan_de_Oosterduinen_IMG_9032_2021-04-27_13.43.jpg", "width": 1200, "height": 724, "color": [142, 98, 104]}, {"name": "kaasmarkt", "caption": "De kaasmarkt van Alkmaar", "author": "Raimond Spekking", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Cheese_market_in_Alkmaar-0419.jpg", "width": 1200, "height": 800, "color": [128, 113, 97]}, {"name": "grachten", "caption": "Amsterdamse grachten", "author": "Basile Morin", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Colorful_windows_and_canal_houses_at_blue_hour_with_water_reflection_in_Damrak_Amsterdam_Netherlands.jpg", "width": 1200, "height": 675, "color": [58, 74, 109]}, {"name": "stroopwafels", "caption": "Stroopwafels", "author": "Takeaway", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Stroopwafels_01.jpg", "width": 1200, "height": 1200, "color": [165, 128, 101]}], "pt": [{"name": "landmark", "caption": "A Torre de Belém, Lisboa", "author": "Norbert Nagel", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Torre_de_Bel%C3%A9m_and_wooden_bridge_-_landscape_view_-_Lisbon_-_2026-05-14.jpg", "width": 1200, "height": 803, "color": [121, 145, 161]}, {"name": "eletrico", "caption": "O elétrico 28, Lisboa", "author": "Jakub Hałun", "licence": "CC BY 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Tram_28_at_Largo_de_Santa_Luzia_in_Lisbon,_20250606_1958_0419.jpg", "width": 1200, "height": 1798, "color": [144, 133, 131]}, {"name": "nata", "caption": "Pastel de nata", "author": "Addshore", "licence": "CC BY-SA 3.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/3.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Pastel_de_nata_-_Nazare_2021.jpg", "width": 1200, "height": 898, "color": [156, 132, 106]}, {"name": "azulejos", "caption": "Azulejos", "author": "Y.ssk", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Azulejos,_Palacio_da_Pena.jpg", "width": 1200, "height": 1800, "color": [118, 121, 117]}, {"name": "porto", "caption": "O Douro no Porto", "author": "Jakub Hałun", "licence": "CC BY 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Rabelo_boats_and_Ribeira_seen_from_Cais_de_Gaia,_20250605_1623_9879.jpg", "width": 1200, "height": 801, "color": [131, 141, 157]}], "ja": [{"name": "landmark", "caption": "富士山と忠霊塔、富士吉田", "author": "Stjepko Krehula", "licence": "CC BY 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Chureito_Pagoda_and_Mount_Fuji_2023-03-07.jpg", "width": 1200, "height": 676, "color": [106, 127, 140]}, {"name": "kinkakuji", "caption": "金閣寺、京都", "author": "Basile Morin", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Water_reflection_of_Kinkaku-ji_Temple_a_sunny_day,_Kyoto,_Japan.jpg", "width": 1200, "height": 675, "color": [112, 118, 97]}, {"name": "torii", "caption": "伏見稲荷大社の千本鳥居、京都", "author": "Basile Morin", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg", "width": 1200, "height": 800, "color": [152, 81, 54]}, {"name": "sushi", "caption": "寿司", "author": "Yumi Kimura", "licence": "CC BY-SA 2.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/2.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Various_sushi,_beautiful_October_night_at_midnight.jpg", "width": 1200, "height": 804, "color": [138, 106, 64]}, {"name": "sakura", "caption": "桜と姫路城", "author": "Seattleite7", "licence": "CC BY-SA 4.0", "licenceUrl": "https:/" + "/creativecommons.org/licenses/by-sa/4.0", "source": "https:/" + "/commons.wikimedia.org/wiki/File:Himeji_Castle_with_cherry_blossoms_from_front.jpg", "width": 1200, "height": 801, "color": [115, 140, 167]}]};
 
 /**
  * Where the pictures go (public/js/lib/gallery.js): behind half of the
@@ -3167,6 +3174,23 @@ const PLAN = {
     }
    ]
   }
+ },
+ "ja": {
+  "translator": "kinkakuji",
+  "finder": "torii",
+  "word": "sushi",
+  "pages": {
+   "/diccionario": [
+    {
+     "title": "富士山と桜",
+     "layout": "pair",
+     "photos": [
+      "landmark",
+      "sakura"
+     ]
+    }
+   ]
+  }
  }
 };
 
@@ -3185,7 +3209,8 @@ __define("public/js/lib/i18n.js", function (exports) {
  *
  * Two axes meet here and they are not the same thing:
  *
- *   lib/study.js  — the language the site is *about*: Spanish, French or Italian.
+ *   lib/study.js  — the language the site is *about*: Spanish, French, Italian, German,
+ *                   Dutch, Portuguese or Japanese.
  *   this file     — the language of the *chrome*: the study language, or English.
  *
  * So the header switch reads ES | EN on the Spanish side, FR | EN on the French
@@ -3260,7 +3285,7 @@ function pick(pair) {
 const two = (es, en) => ({ es, en });
 const deux = (fr, en) => ({ fr, en });
 const due = (it, en) => ({ it, en });
-// German, Dutch and Portuguese each build their table with a helper of their own below.
+// German, Dutch, Portuguese and Japanese each build their table with a helper of their own below.
 
 const SPANISH = {
   nav: {
@@ -4644,8 +4669,222 @@ const DUTCH = {
   },
 };
 
+const nihongo = (ja, en) => ({ ja, en });
+
+
+
+const JAPANESE = {
+  nav: {
+    translator: nihongo('翻訳', 'Translator'),
+    conjugation: nihongo('活用', 'Conjugation'),
+    dictionary: nihongo('辞書', 'Dictionary'),
+    chat: nihongo('チャット', 'Chat'),
+    languages: nihongo('言語を変更', 'Switch language'),
+    langLabel: nihongo('サイトの言語', 'Site language'),
+    credits: nihongo('クレジット', 'Credits'),
+  },
+
+  meta: {
+    home: nihongo('Profe', 'Profe'),
+    skip: nihongo('本文へ移動', 'Skip to content'),
+    copyright: nihongo('YC 作', 'By YC'),
+  },
+
+  hero: {
+    sub: nihongo(
+      '日本語から英語へ、英語から日本語へ翻訳できます。辞書で言葉を調べたり、チューターに質問したりもできます。',
+      'Translate from Japanese to English and English to Japanese. Look words up in the dictionary and ask the tutor.',
+    ),
+    ctaTranslate: nihongo('翻訳してみる', 'Try the translator'),
+    ctaChat: nihongo('Profe と話す', 'Talk to Profe'),
+  },
+
+  translator: {
+    unavailableTitle: nihongo('翻訳は利用できません。', 'The translator is unavailable.'),
+    unavailable: nihongo(
+      'この文は今は翻訳できませんでした。少し時間をおいてから、もう一度お試しください。その間も辞書とチャットは使えます。',
+      'This sentence could not be translated just now. Try again in a little while. The dictionary and the chat still work in the meantime.'),
+    eyebrow: nihongo('翻訳', 'Translator'),
+    title: nihongo('翻訳', 'Translator'),
+    lead: nihongo(
+      '入力するとすぐに翻訳します。真ん中のボタンで言語を入れ替えます。',
+      'Type and translate instantly. The middle button swaps the languages.',
+    ),
+    button: nihongo('翻訳する', 'Translate'),
+    clear: nihongo('消去', 'Clear'),
+    listen: nihongo('翻訳を聞く', 'Hear the translation'),
+    copy: nihongo('コピー', 'Copy'),
+    copied: nihongo('コピーしました', 'Copied'),
+    copyFailed: nihongo('コピーできませんでした', 'Could not copy'),
+    ready: nihongo('準備完了', 'Ready'),
+    working: nihongo('翻訳中', 'translating'),
+    done: nihongo('翻訳しました', 'Translated'),
+    sourceLabel: nihongo('原文', 'Source text'),
+    swap: nihongo('日本語と英語を入れ替える', 'Swap Japanese and English'),
+    swapTitle: nihongo('言語を入れ替える', 'Swap languages'),
+    studyName: nihongo('日本語', '日本語'),
+    englishName: nihongo('English', 'English'),
+    placeholderStudy: nihongo('日本語で入力してください…', '日本語で入力してください…'),
+    placeholderEn: nihongo('Type something in English…', 'Type something in English…'),
+    outStudy: nihongo('ここに翻訳が表示されます。', 'ここに翻訳が表示されます。'),
+    outEn: nihongo('The translation will appear here.', 'The translation will appear here.'),
+    engine: nihongo('{engine} で翻訳', 'translated with {engine}'),
+  },
+
+  finder: {
+    eyebrow: nihongo('辞書', 'Dictionary'),
+    title: nihongo('言葉を調べる', 'Look up a word'),
+    lead: nihongo(
+      '意味を、類義語や例文と一緒に調べられます。',
+      'Definitions with synonyms and examples.',
+    ),
+    button: nihongo('検索', 'Search'),
+    label: nihongo('辞書で言葉を検索', 'Search for a word in the dictionary'),
+  },
+
+  features: {
+    conjugation: nihongo('活用', 'Conjugation'),
+    conjugationBody: nihongo(
+      '日本語の活用表はまだありません。',
+      'There are no conjugation tables for Japanese yet.',
+    ),
+    dictionary: nihongo('辞書', 'Dictionary'),
+    dictionaryBody: nihongo(
+      '類義語と例文のある辞書。',
+      'A dictionary with synonyms and examples.',
+    ),
+    chat: nihongo('チャット', 'Chat'),
+    chatBody: nihongo(
+      'サイトのデータから答えるチューター。',
+      'A tutor that answers from the site’s own data.'),
+  },
+
+  conjugator: {
+    eyebrow: nihongo('活用', 'Conjugation'),
+    title: nihongo('活用表', 'Conjugation tables'),
+    lead: nihongo(
+      '日本語の活用表はまだありません。',
+      'There are no conjugation tables for Japanese yet.',
+    ),
+    tab: nihongo('{ending}', '{ending}'),
+    search: nihongo('動詞を検索', 'Search a verb'),
+    searchLabel: nihongo('動詞を検索', 'Search for a verb'),
+    highlight: nihongo('不規則な形を強調', 'Highlight irregulars'),
+    notAVerb: nihongo('その動詞はわかりません', "I don't recognise that verb"),
+    indicative: nihongo('直説法', 'Indicative'),
+    subjunctive: nihongo('接続法', 'Subjunctive'),
+    imperative: nihongo('命令形', 'Imperative'),
+    simple: nihongo('単純時制', 'Simple tenses'),
+    compound: nihongo('複合時制', 'Compound tenses'),
+    affirmative: nihongo('肯定', 'Affirmative'),
+    negative: nihongo('否定', 'Negative'),
+    gerund: nihongo('現在分詞', 'present participle'),
+    participle: nihongo('過去分詞', 'past participle'),
+    compoundInf: nihongo('完了不定詞', 'perfect infinitive'),
+    compoundGer: nihongo('完了分詞', 'perfect participle'),
+    fullTable: nihongo('活用表全体', 'Full conjugation'),
+    verbClass: nihongo('{ending}', '{ending}'),
+    irregular: nihongo('不規則', 'irregular'),
+    stemChange: nihongo('語幹の変化 {change}', 'stem change {change}'),
+    spelling: nihongo('つづり {change}', 'spelling {change}'),
+    likeVerb: nihongo('{verb} と同じ活用', 'conjugated like {verb}'),
+    pronominal: nihongo('再帰', 'reflexive'),
+    voseo: nihongo('{form}', '{form}'),
+    auxiliary: nihongo('助動詞 {aux}', 'auxiliary {aux}'),
+  },
+
+  dictionary: {
+    eyebrow: nihongo('辞書', 'Dictionary'),
+    title: nihongo('辞書の説明', 'What the dictionary says'),
+    lead: nihongo(
+      'すべての意味を、類義語と例文と一緒に。',
+      'Every sense, with synonyms and an example.',
+    ),
+    search: nihongo('言葉を検索', 'Search a word'),
+    button: nihongo('検索', 'Search'),
+    emptyTitle: nihongo('言葉を入力', 'Type a word'),
+    emptyBody: nihongo(
+      '木漏れ日、いただきます、懐かしいなど、気になった言葉を調べてみてください。',
+      'Try 木漏れ日, いただきます, 懐かしい, or any word that has caught your eye.'),
+    looking: nihongo('調べています…', 'Looking it up…'),
+    noResults: nihongo('見つかりませんでした', 'No results'),
+    didYouMean: nihongo('もしかして', 'Did you mean?'),
+    synonyms: nihongo('類義語', 'Synonyms'),
+    antonyms: nihongo('対義語', 'Antonyms'),
+    locutions: nihongo('成句と言い回し', 'Phrases and expressions'),
+    inUse: nihongo('用例', 'In use'),
+    speak: nihongo('発音を聞く', 'Hear the word'),
+    speakFailed: nihongo('発音できませんでした。', 'Could not pronounce that.'),
+    speakSpent: nihongo('今月の発音は上限に達しました。', 'This month’s pronunciations are used up.'),
+    templateNote: nihongo(
+      '定型の例文です。この言葉を使った実際の文はまだありません。',
+      'Template example. There is no published sentence with this word yet.'),
+  },
+
+  chat: {
+    title: nihongo('Profe に聞く', 'Ask Profe'),
+    lead: nihongo(
+      '言葉の意味、翻訳、文法の説明。',
+      'Definitions, translations and grammar explanations.',
+    ),
+    placeholder: nihongo('何でも聞いてください…', 'Ask whatever you like…'),
+    messageLabel: nihongo('メッセージ', 'Message'),
+    send: nihongo('送信', 'Send'),
+    you: nihongo('自分', 'YOU'),
+    groundedOnly: nihongo(
+      '答えは辞書、翻訳、文法ノートから出していて、AI は使っていません',
+      'Answers from the dictionary, the translator and the grammar notes, with no AI'),
+    failed: nihongo('答えられませんでした: {error}', "I couldn't answer: {error}"),
+    welcome: nihongo('こんにちは。言葉の意味を説明したり、文を翻訳したり、文法の質問に答えたりできます。下の質問から始めることもできます。', 'Hello. I can explain words, translate phrases and clear up grammar questions. You can start with one of these.'),
+    starters: nihongo(
+      'はとがの違い|猫ってどういう意味|「I\'m tired」は日本語で何と言う|て形',
+      'wa or ga|what does 猫 mean|how do you say I\'m tired in Japanese|the te form',
+    ),
+  },
+
+  home: {
+    title: nihongo('Profe', 'Profe'),
+    lead: nihongo(
+      '言語ごとに翻訳、辞書、チューターがあります。ひとつ選んで始めましょう。',
+      'A translator, a dictionary and a tutor for each language. Pick one to begin.'),
+    choose: nihongo('言語を選ぶ', 'Choose a language'),
+    enter: nihongo('入る', 'Enter'),
+    back: nihongo('ホーム', 'Home'),
+  },
+
+  word: {
+    title: nihongo('今日の言葉', 'word of the day'),
+    look: nihongo('辞書', 'Dictionary'),
+    story: nihongo('由来', 'Story'),
+    hide: nihongo('閉じる', 'Hide'),
+  },
+
+  credits: {
+    title: nihongo('クレジット', 'Credits'),
+    lead: nihongo('Profe はこれらの辞書、例文集、サービスの成果の上に作られています。皆さんに感謝します。', 'Profe is built on the work of these dictionaries, sentence collections and services. Thank you to all of them.'),
+    dictionaries: nihongo('辞書', 'Dictionaries'),
+    sentences: nihongo('例文', 'Example sentences'),
+    words: nihongo('Tilde の単語リスト', 'Word list for Tilde'),
+    translations: nihongo('翻訳', 'Translations'),
+    pronunciation: nihongo('発音', 'Pronunciation'),
+    photos: nihongo('写真', 'Photographs'),
+    noAi: nihongo('このサイトでは AI チャットボットも言語モデルも使っていません。', 'No AI chatbot or language model runs on this site.'),
+  },
+
+  settings: {
+    label: nihongo('設定', 'Settings'),
+    appearance: nihongo('外観', 'Appearance'),
+    captions: nihongo('写真の名前', 'Photo names'),
+    captionsShow: nihongo('表示', 'Show'),
+    captionsHide: nihongo('非表示', 'Hide'),
+    light: nihongo('ライトモード', 'Light mode'),
+    dark: nihongo('ダークモード', 'Dark mode'),
+    classroom: nihongo('クラス', 'Classroom'),
+  },
+};
+
 const STRINGS = {
-  es: SPANISH, fr: FRENCH, it: ITALIAN, de: GERMAN, nl: DUTCH, pt: PORTUGUESE,
+  es: SPANISH, fr: FRENCH, it: ITALIAN, de: GERMAN, nl: DUTCH, pt: PORTUGUESE, ja: JAPANESE,
 };
 
 
@@ -4672,6 +4911,7 @@ const REPORT = {
   de: { link: 'Melden', button: 'Melden', title: 'Diese Übersetzung melden', chatTitle: 'Eine Frage melden, die Profe nicht beantworten konnte', question: 'Deine Frage', when: 'Datum', site: 'Seite', note: 'Notiz (freiwillig)', notePlaceholder: 'Welche Antwort hast du erwartet?', send: 'Senden', cancel: 'Abbrechen', sent: 'Gesendet', failed: 'Die Meldung konnte nicht gesendet werden. Versuch es gleich noch einmal.' },
   nl: { link: 'Melden', button: 'Melden', title: 'Deze vertaling melden', chatTitle: 'Een vraag melden die Profe niet kon beantwoorden', question: 'Je vraag', when: 'Datum', site: 'Site', note: 'Notitie (optioneel)', notePlaceholder: 'Welk antwoord verwachtte je?', send: 'Versturen', cancel: 'Annuleren', sent: 'Verstuurd', failed: 'De melding kon niet worden verstuurd. Probeer het zo nog eens.' },
   pt: { link: 'Reportar', button: 'Reportar', title: 'Reportar esta tradução', chatTitle: 'Reportar uma pergunta que o Profe não soube responder', question: 'A tua pergunta', when: 'Data', site: 'Site', note: 'Nota (opcional)', notePlaceholder: 'Que resposta esperavas?', send: 'Enviar', cancel: 'Cancelar', sent: 'Enviado', failed: 'Não foi possível enviar o reporte. Tenta de novo daqui a pouco.' },
+  ja: { link: '報告', button: '報告', title: 'この翻訳を報告', chatTitle: 'Profe が答えられなかった質問を報告', question: 'あなたの質問', when: '日時', site: 'サイト', note: 'メモ（任意）', notePlaceholder: 'どんな答えを期待していましたか？', send: '送信', cancel: 'キャンセル', sent: '送信しました', failed: '報告を送信できませんでした。少ししてから、もう一度お試しください。' },
 };
 for (const [code, table] of Object.entries(STRINGS)) {
   table.report = Object.fromEntries(Object.keys(REPORT_EN).map((key) => [key, { [code]: REPORT[code][key], en: REPORT_EN[key] }]));
@@ -4693,7 +4933,7 @@ __define("public/js/lib/study.js", function (exports) {
 
 const __import1 = __require("public/js/lib/site.js"); const { withBase, withoutBase } = __import1;
 
-const STUDY_LANGUAGES = ['es', 'fr', 'it', 'de', 'nl', 'pt'];
+const STUDY_LANGUAGES = ['es', 'fr', 'it', 'de', 'nl', 'pt', 'ja'];
 
  
 const DEFAULT_STUDY = 'es';
@@ -5319,6 +5559,8 @@ function wordCard(language, { label = null } = {}) {
   const card = el('article', { class: 'wotd', 'data-language': language },
     el('p', { class: 'wotd__label' }, t('word.title'), label ? el('span', { class: 'wotd__language' }, label) : null),
     el('h2', { class: 'wotd__word', lang: language }, entry.word),
+    // a Japanese word in kanji, read in kana
+    entry.reading ? el('p', { class: 'wotd__reading', lang: language }, entry.reading) : null,
     el('p', { class: 'wotd__gloss' }, gloss),
   );
 
@@ -5486,7 +5728,8 @@ __define("public/js/data/words.js", function (exports) {
  * Every entry has the word and a short gloss in both the language and English.
  * The Spanish entries also carry the story, in both languages, because the
  * home page tells it for the Spanish word; the other languages' words were
- * chosen for having a story, but the site does not tell it.
+ * chosen for having a story, but the site does not tell it. A Japanese word
+ * written in kanji also carries its reading in kana.
  */
 
 const WORDS = {
@@ -6807,6 +7050,109 @@ const WORDS = {
     { word: 'fixe', gloss: { pt: 'ótimo (Portugal)', en: 'cool (Portugal)' } },
     { word: 'pechincha', gloss: { pt: 'compra muito barata', en: 'a bargain' } },
     { word: 'apetecer', gloss: { pt: 'ter vontade de', en: 'to feel like (something)' } },
+  ],
+  // Japanese: a word written with kanji carries its reading in kana, which the card shows under it.
+  ja: [
+    { word: '木漏れ日', reading: 'こもれび', gloss: { ja: '木の葉の間から差し込む日の光', en: 'sunlight filtering through the leaves of trees' } },
+    { word: '懐かしい', reading: 'なつかしい', gloss: { ja: '昔を思い出して心が温かくなる', en: 'fondly remembered, bringing back happy memories' } },
+    { word: 'いただきます', gloss: { ja: '食事の前のあいさつ', en: 'said before eating, literally "I humbly receive"' } },
+    { word: 'ごちそうさま', gloss: { ja: '食事の後のあいさつ', en: 'said after eating, thanks for the feast' } },
+    { word: '積ん読', reading: 'つんどく', gloss: { ja: '買った本を読まずに積んでおくこと', en: 'buying books and leaving them unread in piles' } },
+    { word: '生き甲斐', reading: 'いきがい', gloss: { ja: '生きる喜びや目的', en: 'a reason for living' } },
+    { word: '木枯らし', reading: 'こがらし', gloss: { ja: '秋の終わりから冬に吹く冷たい風', en: 'the cold wind that blows as autumn turns to winter' } },
+    { word: '花見', reading: 'はなみ', gloss: { ja: '桜の花を眺めて楽しむこと', en: 'cherry-blossom viewing' } },
+    { word: '侘び寂び', reading: 'わびさび', gloss: { ja: '質素で静かなものに感じる美しさ', en: 'the beauty of simple, imperfect and quiet things' } },
+    { word: '金継ぎ', reading: 'きんつぎ', gloss: { ja: '割れた器を漆と金で直す技法', en: 'mending broken pottery with lacquer and gold' } },
+    { word: '森林浴', reading: 'しんりんよく', gloss: { ja: '森の中で心と体を休めること', en: 'forest bathing, a slow walk among trees' } },
+    { word: 'お疲れ様', reading: 'おつかれさま', gloss: { ja: '相手の苦労をねぎらう言葉', en: 'thanks for your hard work, said to colleagues' } },
+    { word: '一期一会', reading: 'いちごいちえ', gloss: { ja: '一生に一度の出会い', en: 'a once-in-a-lifetime meeting, to be treasured' } },
+    { word: '七転び八起き', reading: 'ななころびやおき', gloss: { ja: '何度失敗しても立ち上がること', en: 'fall seven times, get up eight' } },
+    { word: '猫舌', reading: 'ねこじた', gloss: { ja: '熱い食べ物が苦手なこと', en: 'unable to eat hot food, a "cat tongue"' } },
+    { word: '口寂しい', reading: 'くちさびしい', gloss: { ja: 'おなかはすいていないのに何か食べたい', en: 'wanting to eat not from hunger but because your mouth is lonely' } },
+    { word: '腹八分目', reading: 'はらはちぶんめ', gloss: { ja: '満腹になる手前で食べるのをやめること', en: 'eating until you are eighty percent full' } },
+    { word: '改善', reading: 'かいぜん', gloss: { ja: '悪いところを直して良くすること', en: 'improvement, step by step' } },
+    { word: '頑張る', reading: 'がんばる', gloss: { ja: '力を尽くして努力する', en: 'to do your best and keep going' } },
+    { word: '面倒くさい', reading: 'めんどうくさい', gloss: { ja: '手間がかかって、やる気が出ない', en: 'too much bother' } },
+    { word: 'もったいない', gloss: { ja: 'むだにするのが惜しい', en: 'what a waste' } },
+    { word: '大丈夫', reading: 'だいじょうぶ', gloss: { ja: '心配がない、問題がない', en: 'all right, no problem' } },
+    { word: 'よろしく', gloss: { ja: 'これからお願いしますという気持ち', en: 'please treat me well, nice to meet you' } },
+    { word: '甘える', reading: 'あまえる', gloss: { ja: '人の好意に頼る', en: 'to lean on someone\'s kindness, to be pampered' } },
+    { word: '空気を読む', reading: 'くうきをよむ', gloss: { ja: 'その場の雰囲気を察する', en: 'to read the room, literally "to read the air"' } },
+    { word: '縁', reading: 'えん', gloss: { ja: '人と人を結ぶめぐり合わせ', en: 'the bond of fate that brings people together' } },
+    { word: '月見', reading: 'つきみ', gloss: { ja: '秋に月を眺めて楽しむこと', en: 'moon viewing in autumn' } },
+    { word: '紅葉', reading: 'こうよう', gloss: { ja: '秋に木の葉が赤や黄色に変わること', en: 'the red and gold leaves of autumn' } },
+    { word: '夕焼け', reading: 'ゆうやけ', gloss: { ja: '日の入りのころ空が赤くなること', en: 'the red sky at sunset' } },
+    { word: '梅雨', reading: 'つゆ', gloss: { ja: '初夏に雨が続く季節', en: 'the rainy season of early summer, "plum rain"' } },
+    { word: '風鈴', reading: 'ふうりん', gloss: { ja: '風が吹くと鳴る小さな鐘', en: 'a wind chime hung in summer' } },
+    { word: '浴衣', reading: 'ゆかた', gloss: { ja: '夏に着る木綿の着物', en: 'a light cotton kimono for summer' } },
+    { word: '花火', reading: 'はなび', gloss: { ja: '夜空に上がる火の花', en: 'fireworks, "fire flowers"' } },
+    { word: '雪だるま', reading: 'ゆきだるま', gloss: { ja: '雪で作った人形', en: 'a snowman, a "snow daruma"' } },
+    { word: 'こたつ', gloss: { ja: '布団をかけた暖かいテーブル', en: 'a low heated table covered with a quilt' } },
+    { word: '弁当', reading: 'べんとう', gloss: { ja: '箱に詰めた食事', en: 'a packed meal in a box' } },
+    { word: 'おにぎり', gloss: { ja: '手で握ったご飯', en: 'a rice ball, often wrapped in seaweed' } },
+    { word: '寿司', reading: 'すし', gloss: { ja: '酢飯に魚などをのせた料理', en: 'vinegared rice with fish or vegetables' } },
+    { word: '味噌汁', reading: 'みそしる', gloss: { ja: '味噌で作る汁物', en: 'miso soup' } },
+    { word: '抹茶', reading: 'まっちゃ', gloss: { ja: '粉にした緑茶', en: 'powdered green tea' } },
+    { word: '餅', reading: 'もち', gloss: { ja: '蒸したもち米をついたもの', en: 'a cake of pounded sticky rice' } },
+    { word: '団子', reading: 'だんご', gloss: { ja: '米の粉で作った丸い菓子', en: 'sweet rice dumplings on a stick' } },
+    { word: '納豆', reading: 'なっとう', gloss: { ja: '発酵させた大豆', en: 'fermented soybeans, sticky and strong' } },
+    { word: '梅干し', reading: 'うめぼし', gloss: { ja: '塩に漬けた梅の実', en: 'a pickled ume plum, very sour' } },
+    { word: '醤油', reading: 'しょうゆ', gloss: { ja: '大豆から作る調味料', en: 'soy sauce' } },
+    { word: '旨味', reading: 'うまみ', gloss: { ja: '甘味、酸味、塩味、苦味に次ぐ五つめの味', en: 'umami, the fifth taste' } },
+    { word: '居酒屋', reading: 'いざかや', gloss: { ja: 'お酒と料理を楽しむ店', en: 'a casual pub with small dishes' } },
+    { word: '駅弁', reading: 'えきべん', gloss: { ja: '駅で売っている弁当', en: 'a boxed lunch sold at railway stations' } },
+    { word: 'わくわく', gloss: { ja: '期待で胸が躍る様子', en: 'thrilled with anticipation' } },
+    { word: 'ぽかぽか', gloss: { ja: '暖かくて気持ちがいい様子', en: 'pleasantly warm, like spring sunshine' } },
+    { word: '新幹線', reading: 'しんかんせん', gloss: { ja: '日本の高速鉄道', en: 'the bullet train, "new trunk line"' } },
+    { word: 'ぺこぺこ', gloss: { ja: 'おなかがとてもすいている様子', en: 'starving, a stomach going "peko peko"' } },
+    { word: '猫', reading: 'ねこ', gloss: { ja: '家で飼われることの多い小さな動物', en: 'cat' } },
+    { word: '狸', reading: 'たぬき', gloss: { ja: '人を化かすと言われる動物', en: 'tanuki, the raccoon dog of folk tales' } },
+    { word: '狐', reading: 'きつね', gloss: { ja: '稲荷神の使いとされる動物', en: 'fox, messenger of the god Inari' } },
+    { word: '鶴', reading: 'つる', gloss: { ja: '長生きの象徴とされる鳥', en: 'crane, a symbol of long life' } },
+    { word: '蛍', reading: 'ほたる', gloss: { ja: '夏の夜に光る虫', en: 'firefly' } },
+    { word: '金魚', reading: 'きんぎょ', gloss: { ja: '赤い観賞用の魚', en: 'goldfish, a "gold fish"' } },
+    { word: '鯉', reading: 'こい', gloss: { ja: '池で飼われる大きな魚', en: 'carp, the big fish of garden ponds' } },
+    { word: '河童', reading: 'かっぱ', gloss: { ja: '川に住むとされる妖怪', en: 'kappa, a water imp of legend' } },
+    { word: '招き猫', reading: 'まねきねこ', gloss: { ja: '手を上げて客を招く猫の置物', en: 'the beckoning cat figure that invites luck' } },
+    { word: 'だるま', gloss: { ja: '願いをかけて目を描き入れる人形', en: 'a daruma doll, its eyes painted in when a wish is made' } },
+    { word: '折り紙', reading: 'おりがみ', gloss: { ja: '紙を折って形を作る遊び', en: 'the art of folding paper' } },
+    { word: '漫画', reading: 'まんが', gloss: { ja: '絵で物語を描いた本', en: 'comics' } },
+    { word: 'かわいい', gloss: { ja: '小さくて愛らしい', en: 'cute, adorable' } },
+    { word: '鳥居', reading: 'とりい', gloss: { ja: '神社の入り口の門', en: 'the gate at the entrance to a shrine' } },
+    { word: '神社', reading: 'じんじゃ', gloss: { ja: '神をまつる所', en: 'a Shinto shrine' } },
+    { word: 'お守り', reading: 'おまもり', gloss: { ja: '身を守ってくれる小さなお札', en: 'a protective charm from a shrine' } },
+    { word: 'おみくじ', gloss: { ja: '神社やお寺で引く運勢の紙', en: 'a fortune slip drawn at a shrine or temple' } },
+    { word: '祭り', reading: 'まつり', gloss: { ja: '神をまつる行事、にぎやかな催し', en: 'a festival' } },
+    { word: 'お正月', reading: 'おしょうがつ', gloss: { ja: '一年の始まりを祝う時期', en: 'the New Year holidays' } },
+    { word: 'お年玉', reading: 'おとしだま', gloss: { ja: 'お正月に子どもに贈るお金', en: 'New Year money given to children' } },
+    { word: '年賀状', reading: 'ねんがじょう', gloss: { ja: '新年のあいさつのはがき', en: 'a New Year greeting card' } },
+    { word: '温泉', reading: 'おんせん', gloss: { ja: '地下からわき出る湯', en: 'a hot spring' } },
+    { word: '銭湯', reading: 'せんとう', gloss: { ja: '町の公衆浴場', en: 'a public bathhouse' } },
+    { word: '畳', reading: 'たたみ', gloss: { ja: 'いぐさで作った床の敷物', en: 'a tatami mat of woven rush' } },
+    { word: '布団', reading: 'ふとん', gloss: { ja: '床に敷いて寝る寝具', en: 'a futon, bedding laid on the floor' } },
+    { word: '縁側', reading: 'えんがわ', gloss: { ja: '家の外側にある板張りの廊下', en: 'the wooden veranda along a traditional house' } },
+    { word: '玄関', reading: 'げんかん', gloss: { ja: '家の入り口で靴を脱ぐ所', en: 'the entrance hall where shoes come off' } },
+    { word: '先輩', reading: 'せんぱい', gloss: { ja: '学校や職場で先にいる人', en: 'a senior at school or work' } },
+    { word: '後輩', reading: 'こうはい', gloss: { ja: '学校や職場に後から来た人', en: 'a junior at school or work' } },
+    { word: 'ふわふわ', gloss: { ja: '柔らかくて軽い様子', en: 'soft and fluffy' } },
+    { word: '仲間', reading: 'なかま', gloss: { ja: '一緒に何かをする人たち', en: 'companions, the people you do things with' } },
+    { word: '一生懸命', reading: 'いっしょうけんめい', gloss: { ja: '全力でがんばること', en: 'with all your might' } },
+    { word: '根回し', reading: 'ねまわし', gloss: { ja: '前もって関係者と話をつけておくこと', en: 'laying the groundwork, literally "going around the roots"' } },
+    { word: '本音', reading: 'ほんね', gloss: { ja: '本当の気持ち', en: 'your true feelings' } },
+    { word: '建前', reading: 'たてまえ', gloss: { ja: '表向きの考え', en: 'the opinion you show in public' } },
+    { word: 'おもてなし', gloss: { ja: '心をこめて客を迎えること', en: 'wholehearted hospitality' } },
+    { word: 'もののあわれ', gloss: { ja: '移りゆくものに感じるしみじみとした思い', en: 'the gentle sadness of things that pass' } },
+    { word: '虹', reading: 'にじ', gloss: { ja: '雨の後に空にかかる七色の帯', en: 'rainbow' } },
+    { word: '雷', reading: 'かみなり', gloss: { ja: '空で鳴る大きな音と光', en: 'thunder and lightning' } },
+    { word: '台風', reading: 'たいふう', gloss: { ja: '強い風と雨をともなう嵐', en: 'typhoon' } },
+    { word: '地震', reading: 'じしん', gloss: { ja: '地面が揺れること', en: 'earthquake' } },
+    { word: '桜', reading: 'さくら', gloss: { ja: '春に咲く薄紅色の花', en: 'cherry blossom' } },
+    { word: '富士山', reading: 'ふじさん', gloss: { ja: '日本で一番高い山', en: 'Mount Fuji, Japan\'s highest mountain' } },
+    { word: '忍者', reading: 'にんじゃ', gloss: { ja: '忍びの術を使う者', en: 'ninja, a master of stealth' } },
+    { word: '侍', reading: 'さむらい', gloss: { ja: '昔の武士', en: 'samurai, a warrior of old Japan' } },
+    { word: '柔道', reading: 'じゅうどう', gloss: { ja: '投げ技と固め技の武道', en: 'judo, the "gentle way"' } },
+    { word: '盆栽', reading: 'ぼんさい', gloss: { ja: '鉢で小さく育てた木', en: 'bonsai, a tree grown small in a pot' } },
+    { word: '俳句', reading: 'はいく', gloss: { ja: '五七五の短い詩', en: 'haiku, a poem of five, seven and five syllables' } },
   ],
 };
 
@@ -15087,6 +15433,28 @@ const LABELS = {
       auxiliary: ['auxiliar', 'auxiliary'],
     },
   },
+  
+  
+  ja: {
+    categories: {
+      noun: ['名詞', 'noun'],
+      verb: ['動詞', 'verb'],
+      adjective: ['形容詞', 'adjective'],
+      adverb: ['副詞', 'adverb'],
+      pronoun: ['代名詞', 'pronoun'],
+      conjunction: ['接続詞', 'conjunction'],
+      interjection: ['感動詞', 'interjection'],
+      particle: ['助詞', 'particle'],
+      prenominal: ['連体詞', 'prenominal'],
+      numeral: ['数詞', 'numeral'],
+      counter: ['助数詞', 'counter'],
+      auxiliary: ['助動詞', 'auxiliary verb'],
+      expression: ['成句', 'phrase'],
+      'proper noun': ['固有名詞', 'proper noun'],
+    },
+    genders: {},
+    verbKinds: {},
+  },
 };
 
  
@@ -15194,6 +15562,7 @@ function renderMiss(word, error, search) {
       de: 'Dieses Wort steht nicht im Wörterbuch.',
       nl: 'Dit woord staat niet in het woordenboek.',
       pt: 'Esta palavra não consta do dicionário.',
+      ja: 'この言葉は辞書に載っていません。',
     }[studyLang()] || 'Esta palabra no aparece en el Diccionario de la lengua española.'),
     suggestions.length
       ? el('div', { class: 'wordlist wordlist--centred' },
@@ -15257,8 +15626,10 @@ function speakButton(word) {
 function renderEntry(data, search) {
   const wrap = el('article', { class: 'entry' });
 
+  
   wrap.appendChild(el('div', { class: 'entry__head' },
-    el('h2', {}, data.word),
+    el('h2', { lang: studyLang() }, data.word),
+    data.alt ? el('span', { class: 'entry__alt', lang: studyLang() }, data.alt) : null,
     speakButton(data.word)));
 
   
@@ -15315,7 +15686,7 @@ function renderSense(sense, example, exampleSource, search, shown = sense.number
     sense.gender ? label('genders', sense.gender) : null,
     ...String(sense.verbCategory || '').split(',').map((item) => item.trim()).filter(Boolean).map((kind) => label('verbKinds', kind)),
     sense.usage || null,
-  ].filter(Boolean).join(', ');
+  ].filter(Boolean).join(studyLang() === 'ja' && lang() !== 'en' ? '、' : ', ');
 
   
   
@@ -15557,11 +15928,12 @@ const __import4 = __require("public/js/lib/tutor-it.js"); const { PACK: IT } = _
 const __import5 = __require("public/js/lib/tutor-de.js"); const { PACK: DE } = __import5;
 const __import6 = __require("public/js/lib/tutor-nl.js"); const { PACK: NL } = __import6;
 const __import7 = __require("public/js/lib/tutor-pt.js"); const { PACK: PT } = __import7;
-const __import8 = __require("public/js/lib/study.js"); const { page, studyLang } = __import8;
-const __import9 = __require("public/js/lib/dom.js"); const { fold, getJson, postJson } = __import9;
+const __import8 = __require("public/js/lib/tutor-ja.js"); const { PACK: JA } = __import8;
+const __import9 = __require("public/js/lib/study.js"); const { page, studyLang } = __import9;
+const __import10 = __require("public/js/lib/dom.js"); const { fold, getJson, postJson } = __import10;
 
 const PACKS = {
-  es: ES, fr: FR, it: IT, de: DE, nl: NL, pt: PT,
+  es: ES, fr: FR, it: IT, de: DE, nl: NL, pt: PT, ja: JA,
 };
 
  
@@ -15804,6 +16176,7 @@ const MORE_SENSES_HEAD = {
   de: (word, a, b, n) => `Weitere Bedeutungen von **${word}** (${a}–${b} von ${n}):`,
   nl: (word, a, b, n) => `Andere betekenissen van **${word}** (${a}–${b} van ${n}):`,
   pt: (word, a, b, n) => `Outros sentidos de **${word}** (${a}–${b} de ${n}):`,
+  ja: (word, a, b, n) => `**${word}**のほかの意味（${n}個のうち${a}から${b}）:`,
 };
 
 const NO_MORE_SENSES = {
@@ -15814,6 +16187,7 @@ const NO_MORE_SENSES = {
   de: (word, n) => `Das sind alle Bedeutungen, die das Wörterbuch für **${word}** nennt: insgesamt ${n}.`,
   nl: (word, n) => `Dat zijn alle betekenissen die het woordenboek voor **${word}** geeft: ${n} in totaal.`,
   pt: (word, n) => `São todos os sentidos que o dicionário dá para **${word}**: ${n} ao todo.`,
+  ja: (word, n) => `辞書にある**${word}**の意味は、これで全部です（全部で${n}個）。`,
 };
 
 const MORE_SENSES_ASK = {
@@ -15824,6 +16198,7 @@ const MORE_SENSES_ASK = {
   de: 'gib mir weitere Bedeutungen',
   nl: 'geef andere betekenissen',
   pt: 'dá-me outros significados',
+  ja: 'ほかの意味を教えて',
 };
 
 /** "give other definitions" with no word on the table yet. */
@@ -15835,6 +16210,7 @@ const WHICH_WORD = {
   de: 'Welches Wort? Frag mich zuerst *was bedeutet …* und dann nach den weiteren Bedeutungen.',
   nl: 'Welk woord? Vraag me eerst *wat betekent …* en daarna naar de andere betekenissen.',
   pt: 'Que palavra? Pergunta-me primeiro *o que significa …* e depois pelos outros sentidos.',
+  ja: 'どの言葉ですか。まず**〜ってどういう意味**と聞いてから、ほかの意味を聞いてください。',
 };
 
 /**
@@ -15845,6 +16221,8 @@ const WHICH_WORD = {
 const MORE_WORD = /\b(other|others|more|another|else|rest|next|otra|otras|otro|otros|mas|autre|autres|plus|suite|altre|altri|altro|ancora|weitere|weiteren|andere|anderen|mehr|noch|meer|nog|overige|outro|outra|outros|outras|mais|resto)\b/;
 const SENSE_WORD = /\b(definitions?|meanings?|senses?|definicion|definiciones|acepcion|acepciones|significados?|sens|definizion[ei]|significat[oi]|bedeutung|bedeutungen|definitionen|betekenis|betekenissen|definities?|sentidos?|definicao|definicoes|acecao|acecoes)\b/;
 const BARE_MORE = /^(?:(?:give|show|tell)(?: me)? )?(?:more|other ones|others|the rest|mas|otra|otras|plus|encore|suite|altro|altri|ancora|mehr|noch mehr|weiter|weitere|meer|nog meer|verder|mais|outros|outras|o resto)$/;
+/** The same in Japanese, which has no word boundaries to put around it: ほかの意味, 別の意味を教えて, もっと. */
+const JA_MORE = /(?:他|ほか|別)の(?:意味|定義)|^もっと(?:教えて)?$/;
 
 // ---------------------------------------------------------------------------
 // a tense named on its own
@@ -15900,6 +16278,7 @@ const TRANSLATOR_DOWN = {
   de: 'Der Übersetzer ist im Moment nicht verfügbar, deshalb rate ich lieber nicht. Versuch es gleich noch einmal.',
   nl: 'De vertaler is op dit moment niet beschikbaar, dus ik gok liever niet. Probeer het straks nog eens.',
   pt: 'O tradutor não está disponível neste momento, por isso prefiro não adivinhar. Tenta outra vez daqui a pouco.',
+  ja: '翻訳は今は利用できないので、当て推量はやめておきます。少ししてから、もう一度お試しください。',
   en: 'The translator is unavailable right now, so I’d rather not guess. Try again in a little while.',
 };
 
@@ -15928,7 +16307,7 @@ async function translationAnswer(pack, text, from, language) {
 
 
 
-const LANGUAGE_TAIL = /\s+(?:in het|in|into|en|al|au|auf|ins|em|para)\s+(?:spanish|espa[nñ]ol|english|ingl[eéê]s|french|fran[cç]ais|italian|italiano|inglese|german|deutsche?|englische?|dutch|nederlands|engels|portuguese|portugu[eê]s)\b.*$/i;
+const LANGUAGE_TAIL = /\s+(?:in het|in|into|en|al|au|auf|ins|em|para)\s+(?:spanish|espa[nñ]ol|english|ingl[eéê]s|french|fran[cç]ais|italian|italiano|inglese|german|deutsche?|englische?|dutch|nederlands|engels|portuguese|portugu[eê]s|japanese)\b.*$/i;
 const EXTRA_REQUEST = /\s*(?:[,;]|\band\b|\by\b|\bet\b|\be\b|\bund\b|\ben\b)\s*(?:also\s+)?(?:give|show|tell|with|include|add)?\s*(?:me\s+)?(?:the\s+|a\s+|its\s+|it's\s+)?(?:definition|meaning|significado|definici[oó]n|d[eé]finition|sens|definizione|significato|bedeutung|betekenis|definitie|defini[cç][aã]o)\b.*$/i;
 
 function translationPhrase(raw) {
@@ -15971,7 +16350,7 @@ function topicAnswer(topic, language) {
 
 
 
-const LANGS = '(spanish|french|italian|portuguese|german|dutch|english|espa[nñ]ol|franc[eé]s|italiano|portugu[eé]s|alem[aá]n|holand[eé]s|ingl[eé]s)';
+const LANGS = '(spanish|french|italian|portuguese|german|dutch|japanese|english|espa[nñ]ol|franc[eé]s|italiano|portugu[eé]s|alem[aá]n|holand[eé]s|ingl[eé]s)';
 const REWRITES = [
   
   [new RegExp(`^(?:what is|what's|whats|say) ["«“]?(.+?)["»”]? (?:in|into) ${LANGS}$`, 'i'), (m) => `how do you say "${m[1]}" in ${m[2]}`],
@@ -16016,6 +16395,15 @@ function findHint(text, table) {
 
 
 function keywordPattern(key) {
+  
+  
+  
+  
+  if (/[\u3040-\u30ff\u3400-\u9fff]/.test(key)) {
+    const composed = key.normalize('NFC');
+    const specific = /[\u3400-\u9fff]/.test(composed) ? composed.length > 1 : composed.length > 3;
+    return specific ? key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '(?!)';
+  }
   const stem = key.length > 4 && key.endsWith('s') ? key.slice(0, -1) : key;
   return `\\b${stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}s?\\b`;
 }
@@ -16027,7 +16415,10 @@ function scoreTopic(pack, topic, folded) {
     const key = fold(keyword);
     if (folded === key || bare === key) return 100;
     if (new RegExp(keywordPattern(key)).test(folded)) {
-      score += key.includes(' ') ? 6 : 3;
+      
+      
+      const japanese = /[\u3040-\u30ff\u3400-\u9fff]/.test(key);
+      score += key.includes(' ') || japanese ? 6 : 3;
     }
   }
   return score;
@@ -16073,11 +16464,12 @@ async function answer(question, { language = null, force = false, study = null, 
 
   
   const words0 = folded.split(' ').filter(Boolean);
-  if ((MORE_WORD.test(folded) && SENSE_WORD.test(folded) && words0.length <= 6) || BARE_MORE.test(folded)) {
+  const jaMore = pack.code === 'ja' && JA_MORE.test(text);
+  if ((MORE_WORD.test(folded) && SENSE_WORD.test(folded) && words0.length <= 6) || BARE_MORE.test(folded) || jaMore) {
     if (context?.kind === 'dictionary') {
       const blocks = await dictionaryAnswer(pack, context.word, lang, { from: context.shown, count: 5 }).catch(() => null);
       if (blocks) return respond(blocks);
-    } else if (SENSE_WORD.test(folded)) {
+    } else if (SENSE_WORD.test(folded) || jaMore) {
       return respond([{ type: 'md', text: WHICH_WORD[lang] ?? WHICH_WORD.en }], null);
     }
   }
@@ -16086,6 +16478,11 @@ async function answer(question, { language = null, force = false, study = null, 
   const conjugateMatch = INTENTS.conjugate.exec(text)
     || INTENTS.conjugateTrailing.exec(text)
     || INTENTS.verbMarker.exec(text);
+  
+  if (conjugateMatch && pack.NO_CONJUGATION) {
+    const meaning = await dictionaryAnswer(pack, conjugateMatch[1], lang).catch(() => null);
+    return respond([{ type: 'md', text: pack.NO_CONJUGATION[lang] ?? pack.NO_CONJUGATION.en }, ...(meaning || [])]);
+  }
   if (conjugateMatch) {
     const blocks = conjugationAnswer(pack, conjugateMatch[1], lang, {
       tense: findHint(folded, pack.TENSE_HINTS),
@@ -16101,7 +16498,8 @@ async function answer(question, { language = null, force = false, study = null, 
 
   
 
-  const translateMatch = INTENTS.translateInto.exec(text);
+  
+  const translateMatch = INTENTS.translateInto.exec(text) || INTENTS.translateIntoStudy?.exec(text);
   if (translateMatch) {
     const phrase = translationPhrase(translateMatch[1]);
     if (!phrase) return respond([{ type: 'md', text: pack.capabilities(lang) }]);
@@ -16132,7 +16530,7 @@ async function answer(question, { language = null, force = false, study = null, 
     if (asTopic?.score >= 100) return respond(topicAnswer(asTopic.topic, lang));
   }
 
-  const defineMatch = INTENTS.define.exec(text);
+  const defineMatch = INTENTS.define.exec(text) || INTENTS.defineStudy?.exec(text);
   if (defineMatch) {
     askedSomethingSpecific = true;
     const word = defineMatch[1];
@@ -16141,6 +16539,12 @@ async function answer(question, { language = null, force = false, study = null, 
 
     const asForm = formLookupAnswer(pack, word, lang);
     if (asForm) return respond(asForm);
+
+    
+    const asTopic = pack.TOPICS
+      .map((topic) => ({ topic, score: scoreTopic(pack, topic, fold(word)) }))
+      .sort((a, b) => b.score - a.score)[0];
+    if (asTopic?.score >= 6) return respond(topicAnswer(asTopic.topic, lang));
 
     
     
@@ -16372,8 +16776,10 @@ function freshExamples(study, language, count = 4) {
     () => shapes.translate(pickOne(PHRASES)),
     () => topics.length && pickOne(topics).toLowerCase(),
   ];
+  
+  
   for (let tries = 0; out.size < count && tries < 40; tries += 1) {
-    const made = makers[out.size % makers.length]();
+    const made = makers[tries % makers.length]();
     if (made) out.add(made);
   }
   return [...out];
@@ -27274,20 +27680,795 @@ const SMALL_TALK = [
 
 });
 
+__define("public/js/lib/tutor-ja.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "PACK", { enumerable: true, get: () => PACK });
+  Object.defineProperty(exports, "folded", { enumerable: true, get: () => folded });
+/**
+ * The Japanese language pack for the tutor.
+ *
+ * The same contract as the other packs, with one part missing on purpose:
+ * there is no conjugation engine. Japanese verbs do not change for person or
+ * number, and the tables the site draws (persons down the side, tenses across)
+ * have no Japanese shape, so the Japanese side has no conjugation page (app.js)
+ * and this pack has no verbs to index. Asked to conjugate, the tutor says so
+ * plainly, gives the word's dictionary entry, and points to the note on verb
+ * groups (NO_CONJUGATION, read by tutor.js).
+ *
+ * The rest works as on every side: the dictionary, the translator, the grammar
+ * notes (data/grammar-ja.js) and small talk.
+ *
+ * Two things differ in how questions are read. Japanese writes no spaces, so the
+ * patterns that pull a word out of a question work on particles (猫って, 猫は,
+ * 「猫」の) rather than on word boundaries. And the chat folds questions with
+ * NFD, which splits が into か and a combining mark, so every pattern matched
+ * against the folded question is normalised the same way when it is built.
+ */
+
+const __import1 = __require("public/js/data/grammar-ja.js"); const { TOPICS, SMALL_TALK, EXCLAMATIONS } = __import1;
+
+/** A pattern for the folded (NFD) question, written in ordinary composed kana. */
+const folded = (source, flags = '') => new RegExp(source.normalize('NFD'), flags);
+
+/** Matches nothing: the parts of the contract that belong to a conjugation engine. */
+const NEVER = /(?!)/;
+
+function topicTitles(language) {
+  return TOPICS.map((topic) => topic.title[language] ?? topic.title.en).join(language === 'ja' ? '、' : ', ');
+}
+
+function capabilities(language) {
+  return language === 'ja'
+    ? `できることはこちらです。どれもサイトのデータから答えます。
+
+- **言葉を辞書で調べる**: **猫**ってどういう意味
+- **文を翻訳する**: **I'm tired**は日本語で何と言う
+- **文法を説明する**: ${topicTitles('ja')}。
+
+日本語の活用表は、まだありません。`
+    : `Here's what I can do, and all of it comes from the site's own data:
+
+- **Look words up** in the dictionary: *what does 猫 mean* (romaji works too: *what does neko mean*)
+- **Translate** phrases: *how do you say* **I'm tired** *in Japanese*
+- **Explain grammar**: ${topicTitles('en')}.
+
+There are no conjugation tables for Japanese yet.`;
+}
+
+const PACK = {
+  code: 'ja',
+  // No engine: see the note at the top. conjugate() always declines, so every path that would draw a table falls
+  // through, and the lists an engine would fill are empty.
+  conjugate: () => ({ ok: false }),
+  PERSONS: [],
+  PERSON_LABELS: {},
+  TOPICS,
+  SMALL_TALK,
+  EXCLAMATIONS,
+  GLOSSES: new Map(),
+  KNOWN_VERBS: new Set(),
+  INFINITIVE: NEVER,
+  TENSE_LABELS: {},
+  INDEX_TENSES: [],
+  FORM_LABELS: {
+    imperative: { ja: '命令形', en: 'imperative' },
+    gerund: { ja: 'て形', en: 'te form' },
+    participle: { ja: 'た形', en: 'ta form' },
+  },
+  shape: {
+    moods: [], imperative: '', affirmative: '', nonFinite: '', gerund: '', participle: '',
+  },
+  CONJUGATION_CUE: NEVER,
+  TENSE_HINTS: [],
+  PERSON_HINTS: [],
+  DEFAULT_TENSES: [],
+  MODEL_VERBS: [],
+
+  /** What the tutor says when asked for a conjugation table, before the word's dictionary entry. */
+  NO_CONJUGATION: {
+    ja: '日本語の活用表は、まだありません。動詞の形は、**動詞のグループ**、**ます形と辞書形**、**て形**のノートで説明しています。この言葉の辞書の説明はこちらです。',
+    en: 'There are no conjugation tables for Japanese yet. For how verbs change, ask about **verb groups**, **the masu form** or **the te form**. Here is the word in the dictionary.',
+  },
+
+  /**
+   * Counted on the lowercased question. Japanese is counted in runs of kana and
+   * kanji, not in characters, so "what does 一期一会 mean" is still an English
+   * question: four characters, one run.
+   */
+  MARKERS: {
+    study: /[぀-ヿ㐀-鿿々]+/g,
+    english: /\b(what|whats|how|when|why|which|does|do|is|are|the|mean|means|meaning|say|difference|between|and|or|tell|explain|help|word|in japanese|japanese|translate|define)\b/g,
+    diacritics: /[぀-ヿ㐀-鿿]/,
+  },
+
+  INTENTS: {
+    conjugate: /(?:conjugate|conjugation\s+(?:of|for))\s+(?:the\s+)?(?:verb\s+)?["«'“「]?([^\s"»'”」?？]+)/i,
+    
+    conjugateTrailing: /^\s*[「『"]?([^\s「」『』"]+?)[」』"]?\s*(?:の|を)?\s*活用/,
+    verbMarker: NEVER,
+    define: /(?:what does|what is the meaning of|the meaning of|meaning of|define|definition of)\s+["«'“「]?\s*([^\s"»'”」?？]+)\s*["»'”」]?/i,
+    
+    defineStudy: /^\s*[「『"]?(.+?)[」』"]?\s*(?:って|は|とは|の)?\s*(?:どういう意味|どんな意味|何という意味|なんという意味|意味は|意味を教えて|の意味|意味|とは何|とはなに|ってなに|って何|ってなん|とは|は何|はなに|はなん)/,
+    translateInto: /(?:how do you say|how do i say|how to say|how would you say|how do u say|how say|translate)\s+["«'“「]?(.+?)["»'”」]?\s*(?:in japanese|in english|into japanese|into english)?\s*[.?!？]*$/i,
+    
+    translateIntoStudy: /^\s*(?:日本語で|英語で)?\s*[「『"]?(.+?)[」』"]?\s*(?:(?:は|って)\s*(?:日本語|英語)?\s*で?\s*(?:何|なん|なに)\s*(?:と|て)\s*(?:言|い)|を\s*(?:日本語|英語)?\s*に?\s*(?:訳|翻訳))/,
+    translateAny: /^(?:translate)\s+["«'“「]?(.+?)["»'”」]?\s*$/i,
+    whatForm: NEVER,
+    intoStudy: /^\s*["«'“「]?(.+?)["»'”」]?\s+(?:in|into)\s+japanese\s*[.?!？]*$/i,
+    intoEnglish: /^\s*["«'“「]?(.+?)["»'”」]?\s+(?:in|into)\s+english\s*[.?!？]*$/i,
+    bareEnglishVerb: /^\s*to\s+([a-z]+(?:\s+[a-z]+){0,2})\s*[.?!]*$/i,
+    intoStudyLanguage: /(?:in japanese|into japanese|日本語で|日本語に)/i,
+     
+    intoEnglishLanguage: /(?:in english|into english|英語で|英語に)/i,
+  },
+
+  LEADING_ARTICLE: /^(?:(?:the|a)\s+)/,
+
+  HELP: folded('\\b(?:help|what can you do)\\b|^(?:ヘルプ|何ができる|なにができる|何ができますか|使い方)'),
+
+  describeFlags: () => '',
+  verbHeadline: () => '',
+  isHairy: () => false,
+
+  capabilities,
+
+  CAPABILITIES: {
+    ja: [{ type: 'md', text: capabilities('ja') }],
+    en: [{ type: 'md', text: capabilities('en') }],
+  },
+
+  outOfScope(language, exclaim) {
+    return language === 'ja'
+      ? `${exclaim}その質問には答えられません。サイトのデータ（辞書と翻訳と文法ノート）からしか答えないので、作り話をするより何も言わないことにしています。
+
+聞き方を変えれば答えられるかもしれません。次のどれかを試すか、**ヘルプ**と入力すると一覧が出ます。`
+      : `${exclaim}That one's outside what I cover. I answer from the site's own data (the dictionary, the translator and a set of grammar explanations), so I'd rather say nothing than invent an answer.
+
+Asked another way, I might be able to. Try one of these, or type **help** for the full list:`;
+  },
+
+  /** The shapes a question can be put in so the tutor can answer it. See tutor.js. */
+  REPHRASE: {
+    ja: {
+      define: (word) => `«${word}»ってどういう意味`,
+      conjugate: (verb) => `«${verb}»ってどういう意味`,
+      translate: (phrase) => `«${phrase}»は日本語で何と言う`,
+      examples: ['はとがの違い', '«猫»ってどういう意味', '«I\'m tired»は日本語で何と言う', 'て形'],
+    },
+    en: {
+      define: (word) => `what does ${word} mean`,
+      conjugate: (verb) => `what does ${verb} mean`,
+      translate: (phrase) => `how do you say «${phrase}» in Japanese`,
+      examples: ['wa or ga', 'what does 猫 mean', 'how do you say «I\'m tired» in Japanese', 'the te form'],
+    },
+  },
+
+  labels: {
+    fullTable: { ja: '活用表', en: 'Full table' },
+    fullEntry: { ja: '辞書の項目', en: 'Full entry' },
+    conjugation: { ja: '活用', en: 'Conjugation' },
+    synonyms: { ja: '**類義語:** ', en: '**Synonyms:** ' },
+    person: { ja: '人称', en: 'person' },
+    form: { ja: '形', en: 'form' },
+    conjugatedForm: { ja: '活用した形です:', en: "That's a conjugated form:" },
+    otherTenses: { ja: '', en: '' },
+    of: { ja: 'の', en: 'of' },
+    translatedWith: { ja: '翻訳:', en: 'translated with' },
+  },
+};
+
+
+
+});
+
+__define("public/js/data/grammar-ja.js", function (exports) {
+'use strict';
+  Object.defineProperty(exports, "TOPICS", { enumerable: true, get: () => TOPICS });
+  Object.defineProperty(exports, "EXCLAMATIONS", { enumerable: true, get: () => EXCLAMATIONS });
+  Object.defineProperty(exports, "SMALL_TALK", { enumerable: true, get: () => SMALL_TALK });
+
+
+
+const TOPICS = [
+  {
+    id: 'wa-ga',
+    keywords: ['wa vs ga', 'wa or ga', 'wa and ga', 'ga vs wa', 'ga or wa', 'difference between wa and ga', 'topic marker',
+      'subject marker', 'topic particle', 'subject particle', 'particle wa', 'particle ga', 'はとが', 'はとがの違い', 'は と が',
+      'がとは', 'は vs が', 'は or が', 'は', 'が', '主題', '主語'],
+    title: { ja: 'はとがの違い', en: 'Wa vs. ga' },
+    body: {
+      en: `**は** (written with the kana *ha*, said *wa*) marks the **topic**: what the sentence is about. **が** (*ga*) marks the **subject**: who or what does the action, picked out from everything else.
+
+| sentence | feel |
+| --- | --- |
+| **私は**学生です。 | As for me, I'm a student. |
+| **私が**行きます。 | I'm the one who will go. |
+
+Rules of thumb:
+- **New information takes が, known information takes は.** A question word is always new: **誰が**来ましたか。 (Who came?) The answer is new too: **田中さんが**来ました。 (Tanaka came.)
+- **は sets up a topic and then says something about it:** 象**は**鼻**が**長い。 (Elephants have long trunks: as for elephants, the trunk is long.)
+- **は contrasts:** 肉**は**食べますが、魚**は**食べません。 (Meat I eat, but fish I don't.)
+- **Inside a clause that describes a noun, the subject takes が:** 私**が**作ったケーキ (the cake I made).
+- **A few words take が for what English treats as the object:** 好き, 嫌い, 上手, 分かる, できる, ほしい: 猫**が**好きです。 (I like cats.)`,
+      ja: `**主題**（何について話すか）を表すのが助詞**は**、**主語**（だれが、何が）を表すのが助詞**が**です。
+
+| 例 | ニュアンス |
+| --- | --- |
+| **私は**学生です。 | 私について言えば、学生です。 |
+| **私が**行きます。 | ほかの人ではなく、私が行きます。 |
+
+目安:
+- **新しい情報には助詞が、すでに分かっている情報には助詞はを使います。** 疑問詞はいつも新しい情報です: **誰が**来ましたか。答えも新しい情報です: **田中さんが**来ました。
+- **話題を示してから、それについて説明します:** 象**は**鼻**が**長い。
+- **対比を表すこともあります:** 肉**は**食べますが、魚**は**食べません。
+- **名詞を説明する節の中では、主語に助詞がを使います:** 私**が**作ったケーキ
+- **好き、嫌い、上手、分かる、できる、ほしいは、対象に助詞がをとります:** 猫**が**好きです。
+
+助詞として使うとき、**は**の読みはわです。`,
+    },
+  },
+  {
+    id: 'particles',
+    keywords: ['particles', 'particle', 'particle o', 'particle wo', 'particle ni', 'particle de', 'particle e', 'ni vs de',
+      'ni or de', 'de vs ni', 'difference between ni and de', 'を', 'に', 'で', 'へ', 'にとで', 'にとでの違い', 'に と で',
+      'で と に', 'へとに', '助詞', 'てにをは'],
+    title: { ja: 'を、に、で、へ', en: 'The particles o, ni, de and e' },
+    body: {
+      en: `Particles come **after** the word they mark, the opposite of English prepositions.
+
+| particle | marks | example |
+| --- | --- | --- |
+| **を** (*o*) | the direct object | パン**を**食べる (eat bread) |
+| **に** (*ni*) | a time, a destination, where something is, who receives | 七時**に**起きる, 学校**に**行く, 東京**に**住む, 友達**に**あげる |
+| **で** (*de*) | where an action happens, the means | 図書館**で**勉強する, バス**で**行く, 日本語**で**話す |
+| **へ** (*e*) | the direction of movement | 日本**へ**行く (go towards Japan) |
+| **と** (*to*) | and (between nouns), with | 猫**と**犬, 友達**と**行く |
+| **の** (*no*) | possession, one noun describing another | 私**の**本, 日本**の**車 |
+
+**に or で for a place?** に is where something *is* or *goes*; で is where something *happens*: 公園**に**いる (I'm in the park), 公園**で**遊ぶ (I play in the park).
+
+**に or へ?** Both mark a destination: 学校**に**行く, 学校**へ**行く. へ stresses the direction, に the arrival.
+
+The particle を is said *o*, and the particle へ is said *e*.`,
+      ja: `助詞は、それが示す言葉の**あと**に置きます。
+
+| 助詞 | 表すもの | 例 |
+| --- | --- | --- |
+| **を** | 動作の対象 | パン**を**食べる |
+| **に** | 時間、行き先、存在する場所、受け取る人 | 七時**に**起きる、学校**に**行く、東京**に**住む、友達**に**あげる |
+| **で** | 動作が行われる場所、手段 | 図書館**で**勉強する、バス**で**行く、日本語**で**話す |
+| **へ** | 移動の方向 | 日本**へ**行く |
+| **と** | 並列（名詞と名詞）、相手 | 猫**と**犬、友達**と**行く |
+| **の** | 所有、名詞が名詞を説明する | 私**の**本、日本**の**車 |
+
+**場所を表す助詞にと助詞で:** 助詞にが示すのはものが**ある**場所や**行く**場所、助詞でが示すのは動作が**行われる**場所です: 公園**に**いる、公園**で**遊ぶ。
+
+**助詞にと助詞へ:** どちらも行き先を表します: 学校**に**行く、学校**へ**行く。助詞へは方向を、助詞には到着点を強く表します。
+
+助詞として使うとき、**を**の読みはお、**へ**の読みはえです。`,
+    },
+  },
+  {
+    id: 'writing',
+    keywords: ['hiragana', 'katakana', 'kanji', 'writing system', 'writing systems', 'japanese alphabet', 'alphabet', 'scripts',
+      'furigana', 'romaji', 'kana', 'ひらがな', 'カタカナ', '漢字', 'ふりがな', 'ローマ字', '文字', 'かな'],
+    title: { ja: 'ひらがな、カタカナ、漢字', en: 'Hiragana, katakana and kanji' },
+    body: {
+      en: `Japanese is written in three scripts at once, usually in the same sentence:
+
+| script | used for | example |
+| --- | --- | --- |
+| **ひらがな** hiragana | grammatical endings, particles, words with no everyday kanji | 食べ**ます**, **は**, **きれい** |
+| **カタカナ** katakana | words from other languages, foreign names, sound words, emphasis | **コーヒー**, **アメリカ**, **ニャー** |
+| **漢字** kanji | the part of most nouns, verbs and adjectives that carries the meaning | **食**べる, **日本**, **大**きい |
+
+私は毎朝コーヒーを飲みます。 (I drink coffee every morning.) mixes all three.
+
+- Hiragana and katakana each have 46 basic characters, one for each syllable, and they stand for the same sounds.
+- A kanji usually has more than one reading: 日 is *nichi* in 日本 and *hi* in 日の出 (sunrise). Schools teach 2,136 kanji for everyday use (the jōyō kanji).
+- **Furigana** are small kana printed over a kanji to show how it is read.
+- **Romaji** is Japanese in the Latin alphabet: *taberu*. The dictionary reads romaji too: type *neko* and it looks up ねこ.`,
+      ja: `日本語は三種類の文字を、ふつうは同じ文の中で一緒に使って書きます。
+
+| 文字 | 使い方 | 例 |
+| --- | --- | --- |
+| **ひらがな** | 活用語尾、助詞、ふだん漢字で書かない言葉 | 食べ**ます**、**は**、**きれい** |
+| **カタカナ** | 外来語、外国の地名や人名、擬音語、強調 | **コーヒー**、**アメリカ**、**ニャー** |
+| **漢字** | 名詞、動詞、形容詞の意味を表す部分 | **食**べる、**日本**、**大**きい |
+
+私は毎朝コーヒーを飲みます。この文には三つの文字がすべて入っています。
+
+- ひらがなとカタカナは、どちらも基本の文字が46あり、一字が一音を表します。
+- 漢字には、ふつう読み方がいくつかあります。日の読みは、日本ではにち、日の出ではひです。学校では常用漢字2136字を習います。
+- **ふりがな**は、漢字の読み方を示すために上に小さく書くかなです。
+- **ローマ字**は日本語をラテン文字で書いたものです。この辞書はローマ字も読めます。nekoと入力すると、ねこを調べます。`,
+    },
+  },
+  {
+    id: 'verb-groups',
+    keywords: ['verb groups', 'verb group', 'verb types', 'ru verbs', 'ru-verbs', 'u verbs', 'u-verbs', 'ichidan', 'godan',
+      'irregular verbs', 'group 1 verbs', 'group 2 verbs', 'conjugation', 'conjugations', 'how do verbs work', 'japanese verbs',
+      '動詞', '動詞のグループ', '五段動詞', '一段動詞', '五段', '一段', '活用', 'する', '来る'],
+    title: { ja: '動詞のグループ', en: 'Verb groups' },
+    body: {
+      en: `Japanese verbs do not change for *I*, *you* or *they*: 食べる is *I eat*, *you eat* and *they eat*. What changes is the ending, for tense, politeness, the negative and much more, and how it changes depends on the verb's group.
+
+| group | dictionary form | how to spot it | masu form |
+| --- | --- | --- | --- |
+| **ru-verbs** (一段, ichidan) | 食べる, 見る | end in -iru or -eru; the る comes off | 食べ**ます**, 見**ます** |
+| **u-verbs** (五段, godan) | 書く, 飲む, 話す, 買う | every other ending: -u, -ku, -gu, -su, -tsu, -nu, -bu, -mu, -ru | 書**き**ます, 飲**み**ます, 話**し**ます, 買**い**ます |
+| **irregular** | する, 来る | two verbs, learned by heart | **し**ます, **き**ます |
+
+**The trap:** some verbs that end in -iru or -eru are u-verbs: 帰る (go home), 入る (enter), 走る (run), 知る (know), 切る (cut), 要る (need). So 帰**り**ます, never 帰ます.
+
+**する** turns nouns into verbs: 勉強する (study), 電話する (phone), 散歩する (go for a walk).
+
+Profe has no conjugation tables for Japanese yet. The notes on **polite and plain forms**, **the te form** and **the past and the negative** give the endings.`,
+      ja: `日本語の動詞は、主語によって形が変わりません。食べるは、私が食べるときも、あなたが食べるときも食べるです。変わるのは語尾で、時制や丁寧さ、否定などを表します。その変わり方は、動詞のグループによって決まります。
+
+| グループ | 辞書形 | 見分け方 | ます形 |
+| --- | --- | --- | --- |
+| **一段動詞** | 食べる、見る | 語尾がイ段かエ段の音とる。るを取る | 食べ**ます**、見**ます** |
+| **五段動詞** | 書く、飲む、話す、買う | それ以外の語尾: う、く、ぐ、す、つ、ぬ、ぶ、む、る | 書**き**ます、飲**み**ます、話**し**ます、買**い**ます |
+| **不規則動詞** | する、来る | この二つは覚える | **し**ます、**き**ます |
+
+**注意:** 語尾が一段動詞と同じ形でも、五段動詞のものがあります: 帰る、入る、走る、知る、切る、要る。だから帰**り**ます、帰ますではありません。
+
+**する**は名詞を動詞にします: 勉強する、電話する、散歩する。
+
+Profe には日本語の活用表はまだありません。語尾は**ます形と辞書形**、**て形**、**過去形と否定形**のノートで説明しています。`,
+    },
+  },
+  {
+    id: 'polite-plain',
+    keywords: ['masu', 'masu form', 'desu', 'desu masu', 'polite form', 'plain form', 'dictionary form', 'formal', 'informal',
+      'casual speech', 'politeness', 'polite', 'ます形', 'ます', 'です', 'ですます', 'です ます', '丁寧語', '辞書形', '普通形',
+      'タメ口'],
+    title: { ja: 'ます形と辞書形', en: 'Polite and plain forms' },
+    body: {
+      en: `Every Japanese sentence chooses a level of politeness, and the ending of the verb shows it.
+
+| | plain (dictionary form) | polite (masu form) |
+| --- | --- | --- |
+| present | 食べる | 食べ**ます** |
+| negative | 食べ**ない** | 食べ**ません** |
+| past | 食べ**た** | 食べ**ました** |
+| past negative | 食べ**なかった** | 食べ**ませんでした** |
+| let's | 食べ**よう** | 食べ**ましょう** |
+
+With nouns and な-adjectives the polite ending is **です** and the plain one **だ**: 学生**です**, 学生**だ**.
+
+- **Polite** (です and ます) is for people you don't know well, teachers, shop staff, colleagues and anyone older: the safe choice.
+- **Plain** is for family and friends, and for the middle of a sentence: 明日**行く**と思います (I think I'll go tomorrow) is polite as a whole because it ends in ます.
+- Dictionaries list verbs in the plain form, so that is the form to look up.
+
+**Making the masu form:** ru-verbs drop る (食べる, 食べます); u-verbs change their last *u* to *i* (書く, 書きます; 話す, 話します); する becomes します and 来る becomes 来ます.`,
+      ja: `日本語の文は、どれも丁寧さの度合いを選んでいて、それが動詞の語尾に表れます。
+
+| | 普通形（辞書形） | 丁寧形（ます形） |
+| --- | --- | --- |
+| 現在 | 食べる | 食べ**ます** |
+| 否定 | 食べ**ない** | 食べ**ません** |
+| 過去 | 食べ**た** | 食べ**ました** |
+| 過去の否定 | 食べ**なかった** | 食べ**ませんでした** |
+| 勧誘 | 食べ**よう** | 食べ**ましょう** |
+
+名詞とな形容詞の丁寧な形は**です**、普通の形は**だ**です: 学生**です**、学生**だ**。
+
+- **丁寧形**（です、ます）は、よく知らない人、先生、店員、職場の人、年上の人に使います。迷ったらこちらです。
+- **普通形**は家族や友達に使い、文の途中にも使います: 明日**行く**と思います。文末がますなので、全体として丁寧です。
+- 辞書は動詞を普通形で載せているので、調べるときはこの形です。
+
+**ます形の作り方:** 一段動詞はるを取ります（食べる、食べます）。五段動詞は最後のう段をい段に変えます（書く、書きます。話す、話します）。するはします、来るは来ますになります。`,
+    },
+  },
+  {
+    id: 'te-form',
+    keywords: ['te form', 'te-form', 'the te form', 'te kei', 'connecting verbs', 'te iru', 'teiru', 'te kudasai', 'please do',
+      'て形', 'てけい', 'ている', 'て'],
+    title: { ja: 'て形', en: 'The te form' },
+    body: {
+      en: `The te form links verbs together and builds many common patterns. Its ending depends on the verb's group:
+
+| the verb ends in | te form | example |
+| --- | --- | --- |
+| -る (ru-verb) | -て | 食べる, 食べ**て** |
+| -う, -つ, -る (u-verb) | -って | 買う, 買**って**; 待つ, 待**って**; 帰る, 帰**って** |
+| -む, -ぶ, -ぬ | -んで | 飲む, 飲**んで**; 遊ぶ, 遊**んで** |
+| -く | -いて | 書く, 書**いて** |
+| -ぐ | -いで | 泳ぐ, 泳**いで** |
+| -す | -して | 話す, 話**して** |
+| する, 来る | して, 来て | |
+| 行く, the one exception | 行って | |
+
+What it does:
+- **and then:** 朝ご飯を食べ**て**、学校に行きました。 (I had breakfast and went to school.)
+- **please:** 見**てください**。 (Please look.)
+- **an action going on, or a lasting state:** 今、本を読ん**でいます**。 (I'm reading a book now.) 結婚し**ています**。 (I'm married.)
+- **may I:** 写真を撮っ**てもいいですか**。 (May I take a photo?)
+- **must not:** ここで食べ**てはいけません**。 (You must not eat here.)`,
+      ja: `て形は動詞と動詞をつなぎ、よく使うたくさんの文型を作ります。語尾は動詞のグループによって変わります。
+
+| 動詞の終わり | て形 | 例 |
+| --- | --- | --- |
+| る（一段動詞） | て | 食べる、食べ**て** |
+| う、つ、る（五段動詞） | って | 買う、買**って**。待つ、待**って**。帰る、帰**って** |
+| む、ぶ、ぬ | んで | 飲む、飲**んで**。遊ぶ、遊**んで** |
+| く | いて | 書く、書**いて** |
+| ぐ | いで | 泳ぐ、泳**いで** |
+| す | して | 話す、話**して** |
+| する、来る | して、来て | |
+| 行く（唯一の例外） | 行って | |
+
+使い方:
+- **動作を順につなぐ:** 朝ご飯を食べ**て**、学校に行きました。
+- **依頼:** 見**てください**。
+- **進行中の動作、続いている状態:** 今、本を読ん**でいます**。結婚し**ています**。
+- **許可:** 写真を撮っ**てもいいですか**。
+- **禁止:** ここで食べ**てはいけません**。`,
+    },
+  },
+  {
+    id: 'past-negative',
+    keywords: ['past tense', 'the past', 'negative', 'negation', 'nai form', 'ta form', 'mashita', 'masen', 'how to say not',
+      'did not', 'ない形', 'た形', '過去形', '否定形', 'ない', 'ました', 'ません'],
+    title: { ja: '過去形と否定形', en: 'The past and the negative' },
+    body: {
+      en: `Japanese has a past and a non-past: the present and the future are one form, so 食べる is *I eat* and *I will eat*.
+
+**Polite:** -ます becomes -ました (past), -ません (negative) and -ませんでした (past negative).
+
+| | 食べる | 書く | する |
+| --- | --- | --- | --- |
+| past | 食べました | 書きました | しました |
+| negative | 食べません | 書きません | しません |
+| past negative | 食べませんでした | 書きませんでした | しませんでした |
+
+**Plain past (ta form):** made like the te form, with た for て: 食べ**た**, 書い**た**, 飲ん**だ**, 話し**た**, 行っ**た**, し**た**, 来**た**.
+
+**Plain negative (nai form):** ru-verbs drop る and add ない (食べ**ない**); u-verbs change their last *u* to *a* and add ない (書か**ない**, 飲ま**ない**), and a verb in -う takes わ (買**わない**). する becomes **しない**, 来る becomes **こない**, and ある becomes plain **ない**.
+
+**Plain past negative:** ない becomes なかった: 食べ**なかった**, 書か**なかった**.
+
+Adjectives have their own endings: い-adjectives change (高い, 高**かった**, 高**くない**); な-adjectives and nouns take だった and じゃない: 静か**だった**, 学生**じゃない**.`,
+      ja: `日本語の時制は過去と非過去の二つです。現在と未来は同じ形で、食べるは今のことにも、これからのことにも使います。
+
+**丁寧形:** ますが、ました（過去）、ません（否定）、ませんでした（過去の否定）になります。
+
+| | 食べる | 書く | する |
+| --- | --- | --- | --- |
+| 過去 | 食べました | 書きました | しました |
+| 否定 | 食べません | 書きません | しません |
+| 過去の否定 | 食べませんでした | 書きませんでした | しませんでした |
+
+**普通形の過去（た形）:** て形の語尾を変えて作ります（て → た、で → だ）: 食べ**た**、書い**た**、飲ん**だ**、話し**た**、行っ**た**、し**た**、来**た**。
+
+**普通形の否定（ない形）:** 一段動詞は語尾の**る**を取って**ない**をつけます（食べ**ない**）。五段動詞は最後のう段をあ段に変えて**ない**をつけます（書か**ない**、飲ま**ない**）。語尾が**う**の動詞は**わ**になります（買**わない**）。するは**しない**、来るは**こない**、あるは**ない**です。
+
+**普通形の過去の否定:** ないがなかったになります: 食べ**なかった**、書か**なかった**。
+
+形容詞は語尾の変わり方が違います。い形容詞は語尾が変わり（高い、高**かった**、高**くない**）、な形容詞と名詞にはだった、じゃないがつきます: 静か**だった**、学生**じゃない**。`,
+    },
+  },
+  {
+    id: 'adjectives',
+    keywords: ['adjectives', 'adjective', 'i adjectives', 'i-adjectives', 'na adjectives', 'na-adjectives', 'i adjective',
+      'na adjective', 'describing words', '形容詞', '形容動詞', 'い形容詞', 'な形容詞'],
+    title: { ja: 'い形容詞とな形容詞', en: 'I-adjectives and na-adjectives' },
+    body: {
+      en: `Japanese has two kinds of adjective, and they change in different ways.
+
+| | **い-adjectives** | **な-adjectives** |
+| --- | --- | --- |
+| examples | 高い, 新しい, おいしい | 静か, きれい, 有名 |
+| before a noun | 高い山 | 静か**な**町 |
+| at the end, polite | 高い**です** | 静か**です** |
+| negative | 高**くない**(です) | 静か**じゃない**(です) |
+| past | 高**かった**(です) | 静か**だった**, 静か**でした** |
+| as an adverb | 高**く** | 静か**に** |
+
+- An い-adjective ends in い, and that い is what changes. A な-adjective never changes itself and takes な before a noun.
+- **Look-alikes:** きれい and 嫌い end in い but are な-adjectives: きれい**な**花, きれい**じゃない**.
+- **One irregular:** いい (good) becomes よ- when it changes: よ**くない**, よ**かった**.`,
+      ja: `日本語の形容詞には二種類あり、形の変わり方が違います。
+
+| | **い形容詞** | **な形容詞** |
+| --- | --- | --- |
+| 例 | 高い、新しい、おいしい | 静か、きれい、有名 |
+| 名詞の前 | 高い山 | 静か**な**町 |
+| 文末（丁寧） | 高い**です** | 静か**です** |
+| 否定 | 高**くない**（です） | 静か**じゃない**（です） |
+| 過去 | 高**かった**（です） | 静か**だった**、静か**でした** |
+| 副詞として | 高**く** | 静か**に** |
+
+- い形容詞は語尾が**い**で、その**い**の部分が変わります。な形容詞は形が変わらず、名詞の前に置くときに**な**をつけます。
+- **まぎらわしいもの:** きれいと嫌いはいで終わりますが、な形容詞です: きれい**な**花、きれい**じゃない**。
+- **不規則なもの:** **いい**は、形が変わるときに**よい**になります: よ**くない**、よ**かった**。`,
+    },
+  },
+  {
+    id: 'counters',
+    keywords: ['counters', 'counter', 'counting', 'counting things', 'how to count', 'numbers', 'hitotsu', 'hon', 'mai',
+      '助数詞', '数え方', '一つ', 'ひとつ', '何個', '何本', '何枚', '何人'],
+    title: { ja: '助数詞', en: 'Counters' },
+    body: {
+      en: `A Japanese number does not stand alone in front of a noun: it takes a **counter**, chosen by the kind or shape of the thing counted.
+
+| counter | for | one, two, three |
+| --- | --- | --- |
+| **〜つ** | most things, when unsure (up to ten) | ひとつ, ふたつ, みっつ |
+| **〜人** (にん) | people | ひとり, ふたり, さんにん |
+| **〜本** (ほん) | long, thin things: pens, bottles, trees | いっぽん, にほん, さんぼん |
+| **〜枚** (まい) | flat things: paper, shirts, tickets | いちまい, にまい, さんまい |
+| **〜匹** (ひき) | small animals | いっぴき, にひき, さんびき |
+| **〜冊** (さつ) | books | いっさつ, にさつ, さんさつ |
+| **〜台** (だい) | machines, cars | いちだい, にだい, さんだい |
+| **〜個** (こ) | small objects | いっこ, にこ, さんこ |
+
+The usual order is noun, particle, then the number: りんご**を三つ**ください。 (Three apples, please.) 猫が**二匹**います。 (There are two cats.)
+
+Sounds change at the joins: one, six, eight and ten often double the next consonant (いっぽん, ろっぽん), and some counters soften after three (さんぼん, さんびき). One person and two people are ひとり and ふたり.`,
+      ja: `日本語では、数を名詞の前に直接置かず、数えるものの種類や形によって**助数詞**をつけます。
+
+| 助数詞 | 数えるもの | 一、二、三 |
+| --- | --- | --- |
+| **〜つ** | たいていのもの、迷ったとき（十まで） | ひとつ、ふたつ、みっつ |
+| **〜人** | 人 | ひとり、ふたり、さんにん |
+| **〜本** | 細長いもの: ペン、びん、木 | いっぽん、にほん、さんぼん |
+| **〜枚** | 平たいもの: 紙、シャツ、切符 | いちまい、にまい、さんまい |
+| **〜匹** | 小さい動物 | いっぴき、にひき、さんびき |
+| **〜冊** | 本 | いっさつ、にさつ、さんさつ |
+| **〜台** | 機械、車 | いちだい、にだい、さんだい |
+| **〜個** | 小さいもの | いっこ、にこ、さんこ |
+
+ふつうは名詞、助詞、数の順です: りんご**を三つ**ください。猫が**二匹**います。
+
+つながるところで音が変わります。一、六、八、十のあとでは次の音がつまることが多く（いっぽん、ろっぽん）、三のあとでは濁ることがあります（さんぼん、さんびき）。一人と二人は、ひとり、ふたりと読みます。`,
+    },
+  },
+  {
+    id: 'keigo',
+    keywords: ['keigo', 'honorific', 'honorifics', 'humble', 'humble speech', 'respectful language', 'sonkeigo', 'kenjougo',
+      'kenjogo', 'teineigo', 'san', 'sama', 'kun', 'chan', '敬語', '尊敬語', '謙譲語', 'さん', 'さま', 'くん', 'ちゃん'],
+    title: { ja: '敬語', en: 'Keigo: honorific and humble speech' },
+    body: {
+      en: `Beyond the polite です and ます, Japanese has two more registers, together called **敬語** (keigo):
+
+- **尊敬語** (sonkeigo), honorific: raises the other person, for what *they* do.
+- **謙譲語** (kenjōgo), humble: lowers yourself, for what *you* do for them.
+
+| plain | honorific (their action) | humble (my action) |
+| --- | --- | --- |
+| 行く, 来る (go, come) | いらっしゃる | 参る, 伺う |
+| いる (be) | いらっしゃる | おる |
+| 言う (say) | おっしゃる | 申す |
+| 食べる, 飲む (eat, drink) | 召し上がる | いただく |
+| 見る (see) | ご覧になる | 拝見する |
+| する (do) | なさる | いたす |
+| 知っている (know) | ご存じだ | 存じている |
+
+Most other verbs follow a pattern: honorific **お + masu stem + になる** (お待ちになる), humble **お + masu stem + する** (お待ちする).
+
+**Names take a title:** 田中**さん** (the everyday one), 田中**様** (customers, letters), 田中**くん** (boys, juniors), **ちゃん** (children, close friends), 田中**先生** (teachers, doctors). Never put one after your own name.`,
+      ja: `丁寧語のです、ますのほかに、敬語にはさらに二つの種類があります。
+
+- **尊敬語**: 相手の動作について言うとき、相手を高めます。
+- **謙譲語**: 相手のためにする自分の動作について言うとき、自分を低めます。
+
+| 普通の形 | 尊敬語（相手の動作） | 謙譲語（自分の動作） |
+| --- | --- | --- |
+| 行く、来る | いらっしゃる | 参る、伺う |
+| いる | いらっしゃる | おる |
+| 言う | おっしゃる | 申す |
+| 食べる、飲む | 召し上がる | いただく |
+| 見る | ご覧になる | 拝見する |
+| する | なさる | いたす |
+| 知っている | ご存じだ | 存じている |
+
+そのほかの多くの動詞は決まった形を使います。尊敬語は**お + ます形の語幹 + になる**（お待ちになる）、謙譲語は**お + ます形の語幹 + する**（お待ちする）です。
+
+**名前には敬称をつけます:** 田中**さん**（ふつう）、田中**様**（お客様、手紙）、田中**くん**（男の子、後輩）、**ちゃん**（子ども、親しい友達）、田中**先生**（先生、医者）。自分の名前にはつけません。`,
+    },
+  },
+  {
+    id: 'word-order',
+    keywords: ['word order', 'sentence order', 'sentence structure', 'sov', 'subject object verb', 'where does the verb go',
+      'order of words', '語順', '文の順番'],
+    title: { ja: '語順', en: 'Word order' },
+    body: {
+      en: `Japanese puts the **verb last**. The usual order is the topic or subject, then the time, the place and the object, and the verb at the end:
+
+私は毎日図書館で日本語を勉強します。 (I study Japanese at the library every day.)
+
+- Because particles show what each word does, the middle can move: 毎日図書館で日本語を勉強します means the same.
+- **Whatever describes comes before what it describes,** even a whole clause: 昨日買った**本** (the book I bought yesterday).
+- **A question keeps the order and adds か:** 勉強します**か**。 (Do you study?)
+- **What both people know is left out,** the subject most of all: 食べましたか。はい、食べました。 (Did [you] eat? Yes, [I] did.)`,
+      ja: `日本語では**動詞が最後**に来ます。ふつうは主題や主語、時、場所、目的語の順に並べ、最後に動詞を置きます。
+
+私は毎日図書館で日本語を勉強します。
+
+- 助詞が言葉の役割を示すので、途中の順番は変えられます: 毎日図書館で日本語を勉強します。意味は同じです。
+- **説明する言葉は、説明される言葉の前に来ます。** 節全体でも同じです: 昨日買った**本**
+- **疑問文は語順を変えず、かをつけます:** 勉強します**か**。
+- **話し手と聞き手が分かっていることは省きます。** 特に主語をよく省きます: 食べましたか。はい、食べました。`,
+    },
+  },
+  {
+    id: 'kosoado',
+    keywords: ['kosoado', 'ko so a do', 'kore sore are', 'this and that', 'demonstratives', 'demonstrative', 'this that and that',
+      'here and there', 'これ それ あれ', 'これとそれとあれ', 'この その あの', 'ここ そこ あそこ', 'こそあど', '指示語'],
+    title: { ja: 'こそあど', en: 'This, that and that over there' },
+    body: {
+      en: `Japanese has three distances where English has two, plus a question word, and the same four starts run through a whole family of words:
+
+| | **こ-** near me | **そ-** near you | **あ-** over there | **ど-** which? |
+| --- | --- | --- | --- | --- |
+| thing | これ | それ | あれ | どれ |
+| before a noun | この本 | その本 | あの本 | どの本 |
+| place | ここ | そこ | あそこ | どこ |
+| direction, polite | こちら | そちら | あちら | どちら |
+| kind of | こんな | そんな | あんな | どんな |
+
+- これ, それ, あれ stand alone: **これ**は何ですか。 (What is this?) この, その, あの need a noun: **この**本は誰のですか。 (Whose is this book?)
+- **そ-** also points back to something just mentioned, and **あ-** to something both people remember: **あの**店、おいしかったね。 (That restaurant was good, wasn't it.)
+- こちら is the polite way to say *this way* or *this person*: **こちら**は田中さんです。 (This is Mr Tanaka.)`,
+      ja: `日本語では、話し手との距離を三つに分け、それに疑問の形が加わります。同じ四つの始まりが、いろいろな言葉に使われます。
+
+| | **こ** 話し手の近く | **そ** 聞き手の近く | **あ** どちらからも遠く | **ど** 疑問 |
+| --- | --- | --- | --- | --- |
+| もの | これ | それ | あれ | どれ |
+| 名詞の前 | この本 | その本 | あの本 | どの本 |
+| 場所 | ここ | そこ | あそこ | どこ |
+| 方向（丁寧） | こちら | そちら | あちら | どちら |
+| 様子 | こんな | そんな | あんな | どんな |
+
+- これ、それ、あれは単独で使います: **これ**は何ですか。この、その、あのは名詞と一緒に使います: **この**本は誰のですか。
+- **そ**は今話したことを、**あ**は話し手と聞き手の両方が覚えていることを指すこともあります: **あの**店、おいしかったね。
+- こちらは丁寧な言い方です: **こちら**は田中さんです。`,
+    },
+  },
+  {
+    id: 'giving',
+    keywords: ['giving and receiving', 'ageru', 'kureru', 'morau', 'ageru kureru morau', 'ageru vs kureru', 'あげる', 'くれる',
+      'もらう', 'あげるとくれる', 'あげる くれる もらう', '授受'],
+    title: { ja: 'あげる、くれる、もらう', en: 'Giving and receiving' },
+    body: {
+      en: `Japanese has three verbs for giving, and the choice depends on who gives to whom.
+
+| verb | meaning | example |
+| --- | --- | --- |
+| **あげる** | I give, or someone gives, to someone outside my side | 私は友達に本を**あげました**。 (I gave my friend a book.) |
+| **くれる** | someone gives to me or to my side | 友達が私に本を**くれました**。 (My friend gave me a book.) |
+| **もらう** | I receive, from someone (に or から) | 私は友達に本を**もらいました**。 (I got a book from my friend.) |
+
+- **くれる always points towards the speaker.** 友達が弟に本をくれた means my friend gave a book to *my* little brother.
+- **With the te form they give and receive favours:** 手伝っ**てくれました** (they kindly helped me), 教え**てもらいました** (I had them teach me), 見せ**てあげました** (I showed them, as a favour).
+- **Towards a superior** the polite forms are さしあげる (give), くださる (give me) and いただく (receive): 先生に辞書を**いただきました**。 (My teacher gave me a dictionary.)`,
+      ja: `日本語には、ものをやりとりする動詞が三つあり、だれがだれに与えるかで使い分けます。
+
+| 動詞 | 意味 | 例 |
+| --- | --- | --- |
+| **あげる** | 自分、または他人が、自分の側ではない人に与える | 私は友達に本を**あげました**。 |
+| **くれる** | 他人が自分や自分の側の人に与える | 友達が私に本を**くれました**。 |
+| **もらう** | 自分が受け取る（相手を助詞**に**か**から**で示す） | 私は友達に本を**もらいました**。 |
+
+- **くれるはいつも話し手の側に向かいます。** 友達が弟に本をくれたは、自分の弟がもらったという意味です。
+- **て形と一緒に使うと、恩恵のやりとりを表します:** 手伝っ**てくれました**、教え**てもらいました**、見せ**てあげました**。
+- **目上の人には**、さしあげる、くださる、いただくを使います: 先生に辞書を**いただきました**。`,
+    },
+  },
+  {
+    id: 'iru-aru',
+    keywords: ['iru and aru', 'iru vs aru', 'aru vs iru', 'iru or aru', 'there is', 'there are', 'existence', 'いるとある',
+      'いる と ある', 'いる ある', 'あるといる', 'いる', 'ある'],
+    title: { ja: 'いるとあるの違い', en: 'Iru and aru: there is' },
+    body: {
+      en: `Both mean *there is* or *to be somewhere*. **いる** is for living things that move by themselves, people and animals; **ある** is for everything else: things, plants, places, events.
+
+| | |
+| --- | --- |
+| 公園に子どもが**います**。 | There are children in the park. |
+| 机の上に本が**あります**。 | There is a book on the desk. |
+| 明日テストが**あります**。 | There's a test tomorrow. |
+
+- The pattern is the place with に, the thing with が, then いる or ある. Turned round, with は: 本は机の上に**あります**。 (The book is on the desk.)
+- **To have** is usually ある: 時間が**あります**。 (I have time.) For family and pets it is いる: 兄が**います**。 (I have an older brother.)
+- The negatives: いる becomes いない (いません); ある becomes **ない** (ありません).`,
+      ja: `どちらも、ものが存在することを表します。**いる**は人や動物など、自分で動く生き物に使い、**ある**はそれ以外のもの（物、植物、場所、出来事）に使います。
+
+| | |
+| --- | --- |
+| 公園に子どもが**います**。 | 人なのでいる |
+| 机の上に本が**あります**。 | 物なのである |
+| 明日テストが**あります**。 | 出来事なのである |
+
+- 場所を助詞**に**で、ものを助詞**が**で示し、最後に**いる**か**ある**を置きます。助詞**は**を使って順番を変えることもできます: 本は机の上に**あります**。
+- **持っている**という意味では、ふつうあるを使います: 時間が**あります**。家族やペットにはいるを使います: 兄が**います**。
+- 否定形: いるはいない（いません）、あるは**ない**（ありません）になります。`,
+    },
+  },
+  {
+    id: 'pronouns',
+    keywords: ['pronouns', 'pronoun', 'personal pronouns', 'i in japanese', 'you in japanese', 'how to say i', 'how to say you',
+      'watashi', 'boku', 'ore', 'anata', 'kimi', '私', '僕', '俺', 'あなた', 'わたし', '代名詞', '人称代名詞'],
+    title: { ja: '人称代名詞', en: 'Pronouns: I and you' },
+    body: {
+      en: `Japanese has several words for *I* and *you*, each with its own tone, and it uses them far less than English does.
+
+| | word | who uses it |
+| --- | --- | --- |
+| I | **私** (わたし) | anyone: the neutral, polite choice |
+| I | **僕** (ぼく) | boys and men, friendly |
+| I | **俺** (おれ) | men among friends, rough |
+| you | **あなた** | correct, but can sound distant or too direct |
+| you | **君** (きみ) | to equals or juniors |
+| he, she | **彼** (かれ), **彼女** (かのじょ) | also *boyfriend* and *girlfriend* |
+
+**Leave the pronoun out** when it is clear who is meant: 行きますか。 (Are [you] going?) 行きます。 ([I]'m going.)
+
+**Use the name instead of you:** 田中さんは行きますか。 is the natural way to ask Mr Tanaka, to his face, whether he is going.`,
+      ja: `日本語には、自分や相手を指す言葉がいくつもあり、それぞれ印象が違います。また、英語ほど頻繁には使いません。
+
+| | 言葉 | 使う人、場面 |
+| --- | --- | --- |
+| 自分 | **私**（わたし） | だれでも使える、中立で丁寧 |
+| 自分 | **僕**（ぼく） | 男の子や男性、親しみがある |
+| 自分 | **俺**（おれ） | 男性が友達同士で、くだけた言い方 |
+| 相手 | **あなた** | 正しいが、よそよそしく、または直接的に聞こえることがある |
+| 相手 | **君**（きみ） | 同じ立場や目下の人に |
+| 第三者 | **彼**（かれ）、**彼女**（かのじょ） | 恋人の意味もある |
+
+**分かるときは代名詞を省きます:** 行きますか。行きます。
+
+**あなたの代わりに名前を使います:** 本人に向かって、田中さんは行きますか、と聞くのが自然です。`,
+    },
+  },
+];
+
+ 
+const EXCLAMATIONS = {
+  good: ['いいですね！', 'その通り！'],
+  bad: ['残念！'],
+  wow: ['すごい！'],
+};
+
+ 
+const folded = (source) => new RegExp(source.normalize('NFD'));
+
+
+
+const SMALL_TALK = [
+  {
+    match: folded('^(?:(?:こんにちは|こんにちわ|こんばんは|おはよう|はじめまして|やあ|もしもし)|(?:hello|hi|hey|good morning|good evening|konnichiwa)\\b)'),
+    reply: {
+      ja: 'こんにちは。言葉の意味を調べたり、文を翻訳したり、文法を説明したりできます。何から始めましょうか。',
+      en: 'Hello! I can look words up in the dictionary, translate phrases and explain grammar. Where would you like to start?',
+    },
+  },
+  {
+    match: folded('^(?:(?:ありがとう|どうもありがとう|サンキュー|助かりました|助かった)|(?:thanks|thank you|arigatou|arigato|ok|okay|great|perfect)\\b)'),
+    reply: {
+      ja: 'どういたしまして。ほかにも何でも聞いてください。',
+      en: "You're welcome. Ask me anything else you need.",
+    },
+  },
+  {
+    match: folded('^(?:(?:さようなら|さよなら|またね|じゃあね|じゃあまた|おやすみ)|(?:bye|goodbye|see you|sayonara)\\b)'),
+    reply: {
+      ja: 'またね。日本語の勉強、がんばってください。',
+      en: 'See you! Good luck with your Japanese.',
+    },
+  },
+];
+
+});
+
 __define("public/js/lib/markdown.js", function (exports) {
 'use strict';
   Object.defineProperty(exports, "renderMarkdown", { enumerable: true, get: () => renderMarkdown });
-/**
- * A small markdown renderer that builds DOM nodes directly — nothing ever
- * reaches innerHTML, so model output cannot inject markup.
- *
- * Blocks: fenced code, ATX headings, blockquotes, unordered and ordered lists,
- * tables, paragraphs. Inline: **bold**, *italic*, `code`, [text](url).
- *
- * Tables earn their place: the grammar notes are half endings, and a table of
- * them collapsed into a paragraph — which is what happened before this
- * understood them — is unreadable in exactly the place a reader needs it most.
- */
+
+
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*\n]+\*|_[^_\n]+_|`[^`]+`|\[[^\]]+\]\([^)\s]+\))/g;
 
@@ -27345,7 +28526,7 @@ function renderMarkdown(source, target) {
         buffer.push(lines[index]);
         index += 1;
       }
-      index += 1; // closing fence (or end of the stream so far)
+      index += 1; 
       code.textContent = buffer.join('\n');
       fence.appendChild(code);
       target.appendChild(fence);
@@ -27368,10 +28549,10 @@ function renderMarkdown(source, target) {
       continue;
     }
 
-    // | case | sg. | pl. |
-    // | --- | --- | --- |
-    // A table is a header row followed by a row of dashes; without the second
-    // it is just a line with pipes in it and stays a paragraph.
+    
+    
+    
+    
     if (line.trim().startsWith('|') && /^\s*\|[\s:|-]*-[\s:|-]*\|\s*$/.test(lines[index + 1] ?? '')) {
       closeList();
       const cells = (row) => row.trim().replace(/^\||\|$/g, '').split('|').map((cell) => cell.trim());
@@ -27394,8 +28575,8 @@ function renderMarkdown(source, target) {
       }
       table.appendChild(body);
 
-      // Wrapped so a wide table scrolls inside itself rather than pushing the
-      // page sideways — the same wrapper the conjugation tables use.
+      
+      
       const wrap = node('div');
       wrap.className = 'tablewrap';
       wrap.appendChild(table);
@@ -27409,7 +28590,7 @@ function renderMarkdown(source, target) {
       const wanted = bullet ? 'ul' : 'ol';
       if (!list || list.tagName.toLowerCase() !== wanted) {
         list = node(wanted);
-        // "4. …" starts a list at 4, as it does in any other markdown.
+        
         if (ordered && ordered[1] !== '1') list.setAttribute('start', ordered[1]);
         target.appendChild(list);
       }
@@ -27450,32 +28631,21 @@ __define("public/js/lib/chat-session.js", function (exports) {
   Object.defineProperty(exports, "isBusy", { enumerable: true, get: () => isBusy });
   Object.defineProperty(exports, "reset", { enumerable: true, get: () => reset });
   Object.defineProperty(exports, "ask", { enumerable: true, get: () => ask });
-/**
- * The conversation, held outside the view.
- *
- * The chat page is mounted and torn down by the router, so anything owned by
- * the view dies when you switch page, change language or flip the theme. The
- * transcript lives here instead, so it is still on screen when you come back.
- *
- * Every answer comes from the grounded tutor (lib/tutor.js): the conjugator,
- * the dictionary, the translator and the grammar notes. There is no language
- * model behind it any more. A question the tutor cannot ground is answered
- * with the ways it *could* be asked instead, rather than handed to something
- * that would guess.
- */
+
+
 
 const __import1 = __require("public/js/lib/tutor.js"); const { answer: askTutor } = __import1;
 const __import2 = __require("public/js/lib/i18n.js"); const { lang } = __import2;
 
 const state = {
-  messages: [],  // { role, content, blocks? } — the visible transcript
-  busy: false,   // a lookup (dictionary, translator) is in flight
-  context: null, // what the last answer was about, for "give other definitions"
+  messages: [],  
+  busy: false,   
+  context: null, 
 };
 
 const listeners = new Set();
 
-/** @param {(state: object) => void} listener */
+ 
 function subscribe(listener) {
   listeners.add(listener);
   return () => listeners.delete(listener);
@@ -27500,14 +28670,12 @@ function reset() {
   emit();
 }
 
-// The conversation is about one language. A Spanish transcript left on screen
-// in French would show answers the new tutor could not have given.
+
+
 window.addEventListener('studychange', reset);
 
-/**
- * Ask a question. Resolves when the answer is on screen; the caller does not
- * have to stay mounted for that to happen.
- */
+
+
 async function ask(text) {
   if (state.busy) return;
 
@@ -27518,7 +28686,7 @@ async function ask(text) {
   let blocks;
   let outOfScope = false;
   try {
-    // Answers follow the site's language, since that is the language the
+    
     
     const result = await askTutor(text, { language: lang(), force: true, context: state.context });
     ({ blocks } = result);
@@ -29477,6 +30645,7 @@ const LINKS = [
       { language: 'de', name: 'Wiktionary', url: 'https://de.wiktionary.org', licence: 'CC BY-SA 4.0' },
       { language: 'nl', name: 'WikiWoordenboek', url: 'https://nl.wiktionary.org', licence: 'CC BY-SA 4.0' },
       { language: 'pt', name: 'Wikcionário', url: 'https://pt.wiktionary.org', licence: 'CC BY-SA 4.0' },
+      { language: 'ja', name: 'ウィクショナリー日本語版', url: 'https://ja.wiktionary.org', licence: 'CC BY-SA 4.0' },
       { language: 'en', name: 'Wiktionary', url: 'https://en.wiktionary.org', licence: 'CC BY-SA 4.0' },
     ],
   },
