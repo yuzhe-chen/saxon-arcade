@@ -25,6 +25,10 @@
         /* Unity 5.1 reports a cursor style it cannot set (the stylesheet is on the CDN, so its rules can't be read here)
            with console.logError, which no browser has: without this the error stops the game */
         if (!console.logError) console.logError = function () { console.warn.apply(console, arguments); };
+        /* the game asks cdn.hyperhippo.ca for this week's events over plain http, which can't load here; answer it with
+           an empty file instead, so it doesn't log a failed request */
+        (function (o) { XMLHttpRequest.prototype.open = function (m, u) { var a = [].slice.call(arguments);
+            if (/hyperhippo\.ca/i.test(String(u))) a[1] = 'data:text/plain,'; return o.apply(this, a); }; })(XMLHttpRequest.prototype.open);
         // connect to canvas
         var Module = {
             TOTAL_MEMORY: 201326592,
@@ -38,7 +42,8 @@
                 };
             })(),
             printErr: function(text) {
-                console.error(text);
+                /* Unity's own diagnostics (start-up timings, GL names): not errors */
+                console.warn(text);
             },
             canvas: document.getElementById('canvas'),
             progress: null,
