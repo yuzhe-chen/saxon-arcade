@@ -20,7 +20,9 @@ var PARTS={
 "houseofhazards/Build/HouseOfHazardsTwoPlayerGames.data.unityweb":[5,7003513],
 "houseofhazards/Build/HouseOfHazardsTwoPlayerGames.wasm.code.unityweb":[4,5830245],
 "tanukisunset/tanuki_sunset.data.unityweb":[32,49167945],
-"tanukisunset/tanuki_sunset.wasm.code.unityweb":[4,5302672]
+"tanukisunset/tanuki_sunset.wasm.code.unityweb":[4,5302672],
+"capitalist/Release/webgl.data":[61,94384055],
+"capitalist/Release/webgl.js":[21,32338867]
 };
 SX.parts=PARTS;
 function def(o,k,get,set){try{Object.defineProperty(o,k,{configurable:true,enumerable:true,get:get,set:set});return true;}catch(e){return false;}}

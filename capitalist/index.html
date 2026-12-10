@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en-us">
+ 
+<head>
+    <!-- Saxon Arcade: every script is type="bridge/defer", so boot.js restores the save before the game reads it -->
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity WebGL Player | AdVenture Capitalist!</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <script src="TemplateData/UnityProgress.js" type="bridge/defer"></script>
+</head>
+ 
+<body class="template">
+    <div class="webgl-content">
+        <div id="unityContainer" style="width: 100%; height: 100%; padding: 0px; margin: 0px; border: 0px; position: relative; background: rgb(35, 31, 32);">
+          
+      <canvas  class="emscripten" id="canvas" oncontextmenu="event.preventDefault()" id="canvas"width=335 height=667 style="width: 100%; height: 100%; background: #231F20"></canvas>
+      
+    <div id="loadingBox">
+        <div id="bgBar"></div>
+        <div id="progressBar"></div>
+        <p id="loadingInfo">Loading...</p>
+    </div>
+    <script type="bridge/defer">
+        /* Unity 5.1 reports a cursor style it cannot set (the stylesheet is on the CDN, so its rules can't be read here)
+           with console.logError, which no browser has: without this the error stops the game */
+        if (!console.logError) console.logError = function () { console.warn.apply(console, arguments); };
+        // connect to canvas
+        var Module = {
+            TOTAL_MEMORY: 201326592,
+            filePackagePrefixURL: "Release/",
+            memoryInitializerPrefixURL: "Release/",
+            preRun: [],
+            postRun: [],
+            print: (function() {
+                return function(text) {
+                    console.log(text);
+                };
+            })(),
+            printErr: function(text) {
+                console.error(text);
+            },
+            canvas: document.getElementById('canvas'),
+            progress: null,
+            setStatus: function(text) {
+                if (this.progress == null) {
+                    if (typeof UnityProgress != 'function')
+                        return;
+                    this.progress = new UnityProgress(canvas);
+                }
+                if (!Module.setStatus.last) Module.setStatus.last = {
+                    time: Date.now(),
+                    text: ''
+                };
+                if (text === Module.setStatus.text) return;
+                this.progress.SetMessage(text);
+                var m = text.match(/([^(]+)\((\d+(\.\d+)?)\/(\d+)\)/);
+                if (m)
+                    this.progress.SetProgress(parseInt(m[2]) / parseInt(m[4]));
+                if (text === "")
+                    this.progress.Clear()
+            },
+            totalDependencies: 0,
+            monitorRunDependencies: function(left) {
+                this.totalDependencies = Math.max(this.totalDependencies, left);
+                Module.setStatus(left ? 'Preparing... (' + (this.totalDependencies - left) + '/' + this.totalDependencies + ')' : 'All downloads complete.');
+            }
+        };
+        Module.setStatus('Downloading (0.0/1)');
+    </script>
+    <script src="Release/UnityConfig.js" type="bridge/defer"></script>
+    <script src="Release/fileloader.js" type="bridge/defer"></script>
+    <script type="bridge/defer">
+        /* Saxon Arcade: webgl.js is over jsDelivr's 20 MB file limit, so it is stored in parts (boot.js PARTS) and read
+           with XMLHttpRequest, which boot.js stitches back together; a plain script src could not be. */
+        var codeXHR = new XMLHttpRequest();
+        codeXHR.open('GET', 'Release/webgl.js', true);
+        codeXHR.onload = function() {
+            var script = document.createElement('script');
+            script.src = URL.createObjectURL(new Blob([codeXHR.responseText], { type: 'text/javascript' }));
+            script.onload = function() { URL.revokeObjectURL(script.src); };
+            codeXHR = null;
+            document.body.appendChild(script);
+        };
+        codeXHR.send(null);
+    </script>
+</body>
+ 
+</html>
