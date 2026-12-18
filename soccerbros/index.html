@@ -5,6 +5,12 @@
 
 	  <meta charset="utf-8">
 
+	  <!-- The Google tag (gtag.js) is not loaded in the planner embed (no external analytics), but the game calls
+	       gtag(...) from ~50 places (SendEvent, ad callbacks). Define a no-op so those calls never throw: an uncaught
+	       "gtag is not defined" on the ad path (Main.ShowAd -> ShowAd2/ShowAd6, reached only at innerWidth >= 1200)
+	       aborts the openfl render and leaves the canvas black. -->
+	  <script>window.gtag=window.gtag||function(){};window.dataLayer=window.dataLayer||[];</script>
+
 	  <title>Soccer Bros | Official Site</title>
 
 	  <meta name="description" content="Online multiplayer soccer! PUT THE BALL IN THE NET!" />
