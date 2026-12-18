@@ -402,7 +402,7 @@ SX.noAds=NOADS;
   return f.apply(this,arguments);});});
 
 /* ================= save bridge ================= */
-var CAP=150000,LOAD_TIMEOUT=9000,EVERY=10000;
+var CAP=150000,LOAD_TIMEOUT=20000,EVERY=10000;
 var inFrame=W.parent&&W.parent!==W,PARENT=W.parent,TEST=false;
 /* ================= loading progress: real bytes, reported to the planner's loading screen =================
    done: finished resources by URL (resource timing: scripts, images, fetches, XHR; jsDelivr sends Timing-Allow-Origin),
@@ -472,15 +472,44 @@ function snapshotObj(){var out={v:1,ls:{},idb:{}};
   return out;}
 function snapshot(){return Promise.resolve(JSON.stringify(snapshotObj()));}
 
-var seq=0,waiting={};
+/* A game never saves before its real save is in: saving (on) turns on only once the planner has answered, and only after
+   what it answered has been restored.
+   The wrapper asks for the save while the game's files download and writes the answer into the page as window.__SXSAVE
+   {on, j, test} just before this script, so it is restored here, before any of the game's own scripts run, whatever kind
+   they are (plain, module or bridge/defer):
+     on true   the planner answered; j is the save's JSON ('' when there is none). Saving is on.
+     on false  the wrapper gave up waiting (or the load failed, or the save could not be read): the game runs from an empty
+               store and nothing is saved. If a late answer says there is no save, the wrapper sends arcade-save-on and
+               saving starts from what the game has now; if it brings a save, the wrapper restarts the page with it.
+   Without __SXSAVE (an older wrapper) the save is asked for here (arcade-load) and only bridge/defer scripts wait for it;
+   no answer within LOAD_TIMEOUT starts them anyway with saving off, and a later answer turns saving on only if it says
+   there is no save. */
+var seq=0,waiting={},on=false,pending=false;
+var lastJson=null,lastSent=null,busy=null,sentAt=0;
+function now(){try{return performance.now();}catch(e){return Date.now();}}
+/* the restored store is the baseline: what the game writes from here on is what gets saved */
+function saveOn(baseline){if(on||!inFrame||TEST)return;on=true;pending=false;
+  lastJson=baseline?JSON.stringify(snapshotObj()):null;if(!baseline)push(false);}
+SX.restoredAt=null;
+function take(m){TEST=!!(m&&m.test===true);if(!m||m.error)return Promise.resolve(false);
+  var data=typeof m.data==='string'?m.data:'';if(!data)return Promise.resolve(true);
+  return gunz(data).then(function(j){restore(JSON.parse(j));return true;},function(e){console.warn('arcade: the save could not be read, nothing is saved',e);return false;});}
 W.addEventListener('message',function(e){if(e.source!==PARENT||!e.data||typeof e.data!=='object')return;var m=e.data;
   if(m.type==='arcade-load-res'){var w=waiting[m.reqId];if(w){delete waiting[m.reqId];w(m);}}
+  else if(m.type==='arcade-save-on'){if(pending)saveOn(false);}
   else if(m.type==='arcade-flush'){push(true).then(function(){try{PARENT.postMessage({type:'arcade-flushed',reqId:m.reqId},'*');}catch(_){}});}});
-function ask(){return new Promise(function(res){if(!inFrame)return res({});var id='b'+(++seq);waiting[id]=res;
-  try{PARENT.postMessage({type:'arcade-load',reqId:id,dir:DIR},'*');}catch(e){res({});}
-  setTimeout(function(){if(waiting[id]){delete waiting[id];res({});}},LOAD_TIMEOUT);});}
-var lastJson=null,lastSent=null,busy=null,sentAt=0,ready=false;
-function push(force){if(!inFrame||!ready||TEST)return Promise.resolve();if(busy)return busy;
+function ask(){return new Promise(function(res){if(!inFrame)return res(null);var id='b'+(++seq);waiting[id]=res;
+  try{PARENT.postMessage({type:'arcade-load',reqId:id,dir:DIR},'*');}catch(e){delete waiting[id];return res(null);}
+  setTimeout(function(){if(!waiting[id])return;pending=true;res(null);
+    waiting[id]=function(m){if(m&&!m.error&&!m.data)saveOn(false);else if(m&&m.data)console.warn('arcade: the save came after the game started, nothing is saved');};},LOAD_TIMEOUT);});}
+var PRE=W.__SXSAVE,loaded;try{delete W.__SXSAVE;}catch(e){}
+if(PRE&&typeof PRE==='object'){TEST=PRE.test===true;var got=PRE.on===true;
+  if(PRE.j)try{restore(JSON.parse(PRE.j));}catch(e){got=false;console.warn('arcade: the save could not be read, nothing is saved',e);}
+  if(got){SX.restoredAt=now();saveOn(true);}else pending=PRE.on===false&&!PRE.bad;
+  loaded=Promise.resolve();}
+else loaded=ask().then(function(m){return m?take(m):false;}).then(function(ok){if(ok){SX.restoredAt=now();saveOn(true);}})
+  .catch(function(e){console.warn('arcade: restore failed',e);});
+function push(force){if(!inFrame||!on||TEST)return Promise.resolve();if(busy)return busy;
   var json=JSON.stringify(snapshotObj()),n=dirtyN;
   if(json===lastJson&&!force)return Promise.resolve();
   busy=gz(json).then(function(data){if(data.length>CAP){console.warn('arcade: save too large ('+data.length+' chars), not sent');return;}
@@ -488,7 +517,7 @@ function push(force){if(!inFrame||!ready||TEST)return Promise.resolve();if(busy)
     .catch(function(e){console.warn('arcade: snapshot failed',e);}).then(function(){busy=null;});
   return busy;}
 /* a write schedules a save a moment later; the interval and leaving the page catch the rest */
-var soon=0;SX.onDirty=function(){if(!ready||TEST||soon)return;soon=setTimeout(function(){soon=0;push(false);},2500);};
+var soon=0;SX.onDirty=function(){if(!on||TEST||soon)return;soon=setTimeout(function(){soon=0;push(false);},2500);};
 
 /* <script type="bridge/defer"> run in order once the save is restored */
 /* while they run, the page reports readyState 'loading' as it would have when the scripts were parsed, so a script
@@ -507,17 +536,10 @@ function runDeferred(){var list=Array.prototype.slice.call(document.querySelecto
     fakeState=null;if(st==='complete'){document.dispatchEvent(new Event('readystatechange'));W.dispatchEvent(new Event('load'));}});}
 
 var domReady=new Promise(function(r){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){r();},{once:true});else r();});
-var loaded=ask().then(function(r){TEST=!!(r&&r.test===true);var data=r&&typeof r.data==='string'?r.data:'';if(!data)return;
-  return gunz(data).then(function(j){restore(JSON.parse(j));});}).catch(function(e){console.warn('arcade: restore failed',e);});
-var readyP=Promise.all([loaded,domReady]).then(function(){lastJson=JSON.stringify(snapshotObj());ready=true;});
+var readyP=Promise.all([loaded,domReady]);
 readyP.then(runDeferred).then(function(){
   setInterval(function(){if(dirtyN!==sentAt)push(false);},EVERY);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')push(false);});
   W.addEventListener('pagehide',function(){push(false);});});
-/* H goes back to the planner: the planner's own shortcut can't see keys pressed in here */
-W.addEventListener('keydown',function(e){if((e.key!=='h'&&e.key!=='H')||e.ctrlKey||e.metaKey||e.altKey)return;
-  var a=document.activeElement;if(a&&(a.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))return;
-  if(!inFrame)return;var go=function(){try{PARENT.postMessage({type:'arcade-hide'},'*');}catch(_){}};
-  Promise.race([push(false),wait(600)]).then(go,go);},true);
-W.SaveBridge={ready:readyP,push:push,snapshot:snapshot,dir:DIR};
+W.SaveBridge={ready:readyP,push:push,snapshot:snapshot,dir:DIR,saving:function(){return on;}};
 })();
